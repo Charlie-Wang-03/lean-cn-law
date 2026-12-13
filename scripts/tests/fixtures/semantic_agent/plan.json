@@ -1,0 +1,31 @@
+{
+  "protocol": "921417e1c9dceacd8e7649b31f4ecfdc4a0603f417f135ceaee187c20a772aa3",
+  "base": "d7c026627a0276727fd2f184c893bacf680d603e",
+  "split": "holdout",
+  "rounds": 4,
+  "tasks": [
+    "withinFortyEightHours",
+    "isAgreedDefectPeriodValid",
+    "intakeTimely",
+    "monthlyWithinCap",
+    "recoveryClear",
+    "meetsFifteenYearRequirement"
+  ],
+  "runs": [
+    {
+      "model": "coder-1.5b",
+      "adapter": "openai",
+      "weights_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+    },
+    {
+      "model": "general-0.5b",
+      "adapter": "openai",
+      "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "model": "midpoint",
+      "adapter": "midpoint",
+      "weights_sha256": null
+    }
+  ]
+}

@@ -50,6 +50,8 @@ Semantic mutation testing therefore pairs with the repository's complementary sa
 
 ## 4. Quick Start & Extending Operators
 
+To compare how local models and bisection use proved counterexamples to revise thresholds, replay the three runs in [Semantic agent runtime and held-out evaluation](semantic-agent-runtime.md).
+
 Run the following commands from the repository root:
 
 ```sh

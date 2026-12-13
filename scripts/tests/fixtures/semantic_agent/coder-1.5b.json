@@ -1,0 +1,353 @@
+{
+  "checksum": "40fcbedebb50413d4dd1adcbce19a64e95e0b7a1492eca3b0b838d25ecf84dfc",
+  "events": [
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 899,
+        "proposal": {
+          "cut": 2048,
+          "op": "le"
+        },
+        "tokens": [
+          165,
+          24
+        ]
+      },
+      "prompt_sha256": "3c110d07537fb99c066403b07fedc1c4a7194f6c0958a30ea5c958ac1cede556",
+      "task": "withinFortyEightHours",
+      "turn": 1,
+      "verdict": {
+        "actual": true,
+        "proof": "theorem boundaryCheck : withinFortyEightHours 2880 = true ∧ ¬ (withinFortyEightHours 2880 = true ↔ 2880 ≤ 2048) := by decide",
+        "status": "refuted",
+        "x": 2880
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 849,
+        "proposal": {
+          "cut": 3072,
+          "op": "le"
+        },
+        "tokens": [
+          194,
+          24
+        ]
+      },
+      "prompt_sha256": "ea7099a110518e2e9e52932a4f7c676ed57f84b390dcd0b625a77344f580297c",
+      "task": "withinFortyEightHours",
+      "turn": 2,
+      "verdict": {
+        "actual": false,
+        "proof": "theorem boundaryCheck : withinFortyEightHours 2881 = false ∧ ¬ (withinFortyEightHours 2881 = true ↔ 2881 ≤ 3072) := by decide",
+        "status": "refuted",
+        "x": 2881
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 865,
+        "proposal": {
+          "cut": 2880,
+          "op": "le"
+        },
+        "tokens": [
+          223,
+          24
+        ]
+      },
+      "prompt_sha256": "3a0fd71444f5cbefd8ec610fda1ac2b38fc393c154696ab1d0dfa6e90b59220e",
+      "task": "withinFortyEightHours",
+      "turn": 3,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : withinFortyEightHours x = true ↔ x ≤ 2880 := by\n  unfold withinFortyEightHours\n  rw [decide_eq_true_eq]\n  unfold fortyEightHoursMinutes\n  all_goals omega",
+        "status": "proved"
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 881,
+        "proposal": {
+          "cut": 16,
+          "op": "le"
+        },
+        "tokens": [
+          161,
+          22
+        ]
+      },
+      "prompt_sha256": "e22390ee1d68f838228a3dd3080fff1bb08e2227e7718390de64c226f75a8ec5",
+      "task": "isAgreedDefectPeriodValid",
+      "turn": 1,
+      "verdict": {
+        "actual": true,
+        "proof": "theorem boundaryCheck : isAgreedDefectPeriodValid 24 = true ∧ ¬ (isAgreedDefectPeriodValid 24 = true ↔ 24 ≤ 16) := by decide",
+        "status": "refuted",
+        "x": 24
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 803,
+        "proposal": {
+          "cut": 25,
+          "op": "le"
+        },
+        "tokens": [
+          186,
+          22
+        ]
+      },
+      "prompt_sha256": "0513d34f2eedbc8be03df310ae0ba219d90c6c5d34032ab2ba89efa8719007ca",
+      "task": "isAgreedDefectPeriodValid",
+      "turn": 2,
+      "verdict": {
+        "actual": false,
+        "proof": "theorem boundaryCheck : isAgreedDefectPeriodValid 25 = false ∧ ¬ (isAgreedDefectPeriodValid 25 = true ↔ 25 ≤ 25) := by decide",
+        "status": "refuted",
+        "x": 25
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 794,
+        "proposal": {
+          "cut": 24,
+          "op": "le"
+        },
+        "tokens": [
+          211,
+          22
+        ]
+      },
+      "prompt_sha256": "c5bb0418e76a75d6b158fe918bb637a06b1ac9af12bc879bcb024331a411b929",
+      "task": "isAgreedDefectPeriodValid",
+      "turn": 3,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : isAgreedDefectPeriodValid x = true ↔ x ≤ 24 := by\n  unfold isAgreedDefectPeriodValid\n  rw [decide_eq_true_eq]\n  unfold maxDefectMonths\n  all_goals omega",
+        "status": "proved"
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 894,
+        "proposal": {
+          "cut": 2,
+          "op": "le"
+        },
+        "tokens": [
+          159,
+          21
+        ]
+      },
+      "prompt_sha256": "996f4ec40560a5232ca87adf2878195e426b4b4a70464b8640050d22274637d4",
+      "task": "intakeTimely",
+      "turn": 1,
+      "verdict": {
+        "actual": true,
+        "proof": "theorem boundaryCheck : intakeTimely 3 = true ∧ ¬ (intakeTimely 3 = true ↔ 3 ≤ 2) := by decide",
+        "status": "refuted",
+        "x": 3
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 743,
+        "proposal": {
+          "cut": 3,
+          "op": "le"
+        },
+        "tokens": [
+          182,
+          21
+        ]
+      },
+      "prompt_sha256": "9504d3492e96a2e7c3c562b0ae588121b27ca05b37e66b46504e13b36025ddc7",
+      "task": "intakeTimely",
+      "turn": 2,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : intakeTimely x = true ↔ x ≤ 3 := by\n  unfold intakeTimely\n  rw [decide_eq_true_eq]\n  all_goals omega",
+        "status": "proved"
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 702,
+        "proposal": {
+          "cut": 2048,
+          "op": "le"
+        },
+        "tokens": [
+          165,
+          24
+        ]
+      },
+      "prompt_sha256": "3c110d07537fb99c066403b07fedc1c4a7194f6c0958a30ea5c958ac1cede556",
+      "task": "monthlyWithinCap",
+      "turn": 1,
+      "verdict": {
+        "actual": true,
+        "proof": "theorem boundaryCheck : monthlyWithinCap 2160 = true ∧ ¬ (monthlyWithinCap 2160 = true ↔ 2160 ≤ 2048) := by decide",
+        "status": "refuted",
+        "x": 2160
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 883,
+        "proposal": {
+          "cut": 2560,
+          "op": "le"
+        },
+        "tokens": [
+          194,
+          24
+        ]
+      },
+      "prompt_sha256": "43db7f93a523b31f4cc4eb52813dde73f47c5d3e33136527da479fd4d8805811",
+      "task": "monthlyWithinCap",
+      "turn": 2,
+      "verdict": {
+        "actual": false,
+        "proof": "theorem boundaryCheck : monthlyWithinCap 2161 = false ∧ ¬ (monthlyWithinCap 2161 = true ↔ 2161 ≤ 2560) := by decide",
+        "status": "refuted",
+        "x": 2161
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 912,
+        "proposal": {
+          "cut": 2160,
+          "op": "le"
+        },
+        "tokens": [
+          223,
+          24
+        ]
+      },
+      "prompt_sha256": "09a929236e92ff44fae237a69df5865bf1ac7351261b9b1fb002869af309c083",
+      "task": "monthlyWithinCap",
+      "turn": 3,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : monthlyWithinCap x = true ↔ x ≤ 2160 := by\n  unfold monthlyWithinCap\n  rw [decide_eq_true_eq]\n  unfold monthlyCapMinutes\n  all_goals omega",
+        "status": "proved"
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 1024,
+        "proposal": {
+          "cut": 0,
+          "op": "le"
+        },
+        "tokens": [
+          159,
+          21
+        ]
+      },
+      "prompt_sha256": "f117a19754a93a5a5e085a6e3de1fde908bacc4f6bb7629c3883fa5ec9b811b1",
+      "task": "recoveryClear",
+      "turn": 1,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : recoveryClear x = true ↔ x ≤ 0 := by\n  unfold recoveryClear\n  rw [beq_iff_eq]\n  all_goals omega",
+        "status": "proved"
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 877,
+        "proposal": {
+          "cut": 256,
+          "op": "ge"
+        },
+        "tokens": [
+          163,
+          23
+        ]
+      },
+      "prompt_sha256": "a83c5e718a7a0eb44a179bd209c5ec02e70b6d9d6ec6b83289250c49b6aaa518",
+      "task": "meetsFifteenYearRequirement",
+      "turn": 1,
+      "verdict": {
+        "actual": true,
+        "proof": "theorem boundaryCheck : meetsFifteenYearRequirement 180 = true ∧ ¬ (meetsFifteenYearRequirement 180 = true ↔ 180 ≥ 256) := by decide",
+        "status": "refuted",
+        "x": 180
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 872,
+        "proposal": {
+          "cut": 150,
+          "op": "ge"
+        },
+        "tokens": [
+          190,
+          23
+        ]
+      },
+      "prompt_sha256": "7376007d37c4d22810cf2d4a2a8d3d1d6641b8c07c3bb3bd960f9ebc61c8e196",
+      "task": "meetsFifteenYearRequirement",
+      "turn": 2,
+      "verdict": {
+        "actual": false,
+        "proof": "theorem boundaryCheck : meetsFifteenYearRequirement 179 = false ∧ ¬ (meetsFifteenYearRequirement 179 = true ↔ 179 ≥ 150) := by decide",
+        "status": "refuted",
+        "x": 179
+      }
+    },
+    {
+      "answer": {
+        "kind": "answer",
+        "ms": 759,
+        "proposal": {
+          "cut": 180,
+          "op": "ge"
+        },
+        "tokens": [
+          217,
+          23
+        ]
+      },
+      "prompt_sha256": "a96b588c12e57f0ee989fa3328e68a06f182c3958a0725c16af8ff58f1f72f02",
+      "task": "meetsFifteenYearRequirement",
+      "turn": 3,
+      "verdict": {
+        "proof": "theorem boundaryCheck (x : Nat) : meetsFifteenYearRequirement x = true ↔ x ≥ 180 := by\n  unfold meetsFifteenYearRequirement\n  rw [decide_eq_true_eq]\n  unfold minimumContributionMonths\n  all_goals omega",
+        "status": "proved"
+      }
+    }
+  ],
+  "plan": {
+    "adapter": "openai",
+    "model": "coder-1.5b",
+    "protocol": "921417e1c9dceacd8e7649b31f4ecfdc4a0603f417f135ceaee187c20a772aa3",
+    "rounds": 4,
+    "split": "holdout",
+    "tasks": [
+      "withinFortyEightHours",
+      "isAgreedDefectPeriodValid",
+      "intakeTimely",
+      "monthlyWithinCap",
+      "recoveryClear",
+      "meetsFifteenYearRequirement"
+    ]
+  }
+}
