@@ -112,6 +112,33 @@ class RuntimeTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_protocol_tracks_the_imported_auditor(self):
+        before = rt.protocol()
+        with patch.object(workload, "verify_axiom_output_allowlist", answer):
+            self.assertNotEqual(before, rt.protocol())
+
+    def test_replay_bridge_is_pinned_at_both_ends(self):
+        with patch.object(rt, "protocol", return_value="unexpected"):
+            with self.assertRaisesRegex(ValueError, "changed replay inputs"):
+                suite.score()
+        with patch.object(rt, "protocol", return_value=suite.REPLAY_PROTOCOL):
+            with patch.object(suite, "FROZEN_PROTOCOL", "unexpected"):
+                with self.assertRaisesRegex(ValueError, "unknown frozen protocol"):
+                    suite.score()
+
+    def test_bridge_is_offline_and_keeps_the_original_plan(self):
+        runs = list(suite.traces())
+        with patch.object(rt, "protocol", return_value=suite.REPLAY_PROTOCOL), \
+                patch.object(suite, "traces", return_value=runs), patch.object(rt, "walk") as walk:
+            suite.score()
+        self.assertEqual(walk.call_count, len(runs))
+        for call, (_, original) in zip(walk.call_args_list, runs):
+            self.assertEqual(len(call.args), 1)
+            self.assertFalse(call.kwargs)
+            self.assertEqual(call.args[0]["plan"]["protocol"], suite.REPLAY_PROTOCOL)
+            self.assertEqual(original["plan"]["protocol"], suite.FROZEN_PROTOCOL)
+            self.assertIs(call.args[0]["events"], original["events"])
+
     def test_adapter_contracts(self):
         message = {"content": '{"op":"ge","cut":34}'}
         a = rt.parse_response("openai", dict(choices=[dict(message=message)],

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import http.client
+import inspect
 import json
 import os
 import re
@@ -48,9 +49,14 @@ def protocol():
     tasks = workload.DEV + workload.HOLDOUT
     require(len({t.module for t in tasks}) == len(tasks), "module leakage")
     files = [Path(__file__).resolve(), Path(workload.__file__).resolve(),
-             root / "scripts/verify.py", root / "lean-toolchain", *(t.path for t in tasks)]
-    return digest(encode({f.relative_to(root).as_posix(): digest(f.read_text(encoding="utf-8"))
-                          for f in files}))
+             root / "lean-toolchain", *(t.path for t in tasks)]
+    inputs = {f.relative_to(root).as_posix(): digest(f.read_text(encoding="utf-8"))
+              for f in files}
+    # verify.py may be a compatibility shim. Pin the actual, self-contained
+    # audit function used by Task.judge, independent of its module location.
+    inputs["verify_axiom_output_allowlist"] = digest(
+        inspect.getsource(workload.verify_axiom_output_allowlist))
+    return digest(encode(inputs))
 
 
 def manifest(split, adapter, model):

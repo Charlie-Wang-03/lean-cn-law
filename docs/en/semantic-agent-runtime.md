@@ -21,7 +21,9 @@ python -m unittest discover -s scripts/tests -p test_semantic_agent_runtime.py
 python scripts/evaluate_semantic_agents.py
 ~~~
 
-The [evaluator](../../scripts/evaluate_semantic_agents.py) checks the plan digest and all three runs. It reconstructs observations, prompt digests, counterexamples and proofs in order before aggregating results. Missing tasks, excess turns, protocol drift, mismatched verdicts and Lean failures abort scoring. Routine unit tests cover structure and recovery. Run full replay separately. Protocol `921417e1c9dceacd8e7649b31f4ecfdc4a0603f417f135ceaee187c20a772aa3` binds sources from both splits, the scripts, the audit implementation and the toolchain declaration. Replay historical traces at their original commit after upstream changes.
+The [evaluator](../../scripts/evaluate_semantic_agents.py) checks the plan digest and all three runs. It reconstructs observations, prompt digests, counterexamples and proofs in order before aggregating results. Missing tasks, excess turns, protocol drift, mismatched verdicts and Lean failures abort scoring. Routine unit tests cover structure and recovery. Run full replay separately.
+
+The original plan and three traces retain protocol `921417e1`. Upstream turned `scripts/verify.py` into a forwarding entry point without changing the audit function's source. The new protocol pins the actual audit function source alongside task sources, runtime, proof templates and toolchain declaration. Only the offline suite accepts this specific pair of full digests, from the frozen plan to `82fcdd43`. It reconstructs the configuration in memory and leaves the records intact. Ordinary `evaluate` and resume still require an exact match. Use commit `8c0e2568` to replay individual legacy traces.
 
 ## Conditions and results
 
