@@ -1,4 +1,4 @@
-import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.TemporalValidity
 
 /-!
 《公司法》（2023年修订）第241条，市场监管总局令第105号第2–7、9、20条。
