@@ -50,4 +50,21 @@ python scripts/leanlawbench_agents.py replay dev dev.json --directory runs --age
 
 Up to eight agents run independently with one to three workers and separate checkpoints. Each task allows four turns. Repeat the same command to resume. An unanswered reservation still consumes a turn. Output follows argument order. Task hashes link records with protocol, first and final outcomes, actual turns, model latency, known usage and missing usage counts. Replay reconstructs prompts, verdicts and proofs. Timing and usage are recorded observations. Live runs also get a second offline check. A failed worker prevents a complete report while preserving checkpoints.
 
-`frozen` accepts only the three published traces using the specified protocol migration. The development import changed. The original plan and traces remain intact. Compare with `--workers 1` for serial replay. Run tests with `python -m unittest discover -s scripts/tests -p test_leanlawbench.py`.
+`frozen` accepts only the three published traces using the specified protocol migration. Lean diagnostics are decoded as JSON. The original plan and traces remain intact. Compare with `--workers 1` for serial replay. Run tests with `python -m unittest discover -s scripts/tests -p test_leanlawbench.py`.
+
+## Executor compatibility
+
+The [JSON Schema](../../scripts/leanlawbench.schema.json) checks the shape of a batch or receipt. The CLI additionally checks exact types, full membership and source bindings. Reject duplicate JSON keys before conversion to a map. Use decimal integers without fractions, exponent notation or booleans for integer fields.
+
+```sh
+python scripts/leanlawbench_tasks.py export mutation > mutation.json
+python scripts/leanlawbench_tasks.py receipt mutation mutation.json > receipt.json
+python scripts/leanlawbench_tasks.py check-receipt mutation receipt.json
+python scripts/leanlawbench_tasks.py plan-downstream mutation.json > plan.json
+```
+
+An independent executor should derive its own `task-receipt/0.1-draft` after decoding the inputs. The reference command above supplies a comparison vector. For each record emit `task_id`, `task_version` and the full task digest `task_sha256`. Also return the profile and the digest of the ID-to-task map as `tasks_sha256`. Sort object keys recursively, preserve array order, use lowercase four-digit Unicode escapes for non-ASCII UTF-16 code units and skip Unicode normalization. The order of records is irrelevant. A receipt checks input identity only. It does not attest to execution, authorship or correctness.
+
+The development task `boundary/reviewOnTime` moved to version 2 when its original source binding was restored. Re-export dev tasks and start a fresh run. The other three batch hashes are unchanged. A missing or repeated ID, version mismatch, swapped task digest or batch drift causes exit 2. For example, `semantic_mutation/constitutional-01` still hashes to `6509afca887c51299a63b0b0229077e01a00bd4c9ca469fdc2ab00a5bfc918c6`.
+
+`plan-downstream` accepts only the full mutation batch. It asks the mutation engine to reselect edits in dry-run mode, reconstructs both source digests and compares the targets before emitting a receipt. The module plans list direct consumers and unchecked sources at the current checkout. No downstream compilation occurs. Keep actual baseline and mutant evidence separate.

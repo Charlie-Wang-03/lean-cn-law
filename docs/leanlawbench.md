@@ -50,4 +50,21 @@ python scripts/leanlawbench_agents.py replay dev dev.json --directory runs --age
 
 最多 8 个独立执行器，1–3 路并行，各自独占检查点，单题最多四轮。相同命令可续跑，已预留但无回复的一轮仍计费。结果按指定顺序输出。任务摘要关联逐题记录，协议摘要、首轮和末轮状态、实际轮次、模型耗时、已知用量与未知用量次数分列。耗时和用量来自记录，离线只重建提示、提案裁决和证明。实时运行完成后也会再次离线检查。任何一路失败均不输出完整批次汇总，保留已有检查点。
 
-`frozen` 只接受仓库原有三份公开轨迹，沿用指定的历史协议迁移。开发组弃用导入已替换，原始计划与轨迹保持不变。重复执行时可用 `--workers 1` 对照并行结果。测试命令为 `python -m unittest discover -s scripts/tests -p test_leanlawbench.py`。
+`frozen` 只接受仓库原有三份公开轨迹，沿用指定的历史协议迁移。执行器读取 Lean 的 JSON 诊断，原始计划与轨迹保持不变。重复执行时可用 `--workers 1` 对照并行结果。测试命令为 `python -m unittest discover -s scripts/tests -p test_leanlawbench.py`。
+
+## 跨执行器兼容性
+
+[JSON Schema](../scripts/leanlawbench.schema.json) 供接入方预检批次或回执的结构。CLI 另核对精确类型、完整成员和源码绑定。解码时先拒绝重复 JSON 键。整数字段使用十进制整数，不接受小数、指数写法或布尔值。
+
+```sh
+python scripts/leanlawbench_tasks.py export mutation > mutation.json
+python scripts/leanlawbench_tasks.py receipt mutation mutation.json > receipt.json
+python scripts/leanlawbench_tasks.py check-receipt mutation receipt.json
+python scripts/leanlawbench_tasks.py plan-downstream mutation.json > plan.json
+```
+
+独立执行器应从自己解码的输入计算 `task-receipt/0.1-draft`，以上参考命令可生成对照。逐题返回 `task_id`、`task_version` 和完整题面摘要 `task_sha256`。批次另带 `profile` 和按题号索引的对象摘要 `tasks_sha256`。递归排序对象键，保留数组内部顺序，非 ASCII 字符按 UTF-16 码元使用小写四位转义，不做 Unicode 归一化。回执记录顺序可变。回执只核对输入，不能证明实际执行、执行者身份或结论正确。
+
+开发题 `boundary/reviewOnTime` 恢复原始源码绑定后升至第 2 版，请重新导出 dev 并启动新运行。其他三批摘要不变。缺题、重复、题版漂移、交换两题摘要或批次漂移均退出 2。例如 `semantic_mutation/constitutional-01` 的摘要仍为 `6509afca887c51299a63b0b0229077e01a00bd4c9ca469fdc2ab00a5bfc918c6`。
+
+`plan-downstream` 只接收完整变异组，调用变异引擎的 dry-run 重新选取编辑，重建两版摘要并比对目标后返回回执。逐模块列出当前检出的计划与未检查来源。此步不复编下游，基线和变体的实查证据须单独保存。

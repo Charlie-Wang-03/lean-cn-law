@@ -10,13 +10,14 @@ import semantic_survivor_feedback as replay
 
 ROOT = rt.workload.ROOT
 SCHEMA = "taskspec/0.1-draft"
+RECEIPT = "task-receipt/0.1-draft"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 BENCHMARK = "2695145c480b13faddd8ec32068afae3fdf9f61820520321f10100d9629cb1fc"
 # A profile change needs an explicit version review even when both endpoints upgrade.
 PINS = {
     "paragraph": "2f375afc26d5bd73b780efa56a46f2449f37496b70d37b58aa1766401e71b8d5",
     "mutation": "827ef7f445805c77893b95807975d1d52b6a4496d69298fdbdbeb5af1d336c8a",
-    "dev": "b58f77ffe16d28b0a9089c40d509e2f7814f090d9d78acd35c81e70f806c888e",
+    "dev": "48258ddd5583d5e2d371c0ea26d1b44ae62f27c8984bd8d3977caef30d0d9761",
     "holdout": "64f06d1e4f84c9a241683b2798767e4c464e6482f49bda9126c7525e052b5f6e",
 }
 
@@ -62,24 +63,29 @@ def paragraphs():
         yield task
 
 
+def mutation_target(source, edit):
+    return dict(module=edit.module_rel, declaration=edit.decl_name, line=edit.line,
+                before=edit.original, after=edit.replacement, fingerprint=edit.fingerprint,
+                source_sha256=rt.digest(source),
+                mutant_sha256=rt.digest(replay.engine.apply_mutant(source, edit)))
+
+
 def mutations():
     raw = replay.engine.OUT_JSON.read_bytes()
     check(hashlib.sha256(raw).hexdigest() == BENCHMARK, "benchmark_drift")
     for case in replay.benchmark_cases(rt.decode(raw)):
-        edit = case.edit
-        target = dict(module=edit.module_rel, declaration=edit.decl_name, line=edit.line,
-                      before=edit.original, after=edit.replacement, fingerprint=edit.fingerprint,
-                      source_sha256=rt.digest(case.source),
-                      mutant_sha256=rt.digest(replay.engine.apply_mutant(case.source, edit)))
         yield spec("semantic_mutation/" + case.name, "compare_behavior", "module_local",
-                   target, benchmark_sha256=BENCHMARK)
+                   mutation_target(case.source, case.edit), benchmark_sha256=BENCHMARK)
 
 
 def boundaries(split):
     for task in rt.workload.SPLITS[split]:
         target = dict(module=task.path.relative_to(ROOT).as_posix(), declaration=task.fn,
                       source_sha256=rt.digest(task.path.read_text(encoding="utf-8")))
-        yield spec("boundary/" + task.fn, "prove_threshold", "all_nat", target)
+        row = spec("boundary/" + task.fn, "prove_threshold", "all_nat", target)
+        if task.fn == "reviewOnTime":
+            row["task_version"] = 2  # Source binding changed since the first public draft.
+        yield row
 
 
 def index(rows):
@@ -117,6 +123,49 @@ def validate(rows, expected):
         for field, value in task.items():
             check(rt.encode(row[field]) == rt.encode(value), field + "_drift", key)
     return actual
+
+
+def receipt(profile, tasks):
+    """Compute from decoded inputs, never copy a sender-supplied digest."""
+    return dict(schema=RECEIPT, profile=profile, tasks_sha256=digest(tasks),
+                records=[dict(task_id=k, task_version=t["task_version"], task_sha256=digest(t))
+                         for k, t in sorted(tasks.items())])
+
+
+def check_receipt(value, profile, expected):
+    reference = receipt(profile, expected)
+    check(type(value) is dict and value.keys() == reference.keys(), "invalid_receipt")
+    check(value["schema"] == RECEIPT, "schema_drift")
+    check(value["profile"] == profile, "profile_drift")
+    validate(value["records"], index(reference["records"]))
+    check(value["tasks_sha256"] == reference["tasks_sha256"], "batch_drift")
+
+
+def downstream_plan(rows):
+    """Rebind TaskSpec inputs to the mutation engine's independent dry-run selection."""
+    tasks = validate(rows, catalog("mutation"))
+    engine = replay.engine
+    cap = rt.decode(engine.OUT_JSON.read_bytes())["selection_policy"]["max_mutants_per_module"]
+    modules = {}
+    rebound = []
+    for module in engine.BENCHMARK_MODULES:
+        path = module.module_rel
+        if not any(t["target"]["module"] == path for t in tasks.values()):
+            continue
+        plan = engine.run_module_mutation(path, id_prefix=module.dept_slug, max_mutants=cap,
+                                          check_downstream=True, dry_run=True)
+        source = (ROOT / path).read_bytes().decode("utf-8")
+        check(plan["module_rel"] == path and plan["module_sha256"] == rt.digest(source),
+              "source_drift", path)
+        modules[path] = dict(planned=plan["downstream_importers"],
+                             unchecked=plan["downstream_unchecked_sources"])
+        for item in plan["selected_mutants"]:
+            edit = engine.MutantSpec(**item)
+            key = "semantic_mutation/" + edit.mutant_id
+            if key in tasks:
+                rebound.append(dict(tasks[key], target=mutation_target(source, edit)))
+    actual = validate(rebound, tasks)
+    return dict(verification="plan_only", receipt=receipt("mutation", actual), modules=modules)
 
 
 def bind(report, tasks, executor):
@@ -164,11 +213,12 @@ def join(tasks, probe, search):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for name in ("export", "check"):
+    for name in ("export", "check", "receipt", "check-receipt"):
         command = commands.add_parser(name)
         command.add_argument("profile", choices=PINS)
-        if name == "check":
-            command.add_argument("tasks", type=Path)
+        if name != "export":
+            command.add_argument("file", type=Path)
+    commands.add_parser("plan-downstream").add_argument("file", type=Path)
     command = commands.add_parser("join")
     command.add_argument("probe", type=Path)
     command.add_argument("search", type=Path)
@@ -177,12 +227,21 @@ def main():
         if args.action == "join":
             result = join(catalog("mutation"), rt.decode(args.probe.read_bytes()),
                           rt.decode(args.search.read_bytes()))
+        elif args.action == "plan-downstream":
+            result = downstream_plan(rt.decode(args.file.read_bytes()))
         else:
             expected = catalog(args.profile)
             if args.action == "export":
                 result = list(expected.values())
+            elif args.action == "receipt":
+                actual = validate(rt.decode(args.file.read_bytes()), expected)
+                result = receipt(args.profile, actual)
             else:
-                validate(rt.decode(args.tasks.read_bytes()), expected)
+                value = rt.decode(args.file.read_bytes())
+                if args.action == "check-receipt":
+                    check_receipt(value, args.profile, expected)
+                else:
+                    validate(value, expected)
                 result = dict(count=len(expected), tasks_sha256=digest(expected))
         print(rt.encode(result))
     except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:

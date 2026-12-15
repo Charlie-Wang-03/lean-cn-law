@@ -13,6 +13,25 @@ LIMIT = 4096
 PROBES = [0] + [2**i for i in range(13)]
 
 
+def lean_information(output: str) -> str:
+    """Each trusted probe emits one result. Never parse warning text as evidence."""
+    results = []
+    for line in output.split("\n"):
+        if not line.strip():
+            continue
+        msg = json.loads(line)
+        if not isinstance(msg, dict) or msg.get("fileName") != "<stdin>":
+            raise ValueError("unexpected Lean diagnostic")
+        if msg.get("severity") == "warning" and msg.get("kind") == "Lean.deprecatedModuleExt":
+            continue
+        if msg.get("severity") != "information" or not isinstance(msg.get("data"), str):
+            raise ValueError("unexpected Lean diagnostic")
+        results.append(msg["data"])
+    if len(results) != 1:
+        raise ValueError("expected exactly one Lean result")
+    return results[0].strip()
+
+
 @dataclass(frozen=True)
 class Task:
     module: str
@@ -29,12 +48,12 @@ class Task:
         source = self.path.read_text(encoding="utf-8")
         code = source + f"\nopen CnLaw.Semantics.{self.namespace}\n" + snippet + "\n"
         result = subprocess.run(
-            ["lake", "env", "lean", "--stdin"], input=code, cwd=ROOT, timeout=60,
+            ["lake", "env", "lean", "--json", "--stdin"], input=code, cwd=ROOT, timeout=60,
             text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         if result.returncode:
             raise RuntimeError(f"Lean check failed for {self.fn}: {result.stdout[-500:]}")
-        return result.stdout.strip()
+        return lean_information(result.stdout)
 
     def observe(self):
         values = json.loads(self.lean(f"#eval ({PROBES} : List Nat).map {self.fn}"))

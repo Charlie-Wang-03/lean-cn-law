@@ -7,10 +7,10 @@ import semantic_agent_runtime as runtime
 
 SUITE = Path(__file__).resolve().parent / "tests/fixtures/semantic_agent"
 PLAN_SHA256 = "12e0be169fa4c37ff55e31f6b6ab4756f885bce42df75fd16422b6ed370c7c08"
-# Only this historical plan may cross the verifier relocation and dev-only import migration. Both endpoints
-# are fixed. A new source, prompt or audit policy requires a fresh evaluation.
+# Only this historical plan may cross the verifier relocation and structured
+# diagnostic migration. Both endpoints are fixed. No live checkpoint upgrades.
 FROZEN_PROTOCOL = "921417e1c9dceacd8e7649b31f4ecfdc4a0603f417f135ceaee187c20a772aa3"
-REPLAY_PROTOCOL = "b9d213e7dd59ba68e900d04ca30eca51e1767c4083052464a79ced74907d93c7"
+REPLAY_PROTOCOL = "67ada3ba8196df72f03a4b62dba69e827742f0ec1d6d14d421fd1962c3746b36"
 
 
 def traces():

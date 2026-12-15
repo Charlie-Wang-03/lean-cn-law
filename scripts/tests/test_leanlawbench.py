@@ -41,6 +41,65 @@ class InputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate JSON"):
             rt.decode('{"task_id":"A","task_id":"B"}')
 
+    def test_receipt_vectors_and_revision(self):
+        schema = rt.decode((spec.ROOT / "scripts/leanlawbench.schema.json").read_bytes())
+        defs = schema["$defs"]
+        self.assertEqual(defs["task"]["properties"]["schema"]["const"], spec.SCHEMA)
+        self.assertEqual(defs["receipt"]["properties"]["schema"]["const"], spec.RECEIPT)
+        self.assertEqual(set(defs["receipt"]["properties"]["profile"]["enum"]), set(spec.PINS))
+        dev = spec.catalog("dev")
+        self.assertEqual(dev["boundary/reviewOnTime"]["task_version"], 2)
+        self.assertEqual(dev["boundary/capReached"]["task_version"], 1)
+        self.assertEqual(spec.digest(dev["boundary/reviewOnTime"]),
+                         "0735d21768b95347047f025aca0e4d4741c71450cad11c04aebdfa58942b268c")
+        key = "semantic_mutation/constitutional-01"
+        self.assertEqual(spec.digest(self.tasks[key]),
+                         "6509afca887c51299a63b0b0229077e01a00bd4c9ca469fdc2ab00a5bfc918c6")
+
+    def test_receipt_is_an_exact_bijection(self):
+        ack = spec.receipt("mutation", self.tasks)
+        records = ack["records"]
+        records.reverse()
+        spec.check_receipt(ack, "mutation", self.tasks)
+        for change, reason in (
+            (dict(extra=True), "invalid_receipt"), (dict(schema="future"), "schema_drift"),
+            (dict(profile="dev"), "profile_drift"), (dict(tasks_sha256="0" * 64), "batch_drift"),
+            (dict(records=records[:-1]), "missing_task"),
+            (dict(records=records + records[:1]), "duplicate_task"),
+            (dict(records=[dict(records[0], task_id="other"), *records[1:]]), "unknown_task"),
+            (dict(records=[dict(records[0], task_version=True), *records[1:]]), "task_version_drift"),
+            (dict(records=[dict(records[0], task_sha256=records[1]["task_sha256"]), *records[1:]]),
+             "task_sha256_drift"),
+        ):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                spec.check_receipt(dict(ack, **change), "mutation", self.tasks)
+
+    def test_downstream_reselects_before_acknowledging(self):
+        engine = spec.replay.engine
+        rows = list(self.tasks.values())
+        original = engine.run_module_mutation
+        with patch.object(engine, "run_module_mutation") as start:
+            with self.assertRaisesRegex(ValueError, "missing_task"):
+                spec.downstream_plan(rows[:-1])
+            start.assert_not_called()
+
+        def drift(*args, **kwargs):
+            data = original(*args, **kwargs)
+            for item in data["selected_mutants"]:
+                item["fingerprint"] = "wrong"
+            return data
+
+        with patch.object(engine, "discover_direct_importers", return_value=[]), \
+                patch.object(engine, "_downstream_unchecked_sources", return_value=[]), \
+                patch.object(engine, "_run_isolated_lean_compile", side_effect=AssertionError):
+            plan = spec.downstream_plan(rows[::-1])
+            spec.check_receipt(plan["receipt"], "mutation", self.tasks)
+            self.assertEqual(plan["verification"], "plan_only")
+            self.assertEqual(len(plan["modules"]), 4)
+            with patch.object(engine, "run_module_mutation", side_effect=drift):
+                with self.assertRaisesRegex(ValueError, "target_drift"):
+                    spec.downstream_plan(rows)
+
     def reports(self):
         version = rt.decode(spec.replay.engine.OUT_JSON.read_bytes())["lean_version"]
         base = dict(schema_version=1, lean_version=version, benchmark_sha256=spec.BENCHMARK,
@@ -75,6 +134,20 @@ class InputTests(unittest.TestCase):
                               (rows + [dict(id="other")], "unknown")):
             with self.assertRaisesRegex(ValueError, code + "_task"):
                 spec.join(self.tasks, probe, dict(search, cases=changes))
+
+
+class StructuredDiagnosticTests(unittest.TestCase):
+    def test_deprecated_import_cannot_supply_a_result(self):
+        warning = dict(fileName="<stdin>", severity="warning", kind="Lean.deprecatedModuleExt",
+                       data="[false]")
+        info = dict(fileName="<stdin>", severity="information", data="[true]")
+        parse = rt.workload.lean_information
+        self.assertEqual(parse(rt.encode(warning) + "\n" + rt.encode(info)), "[true]")
+        for messages in ([warning], [info, info], [info, dict(warning, kind="other")],
+                         [info, dict(warning, severity="error")], [dict(info, fileName="elsewhere")],
+                         [dict(info, data=True)], [info, "noise"]):
+            with self.assertRaises(ValueError):
+                parse("\n".join(map(rt.encode, messages)))
 
 
 class DispatchTests(unittest.TestCase):

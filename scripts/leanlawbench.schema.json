@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeanLawBench 0.1 draft input batch or input receipt",
+  "description": "Structural preflight only. Check the complete profile against the pinned catalog separately.",
+  "oneOf": [
+    {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}},
+    {"$ref": "#/$defs/receipt"}
+  ],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "id": {"type": "string", "pattern": "^(paragraph|semantic_mutation|boundary)/[A-Za-z0-9_/-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "profile", "tasks_sha256", "records"],
+      "properties": {
+        "schema": {"const": "task-receipt/0.1-draft"},
+        "profile": {"enum": ["dev", "holdout", "mutation", "paragraph"]},
+        "tasks_sha256": {"$ref": "#/$defs/sha"},
+        "records": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["task_id", "task_version", "task_sha256"],
+            "properties": {
+              "task_id": {"$ref": "#/$defs/id"},
+              "task_version": {"$ref": "#/$defs/version"},
+              "task_sha256": {"$ref": "#/$defs/sha"}
+            }
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "task_id", "task_version", "split", "toolchain", "request", "scope", "target", "law_binding"],
+      "properties": {
+        "schema": {"const": "taskspec/0.1-draft"},
+        "task_id": {"$ref": "#/$defs/id"},
+        "task_version": {"$ref": "#/$defs/version"},
+        "split": {"const": "public_regression"},
+        "toolchain": {"const": "leanprover/lean4:v4.36.0"},
+        "benchmark_sha256": {"$ref": "#/$defs/sha"},
+        "request": {"type": "string"},
+        "scope": {"type": "string"},
+        "target": {"type": "object"},
+        "law_binding": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "refs"],
+          "properties": {
+            "status": {"const": "unreviewed"},
+            "refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["benchmark_sha256"],
+          "properties": {
+            "task_id": {"pattern": "^semantic_mutation/"},
+            "request": {"const": "compare_behavior"}, "scope": {"const": "module_local"},
+            "law_binding": {"properties": {"refs": {"maxItems": 0}}},
+            "target": {
+              "allOf": [{"$ref": "#/$defs/module"}],
+              "unevaluatedProperties": false,
+              "required": ["line", "before", "after", "fingerprint", "mutant_sha256"],
+              "properties": {
+                "line": {"type": "integer", "minimum": 1},
+                "before": {"type": "string"}, "after": {"type": "string"},
+                "fingerprint": {"type": "string", "pattern": "^[a-f0-9]{12}$"},
+                "mutant_sha256": {"$ref": "#/$defs/sha"}
+              }
+            }
+          }
+        },
+        {
+          "not": {"required": ["benchmark_sha256"]},
+          "properties": {
+            "task_id": {"pattern": "^boundary/"},
+            "request": {"const": "prove_threshold"}, "scope": {"const": "all_nat"},
+            "target": {"$ref": "#/$defs/module", "unevaluatedProperties": false},
+            "law_binding": {"properties": {"refs": {"maxItems": 0}}}
+          }
+        },
+        {
+          "not": {"required": ["benchmark_sha256"]},
+          "properties": {
+            "task_id": {"pattern": "^paragraph/"},
+            "request": {"const": "extract_elements"}, "scope": {"const": "paragraph"},
+            "target": {"const": {"fields": ["who", "kind", "cond", "exc", "when", "amt"]}},
+            "law_binding": {"properties": {"refs": {"minItems": 1, "maxItems": 1}}}
+          }
+        }
+      ]
+    },
+    "module": {
+      "type": "object",
+      "required": ["module", "declaration", "source_sha256"],
+      "properties": {
+        "module": {"type": "string"}, "declaration": {"type": "string"},
+        "source_sha256": {"$ref": "#/$defs/sha"}
+      }
+    },
+    "ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["law_id", "title", "department", "effective_date", "article", "para", "text"],
+      "properties": {
+        "law_id": {"type": "string"}, "title": {"type": "string"},
+        "department": {"type": "string"}, "effective_date": {"type": "string"},
+        "article": {"type": "string"}, "para": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
