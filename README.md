@@ -223,6 +223,18 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/2334602112-collab">
+        <img src="https://avatars.githubusercontent.com/u/306141445?v=4&amp;s=96" width="64" height="64" alt="2334602112-collab" /><br />
+        <sub><b>@2334602112-collab</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/394112866-spec">
+        <img src="https://avatars.githubusercontent.com/u/246461481?u=6a74395546173f1dc11e649a5e15eeb2dddf13bd&amp;v=4&amp;s=96" width="64" height="64" alt="394112866-spec" /><br />
+        <sub><b>@394112866-spec</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/Acfufu">
         <img src="https://avatars.githubusercontent.com/u/73582072?v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
         <sub><b>@Acfufu</b></sub>
@@ -234,6 +246,8 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@alan-yahya</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/alexfanzong">
         <img src="https://avatars.githubusercontent.com/u/252719942?v=4&amp;s=96" width="64" height="64" alt="alexfanzong" /><br />
@@ -246,8 +260,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@asecond001</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Athanasy-uni">
         <img src="https://avatars.githubusercontent.com/u/72398914?v=4&amp;s=96" width="64" height="64" alt="Athanasy-uni" /><br />
@@ -261,6 +273,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/byronwangby-rgb">
+        <img src="https://avatars.githubusercontent.com/u/289594356?v=4&amp;s=96" width="64" height="64" alt="byronwangby-rgb" /><br />
+        <sub><b>@byronwangby-rgb</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/Charlie-Wang-03">
         <img src="https://avatars.githubusercontent.com/u/133667618?v=4&amp;s=96" width="64" height="64" alt="Charlie-Wang-03" /><br />
         <sub><b>@Charlie-Wang-03</b></sub>
@@ -273,17 +293,41 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/cjlmwcy">
+        <img src="https://avatars.githubusercontent.com/u/20314787?u=37d0e69aeafc470a18a5f95cc1c3450fa9a6cbbd&amp;v=4&amp;s=96" width="64" height="64" alt="cjlmwcy" /><br />
+        <sub><b>@cjlmwcy</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
         <sub><b>@congwen-dotcom</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
         <sub><b>@crazywoola</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/cuplerGan">
+        <img src="https://avatars.githubusercontent.com/u/270274574?v=4&amp;s=96" width="64" height="64" alt="cuplerGan" /><br />
+        <sub><b>@cuplerGan</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/cursoragent">
+        <img src="https://avatars.githubusercontent.com/u/199161495?u=78542e6d0b901fe0aa5207ee195f992d2cc6cb3d&amp;v=4&amp;s=96" width="64" height="64" alt="cursoragent" /><br />
+        <sub><b>@cursoragent</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Egbertjing">
+        <img src="https://avatars.githubusercontent.com/u/91329273?u=fb76936d2db4877a273c7c303d6c092237e6e7cf&amp;v=4&amp;s=96" width="64" height="64" alt="Egbertjing" /><br />
+        <sub><b>@Egbertjing</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -293,9 +337,29 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Foamfish01">
+        <img src="https://avatars.githubusercontent.com/u/198755113?v=4&amp;s=96" width="64" height="64" alt="Foamfish01" /><br />
+        <sub><b>@Foamfish01</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/Furinaaa-Cancan">
+        <img src="https://avatars.githubusercontent.com/u/178565715?u=a7babda47b0d2841a5d1d2285c9cd7897790834d&amp;v=4&amp;s=96" width="64" height="64" alt="Furinaaa-Cancan" /><br />
+        <sub><b>@Furinaaa-Cancan</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/GarrisonDivision">
         <img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="64" height="64" alt="GarrisonDivision" /><br />
         <sub><b>@GarrisonDivision</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/haotw">
+        <img src="https://avatars.githubusercontent.com/u/192416240?v=4&amp;s=96" width="64" height="64" alt="haotw" /><br />
+        <sub><b>@haotw</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -305,17 +369,35 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
-      <a href="https://github.com/jiashenggu">
-        <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
-        <sub><b>@jiashenggu</b></sub>
+      <a href="https://github.com/jianhaoling0610-dot">
+        <img src="https://avatars.githubusercontent.com/u/287115844?v=4&amp;s=96" width="64" height="64" alt="jianhaoling0610-dot" /><br />
+        <sub><b>@jianhaoling0610-dot</b></sub>
       </a>
     </td>
   </tr>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/jiashenggu">
+        <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
+        <sub><b>@jiashenggu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Juwan-Hwang">
+        <img src="https://avatars.githubusercontent.com/u/180104975?u=7b8dc77d23537f0b1012c58814a91be301cf531c&amp;v=4&amp;s=96" width="64" height="64" alt="Juwan-Hwang" /><br />
+        <sub><b>@Juwan-Hwang</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/King-ty">
         <img src="https://avatars.githubusercontent.com/u/56447783?v=4&amp;s=96" width="64" height="64" alt="King-ty" /><br />
         <sub><b>@King-ty</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Kuwernv">
+        <img src="https://avatars.githubusercontent.com/u/33003789?v=4&amp;s=96" width="64" height="64" alt="Kuwernv" /><br />
+        <sub><b>@Kuwernv</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -324,6 +406,8 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@laazy</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/LaDeFire">
         <img src="https://avatars.githubusercontent.com/u/302746471?v=4&amp;s=96" width="64" height="64" alt="LaDeFire" /><br />
@@ -342,8 +426,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@LianghongMo</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/linbing110">
         <img src="https://avatars.githubusercontent.com/u/202642616?v=4&amp;s=96" width="64" height="64" alt="linbing110" /><br />
@@ -356,6 +438,8 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@Luminous50</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
@@ -374,12 +458,42 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@messyqokee</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Mikkalis2">
+        <img src="https://avatars.githubusercontent.com/u/348165494?u=3eeb1f33c69699eb6521f02250e6007408e48bd0&amp;v=4&amp;s=96" width="64" height="64" alt="Mikkalis2" /><br />
+        <sub><b>@Mikkalis2</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/myYangyunfan">
+        <img src="https://avatars.githubusercontent.com/u/285261534?v=4&amp;s=96" width="64" height="64" alt="myYangyunfan" /><br />
+        <sub><b>@myYangyunfan</b></sub>
+      </a>
+    </td>
   </tr>
   <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/new-master">
+        <img src="https://avatars.githubusercontent.com/u/23660492?u=8a2d29631417bc633a76cb1bd56fc33f1918238f&amp;v=4&amp;s=96" width="64" height="64" alt="new-master" /><br />
+        <sub><b>@new-master</b></sub>
+      </a>
+    </td>
     <td align="center" width="145">
       <a href="https://github.com/Nimm0ny">
         <img src="https://avatars.githubusercontent.com/u/256015767?v=4&amp;s=96" width="64" height="64" alt="Nimm0ny" /><br />
         <sub><b>@Nimm0ny</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/nintendomustdie">
+        <img src="https://avatars.githubusercontent.com/u/207826285?v=4&amp;s=96" width="64" height="64" alt="nintendomustdie" /><br />
+        <sub><b>@nintendomustdie</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/panh99">
+        <img src="https://avatars.githubusercontent.com/u/134433891?v=4&amp;s=96" width="64" height="64" alt="panh99" /><br />
+        <sub><b>@panh99</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -388,10 +502,24 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
         <sub><b>@picasso250</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Practicalladder">
+        <img src="https://avatars.githubusercontent.com/u/93530685?v=4&amp;s=96" width="64" height="64" alt="Practicalladder" /><br />
+        <sub><b>@Practicalladder</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/randomcat4">
+        <img src="https://avatars.githubusercontent.com/u/273058269?v=4&amp;s=96" width="64" height="64" alt="randomcat4" /><br />
+        <sub><b>@randomcat4</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -409,9 +537,21 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   </tr>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/ruwoxichen11">
+        <img src="https://avatars.githubusercontent.com/u/204110052?u=0cb3062e58830dc57a0da97451dee62176f50d6b&amp;v=4&amp;s=96" width="64" height="64" alt="ruwoxichen11" /><br />
+        <sub><b>@ruwoxichen11</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/SamirXueFCIPS">
         <img src="https://avatars.githubusercontent.com/u/369047295?v=4&amp;s=96" width="64" height="64" alt="SamirXueFCIPS" /><br />
         <sub><b>@SamirXueFCIPS</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/SCP-2048">
+        <img src="https://avatars.githubusercontent.com/u/64072482?v=4&amp;s=96" width="64" height="64" alt="SCP-2048" /><br />
+        <sub><b>@SCP-2048</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -421,9 +561,23 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/SDFSCSFDSD">
+        <img src="https://avatars.githubusercontent.com/u/221499281?v=4&amp;s=96" width="64" height="64" alt="SDFSCSFDSD" /><br />
+        <sub><b>@SDFSCSFDSD</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/shay42z">
         <img src="https://avatars.githubusercontent.com/u/340015957?v=4&amp;s=96" width="64" height="64" alt="shay42z" /><br />
         <sub><b>@shay42z</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Shinyeiceblue">
+        <img src="https://avatars.githubusercontent.com/u/90507671?u=4b30a832167bec3d869cc998933cad8d91843d0d&amp;v=4&amp;s=96" width="64" height="64" alt="Shinyeiceblue" /><br />
+        <sub><b>@Shinyeiceblue</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -434,18 +588,18 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
     </td>
     <td align="center" width="145">
       <a href="https://github.com/Sorenyou">
-        <img src="https://avatars.githubusercontent.com/u/102862945?u=7ff438c2cf75a66038ae4fdbb0d0343a553e5a7a&amp;v=4&amp;s=96" width="64" height="64" alt="Sorenyou" /><br />
+        <img src="https://avatars.githubusercontent.com/u/102862945?v=4&amp;s=96" width="64" height="64" alt="Sorenyou" /><br />
         <sub><b>@Sorenyou</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/sunyufeilaw">
         <img src="https://avatars.githubusercontent.com/u/135318101?v=4&amp;s=96" width="64" height="64" alt="sunyufeilaw" /><br />
         <sub><b>@sunyufeilaw</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/SZULIN02">
         <img src="https://avatars.githubusercontent.com/u/360780132?v=4&amp;s=96" width="64" height="64" alt="SZULIN02" /><br />
@@ -460,7 +614,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
     </td>
     <td align="center" width="145">
       <a href="https://github.com/TingRubato">
-        <img src="https://avatars.githubusercontent.com/u/29974463?u=90e21a077d5b1efdfafeeaac39060291cc8ec705&amp;v=4&amp;s=96" width="64" height="64" alt="TingRubato" /><br />
+        <img src="https://avatars.githubusercontent.com/u/29974463?v=4&amp;s=96" width="64" height="64" alt="TingRubato" /><br />
         <sub><b>@TingRubato</b></sub>
       </a>
     </td>
@@ -468,6 +622,12 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
         <sub><b>@tongkeliu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/topologic007">
+        <img src="https://avatars.githubusercontent.com/u/166348729?v=4&amp;s=96" width="64" height="64" alt="topologic007" /><br />
+        <sub><b>@topologic007</b></sub>
       </a>
     </td>
   </tr>
@@ -491,6 +651,20 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Vierblatt">
+        <img src="https://avatars.githubusercontent.com/u/185149007?u=1b802dbf5bcdca309a5fbdf49bf731a6c15f0b3e&amp;v=4&amp;s=96" width="64" height="64" alt="Vierblatt" /><br />
+        <sub><b>@Vierblatt</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/visail">
+        <img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="64" height="64" alt="visail" /><br />
+        <sub><b>@visail</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/w1ndz321">
         <img src="https://avatars.githubusercontent.com/u/106135010?v=4&amp;s=96" width="64" height="64" alt="w1ndz321" /><br />
         <sub><b>@w1ndz321</b></sub>
@@ -502,8 +676,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@weartem13</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/WenjieChenfromChina">
         <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
@@ -516,6 +688,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@xueli142</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Xukye">
+        <img src="https://avatars.githubusercontent.com/u/258487684?v=4&amp;s=96" width="64" height="64" alt="Xukye" /><br />
+        <sub><b>@Xukye</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
@@ -534,14 +714,20 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@yuhaodi11-maker</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zaenzhang">
         <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
         <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/ZeYyX711">
+        <img src="https://avatars.githubusercontent.com/u/110070843?u=f4f7c468f87e8d2b97fcb56207a477661c8db539&amp;v=4&amp;s=96" width="64" height="64" alt="ZeYyX711" /><br />
+        <sub><b>@ZeYyX711</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
@@ -552,6 +738,12 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
         <sub><b>@zhoukirk</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/ztygemini-tech">
+        <img src="https://avatars.githubusercontent.com/u/262260210?v=4&amp;s=96" width="64" height="64" alt="ztygemini-tech" /><br />
+        <sub><b>@ztygemini-tech</b></sub>
       </a>
     </td>
   </tr>
