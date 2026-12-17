@@ -10,7 +10,7 @@ import subprocess
 import leanlawbench_tasks as spec
 import semantic_agent_runtime as rt
 
-EXTRACTOR = Path(__file__).with_name("declaration_snapshot.lean").resolve()
+EXTRACTOR = spec.ROOT / "CnLawNormVerify/DeclarationSnapshot.lean"
 SCHEMA = "lean-declaration-graph/1"
 LABELS = ("type", "definition", "proof")
 BODIES = ("definition", "theorem", "opaque")
