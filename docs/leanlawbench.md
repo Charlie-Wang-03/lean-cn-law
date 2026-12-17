@@ -1,6 +1,6 @@
 # LeanLawBench 任务输入与执行记录（讨论稿）
 
-[English](en/leanlawbench.md) · [分工与讨论 #2000](https://github.com/lean-cn-law/lean-cn-law/issues/2000) · [运行时](semantic-agent-runtime.md) · [法源参考集](element-reference.md)
+[English](en/leanlawbench.md) · [分工与讨论 #2000](https://github.com/lean-cn-law/lean-cn-law/issues/2000) · [运行时](semantic-agent-runtime.md) · [法源参考集](element-reference.md) · [声明依赖与全量对照](declaration-impact.md)
 
 从可信检出根目录执行，使用 Python 3.11+、仓库固定的 Lean 4.36.0 及已构建的依赖。输出存入本地，勿提交生成的 JSON。以下命令使用 UTF-8 重定向。最后一条无需模型，会重新运行 Lean。
 

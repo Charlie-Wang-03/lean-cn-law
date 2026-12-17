@@ -1,6 +1,6 @@
 # LeanLawBench inputs and execution records (draft)
 
-[中文](../leanlawbench.md) · [Coordination in #2000](https://github.com/lean-cn-law/lean-cn-law/issues/2000) · [Runtime](semantic-agent-runtime.md) · [Source references](element-reference.md)
+[中文](../leanlawbench.md) · [Coordination in #2000](https://github.com/lean-cn-law/lean-cn-law/issues/2000) · [Runtime](semantic-agent-runtime.md) · [Source references](element-reference.md) · [Declaration impact and full-run controls](declaration-impact.md)
 
 Run in a trusted checkout with Python 3.11+, Lean 4.36.0 and built dependencies. Keep generated JSON local. Use UTF-8 redirection. The last command runs Lean without any model service.
 
