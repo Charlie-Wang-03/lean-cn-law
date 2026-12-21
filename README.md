@@ -86,6 +86,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **研究报告**（面向法学与立法实务界，含完整证明与修法建议）：[第一期](https://lean-cn-law.com/research/phase-1.html) · [第二期（民法典与商刑专题）](https://lean-cn-law.com/research/phase-2.html) · [第三期（全国 300 部法律扩展）](https://lean-cn-law.com/research/phase-3.html)
 - **进度与互动复核**：[进度仪表盘](https://lean-cn-law.com/docs/dashboard.html) · [疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)
 - **规划与复核记录**：[演进路线图](https://lean-cn-law.com/docs/roadmap.html) · [多轮独立复核记录](https://lean-cn-law.com/docs/audit-log.html) · [参与共建指南](CONTRIBUTING.md)
+- **企业协议与平台规则**　[Lean4Terms 研究站](https://lean-cn-law.com/lean4terms/zh-CN/)用 Lean 检验平台条款如何影响退款、账号退出与个人资料处理。可在[项目仓库](https://github.com/lean-cn-law/lean4terms)核对协议版本、假设和证明。
 
 ---
 

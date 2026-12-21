@@ -86,6 +86,7 @@ All reports and interactive tools are available directly on the [**Online Portal
 - **Research Reports** (for legal scholars & lawmakers, with proofs and draft amendments): [Phase 1](https://lean-cn-law.com/en/research/phase-1.html) · [Phase 2 (Civil Code, Commercial & Criminal Law)](https://lean-cn-law.com/en/research/phase-2.html) · [Phase 3 (Nationwide 300-Statute Extension)](https://lean-cn-law.com/en/research/phase-3.html)
 - **Live Progress & Review**: [Progress Dashboard](https://lean-cn-law.com/en/docs/dashboard.html) · [Defect Review Center](https://lean-cn-law.com/en/defects/index.html)
 - **Roadmap & Audit Log**: [Evolution Roadmap](https://lean-cn-law.com/en/docs/roadmap.html) · [Independent Audit Log](https://lean-cn-law.com/en/docs/audit-log.html) · [Contributing Guide](CONTRIBUTING_EN.md)
+- **Platform terms and software licences** · [Lean4Terms](https://lean-cn-law.com/lean4terms/) uses Lean to study how terms affect refunds, account closure and personal data. Its [repository](https://github.com/lean-cn-law/lean4terms) documents the agreement versions, assumptions and proofs.
 
 ---
 
