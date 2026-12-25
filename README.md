@@ -768,7 +768,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
     </td>
     <td align="center" width="145">
       <a href="https://github.com/vexpaer">
-        <img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="64" height="64" alt="vexpaer" /><br />
+        <img src="https://avatars.githubusercontent.com/u/57309907?v=4&amp;s=96" width="64" height="64" alt="vexpaer" /><br />
         <sub><b>@vexpaer</b></sub>
       </a>
     </td>
