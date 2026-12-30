@@ -6,10 +6,10 @@
 
 | 条款 | 前提、结果与边界 | 证明 |
 | --- | --- | --- |
-| 35(2) | 不达标时建设主管部门不得批准开工。已开工未建成时应责令停工并限期改正，建成后不得销售或使用。重新核定达标时本款禁售禁用条件消失，复查结果未知时仍待定。 | `construction_steps`, `recheck`, `completion_divergence` |
+| 35(2) | 不达标时建设主管部门不得批准开工。已开工未建成时应责令停工并限期改正，建成后不得销售或使用。重新核定达标时本款禁售禁用条件消失，复查结果未知时仍待定。 | `construction_steps`、`project_status`, `recheck`, `completion_divergence` |
 | 35(1), 79(1)–(2) | 工程不合格不证明各单位分别违规。建设主管部门对违规者责令改正并罚款。建设单位200000–500000元，设计、施工、监理单位100000–500000元。后3类情节严重由发证部门降级或吊证，致损另依法赔偿。 | `separate_responsibility`, `role_ranges`, `independent_consequences` |
-| 37 | 公共建筑使用空调采暖或制冷均须实行室内温控制度。未核实制度执行情况时，不能认定未履行。未核具体温度和制定权限。 | `temperature_iff`, `cooling_suffices` |
-| 36 | 开发企业售房时须向买方明示节能措施、保温工程保修期等信息，在买卖合同、质量保证书、使用说明书中均载明，并对真实、准确负责。其余适用信息另核，缺少使用说明书记载不能单独证明未明示。 | `compliance_iff`, `disclosure_failure`, `other_information_pending`, `missing_manual` |
+| 37 | 公共建筑使用空调采暖或制冷均须实行室内温控制度。未核实制度执行情况时，不能认定未履行。未核具体温度和制定权限。 | `temperature_iff`、`temperature_status`, `cooling_suffices` |
+| 36 | 开发企业售房时须向买方明示节能措施、保温工程保修期等信息，在买卖合同、质量保证书、使用说明书中均载明，并对真实、准确负责。其余适用信息另核，缺少使用说明书记载不能单独证明未明示。 | `compliance_iff`、`disclosure_status`, `disclosure_failure`, `other_information_pending`, `missing_manual` |
 | 80 | 建设主管部门对未明示先责令限期改正，实际限改后逾期未改才罚30000–50000元。对上述信息虚假宣传则责令改正并罚50000–200000元，无须等待逾期。信息不准确不当然构成虚假宣传。 | `omission_iff`, `promotion_iff`, `no_order`, `pending_deadline` |
 | 80 / 43 | 仅比较同一商品房未明示且逾期未改时两处金额约束。交付使用的房屋销售总额达到1500000元才有共同金额。总额少1分时，2%上限低于30000元。恰好达到或多1分时，30000元均满足两处约束。 | `common_amount_iff`, `cap_edges` |
 

@@ -1,0 +1,170 @@
+[
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.required_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.required_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.adjacent_required_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.adjacent_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.exception_disagreement"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.planning_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.planning_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "67",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.meets_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "67",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.deficiency_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "89",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.referral_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "89",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.referral_pending"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "89",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.nonpig_agreement"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rectify_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rectify_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.overdue_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.overdue_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.last_day_boundary"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.missing_deadline"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.closure_boundary"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.revocation_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.revocation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.designation_expected"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.enforcement_expected"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "65",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.other_expected"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.enforcement_public_conditions"
+ },
+ {
+  "law_id": "cn_05_037",
+  "article": "90",
+  "module": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl",
+  "theorem": "CnLaw.Semantics.Economic.AnimalHusbandry.SlaughterControl.rule_sources"
+ }
+]

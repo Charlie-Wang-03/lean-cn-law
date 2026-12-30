@@ -60,6 +60,15 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
      | .other => competitive.or basis
      | _ => .established⟩
 
+/-- 招标、拍卖和挂牌直接符合方式要求，协议查授权，其他方式还可由竞争性支持。 -/
+theorem grant_status (k : MethodKind) (c : FactStatus) (f : Authority → FactStatus) :
+    grant.expected k c f =
+      match k with
+      | .tender | .auction | .listing => .established
+      | .agreement => FactStatus.any [f .statute, f .regulation, f .council]
+      | .other => FactStatus.any [c, f .statute, f .regulation, f .council] := by
+  cases k <;> rfl
+
 theorem grant_routes (c : FactStatus) (f : Authority → FactStatus) :
     (grant.expected .agreement c f = .negated ↔
       f .statute = .negated ∧ f .regulation = .negated ∧ f .council = .negated) ∧
@@ -84,6 +93,14 @@ example : grant.expected .agreement .established (fun _ => .undetermined) = .und
       | .established, _ => .established
       | .negated, .negated => .negated
       | _, _ => .undetermined, entry.and issued)⟩
+
+/-- 记簿决定普通设立效力，手续齐备另须发证，未记簿且未排除例外时效力待核。 -/
+theorem creation_status (e i s : FactStatus) :
+    creation.expected e i s =
+      (if e = .established then .established
+       else if e = .negated ∧ s = .negated then .negated else .undetermined,
+       FactStatus.all [i, e]) := by
+  cases e <;> cases i <;> cases s <;> decide
 
 theorem entry_controls (s i : FactStatus) :
     creation.expected .established .negated s = (.established, .negated) ∧
@@ -179,6 +196,26 @@ theorem refusal_iff (d w j : FactStatus) :
        (FactStatus.ofBool (decide (n < 3))).and (refusal.expected .established work reason).not
      | _, _ => .undetermined⟩
 
+/-- 普通续期未满三次时实质勘查或正当理由可通过筛查，已满三次为否，超限或依据不足则待核。 -/
+theorem renewalScreen_status (s : FactStatus) (count : Option Nat) (w j : FactStatus) :
+    renewalScreen.expected s count w j =
+      match count with
+      | none => .undetermined
+      | some n =>
+        if s ≠ .negated ∨ 3 < n then .undetermined
+        else if n = 3 then .negated else w.or j := by
+  cases count with
+  | none => cases s <;> rfl
+  | some n =>
+    cases s <;> simp [renewalScreen, explorationYears]
+    by_cases h : n ≤ 3
+    · by_cases e : n = 3
+      · subst n; rfl
+      · have lt : n < 3 := by omega
+        simp [h, e, lt, Nat.not_lt.mpr h, refusal, FactStatus.ofBool]
+        cases w <;> cases j <;> rfl
+    · simp [h]
+
 theorem renewal_boundary (w j : FactStatus) :
     (renewalScreen.expected .negated (some 2) w j = .established ↔
       w = .established ∨ j = .established) ∧
@@ -220,6 +257,26 @@ theorem suspension_delays_review (h : Nat) (work reason : FactStatus) :
        | some n => .ofBool (decide (n ≤ 30))
      (cap, if special = .negated then due.and remains else .undetermined)⟩
 
+/-- 采矿单期核三十年上限，年数缺失或为零时待核，普通续期另查届满和剩余资源，特别规定未排除时续期待核。 -/
+theorem mining_status (y : Option Nat) (d r s : FactStatus) :
+    mining.expected y d r s =
+      (match y with
+       | none | some 0 => .undetermined
+       | some (n + 1) => if n < 30 then .established else .negated,
+       match s with
+       | .negated => r.and d
+       | _ => .undetermined) := by
+  have comm (a b : FactStatus) : a.and b = b.and a := by cases a <;> cases b <;> rfl
+  cases y with
+  | none => cases s <;> simp [mining, comm d r]
+  | some n =>
+    cases n with
+    | zero => cases s <;> simp [mining, comm d r]
+    | succ n =>
+      by_cases h : n < 30
+      · cases s <;> simp [mining, h, show n + 1 ≤ 30 by omega, FactStatus.ofBool, comm d r]
+      · cases s <;> simp [mining, h, show ¬ n + 1 ≤ 30 by omega, FactStatus.ofBool, comm d r]
+
 theorem mining_limits (d r s : FactStatus) (n : Nat) :
     (mining.expected none d r s).1 = .undetermined ∧
     (mining.expected (some 0) d r s).1 = .undetermined ∧
@@ -245,6 +302,13 @@ example (d r s : FactStatus) :
      | .negated, .established => .undetermined
      | _, _ => due.and (applied.not.or denied)⟩
 
+/-- 届满且未申请或届满且依法被拒均可使权利消灭，未申请却有拒绝决定时待核。 -/
+theorem lapse_status (d a r : FactStatus) :
+    lapse.expected d a r =
+      if a = .negated ∧ r = .established then .undetermined
+      else (d.and a.not).or (d.and r) := by
+  cases d <;> cases a <;> cases r <;> decide
+
 theorem expiry_routes (d a r : FactStatus) :
     lapse.expected d .negated .established = .undetermined ∧
     (lapse.expected d a r = .established ↔ d = .established ∧
@@ -259,6 +323,14 @@ theorem expiry_routes (d a r : FactStatus) :
      scopeNote := "仅核探矿权人申请资格。合同签订例外与采矿权设立登记另核。"
      externalFacts := ["已探明可采资源、尚在期内、法律或行政法规另有规定。"] },
    fun found within special => if special = .negated then found.and within else .undetermined⟩
+
+/-- 排除特别规定后，探明可采且仍在期限内才能申请转采。 -/
+theorem conversion_status (f w s : FactStatus) :
+    conversion.expected f w s =
+      match s with
+      | .negated => FactStatus.all [w, f]
+      | _ => .undetermined := by
+  cases s <;> cases w <;> cases f <;> rfl
 
 @[legal_model] structure Obstacle where
   /-- 分别核实各原因与暂不能转采之间的因果关系。 -/
@@ -276,6 +348,15 @@ theorem expiry_routes (d a r : FactStatus) :
    fun o requested =>
      let eligible := o.temporary.and (o.publicNeed.or (o.forceMajeure.or o.otherSpecial))
      (eligible, eligible.and requested)⟩
+
+/-- 保留资格须有法定原因且暂不能转采，原出让部门的办理义务另须申请。 -/
+theorem retention_status (o : Obstacle) (a : FactStatus) :
+    retention.expected o a =
+      let cause := FactStatus.any [o.publicNeed, o.forceMajeure, o.otherSpecial]
+      (FactStatus.all [o.temporary, cause], FactStatus.all [o.temporary, cause, a]) := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  simp [retention, FactStatus.all, FactStatus.and_established, FactStatus.any, FactStatus.or_negated, assoc]
 
 theorem conversion_and_retention (f w s a : FactStatus) :
     (conversion.expected f w s = .established ↔
@@ -299,6 +380,13 @@ example (p m o a : FactStatus) :
    fun early need original taken =>
      let power := early.and (need.and original)
      (power, if power = .established then taken else .undetermined)⟩
+
+/-- 期前公益收回须由原出让部门行使，仅在权限确认后按实际收回判断补偿。 -/
+theorem recovery_status (e n o t : FactStatus) :
+    recovery.expected e n o t =
+      (FactStatus.all [e, n, o],
+       if e = .established ∧ n = .established ∧ o = .established then t else .undetermined) := by
+  simp [recovery, FactStatus.all, FactStatus.and_established, FactStatus.and_eq_established_iff]
 
 theorem recovery_boundary (e n o t : FactStatus) :
     ((recovery.expected e n o t).2 = .established ↔
@@ -363,6 +451,14 @@ theorem recovery_boundary (e n o t : FactStatus) :
    fun x =>
      let other := issuers28.expected.foldr (fun a r => (x.otherBasis a).or r) .negated
      x.stateFunded.or ((x.miningHolder.and (x.inRegisteredArea.and x.neededForMining)).or other)⟩
+
+/-- 国家出资、采矿权人区内因开采需要勘查、两机关规定的其他情形均可独立免取探矿权。 -/
+theorem noExplorationRightNeeded_status (x : Survey) :
+    noExplorationRightNeeded.expected x =
+      FactStatus.any [x.stateFunded,
+        FactStatus.all [x.miningHolder, x.inRegisteredArea, x.neededForMining],
+        x.otherBasis .council, x.otherBasis .resourcesDepartment] := by
+  simp [noExplorationRightNeeded, issuers28, FactStatus.all, FactStatus.and_established, FactStatus.any, FactStatus.or_negated]
 
 theorem survey_inside (m i n : FactStatus) :
     noExplorationRightNeeded.expected ⟨.negated, m, i, n, fun _ => .negated⟩ = .established ↔
@@ -435,6 +531,23 @@ example (x : Survey) :
      if x.individual = .established ∧ x.contractor = .established then
        (.undetermined, .undetermined)
      else (localDuty.or other, localDuty)⟩
+
+/-- 个人自用与施工采挖须核材料和用途，两种身份冲突则待核，其他规定只影响免取权。 -/
+theorem extraction_status (x : Dig) :
+    extraction.expected x =
+      let material := FactStatus.any [x.material .sand, x.material .stone, x.material .clay]
+      let home := FactStatus.all [x.individual, x.domesticUse, x.buildingOnly, material]
+      let site := FactStatus.all [x.contractor, x.approvedArea, x.duringConstruction,
+        x.constructionNeed, x.buildingOnly, material]
+      if x.individual = .established ∧ x.contractor = .established then
+        (.undetermined, .undetermined)
+      else
+        (FactStatus.any [home, site, x.otherBasis .council, x.otherBasis .resourcesDepartment],
+         home.or site) := by
+  have assoc (a b c : FactStatus) : (a.or b).or c = a.or (b.or c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  simp [extraction, materials1, materials2, issuers29, FactStatus.all, FactStatus.any,
+    FactStatus.and_established, FactStatus.or_negated, assoc]
 
 theorem construction_limits (area time need only : FactStatus) :
     (extraction.expected ⟨fun k => .ofBool (decide (k = .stone)), only, .negated, .negated,
@@ -510,6 +623,13 @@ theorem prerequisites (k : Permit) (p a : FactStatus) (h : Permit → FactStatus
      | .established, _ => licensed.not
      | .negated, .established => extend.and licensed.not
      | _, _ => .undetermined⟩
+
+/-- 持权人无证即受禁令约束，明确未持权且获豁免时另查禁令是否延伸，其余待核。 -/
+theorem unlicensed_status (e h x l : FactStatus) :
+    unlicensed.expected e h x l =
+      if h = .established then l.not
+      else if h = .negated ∧ x = .established then l.not.and e else .undetermined := by
+  cases h <;> cases x <;> cases e <;> cases l <;> decide
 
 /-- 国家出资勘查和个人生活自用采砂各提供一个见证。两种假说对持权人一致。 -/
 theorem exempt_divergence :

@@ -108,6 +108,21 @@ theorem missing_threshold (n : Option Nat) :
      externalFacts := ["接触事实、有充分依据的低风险评估、除本法第二项外的其他禁简化情形。"] },
    fun c low other => (trigger.expected c, low.and (c.suspicion.or other).not)⟩
 
+/-- 尽调事由任一成立即触发，简化须有低风险依据且无合理怀疑及其他排除情形。 -/
+theorem diligence_status (c : Contact) (low other : FactStatus) :
+    diligence.expected c low other =
+      let amount := match c.thresholdFen, c.amountFen with
+        | some t, some n => if n < t then FactStatus.negated else .established
+        | _, _ => .undetermined
+      (FactStatus.any [c.opens.or (c.oneOff.and amount), c.suspicion, c.doubts], FactStatus.all [low, c.suspicion.not, other.not]) := by
+  obtain ⟨opens, oneOff, amountFen, thresholdFen, suspicion, doubts⟩ := c
+  have reached (t n : Nat) : FactStatus.ofBool (decide (t ≤ n)) =
+      if n < t then .negated else .established := by
+    by_cases h : n < t <;> simp [FactStatus.ofBool, h, Nat.not_le.mpr, Nat.le_of_not_lt]
+  simp only [diligence, trigger, grounds, List.foldr, FactStatus.any, FactStatus.all, FactStatus.and_established]
+  cases thresholdFen <;> cases amountFen <;> simp only [testNat, reached] <;>
+    cases suspicion <;> cases other <;> rfl
+
 theorem suspicion_blocks (c : Contact) (other : FactStatus) :
     diligence.expected { c with suspicion := .established } .established other =
       (.established, .negated) := by
@@ -129,6 +144,12 @@ example : diligence.expected ⟨.established, .negated, none, none, .negated, .n
      scopeNote := "启动条件不证明具体措施符合第二款的权限、程序、相称性和基本服务保障。"
      externalFacts := ["关系存续、发现不符、高风险、必要性。"] },
    fun live mismatch high necessary => (live.and mismatch, live.and (high.and necessary))⟩
+
+/-- 业务存续中发现不符须进一步核实，采取风险措施另须高风险且有必要。 -/
+theorem monitoring_status (live mismatch high necessary : FactStatus) :
+    monitoring.expected live mismatch high necessary =
+      (FactStatus.all [live, mismatch], FactStatus.all [live, high, necessary]) := by
+  simp [monitoring, FactStatus.all, FactStatus.and_established]
 
 theorem independent_checks (m h n : FactStatus) :
     (monitoring.expected .established m h n).1 = m ∧
@@ -231,6 +252,20 @@ theorem extension_at_minimum (i j : FactStatus) :
      | none => .undetermined
      | some a => if a ∈ investigators.expected then
          ((suspicious.or violation).and needed).and approved else .undetermined⟩
+
+/-- 确认主管部门或适格派出机构后，任一线索还须核实需要及负责人批准才可调查。 -/
+theorem investigation_status (actor : Option Authority) (suspicious violation needed approved : FactStatus) :
+    investigation.expected actor suspicious violation needed approved =
+      if actor.isSome then
+        FactStatus.all [FactStatus.any [suspicious, violation], needed, approved]
+      else .undetermined := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  cases actor with
+  | none => rfl
+  | some a =>
+    cases a <;> simp [investigation, investigators, FactStatus.all, FactStatus.any,
+      FactStatus.and_established, FactStatus.or_negated, assoc]
 
 theorem approval_needed (a : Authority) (s v n : FactStatus) :
     investigation.expected (some a) s v n .negated = .negated ∧
@@ -343,6 +378,12 @@ theorem inventory_edges (a b c d : FactStatus) :
      scopeNote := "限调查后及接受移送机关，不判断及时性。"
      externalFacts := ["仍不能排除嫌疑、发现其他违法犯罪线索、接到移送线索、资金已依第二款临冻。"] },
    fun remains other received frozen => (remains.or other, received.and frozen)⟩
+
+/-- 嫌疑未排除或有其他线索即须移送，接收机关决定是否续冻另以收到线索和已经临冻为准。 -/
+theorem referral_status (remains other received frozen : FactStatus) :
+    referral.expected remains other received frozen =
+      (FactStatus.any [other, remains], FactStatus.all [frozen, received]) := by
+  cases remains <;> cases other <;> cases received <;> cases frozen <;> rfl
 
 theorem referral_not_receipt (f : FactStatus) :
     referral.expected .negated .established .negated f = (.established, .negated) ∧

@@ -9,6 +9,12 @@
     "law_id": "cn_04_078",
     "article": "16",
     "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.reduction_status"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
     "theorem": "CnLaw.Semantics.Reservists.Service.separate_grounds"
   },
   {
@@ -16,6 +22,12 @@
     "article": "36",
     "module": "CnLaw.Semantics.Administrative.Reservists.Service",
     "theorem": "CnLaw.Semantics.Reservists.Service.dual_approval"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.notice_status"
   },
   {
     "law_id": "cn_04_078",
@@ -82,6 +94,12 @@
     "article": "52",
     "module": "CnLaw.Semantics.Administrative.Reservists.Service",
     "theorem": "CnLaw.Semantics.Reservists.Service.age_edges"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.interaction_status"
   },
   {
     "law_id": "cn_04_078",

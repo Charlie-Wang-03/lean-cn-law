@@ -8,7 +8,7 @@ Module `CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement`, namespace `C
 | Provision | Rule and limits | Public theorems |
 | --- | --- | --- |
 | Art. 20(1), final clause | No organization or individual may impair the lawful interests of a returned overseas Chinese person or a qualifying relative who settles abroad with approval. Applying or travelling alone does not establish settlement. | `nonImpairment_iff`, `no_settlement` |
-| Art. 20(2) | For covered employees who settle abroad after special retirement (离休), retirement (退休) or withdrawal from service (退职), test continuation of each existing special retirement payment, retirement payment, withdrawal payment or pension separately. | `continuation_iff` |
+| Art. 20(2) | For covered employees who settle abroad after special retirement (离休), retirement (退休) or withdrawal from service (退职), test continuation of each existing special retirement payment, retirement payment, withdrawal payment or pension separately. | `continuation_iff`, `any_fact_status` |
 | Art. 28 | Stopping, withholding, appropriating or diverting a covered payment triggers an order by the relevant unit or competent authority to pay arrears, together with compensation according to law. | `arrears_iff`, `outside_scope` |
 | Art. 28 | Administrative discipline applies to directly responsible supervisors and other directly responsible personnel. Criminal liability requires a crime. | `personal_effects_iff` |
 

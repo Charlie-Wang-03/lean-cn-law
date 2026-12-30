@@ -179,6 +179,20 @@ theorem transfer_boundary (major other : FactStatus) :
      ⟨applies.and (e.commissioned.and (e.lawfullyFormed.and e.qualified)).not,
       duty, duty.and e.reportedToInvestor.not⟩⟩
 
+/-- 适格企业的委托瑕疵按三项缺失判断，报告义务和漏报另看决定事项及报告事实。 -/
+theorem appointment_status (k : Option Kind) (e : Engagement) :
+    appointment.expected k e =
+      let applies := subject.expected k
+      ⟨applies.and (FactStatus.any [e.commissioned.not, e.lawfullyFormed.not, e.qualified.not]),
+       applies.and e.investorDecisionRequired,
+       FactStatus.all [applies, e.investorDecisionRequired, e.reportedToInvestor.not]⟩ := by
+  have missing (x y : FactStatus) : (x.and y).not = x.not.or y.not := by
+    cases x <;> cases y <;> rfl
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp [appointment, missing, assoc, FactStatus.any, FactStatus.or_negated, FactStatus.all,
+    FactStatus.and_established]
+
 theorem proper_appointment (e : Engagement) :
     (appointment.expected (some .controlled) e).defectiveAppointment = .negated ↔
       e.commissioned = .established ∧ e.lawfullyFormed = .established ∧

@@ -106,5 +106,35 @@
     "article": "54",
     "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
     "theorem": "CnLaw.Semantics.Supervisors.Office.responsibility_required"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.barred_status"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.incompatibility_status"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.removal_status"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.suspension_status"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.accountability_status"
   }
 ]

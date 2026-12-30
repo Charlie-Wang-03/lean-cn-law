@@ -64,5 +64,89 @@
     "article": "8",
     "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
     "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.pending_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art5_omits_other_treaty_nature_literal"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art5_para1_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art5_para1_item2_specific_business_draft_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art5_para2_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art7_within_scope_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art7_para1_authority_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art7_para3_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art8_para1_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art8_para1_art7_scope_exclusion_and_pending"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art9_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art9_omits_other_treaty_nature_literal"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art12_para1_authority_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art12_para2_full_characterization"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling.art12_acceptance_asymmetry_vs_art11"
   }
 ]

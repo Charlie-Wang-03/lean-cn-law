@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -17,8 +18,8 @@ open CnLaw CnLaw.Organization
 /-! ## 第十六条第一款 -/
 
 @[legal_source] def art16p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_021", "2020-10-17", ⟨16, 0⟩, "1"⟩
-  quotation := "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种：（一）一百厘米；（二）八十厘米；（三）六十厘米。"
+  provision := ⟨.registered "cn_02_021", "2020-10-17", .ordinary 16, "1"⟩
+  quotation := "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种：\n（一）一百厘米；\n（二）八十厘米；\n（三）六十厘米。"
 
 /-- 标称直径 n/d 厘米。缺记录或任一数为零均无法分类；不对实测值取整。 -/
 @[legal_model] def standard : Option (Nat × Nat) → FactStatus
@@ -63,7 +64,7 @@ theorem unclassified_iff (x : Option (Nat × Nat)) :
 /-! ## 第十六条第二款 -/
 
 @[legal_source] def art16p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_021", "2020-10-17", ⟨16, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_021", "2020-10-17", .ordinary 16, "2"⟩
   quotation := "需要悬挂非通用尺度国徽的，应当按照通用尺度成比例适当放大或者缩小，并与使用目的、所在建筑物、周边环境相适应。"
 
 /-- 需要性独立核定。否定表示本款义务未触发，不据此认定允许悬挂。 -/
@@ -94,6 +95,7 @@ theorem duty_iff (n d : Nat) (need : FactStatus) :
   simp only [standard]
   cases need <;> split <;> (try split) <;> simp [FactStatus.not] <;> omega
 
+@[legal_auxiliary "三态合取列表否定充要辅助引理。"]
 private theorem all_negated (xs : List FactStatus) :
     FactStatus.all xs = .negated ↔ .negated ∈ xs := by
   induction xs with
@@ -123,7 +125,7 @@ theorem missing_size (size : Option (Nat × Nat)) (h : standard size = .undeterm
 
 @[legal_model] def prohibitionBinding : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := {
-       provision := ⟨.registered "cn_02_021", "2020-10-17", ⟨14, 0⟩, "1"⟩
+       provision := ⟨.registered "cn_02_021", "2020-10-17", .ordinary 14, "1"⟩
        quotation := "不得悬挂破损、污损或者不合规格的国徽。" }
      methods := [.literal, .systematic]
      conclusion := "或者表示任一项成立即触发禁令。另有非通用尺度规则，故仅凭非通用不能推定不合规格。"
@@ -160,5 +162,78 @@ theorem display_examples :
     prohibited .negated .negated .negated = .negated ∧
     prohibited .negated .negated .undetermined = .undetermined ∧
     prohibited .established .negated .negated = .established := by decide
+
+/-! ## 逐条机器核验映射与投影（第14、16条） -/
+
+/-- 第16条第一款明列的三档悬挂用国徽直径通用尺度。 -/
+@[legal_model, legal_non_action] inductive StandardDiameter where
+  | cm100
+  | cm80
+  | cm60
+  deriving DecidableEq, Repr
+
+@[legal_model] def standardDiametersModel : LegalModel (List StandardDiameter) :=
+  art16p1.literalModel
+    "第16条第一款明列悬挂用国徽直径的一百厘米、八十厘米、六十厘米三种通用尺度。"
+    "仅绑定第16条第一款三项通用尺度，不含非通用尺度或未定状态。"
+    [.cm100, .cm80, .cm60]
+
+@[legal_model] def standardDiametersMapping :
+    LegalModel.EnumerationMapping standardDiametersModel :=
+  standardDiametersModel.mapAtoms
+    [("一百厘米", .cm100), ("八十厘米", .cm80), ("六十厘米", .cm60)]
+
+/-- 第14条与第16条逐条机器核验规范条款标记。 -/
+@[legal_model, legal_non_action] inductive DisplayNormClause where
+  | art14p1Prohibition
+  | art16p1ManufactureLead
+  | art16p2NonstandardDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1Model : LegalModel (List DisplayNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_021", "2020-10-17"⟩ (.ordinary 14) "1"
+    "不得悬挂破损、污损或者不合规格的国徽。").literalModel
+    "不得悬挂破损、污损或者不合规格的国徽。"
+    "仅核对第14条第1款禁挂规范。"
+    [.art14p1Prohibition]
+
+@[legal_model] def art14p1Mapping : LegalModel.EnumerationMapping art14p1Model :=
+  art14p1Model.mapSingleExplicit "不得悬挂破损、污损或者不合规格的国徽" [.art14p1Prohibition]
+
+@[norm_projection] def art14p1Projection : LegalModel.EnumerationProjection art14p1Model :=
+  art14p1Mapping.statement .prohibition "任何组织和个人"
+    (decode := art14p1Mapping.decode)
+
+@[legal_model] def art16p1LeadModel : LegalModel (List DisplayNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_021", "2020-10-17"⟩ (.ordinary 16) "1"
+    "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种：").literalModel
+    "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种。"
+    "仅核对第16条第1款统领句；上游抽取未将第（一）至（三）项列入引句，三档尺度原文映射见 `standardDiametersMapping`。"
+    [.art16p1ManufactureLead]
+
+@[legal_model] def art16p1LeadMapping : LegalModel.EnumerationMapping art16p1LeadModel :=
+  art16p1LeadModel.mapSingleExplicit "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种"
+    [.art16p1ManufactureLead]
+
+@[norm_projection] def art16p1LeadProjection : LegalModel.EnumerationProjection art16p1LeadModel :=
+  art16p1LeadMapping.statement .duty "国家指定的企业"
+    (decode := art16p1LeadMapping.decodeExact
+      "统一制作悬挂的国徽，其直径的通用尺度为一百厘米、八十厘米、六十厘米三种"
+      "悬挂的国徽由国家指定的企业统一制作，其直径的通用尺度为下列三种")
+    (prerequisites := ["悬挂的国徽"])
+    (quantityConstraint := some "直径通用尺度：100厘米、80厘米、60厘米")
+
+/-- 第16条第2款原文完整逐字映射：上游 `CnLawNational.N.Constitutional.S021.i_25` 将法条原文“应当”
+误抽为 `.permission` 且动作改写为“可以”，存在规范模态失真，故保留完整忠实原文映射而不伪造许可投影。 -/
+@[legal_model] def art16p2NormModel : LegalModel (List DisplayNormClause) :=
+  art16p2.literalModel
+    "需要悬挂非通用尺度国徽的，应当按照通用尺度成比例适当放大或者缩小，并与使用目的、所在建筑物、周边环境相适应。"
+    "仅作第16条第2款原文逐字映射；上游抽取将“应当”误抽为许可“可以”，故不伪造 `@[norm_projection]`。"
+    [.art16p2NonstandardDuty]
+
+@[legal_model] def art16p2NormMapping : LegalModel.EnumerationMapping art16p2NormModel :=
+  art16p2NormModel.mapSingleExplicit
+    "需要悬挂非通用尺度国徽的，应当按照通用尺度成比例适当放大或者缩小，并与使用目的、所在建筑物、周边环境相适应"
+    [.art16p2NonstandardDuty]
 
 end CnLaw.Semantics.NationalEmblem

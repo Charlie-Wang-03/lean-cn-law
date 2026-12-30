@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_053",
+  "edition": "2018-12-29",
+  "models": [
+    "CnLaw.Semantics.Economic.FarmlandOccupation.Administration",
+    "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_053/source.json",
+    "file": "articles"
+  }
+}

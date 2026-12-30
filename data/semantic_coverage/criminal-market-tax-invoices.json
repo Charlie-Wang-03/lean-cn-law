@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_basic_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_huge_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_zero_payable_and_subject_guard"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_fen_and_basis_point_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_cure_immunity_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_missingNoticeBar_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.taxEvasion_immunity_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "204",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.exportDualCharge_conservation_and_no_excess"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "204",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.exportRefund_and_dualCharge_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatFalseIssue_carveOut_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatFalseIssue_carveOut_excludes_art205"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatFalseIssue_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatFalseIssue_tier_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.ordinaryInvoice_especiallySerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "205_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.ordinaryInvoice_all_thresholds_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "206",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatForging_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "206",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatForging_and_illegalSale_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "207",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.art207_mirrors_art206_thresholds_and_ceilings"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "207",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatIllegalSale_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.vatPurchase_filing_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.noHiding_downstream_buyer_exceeds_upstream_forger_and_seller"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.noHiding_added_act_drops_statutory_max_from_60_to_36"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "212",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.art212_estate_conservation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "212",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.TaxInvoices.art212_strict_tax_priority"
+  }
+]

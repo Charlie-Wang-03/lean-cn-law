@@ -1,0 +1,11 @@
+# Unauthorized disposition of a jointly owned marital home
+
+Module `CnLaw.Semantics.CivilCommercial.Family.SpousalHomeDisposition`, namespace `CnLaw.Semantics.Family.SpousalHomeDisposition`.
+
+[Supreme People's Court Interpretation (I) on the Marriage and Family Part of the Civil Code](https://www.court.gov.cn/fabu/xiangqing/282071.html), Judicial Interpretation No. 22 of 2020, adopted December 25 and published December 29, 2020, effective January 1, 2021, article 28 paragraphs 1 and 2. The model pins the original edition; later changes and temporal application require separate verification.
+
+Paragraph 1 provides that a spouse's claim to recover the jointly owned home is not supported when the other spouse sold it without consent and a third party purchased in good faith, paid reasonable consideration and completed real estate registration. Reasonableness and payment are assessed separately; an unresolved fact is not treated as false. The result does not determine contract validity or other claims. Paragraph 2 supports the other spouse's claim at divorce for loss caused by unauthorized disposition of a jointly owned home. Loss and causation require proof; the model fixes no amount and does not add buyer good faith or registration as conditions.
+
+`combined_established`, `combined_negated`, and `combined_pending` characterize both components for all inputs. Their order is non-support of the recovery claim followed by support of compensation. A negated result means this specific rule's conditions are absent, not that the opposite judgment follows. Both sets of facts are independently supplied; their relationship in an actual case must be established. `both_available`, `no_registration`, `no_payment`, `pending_good_faith`, and `no_loss` are abstract witnesses, not factual findings or adjudications.
+
+The source identifier `civil_code_family_interp1` identifies a judicial interpretation in the corpus; it is not a national statute coverage registration. This model does not claim complete coverage or article-by-article verification of Civil Code article 311. Good faith, loss and interactions with other rules require legal review, including the separately applicable conditions of [article 7 of Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html).

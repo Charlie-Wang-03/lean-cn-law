@@ -1,0 +1,2066 @@
+[
+ {
+  "law_id": "cn_05_061",
+  "article": "21",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.classificationTiers_order"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "21",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.coreDataRegime_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.core_without_important_catalog_not_scope"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.riskMonitoring_appliesToAll"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.riskAssessment_scope_eq_importantDataScope"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.riskAssessmentScope_four_profiles"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.exportRoute_cii"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "31",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.exportRoute_nonCii"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45General_base"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45General_aggravated"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45General_undetermined"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45Core_both_required"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45Core_exact"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45Core_no_individual_fine"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art46Export_base"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art46Export_serious"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art46Export_undetermined"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.sanction_org_ladder"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.sanction_person_ladder"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.sanction_modality_and_overlap"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.article21_not_directly_triggered"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.importantCatalog_true_duties"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.importantDataScope_eq_catalog"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.importantDataScope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.importantDataScope_four_profiles"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45General_base_literal"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45General_aggravated_literal"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "45",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art45Core_literal"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art46Export_base_literal"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "46",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.TieredLiability.art46Export_serious_literal"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "27",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art27_security_management_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_risk_remediation_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "29",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art29_incident_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "30",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art30_risk_assessment_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_unlawful_collection_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_unlawful_collection_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_unlawful_collection_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_unlawful_collection_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_unlawful_collection_unknown_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_out_of_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_out_of_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_out_of_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_out_of_scope_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "32",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art32_out_of_scope_unknown_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "33",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art33_intermediary_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art36_foreign_provision_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art36_foreign_provision_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art36_foreign_provision_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art36_foreign_provision_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "36",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art36_foreign_provision_unknown_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art38_disclosure_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art38_disclosure_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art38_disclosure_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art38_disclosure_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "38",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting.art38_disclosure_unknown_boundaries"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art13_coordinated_development_and_security_coordinated_policy_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art13_coordinated_development_and_security_coordinated_policy_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "13",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art13_coordinated_development_and_security_coordinated_policy_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_big_data_strategy_strategy_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_big_data_strategy_strategy_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_big_data_strategy_strategy_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "14",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art14_digital_economy_planning_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_smart_public_service_support_support_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_smart_public_service_support_support_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_smart_public_service_support_support_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "15",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art15_accessibility_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "16",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art16_technology_innovation_support_support_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "16",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art16_technology_innovation_support_support_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "16",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art16_technology_innovation_support_support_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_system_promotion_standards_system_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_system_promotion_standards_system_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_system_promotion_standards_system_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_formulation_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_participation_support_participation_support_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_participation_support_participation_support_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "17",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art17_standards_participation_support_participation_support_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_assessment_service_promotion_support_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_assessment_service_promotion_support_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_assessment_service_promotion_support_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_risk_collaboration_support_collaboration_support_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_risk_collaboration_support_collaboration_support_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "18",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art18_risk_collaboration_support_collaboration_support_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "19",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art19_data_trading_governance_trading_governance_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "19",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art19_data_trading_governance_trading_governance_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "19",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art19_data_trading_governance_trading_governance_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "20",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art20_education_and_talent_support_support_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "20",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art20_education_and_talent_support_support_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "20",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity.art20_education_and_talent_support_support_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "22",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art22_risk_assessment_and_warning_mechanisms_mechanism_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "22",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art22_risk_assessment_and_warning_mechanisms_mechanism_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "22",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art22_risk_assessment_and_warning_mechanisms_mechanism_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_emergency_response_mechanism_mechanism_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_emergency_response_mechanism_mechanism_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_emergency_response_mechanism_mechanism_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "23",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art23_incident_response_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_data_security_review_review_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_data_security_review_review_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_data_security_review_review_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_review_decision_finality_finality_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_review_decision_finality_finality_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "24",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art24_review_decision_finality_finality_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "25",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art25_data_export_control_export_control_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "25",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art25_data_export_control_export_control_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "25",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art25_data_export_control_export_control_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art26_reciprocal_measures_reciprocal_measures_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art26_reciprocal_measures_reciprocal_measures_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "26",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes.art26_reciprocal_measures_reciprocal_measures_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_state_secrets_law_applies_secrecy_law_applies_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_state_secrets_law_applies_secrecy_law_applies_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_state_secrets_law_applies_secrecy_law_applies_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_other_laws_also_apply_other_laws_also_apply_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_other_laws_also_apply_other_laws_also_apply_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "53",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art53_other_laws_also_apply_other_laws_also_apply_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art54_military_data_security_measures_separate_measures_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art54_military_data_security_measures_separate_measures_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "54",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art54_military_data_security_measures_separate_measures_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "55",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art55_effective_date_in_force_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "55",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art55_effective_date_in_force_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "55",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions.art55_effective_date_in_force_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art1_legislative_purpose_legislative_purpose_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art1_legislative_purpose_legislative_purpose_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "1",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art1_legislative_purpose_legislative_purpose_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_territorial_application_law_applies_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_territorial_application_law_applies_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_territorial_application_law_applies_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_extraterritorial_liability_liability_applies_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_extraterritorial_liability_liability_applies_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "2",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art2_extraterritorial_liability_liability_applies_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_definition_qualifies_as_data_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_definition_qualifies_as_data_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_definition_qualifies_as_data_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_processing_scope_processing_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_processing_scope_processing_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_processing_scope_processing_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_security_definition_data_security_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_security_definition_data_security_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "3",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art3_data_security_definition_data_security_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "4",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art4_governance_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art5_central_leadership_mandate_mandate_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art5_central_leadership_mandate_mandate_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "5",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art5_central_leadership_mandate_mandate_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_regional_department_responsibility_responsibility_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_regional_department_responsibility_responsibility_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_regional_department_responsibility_responsibility_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_sector_regulator_responsibility_regulatory_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_sector_regulator_responsibility_regulatory_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_sector_regulator_responsibility_regulatory_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_security_authority_responsibility_regulatory_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_security_authority_responsibility_regulatory_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_security_authority_responsibility_regulatory_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_cyberspace_department_coordination_coordination_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_cyberspace_department_coordination_coordination_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "6",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art6_cyberspace_department_coordination_coordination_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art7_state_data_policy_policy_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art7_state_data_policy_policy_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "7",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art7_state_data_policy_policy_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "8",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art8_lawful_data_processing_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art9_awareness_and_participation_support_support_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art9_awareness_and_participation_support_support_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "9",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art9_awareness_and_participation_support_support_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "10",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art10_industry_organization_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art11_international_cooperation_cooperation_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art11_international_cooperation_cooperation_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "11",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art11_international_cooperation_cooperation_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_right_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_right_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_right_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_exercise_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_exercise_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_reporting_right_exercise_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_complaint_handling_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "12",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions.art12_reporter_confidentiality_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "28",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art28_new_technology_principle_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "34",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art34_administrative_licensing_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_access_procedure_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "35",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions.art35_cooperation_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_scope_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_scope_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_scope_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_quality_service_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_quality_service_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "37",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art37_egovernment_data_quality_quality_service_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "39",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art39_government_data_security_management_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_entrustment_approval_supervision_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "40",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art40_trustee_obligations_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_duty_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_duty_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_duty_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_violation_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_violation_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "41",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art41_government_data_disclosure_duty_violation_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_initiative_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_initiative_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_initiative_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_requirements_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_requirements_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "42",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art42_government_data_open_catalog_platform_requirements_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "43",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art43_authorized_public_affairs_organizations_chapter_applies_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "43",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art43_authorized_public_affairs_organizations_chapter_applies_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "43",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.GovernmentData.art43_authorized_public_affairs_organizations_chapter_applies_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_power_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_power_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_power_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_lawful_exercise_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_lawful_exercise_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "44",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art44_regulatory_interview_rectification_lawful_exercise_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_liability_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_fixed_fine_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_fixed_fine_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "47",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art47_data_transaction_intermediary_liability_fixed_fine_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_refusal_of_data_retrieval_liability_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_refusal_of_data_retrieval_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_refusal_of_data_retrieval_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_liability_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_aggravated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_aggravated_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "48",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art48_foreign_judicial_law_enforcement_provision_aggravated_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art49_state_organ_personnel_discipline_discipline_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art49_state_organ_personnel_discipline_discipline_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "49",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art49_state_organ_personnel_discipline_discipline_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art50_supervisory_official_discipline_discipline_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art50_supervisory_official_discipline_discipline_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "50",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art50_supervisory_official_discipline_discipline_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art51_other_laws_penalty_referral_referred_liability_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art51_other_laws_penalty_referral_referred_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "51",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art51_other_laws_penalty_referral_referred_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_civil_liability_civil_liability_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_civil_liability_civil_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_civil_liability_civil_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_public_security_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_public_security_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_public_security_undetermined_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_criminal_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_criminal_negated_iff"
+ },
+ {
+  "law_id": "cn_05_061",
+  "article": "52",
+  "module": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+  "theorem": "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision.art52_public_security_criminal_liability_criminal_undetermined_iff"
+ }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_06_020",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art64_accounting_three_funds"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art65_subsidy_iff"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art66_lawful_merge_exception"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art67_procedure_established_iff"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art68_deposit_breach_iff"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art69_catchall_preserved"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement",
+    "theorem": "CnLaw.Semantics.Social.WorkInjury.SocialInsuranceFundManagement.art70_disclosure_established_iff"
+  }
+]

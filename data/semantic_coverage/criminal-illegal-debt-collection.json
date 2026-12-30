@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "293_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime",
+    "theorem": "CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_illegal_debt_collection_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "293_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IllegalDebtCollectionCrime",
+    "theorem": "CnLaw.Semantics.CriminalIllegalDebtCollection.art293_1_fixed_term_bounds_iff"
+  }
+]

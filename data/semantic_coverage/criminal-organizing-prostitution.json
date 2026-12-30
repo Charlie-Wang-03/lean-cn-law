@@ -1,0 +1,12 @@
+[
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_1_elements_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_1_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_1_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_1_aggravated_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_2_minor_aggravation_rule_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_3_combined_punishment_rule_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_4_elements_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_4_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_4_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "358", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalOrganizingProstitution.art358_4_aggravated_fixed_term_bounds_iff"}
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_grounds"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_reporting"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "99",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_liability"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "99",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_agency_chain"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_exit"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_domestic"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_reception"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "99",
+    "module": "CnLaw.Semantics.Economic.Tourism.BorderReporting",
+    "theorem": "CnLaw.Semantics.Tourism.BorderReporting.border_measures"
+  }
+]

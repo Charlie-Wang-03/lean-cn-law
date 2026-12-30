@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_05_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Audit.Procedure",
+    "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.account_status"
+  },
+  {
+    "law_id": "cn_05_021",
     "article": "38",
     "module": "CnLaw.Semantics.Economic.Audit.Procedure",
     "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.seal_iff"
@@ -31,6 +37,12 @@
   },
   {
     "law_id": "cn_05_021",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Audit.Procedure",
+    "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.preserve_status"
+  },
+  {
+    "law_id": "cn_05_021",
     "article": "42",
     "module": "CnLaw.Semantics.Economic.Audit.Procedure",
     "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.ordinary_notice_iff"
@@ -46,6 +58,12 @@
     "article": "42",
     "module": "CnLaw.Semantics.Economic.Audit.Procedure",
     "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.direct_notice"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Audit.Procedure",
+    "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.notice_status"
   },
   {
     "law_id": "cn_05_021",
@@ -85,6 +103,12 @@
   },
   {
     "law_id": "cn_05_021",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.Audit.Procedure",
+    "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.notify_status"
+  },
+  {
+    "law_id": "cn_05_021",
     "article": "53",
     "module": "CnLaw.Semantics.Economic.Audit.Procedure",
     "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.mixed_decision"
@@ -106,5 +130,11 @@
     "article": "53",
     "module": "CnLaw.Semantics.Economic.Audit.Procedure",
     "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.wrong_party"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.Audit.Procedure",
+    "theorem": "CnLaw.Semantics.Economic.Audit.Procedure.remedy_status"
   }
 ]

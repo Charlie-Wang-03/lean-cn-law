@@ -13,7 +13,7 @@
 | 第 1 条第 4 项、第 5 条 | 同一工人完全失能，有医院证明和劳动鉴定委员会确认。因工致残即走本项退休路径。只有该项及其余退休条件均排除才应退职。其余条件含第 3 条等另核情形。未办退休不能证明不具资格。 | `injury_iff`、`separation_iff`、`injury_excludes_separation`、`unresolved_routes` |
 | 第 5 条 | 新办退职生活费按标准工资 40%，最低 20 元。工资 4999、5000、5001 分对应月额 2000、2000、10002/5 分。 | `floor_iff`、`above_floor` |
 | 第 14 条末句 | 原已按规定退职者保留旧额，即使低于 20 元。旧额与新额不同且身份未明时，不能认定新额适用。未算已退休者调标。 | `transition_cases`、`prior_below_floor` |
-| 第 6 条两款 | 易地安家，退休一般由原单位一次发 150 元，大中城市到农村为 300 元，两档不相加。退职可发 2 个月标准工资。只核标准，不判实际发放。 | `retirement_routes`、`separation_move_iff` |
+| 第 6 条两款 | 易地安家，退休一般由原单位一次发 150 元，大中城市到农村为 300 元，两档不相加。退职可发 2 个月标准工资。只核标准，不判实际发放。 | `retirement_routes`、`retirement_move_status`、`separation_move_iff` |
 | 第 11 条第 1 款末句 | 街道、社队集体所有制单位有需要且工作力所能及，报酬与退休费或退职生活费合计可等于在职标准工资。统一按月比较，不计安家补助。 | `pay_iff`、`feasible_pay`、`floor_exceeds_cap`、`positive_pay_iff` |
 
 ### 待法学复核的边界

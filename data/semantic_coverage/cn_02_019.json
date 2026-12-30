@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_both_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_entry_alone"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_tax_without_consent"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_readings_diverge_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_period_pending"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_window_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.staff_cutoffs"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.invalid_window_pending"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.charge_exclusion"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.personal_excess_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.officer_quantity_boundary"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.inspection_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.no_attendee"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.no_grounds"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.arms_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.approval_without_formalities"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.tax_basis_complete"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.quantity_readings_complete"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance",
+    "theorem": "CnLaw.Semantics.Constitutional.ConsularPrivileges.BorderClearance.radio_entry_complete"
+  }
+]

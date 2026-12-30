@@ -37,6 +37,12 @@
   },
   {
     "law_id": "cn_07_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.supply_status"
+  },
+  {
+    "law_id": "cn_07_024",
     "article": "43",
     "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
     "theorem": "CnLaw.Semantics.Energy.network_iff"

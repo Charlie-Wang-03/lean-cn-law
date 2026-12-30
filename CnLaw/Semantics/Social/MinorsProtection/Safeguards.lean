@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Social.MinorsProtectionLaw.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
 
@@ -10,7 +11,7 @@ import CnLaw.Kernel.Organization
 只判断列明的义务、禁令或权限，不推定处罚、全面许可或实际监护状态。
 -/
 namespace CnLaw.Semantics.MinorsProtection.Safeguards
-open CnLaw CnLaw.Organization
+open CnLaw CnLaw.Organization CnLaw.Semantics.Social.MinorsProtectionLaw
 
 @[legal_auxiliary "对列表逐元素作三值析取，空列表无命中"]
 private def anyOf {α : Type} (xs : List α) (f : α → FactStatus) : FactStatus :=
@@ -33,17 +34,17 @@ private def checked (scope result : FactStatus) : FactStatus :=
   deriving DecidableEq
 
 @[legal_model] def bars : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 22, "3"⟩,
-        "具有下列情形之一的，不得作为被委托人："⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "3"
+        "具有下列情形之一的，不得作为被委托人："
      supporting := [
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 22, "3.1"⟩,
-         "（一）曾实施性侵害、虐待、遗弃、拐卖、暴力伤害等违法犯罪行为；"⟩, .relatedProvision, "核对违法犯罪行为这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 22, "3.2"⟩,
-         "（二）有吸毒、酗酒、赌博等恶习；"⟩, .relatedProvision, "核对恶习这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 22, "3.3"⟩,
-         "（三）曾拒不履行或者长期怠于履行监护、照护职责；"⟩, .relatedProvision, "核对监护、照护职责这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 22, "3.4"⟩,
-         "（四）其他不适宜担任被委托人的情形。"⟩, .relatedProvision, "核对其他不适宜担任被委托人的情形这一项的完整条件。"⟩]
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "3.1"
+         "（一）曾实施性侵害、虐待、遗弃、拐卖、暴力伤害等违法犯罪行为；", .relatedProvision, "核对违法犯罪行为这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "3.2"
+         "（二）有吸毒、酗酒、赌博等恶习；", .relatedProvision, "核对恶习这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "3.3"
+         "（三）曾拒不履行或者长期怠于履行监护、照护职责；", .relatedProvision, "核对监护、照护职责这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "3.4"
+         "（四）其他不适宜担任被委托人的情形。", .relatedProvision, "核对其他不适宜担任被委托人的情形这一项的完整条件。"⟩]
      methods := [.literal]
      conclusion := "四类禁止事由任一即可，前两项包括经认定的同类行为或恶习。"
      scopeNote := "各类可以并存，按对应条款逐项核实，不能以词项命中代替完整认定。" },
@@ -89,8 +90,8 @@ theorem barred_iff (c : Candidate) :
 @[legal_model] def delegation :
     LegalModel (FactStatus → FactStatus → FactStatus → Candidate →
       FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 22, "1"⟩,
-        "未成年人的父母或者其他监护人因外出务工等原因在一定期限内不能完全履行监护职责的，应当委托具有照护能力的完全民事行为能力人代为照护；无正当理由的，不得委托他人代为照护。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "1"
+        "未成年人的父母或者其他监护人因外出务工等原因在一定期限内不能完全履行监护职责的，应当委托具有照护能力的完全民事行为能力人代为照护；无正当理由的，不得委托他人代为照护。"
      supporting := [⟨bars.reading.source, .relatedProvision, "选人另受第三款限制。"⟩]
      methods := [.literal, .systematic]
      conclusion := "分别核定一定期限内不能完全履责和正当理由，保留两句同时命中的情形。"
@@ -113,6 +114,15 @@ theorem barred_iff (c : Candidate) :
      let (required, forbidden, eligible) := delegation.expected g u j c
      checked (required.and forbidden.not) eligible⟩
 
+/-- 监护人确实不能完全履责且有正当理由时才按能力与禁止事由核对人选。 -/
+theorem discharge_status (guardian unable justified : FactStatus)
+    (c : Candidate) :
+    discharge.expected guardian unable justified c =
+      if guardian = .established ∧ unable = .established ∧ justified = .established then
+        (c.fullCapacity.and c.ableToCare).and (barred.expected c).not
+      else .undetermined := by
+  cases guardian <;> cases unable <;> cases justified <;> rfl
+
 theorem independent_triggers (c : Candidate) :
     (delegation.expected .established .established .negated c).1 = .established ∧
     (delegation.expected .established .established .negated c).2.1 = .established ∧
@@ -127,13 +137,21 @@ theorem eligible_iff (u j : FactStatus) (c : Candidate) :
   cases barred.expected c <;> simp [FactStatus.not]
 
 @[legal_model] def hearing : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 22, "2"⟩,
-        "未成年人的父母或者其他监护人在确定被委托人时，应当综合考虑其道德品质、家庭状况、身心健康状况、与未成年人生活情感上的联系等情况，并听取有表达意愿能力未成年人的意见。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 22) "2"
+        "未成年人的父母或者其他监护人在确定被委托人时，应当综合考虑其道德品质、家庭状况、身心健康状况、与未成年人生活情感上的联系等情况，并听取有表达意愿能力未成年人的意见。"
      methods := [.literal]
      conclusion := "确定人选时有表达意愿能力而未听取意见，才确认该项遗漏。"
      scopeNote := "只查听取意见，不评价综合考虑是否充分。"
      externalFacts := ["确定人选的监护人身份、表达能力、是否听取意见。"] },
    fun guardian capable heard => checked guardian (capable.and heard.not)⟩
+
+/-- 监护人确定受托人时，未听取有表达能力的未成年人意见才确认遗漏。 -/
+theorem hearing_status (guardian capable heard : FactStatus) :
+    hearing.expected guardian capable heard =
+      if guardian ≠ .established then .undetermined
+      else if capable = .negated ∨ heard = .established then .negated
+      else if capable = .established then heard.not else .undetermined := by
+  cases guardian <;> cases capable <;> cases heard <;> rfl
 
 theorem hearing_omitted (g c h : FactStatus) :
     hearing.expected g c h = .established ↔
@@ -148,8 +166,8 @@ theorem hearing_omitted (g c h : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def venues : LegalModel (List Venue) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 61, "2"⟩,
-        "营业性娱乐场所、酒吧、互联网上网服务营业场所等不适宜未成年人活动的场所不得招用已满十六周岁的未成年人。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 61) "2"
+        "营业性娱乐场所、酒吧、互联网上网服务营业场所等不适宜未成年人活动的场所不得招用已满十六周岁的未成年人。"
      methods := [.literal]
      conclusion := "前三类明列场所及经核定的其他不适宜场所均受限制。"
      scopeNote := "各类可以并存，按对应条款逐项核实，不能以词项命中代替完整认定。" },
@@ -166,15 +184,15 @@ theorem hearing_omitted (g c h : FactStatus) :
 @[legal_model] def employment :
     LegalModel (Option Nat → FactStatus → (Venue → FactStatus) → FactStatus → FactStatus →
       FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 61, "1"⟩,
-        "任何组织或者个人不得招用未满十六周岁未成年人，国家另有规定的除外。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 61) "1"
+        "任何组织或者个人不得招用未满十六周岁未成年人，国家另有规定的除外。"
      supporting := [
        ⟨venues.reading.source, .relatedProvision, "第二款适用于已满十六周岁的未成年人。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 61, "3"⟩,
-         "招用已满十六周岁未成年人的单位和个人应当执行国家在工种、劳动时间、劳动强度和保护措施等方面的规定，不得安排其从事过重、有毒、有害等危害未成年人身心健康的劳动或者危险作业。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 61) "3"
+         "招用已满十六周岁未成年人的单位和个人应当执行国家在工种、劳动时间、劳动强度和保护措施等方面的规定，不得安排其从事过重、有毒、有害等危害未成年人身心健康的劳动或者危险作业。",
          .relatedProvision, "劳动保护不因场所违规而消失。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 2, "1"⟩,
-         "本法所称未成年人是指未满十八周岁的公民。"⟩, .relatedProvision, "未满十八周岁为年龄上界。"⟩]
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 2) "1"
+         "本法所称未成年人是指未满十八周岁的公民。", .relatedProvision, "未满十八周岁为年龄上界。"⟩]
      methods := [.literal, .systematic]
      conclusion := "未满十六仅查第一款及其例外，已满十六未满十八另查场所及工作安排。"
      scopeNote := "第二、三款在低龄档不触发，不表示可安排工作。年龄未明或成年不作本法判断。"
@@ -216,8 +234,8 @@ theorem thresholds (s v x y) :
 /-- 同一活动的组织方。前项查有害表演等禁令，后项查同意参与时的保障义务。 -/
 @[legal_model] def performance :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 61, "4"⟩,
-        "任何组织或者个人不得组织未成年人进行危害其身心健康的表演等活动。经未成年人的父母或者其他监护人同意，未成年人参与演出、节目制作等活动，活动组织方应当根据国家有关规定，保障未成年人合法权益。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 61) "4"
+        "任何组织或者个人不得组织未成年人进行危害其身心健康的表演等活动。经未成年人的父母或者其他监护人同意，未成年人参与演出、节目制作等活动，活动组织方应当根据国家有关规定，保障未成年人合法权益。"
      methods := [.literal]
      conclusion := "同意修饰参与演出等活动的保障条款，不能排除组织有害表演的禁令。"
      scopeNote := "只核未成年人活动，不据此认定存在招用关系或国家例外。"
@@ -237,8 +255,8 @@ theorem consent_no_override (p : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def conducts : LegalModel (List Conduct) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 62, "1"⟩,
-        "密切接触未成年人的单位招聘工作人员时，应当向公安机关、人民检察院查询应聘者是否具有性侵害、虐待、拐卖、暴力伤害等违法犯罪记录；发现其具有前述行为记录的，不得录用。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 62) "1"
+        "密切接触未成年人的单位招聘工作人员时，应当向公安机关、人民检察院查询应聘者是否具有性侵害、虐待、拐卖、暴力伤害等违法犯罪记录；发现其具有前述行为记录的，不得录用。"
      methods := [.literal]
      conclusion := "明列四类和经核定的其他同类行为，招聘查记录，在职另查实际发现。"
      scopeNote := "各类可以并存，按对应条款逐项核实，不能以词项命中代替完整认定。" },
@@ -270,14 +288,23 @@ theorem hiring_bar (r : Conduct → FactStatus) :
 /-- 对在职人员返回每年定期查询义务和及时解聘义务。 -/
 @[legal_model] def staff :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 62, "2"⟩,
-        "密切接触未成年人的单位应当每年定期对工作人员是否具有上述违法犯罪记录进行查询。通过查询或者其他方式发现其工作人员具有上述行为的，应当及时解聘。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 62) "2"
+        "密切接触未成年人的单位应当每年定期对工作人员是否具有上述违法犯罪记录进行查询。通过查询或者其他方式发现其工作人员具有上述行为的，应当及时解聘。"
      supporting := [⟨conducts.reading.source, .relatedProvision, "上述行为沿用第一款范围。"⟩]
      methods := [.literal, .systematic]
      conclusion := "查询或者其他方式发现上述行为均触发及时解聘，每年定期查询另计。"
      scopeNote := "未核实的举报不能直接当作发现，不计算及时的具体天数。"
      externalFacts := ["单位身份、查询发现、其他方式发现上述行为。"] },
    fun unit query other => (checked unit .established, checked unit (query.or other))⟩
+
+/-- 密切接触未成年人的单位每年须定期查询，任一途径发现法定行为就须及时解聘。 -/
+theorem staff_status (unit query other : FactStatus) :
+    staff.expected unit query other =
+      if unit = .established then
+        (.established, if query = .established ∨ other = .established then .established
+          else if query = .negated ∧ other = .negated then .negated else .undetermined)
+      else (.undetermined, .undetermined) := by
+  cases unit <;> cases query <;> cases other <;> rfl
 
 theorem other_discovery (q : FactStatus) :
     staff.expected .established q .established = (.established, .established) ∧
@@ -297,23 +324,23 @@ theorem wrong_unit (u : FactStatus) (h : u ≠ .established) (r q o) :
   deriving DecidableEq
 
 @[legal_model] def temporaryGrounds : LegalModel (List Temporary) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1"⟩,
-        "具有下列情形之一的，民政部门应当依法对未成年人进行临时监护："⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1"
+        "具有下列情形之一的，民政部门应当依法对未成年人进行临时监护："
      supporting := [
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.1"⟩,
-         "（一）未成年人流浪乞讨或者身份不明，暂时查找不到父母或者其他监护人；"⟩, .relatedProvision, "核对暂时查找不到这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.2"⟩,
-         "（二）监护人下落不明且无其他人可以担任监护人；"⟩, .relatedProvision, "核对下落不明这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.3"⟩,
-         "（三）监护人因自身客观原因或者因发生自然灾害、事故灾难、公共卫生事件等突发事件不能履行监护职责，导致未成年人监护缺失；"⟩, .relatedProvision, "核对监护缺失这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.4"⟩,
-         "（四）监护人拒绝或者怠于履行监护职责，导致未成年人处于无人照料的状态；"⟩, .relatedProvision, "核对无人照料这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.5"⟩,
-         "（五）监护人教唆、利用未成年人实施违法犯罪行为，未成年人需要被带离安置；"⟩, .relatedProvision, "核对带离安置这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.6"⟩,
-         "（六）未成年人遭受监护人严重伤害或者面临人身安全威胁，需要被紧急安置；"⟩, .relatedProvision, "核对紧急安置这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 92, "1.7"⟩,
-         "（七）法律规定的其他情形。"⟩, .relatedProvision, "核对法律规定的其他情形这一项的完整条件。"⟩]
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.1"
+         "（一）未成年人流浪乞讨或者身份不明，暂时查找不到父母或者其他监护人；", .relatedProvision, "核对暂时查找不到这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.2"
+         "（二）监护人下落不明且无其他人可以担任监护人；", .relatedProvision, "核对下落不明这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.3"
+         "（三）监护人因自身客观原因或者因发生自然灾害、事故灾难、公共卫生事件等突发事件不能履行监护职责，导致未成年人监护缺失；", .relatedProvision, "核对监护缺失这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.4"
+         "（四）监护人拒绝或者怠于履行监护职责，导致未成年人处于无人照料的状态；", .relatedProvision, "核对无人照料这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.5"
+         "（五）监护人教唆、利用未成年人实施违法犯罪行为，未成年人需要被带离安置；", .relatedProvision, "核对带离安置这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.6"
+         "（六）未成年人遭受监护人严重伤害或者面临人身安全威胁，需要被紧急安置；", .relatedProvision, "核对紧急安置这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 92) "1.7"
+         "（七）法律规定的其他情形。", .relatedProvision, "核对法律规定的其他情形这一项的完整条件。"⟩]
      methods := [.literal]
      conclusion := "七项事由可独立成立，兜底项须另有法律依据。"
      scopeNote := "各类可以并存，按对应条款逐项核实，不能以词项命中代替完整认定。" },
@@ -379,8 +406,8 @@ theorem temporary_iff (e : Emergency) (n : FactStatus) :
 /-- 第93条第二款。分别查实际临时监护、民政评估和恢复条件。 -/
 @[legal_model] def mayReturn :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 93, "2"⟩,
-        "临时监护期间，经民政部门评估，监护人重新具备履行监护职责条件的，民政部门可以将未成年人送回监护人抚养。"⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 93) "2"
+        "临时监护期间，经民政部门评估，监护人重新具备履行监护职责条件的，民政部门可以将未成年人送回监护人抚养。"
      methods := [.literal]
      conclusion := "临时监护期间民政部门经评估确认条件恢复，方有本款送回权限。"
      scopeNote := "仅判断民政部门的本款权限，不推出必须送回或恢复监护资格。"
@@ -398,19 +425,19 @@ theorem return_iff (a b c : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def longGrounds : LegalModel (List LongTerm) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1"⟩,
-        "具有下列情形之一的，民政部门应当依法对未成年人进行长期监护："⟩
+  ⟨{ source := minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1"
+        "具有下列情形之一的，民政部门应当依法对未成年人进行长期监护："
      supporting := [
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1.1"⟩,
-         "（一）查找不到未成年人的父母或者其他监护人；"⟩, .relatedProvision, "核对查找不到这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1.2"⟩,
-         "（二）监护人死亡或者被宣告死亡且无其他人可以担任监护人；"⟩, .relatedProvision, "核对被宣告死亡这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1.3"⟩,
-         "（三）监护人丧失监护能力且无其他人可以担任监护人；"⟩, .relatedProvision, "核对丧失监护能力这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1.4"⟩,
-         "（四）人民法院判决撤销监护人资格并指定由民政部门担任监护人；"⟩, .relatedProvision, "核对撤销监护人资格这一项的完整条件。"⟩,
-       ⟨⟨⟨.registered "cn_06_005", "2024-04-26", 94, "1.5"⟩,
-         "（五）法律规定的其他情形。"⟩, .relatedProvision, "核对法律规定的其他情形这一项的完整条件。"⟩]
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1.1"
+         "（一）查找不到未成年人的父母或者其他监护人；", .relatedProvision, "核对查找不到这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1.2"
+         "（二）监护人死亡或者被宣告死亡且无其他人可以担任监护人；", .relatedProvision, "核对被宣告死亡这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1.3"
+         "（三）监护人丧失监护能力且无其他人可以担任监护人；", .relatedProvision, "核对丧失监护能力这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1.4"
+         "（四）人民法院判决撤销监护人资格并指定由民政部门担任监护人；", .relatedProvision, "核对撤销监护人资格这一项的完整条件。"⟩,
+       ⟨minorsProtectionFamily.source .amended2024 (ArticleId.ordinary 94) "1.5"
+         "（五）法律规定的其他情形。", .relatedProvision, "核对法律规定的其他情形这一项的完整条件。"⟩]
      methods := [.literal]
      conclusion := "五项均为独立事由，第二、三项的无人可任条件不扩张至其他项。"
      scopeNote := "各类可以并存，按对应条款逐项核实，不能以词项命中代替完整认定。" },

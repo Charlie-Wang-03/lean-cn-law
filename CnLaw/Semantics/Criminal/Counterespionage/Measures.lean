@@ -1,4 +1,5 @@
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Shared.ActionVocabulary
 
 /-!
@@ -26,7 +27,7 @@ def inScope (domain result : FactStatus) : FactStatus :=
   deriving DecidableEq
 
 @[legal_model] def equipment : LegalModel (List ObjectKind) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 25, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 25, "1"⟩,
         "国家安全机关工作人员依法执行反间谍工作任务时，经设区的市级以上国家安全机关负责人批准，出示工作证件，可以查验有关个人和组织的电子设备、设施及有关程序、工具。查验中发现存在危害国家安全情形的，国家安全机关应当责令其采取措施立即整改。拒绝整改或者整改后仍存在危害国家安全隐患的，可以予以查封、扣押。"⟩
      methods := [.literal]
      conclusion := "查验限有关个人和组织的设备、设施及有关程序、工具。"
@@ -88,6 +89,25 @@ theorem inspection_iff (k : ObjectKind) (a : Approval) (s : FactStatus) :
          (danger = .negated ∧ refused.or residual = .established) then .negated else domain)
        (.all [danger, refused.or residual, .ofBool (decide (m ∈ remedies.expected))]))⟩
 
+/-- 查验中的整改义务取决于危害，后续措施另查拒改或残余隐患，同一节点的矛盾记录待核。 -/
+theorem correction_status (domain danger refused residual : FactStatus) (m : Measure) :
+    correction.expected domain danger refused residual m =
+      if domain = .established then
+        (danger, if (refused = .established ∧ residual = .established) ∨
+            (danger = .negated ∧ (refused = .established ∨ residual = .established)) then
+          .undetermined
+        else if m = .seal ∨ m = .seize then danger.and (refused.or residual)
+        else .negated)
+      else (.undetermined, .undetermined) := by
+  have hm : m ∈ remedies.expected ↔ m = .seal ∨ m = .seize := by cases m <;> decide
+  simp only [correction, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff,
+    FactStatus.all, FactStatus.and_established]
+  by_cases h : m ∈ remedies.expected
+  · simp [h, hm.mp h, FactStatus.ofBool, FactStatus.and_established]
+    cases domain <;> split <;> simp_all [inScope]
+  · simp [h, mt hm.mpr h, FactStatus.ofBool, FactStatus.and_negated]
+    cases domain <;> split <;> simp_all [inScope]
+
 theorem refusal_measures (m : Measure) :
     (correction.expected .established .established .established .negated m).2 = .established ↔
       m = .seal ∨ m = .seize := by
@@ -100,7 +120,7 @@ example : (correction.expected .established .established .established .establish
     .undetermined := by decide
 
 @[legal_model] def releaseDue : LegalModel (FactStatus → Measure → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 25, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 25, "2"⟩,
         "对依照前款规定查封、扣押的电子设备、设施及有关程序、工具，在危害国家安全的情形消除后，国家安全机关应当及时解除查封、扣押。"⟩
      methods := [.literal]
      supporting := [⟨remedies.reading.source, .relatedProvision, "限定前款实际措施。"⟩]
@@ -110,13 +130,19 @@ example : (correction.expected .established .established .established .establish
    fun actual m cleared =>
      inScope (actual.and (.ofBool (decide (m ∈ remedies.expected)))) cleared⟩
 
+/-- 只有确认依前款实际查封或扣押时，解除义务才随危害消除状态确定。 -/
+theorem releaseDue_status (actual : FactStatus) (m : Measure) (cleared : FactStatus) :
+    releaseDue.expected actual m cleared =
+      if actual = .established ∧ (m = .seal ∨ m = .seize) then cleared else .undetermined := by
+  cases actual <;> cases m <;> rfl
+
 theorem release_scope (c : FactStatus) :
     releaseDue.expected .established .seal c = c ∧
     releaseDue.expected .established .seize c = c ∧
     releaseDue.expected .established .freeze c = .undetermined := by cases c <;> decide
 
 @[legal_model] def records : LegalModel (List ObjectKind) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 26, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 26, "1"⟩,
         "国家安全机关工作人员依法执行反间谍工作任务时，根据国家有关规定，经设区的市级以上国家安全机关负责人批准，可以查阅、调取有关的文件、数据、资料、物品，有关个人和组织应当予以配合。查阅、调取不得超出执行反间谍工作任务所需的范围和限度。"⟩
      methods := [.literal]
      conclusion := "按所查阅、调取的有关对象分别判断。"
@@ -137,8 +163,8 @@ theorem release_scope (c : FactStatus) :
    [.read, .obtain]⟩
 
 @[legal_model] def accessModesMapping : LegalModel.EnumerationMapping accessModes :=
-  { entries := [("查阅", [.read]),
-                ("调取", [.obtain])] }
+  { entries := [("可以查阅", [.read]),
+                ("、调取有关", [.obtain])] }
 
 @[legal_model] def access : LegalModel (FactStatus → Measure → ObjectKind → Approval → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := records.reading.source
@@ -186,7 +212,7 @@ example : cooperation.expected .established .undetermined = .undetermined := by 
   reasonAndBasisTold : FactStatus
 
 @[legal_model] def summons : LegalModel (FactStatus → Summons → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 27, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 27, "1"⟩,
         "需要传唤违反本法的人员接受调查的，经国家安全机关办案部门负责人批准，使用传唤证传唤。对现场发现的违反本法的人员，国家安全机关工作人员依照规定出示工作证件，可以口头传唤，但应当在询问笔录中注明。传唤的原因和依据应当告知被传唤人。对无正当理由拒不接受传唤或者逃避传唤的人，可以强制传唤。"⟩
      methods := [.literal]
      conclusion := "依次检查传唤证路径与现场口头路径的手续。告知原因和依据适用于两者，注明笔录是口头传唤后的要求。"
@@ -214,16 +240,34 @@ theorem routes (s : Summons) :
      externalFacts := ["本款传唤场景、无正当理由的拒不接受、逃避传唤。"] },
    fun domain unjustifiedRefusal evasion => inScope domain (unjustifiedRefusal.or evasion)⟩
 
+/-- 在传唤场景内，无正当理由拒绝和逃避任一成立即满足强制传唤的行为条件。 -/
+theorem compulsion_status (domain refusal evasion : FactStatus) :
+    compulsion.expected domain refusal evasion =
+      if domain = .established then
+        if refusal = .established ∨ evasion = .established then .established
+        else if refusal = .negated ∧ evasion = .negated then .negated else .undetermined
+      else .undetermined := by
+  cases domain <;> cases refusal <;> cases evasion <;> decide
+
 example : compulsion.expected .established .negated .undetermined = .undetermined := by decide
 
 @[legal_model] def venue : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 27, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 27, "2"⟩,
         "国家安全机关应当在被传唤人所在市、县内的指定地点或者其住所进行询问。"⟩
      methods := [.literal]
      conclusion := "所在市、县内的指定地点和本人住所为替代地点。"
      scopeNote := "仅询问地点，不推断住所必在该市县。"
      externalFacts := ["国家安全机关询问被传唤人、在所在市县内指定地点、在本人住所。"] },
    fun domain localDesignated home => inScope domain (localDesignated.or home)⟩
+
+/-- 适用本款时，所在市县指定地点和住所都排除才否定询问地点合规。 -/
+theorem venue_status (domain designated home : FactStatus) :
+    venue.expected domain designated home =
+      if domain = .established then
+        if designated = .established ∨ home = .established then .established
+        else if designated = .negated ∧ home = .negated then .negated else .undetermined
+      else .undetermined := by
+  cases domain <;> cases designated <;> cases home <;> decide
 
 example : venue.expected .established .negated .established = .established := by decide
 
@@ -234,7 +278,7 @@ example : venue.expected .established .negated .established = .established := by
   deriving DecidableEq
 
 @[legal_model] def readings : LegalModel (List ScopeReading) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 27, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 27, "3"⟩,
         "国家安全机关对被传唤人应当及时询问查证。询问查证的时间不得超过八小时；情况复杂，可能适用行政拘留或者涉嫌犯罪的，询问查证的时间不得超过二十四小时。国家安全机关应当为被传唤人提供必要的饮食和休息时间。严禁连续传唤。"⟩
      methods := [.literal]
      conclusion := "同一分句的两种修饰范围供复核，列出假设不表示有权解释已采纳。"
@@ -297,7 +341,7 @@ example : safeguards.expected .established .established .established .establishe
     .negated := by decide
 
 @[legal_model] def familyNotice : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 27, "4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 27, "4"⟩,
         "除无法通知或者可能妨碍调查的情形以外，国家安全机关应当及时将传唤的原因通知被传唤人家属。在上述情形消失后，应当立即通知被传唤人家属。"⟩
      methods := [.literal]
      conclusion := "第一项核当前是否应通知原因，第二项核此前有例外而现已全部消失时的立即通知要求。"
@@ -316,8 +360,8 @@ example : familyNotice.expected .negated .undetermined .established =
     (.undetermined, .undetermined) := by decide
 
 @[legal_model] def investigationObjects : LegalModel (List ObjectKind) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 30, "1"⟩,
-        "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；不得查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 30, "1"⟩,
+        "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；"⟩
      methods := [.literal]
      conclusion := "分别核对场所、设施、财物。"
      scopeNote := "类别不证明涉嫌用途或关联性。" },
@@ -341,7 +385,8 @@ example : familyNotice.expected .negated .undetermined .established =
                 ("冻结", [.freeze])] }
 
 @[legal_model] def investigation : LegalModel (FactStatus → Measure → ObjectKind → Approval → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := investigationObjects.reading.source
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 30, "1"⟩,
+        "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；不得查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物。"⟩
      methods := [.literal]
      conclusion := "第一项核审批、涉嫌用途和对象关联，第二项独立核无关对象禁令。涉嫌用于同一行为却又确认无关时，综合权限未决。"
      scopeNote := "限国家安全机关调查该间谍行为的本条措施。其他依法要求另查。"
@@ -351,6 +396,23 @@ example : familyNotice.expected .negated .undetermined .established =
        .ofBool (decide (k ∈ investigationObjects.expected))]
      (inScope applies (if suspected.and unrelated = .established then .undetermined
        else .all [a.sufficient, suspected, unrelated.not]), inScope applies unrelated)⟩
+
+/-- 调查措施和对象均在范围内才分别核对批准与用途、无关对象禁令，关联证据冲突时权限待核。 -/
+theorem investigation_status (domain : FactStatus) (m : Measure) (k : ObjectKind) (a : Approval)
+    (suspected unrelated : FactStatus) :
+    investigation.expected domain m k a suspected unrelated =
+      if domain = .established ∧ (m = .seal ∨ m = .seize ∨ m = .freeze) ∧
+          (k = .site ∨ k = .facility ∨ k = .property) then
+        (if suspected = .established ∧ unrelated = .established then .undetermined
+         else (a.chiefApproved.and a.cityOrAbove).and (suspected.and unrelated.not), unrelated)
+      else (.undetermined, .undetermined) := by
+  have hm : m ∈ restraints.expected ↔ m = .seal ∨ m = .seize ∨ m = .freeze := by cases m <;> decide
+  have hk : k ∈ investigationObjects.expected ↔ k = .site ∨ k = .facility ∨ k = .property := by
+    cases k <;> decide
+  simp only [investigation, Approval.sufficient, FactStatus.all, FactStatus.and_established,
+    FactStatus.and_eq_established_iff, ← hm, ← hk]
+  cases domain <;> by_cases h : m ∈ restraints.expected <;>
+    by_cases j : k ∈ investigationObjects.expected <;> simp [h, j, FactStatus.ofBool] <;> constructor <;> rfl
 
 theorem unrelated_object (a : Approval) (s : FactStatus) :
     investigation.expected .established .seize .property a s .established =
@@ -367,7 +429,7 @@ theorem distinct_grounds (a : Approval) :
   cases x <;> cases y <;> decide
 
 @[legal_model] def common : LegalModel (List Measure) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 31, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 31, "1"⟩,
         "国家安全机关工作人员在反间谍工作中采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施，应当由二人以上进行，依照有关规定出示工作证件及相关法律文书，并由相关人员在有关笔录等书面材料上签名、盖章。"⟩
      methods := [.literal]
      conclusion := "八种明列措施适用共同要求。"
@@ -385,7 +447,7 @@ theorem distinct_grounds (a : Approval) :
                 ("冻结", [.freeze])] }
 
 @[legal_model] def important : LegalModel (List Measure) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 31, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 31, "2"⟩,
         "国家安全机关工作人员进行检查、查封、扣押等重要取证工作，应当对全过程进行录音录像，留存备查。"⟩
      methods := [.literal]
      conclusion := "三项明列重要取证须全程录音录像并留存。"
@@ -449,6 +511,29 @@ theorem staff_threshold (n : Nat) :
       inScope (domain.and ((listed important.expected).or otherImportant))
        (e.fullRecording.and e.retained))⟩
 
+/-- 共同手续与重要取证录音录像分别按明列措施或另核依据判断，未确认适用的分项待核。 -/
+theorem evidence_status (domain : FactStatus) (m : Option Measure) (other importantOther : FactStatus)
+    (e : Evidence) :
+    evidence.expected domain m other importantOther e =
+      (if domain = .established ∧ (m.isSome ∨ other = .established) then
+         (staffing.expected e.workers).and (e.credentials.and (e.documents.and e.signedAndSealed))
+       else .undetermined,
+       if domain = .established ∧
+           (m = some .inspect ∨ m = some .seal ∨ m = some .seize ∨ importantOther = .established)
+       then e.fullRecording.and e.retained else .undetermined) := by
+  apply Prod.ext
+  · cases m with
+    | none => cases domain <;> cases other <;> simp [evidence, FactStatus.all,
+        FactStatus.and_established, FactStatus.ofBool] <;> rfl
+    | some m =>
+      have h : FactStatus.ofBool (decide (∃ x ∈ common.expected, some m = some x)) =
+          .established := by cases m <;> decide
+      simp only [evidence, h, FactStatus.established_or, FactStatus.all, FactStatus.and_established]
+      cases domain <;> rfl
+  · cases m with
+    | none => cases domain <;> cases importantOther <;> simp [evidence, FactStatus.ofBool] <;> rfl
+    | some m => cases m <;> cases domain <;> cases importantOther <;> rfl
+
 theorem common_steps (e : Evidence) (m : Measure) (o : FactStatus) :
     (evidence.expected .established (some m) o o e).1 = .established ↔
       staffing.expected e.workers = .established ∧ e.credentials = .established ∧
@@ -478,7 +563,7 @@ example : evidence.expected .established none .undetermined .established
     (.undetermined, .negated) := by decide
 
 @[legal_model] def citizenDecision : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 33, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 33, "1"⟩,
         "对出境后可能对国家安全造成危害，或者对国家利益造成重大损失的中国公民，国务院国家安全主管部门可以决定其在一定期限内不准出境，并通知移民管理机构。"⟩
      methods := [.literal]
      conclusion := "出境后两种风险择一。分别核国务院国家安全主管部门对中国公民的限期决定条件与作出该决定后通知移民管理机构的手续。"
@@ -488,14 +573,34 @@ example : evidence.expected .established none .undetermined .established
      let eligible := inScope (central.and citizen) ((danger.or loss).and limited)
      (eligible, inScope eligible notified)⟩
 
+/-- 主管部门和公民身份确认后核对风险及期限，决定条件成立才在已作决定的假设下核通知。 -/
+theorem citizenDecision_status (central citizen danger loss limited notified : FactStatus) :
+    citizenDecision.expected central citizen danger loss limited notified =
+      if central = .established ∧ citizen = .established then
+        ((danger.or loss).and limited,
+         if (danger = .established ∨ loss = .established) ∧ limited = .established
+         then notified else .undetermined)
+      else (.undetermined, .undetermined) := by
+  cases central <;> cases citizen <;> try rfl
+  cases danger <;> cases loss <;> cases limited <;> rfl
+
 @[legal_model] def suspectNotice : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 33, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 33, "2"⟩,
         "对涉嫌间谍行为人员，省级以上国家安全机关可以通知移民管理机构不准其出境。"⟩
      methods := [.literal]
      conclusion := "省级以上含省级，涉嫌间谍行为人员不以中国公民为限。"
      scopeNote := "仅判本款通知移民管理机构不准出境的条件，不推定第一款决定权限。"
      externalFacts := ["国家安全机关身份、达到省级、涉嫌间谍行为。"] },
    fun authority provincial suspect => inScope authority (provincial.and suspect)⟩
+
+/-- 机关身份确认后，省级以上和涉嫌间谍行为缺一即否定通知条件，证据不足则待核。 -/
+theorem suspectNotice_status (authority provincial suspect : FactStatus) :
+    suspectNotice.expected authority provincial suspect =
+      if authority = .established then
+        if provincial = .negated ∨ suspect = .negated then .negated
+        else if provincial = .established ∧ suspect = .established then .established else .undetermined
+      else .undetermined := by
+  cases authority <;> cases provincial <;> cases suspect <;> decide
 
 /-- 省级机关并非国务院国家安全主管部门时，第一款不能直接适用。 -/
 theorem provincial_route (citizen danger loss limited notified : FactStatus) :
@@ -515,7 +620,7 @@ theorem limited_decision (d l t n : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def directions : LegalModel (List Direction) :=
-  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 35, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-04-26", 35, "1"⟩,
         "对国家安全机关通知不准出境或者不准入境的人员，移民管理机构应当按照国家有关规定执行；不准出境、入境情形消失的，国家安全机关应当及时撤销不准出境、入境决定，并通知移民管理机构。"⟩
      methods := [.literal]
      conclusion := "两方向逐项核对。"
@@ -523,8 +628,8 @@ theorem limited_decision (d l t n : FactStatus) :
    [.exit, .entry]⟩
 
 @[legal_model] def directionsMapping : LegalModel.EnumerationMapping directions :=
-  { entries := [("不准出境", [.exit]),
-                ("不准入境", [.entry])] }
+  { entries := [("通知不准出境", [.exit]),
+                ("或者不准入境", [.entry])] }
 
 @[legal_model] def withdrawal : LegalModel (Direction → (Direction → FactStatus) → (Direction → FactStatus) → FactStatus → FactStatus → FactStatus × FactStatus × FactStatus) :=
   ⟨{ source := directions.reading.source
@@ -555,5 +660,661 @@ example :
      directions.reading.source].map (fun s => (s.provision.article, s.provision.paragraph)) =
     [(25, "1"), (25, "2"), (26, "1"), (27, "1"), (27, "2"), (27, "3"), (27, "4"),
      (30, "1"), (31, "1"), (31, "2"), (33, "1"), (33, "2"), (35, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第25至27、30、31、33、35条） -/
+
+/-- 第25条第1款规范对照投影（i_39[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt25p1r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt25p1r0Scope : LegalModel (List NvArt25p1r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 25) "1"
+    "国家安全机关工作人员依法执行反间谍工作任务时，经设区的市级以上国家安全机关负责人批准，出示工作证件，可以查验有关个人和组织的电子设备、设施及有关程序、工具。").literalModel
+    "对应《反间谍法》第25条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt25p1r0Mapping : LegalModel.EnumerationMapping nvArt25p1r0Scope :=
+  nvArt25p1r0Scope.mapSingle "国家安全机关工作人员依法执行反间谍工作任务时，经设区的市级以上国家安全机关负责人批准，出示工作证件，可以查验有关个人和组织的电子设备、设施及有关程序、工具。"
+
+@[norm_projection] def nvArt25p1r0Projection :
+    LegalModel.EnumerationProjection nvArt25p1r0Scope :=
+  nvArt25p1r0Mapping.statement .authority "国家安全机关工作人员"
+    (decode := nvArt25p1r0Mapping.decodeExact
+      "查验有关个人和组织的电子设备、设施及有关程序、工具"
+      "国家安全机关工作人员依法执行反间谍工作任务时，经设区的市级以上国家安全机关负责人批准，出示工作证件，可以查验有关个人和组织的电子设备、设施及有关程序、工具。")
+    (prerequisites := ["依法执行反间谍工作任务时", "经设区的市级以上国家安全机关负责人批准", "出示工作证件"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第25条第1款规范对照投影（i_39[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt25p1r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt25p1r1Scope : LegalModel (List NvArt25p1r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 25) "1"
+    "查验中发现存在危害国家安全情形的，国家安全机关应当责令其采取措施立即整改。").literalModel
+    "对应《反间谍法》第25条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt25p1r1Mapping : LegalModel.EnumerationMapping nvArt25p1r1Scope :=
+  nvArt25p1r1Scope.mapSingle "查验中发现存在危害国家安全情形的，国家安全机关应当责令其采取措施立即整改。"
+
+@[norm_projection] def nvArt25p1r1Projection :
+    LegalModel.EnumerationProjection nvArt25p1r1Scope :=
+  nvArt25p1r1Mapping.statement .duty "国家安全机关"
+    (decode := nvArt25p1r1Mapping.decodeExact
+      "责令其采取措施立即整改"
+      "查验中发现存在危害国家安全情形的，国家安全机关应当责令其采取措施立即整改。")
+    (prerequisites := ["查验中发现存在危害国家安全情形"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第25条第1款规范对照投影（i_39[2]）。 -/
+@[legal_model, legal_non_action] inductive NvArt25p1r2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt25p1r2Scope : LegalModel (List NvArt25p1r2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 25) "1"
+    "拒绝整改或者整改后仍存在危害国家安全隐患的，可以予以查封、扣押。").literalModel
+    "对应《反间谍法》第25条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt25p1r2Mapping : LegalModel.EnumerationMapping nvArt25p1r2Scope :=
+  nvArt25p1r2Scope.mapSingle "拒绝整改或者整改后仍存在危害国家安全隐患的，可以予以查封、扣押。"
+
+@[norm_projection] def nvArt25p1r2Projection :
+    LegalModel.EnumerationProjection nvArt25p1r2Scope :=
+  nvArt25p1r2Mapping.statement .authority "国家安全机关"
+    (decode := nvArt25p1r2Mapping.decodeExact
+      "予以查封、扣押"
+      "拒绝整改或者整改后仍存在危害国家安全隐患的，可以予以查封、扣押。")
+    (prerequisites := ["拒绝整改或者整改后仍存在危害国家安全隐患"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第25条第2款逐字原文映射：上游结构化字段遗漏前款查封扣押电子设备等适用对象限定，仅补齐逐字原文映射而不签发投影。 -/
+@[legal_model, legal_non_action] inductive NvArt25p2LexClause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt25p2LexScope : LegalModel (List NvArt25p2LexClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 25) "2"
+    "对依照前款规定查封、扣押的电子设备、设施及有关程序、工具，在危害国家安全的情形消除后，国家安全机关应当及时解除查封、扣押。").literalModel
+    "对应第25条第2款原文实质字符映射。"
+    "上游结构化字段遗漏前款查封扣押电子设备等适用对象限定，仅补齐逐字原文映射而不签发投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt25p2LexMapping : LegalModel.EnumerationMapping nvArt25p2LexScope :=
+  nvArt25p2LexScope.mapSingle "对依照前款规定查封、扣押的电子设备、设施及有关程序、工具，在危害国家安全的情形消除后，国家安全机关应当及时解除查封、扣押。"
+
+/-- 第26条第1款规范对照投影（i_41[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt26p1r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p1r0Scope : LegalModel (List NvArt26p1r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 26) "1"
+    "国家安全机关工作人员依法执行反间谍工作任务时，根据国家有关规定，经设区的市级以上国家安全机关负责人批准，可以查阅、调取有关的文件、数据、资料、物品，有关个人和组织应当予以配合。").literalModel
+    "对应《反间谍法》第26条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p1r0Mapping : LegalModel.EnumerationMapping nvArt26p1r0Scope :=
+  nvArt26p1r0Scope.mapSingle "国家安全机关工作人员依法执行反间谍工作任务时，根据国家有关规定，经设区的市级以上国家安全机关负责人批准，可以查阅、调取有关的文件、数据、资料、物品，有关个人和组织应当予以配合。"
+
+@[norm_projection] def nvArt26p1r0Projection :
+    LegalModel.EnumerationProjection nvArt26p1r0Scope :=
+  nvArt26p1r0Mapping.statement .authority "国家安全机关工作人员"
+    (decode := nvArt26p1r0Mapping.decodeExact
+      "查阅、调取有关的文件、数据、资料、物品"
+      "国家安全机关工作人员依法执行反间谍工作任务时，根据国家有关规定，经设区的市级以上国家安全机关负责人批准，可以查阅、调取有关的文件、数据、资料、物品，有关个人和组织应当予以配合。")
+    (prerequisites := ["依法执行反间谍工作任务时", "根据国家有关规定", "经设区的市级以上国家安全机关负责人批准"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第26条第1款规范对照投影（i_41[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt26p1r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p1r1Scope : LegalModel (List NvArt26p1r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 26) "1"
+    "有关个人和组织应当予以配合。").literalModel
+    "对应《反间谍法》第26条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p1r1Mapping : LegalModel.EnumerationMapping nvArt26p1r1Scope :=
+  nvArt26p1r1Scope.mapSingle "有关个人和组织应当予以配合。"
+
+@[norm_projection] def nvArt26p1r1Projection :
+    LegalModel.EnumerationProjection nvArt26p1r1Scope :=
+  nvArt26p1r1Mapping.statement .duty "有关个人和组织"
+    (decode := nvArt26p1r1Mapping.decodeExact
+      "予以配合"
+      "有关个人和组织应当予以配合。")
+    (prerequisites := ["国家安全机关依法查阅、调取有关的文件、数据、资料、物品"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第26条第1款规范对照投影（i_41[2]）。 -/
+@[legal_model, legal_non_action] inductive NvArt26p1r2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p1r2Scope : LegalModel (List NvArt26p1r2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 26) "1"
+    "查阅、调取不得超出执行反间谍工作任务所需的范围和限度。").literalModel
+    "对应《反间谍法》第26条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p1r2Mapping : LegalModel.EnumerationMapping nvArt26p1r2Scope :=
+  nvArt26p1r2Scope.mapSingle "查阅、调取不得超出执行反间谍工作任务所需的范围和限度。"
+
+@[norm_projection] def nvArt26p1r2Projection :
+    LegalModel.EnumerationProjection nvArt26p1r2Scope :=
+  nvArt26p1r2Mapping.statement .prohibition "国家安全机关"
+    (decode := nvArt26p1r2Mapping.decodeExact
+      "查阅、调取不得超出执行反间谍工作任务所需的范围和限度"
+      "查阅、调取不得超出执行反间谍工作任务所需的范围和限度。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第1款规范对照投影（i_42[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1r0Scope : LegalModel (List NvArt27p1r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "1"
+    "需要传唤违反本法的人员接受调查的，经国家安全机关办案部门负责人批准，使用传唤证传唤。").literalModel
+    "对应《反间谍法》第27条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1r0Mapping : LegalModel.EnumerationMapping nvArt27p1r0Scope :=
+  nvArt27p1r0Scope.mapSingle "需要传唤违反本法的人员接受调查的，经国家安全机关办案部门负责人批准，使用传唤证传唤。"
+
+@[norm_projection] def nvArt27p1r0Projection :
+    LegalModel.EnumerationProjection nvArt27p1r0Scope :=
+  nvArt27p1r0Mapping.statement .procedure "国家安全机关"
+    (decode := nvArt27p1r0Mapping.decodeExact
+      "经办案部门负责人批准，使用传唤证传唤"
+      "需要传唤违反本法的人员接受调查的，经国家安全机关办案部门负责人批准，使用传唤证传唤。")
+    (prerequisites := ["需要传唤违反本法的人员接受调查"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第1款规范对照投影（i_42[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1r1Scope : LegalModel (List NvArt27p1r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "1"
+    "对现场发现的违反本法的人员，国家安全机关工作人员依照规定出示工作证件，可以口头传唤，但应当在询问笔录中注明。").literalModel
+    "对应《反间谍法》第27条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1r1Mapping : LegalModel.EnumerationMapping nvArt27p1r1Scope :=
+  nvArt27p1r1Scope.mapSingle "对现场发现的违反本法的人员，国家安全机关工作人员依照规定出示工作证件，可以口头传唤，但应当在询问笔录中注明。"
+
+@[norm_projection] def nvArt27p1r1Projection :
+    LegalModel.EnumerationProjection nvArt27p1r1Scope :=
+  nvArt27p1r1Mapping.statement .authority "国家安全机关工作人员"
+    (decode := nvArt27p1r1Mapping.decodeExact
+      "口头传唤"
+      "对现场发现的违反本法的人员，国家安全机关工作人员依照规定出示工作证件，可以口头传唤，但应当在询问笔录中注明。")
+    (prerequisites := ["对现场发现的违反本法的人员", "依照规定出示工作证件"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第1款规范对照投影（i_42[2]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1r2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1r2Scope : LegalModel (List NvArt27p1r2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "1"
+    "但应当在询问笔录中注明。").literalModel
+    "对应《反间谍法》第27条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1r2Mapping : LegalModel.EnumerationMapping nvArt27p1r2Scope :=
+  nvArt27p1r2Scope.mapSingle "但应当在询问笔录中注明。"
+
+@[norm_projection] def nvArt27p1r2Projection :
+    LegalModel.EnumerationProjection nvArt27p1r2Scope :=
+  nvArt27p1r2Mapping.statement .duty "国家安全机关"
+    (decode := nvArt27p1r2Mapping.decodeExact
+      "在询问笔录中注明口头传唤"
+      "但应当在询问笔录中注明。")
+    (prerequisites := ["进行口头传唤"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第1款规范对照投影（i_42[3]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1r3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1r3Scope : LegalModel (List NvArt27p1r3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "1"
+    "传唤的原因和依据应当告知被传唤人。").literalModel
+    "对应《反间谍法》第27条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1r3Mapping : LegalModel.EnumerationMapping nvArt27p1r3Scope :=
+  nvArt27p1r3Scope.mapSingle "传唤的原因和依据应当告知被传唤人。"
+
+@[norm_projection] def nvArt27p1r3Projection :
+    LegalModel.EnumerationProjection nvArt27p1r3Scope :=
+  nvArt27p1r3Mapping.statement .duty "国家安全机关"
+    (decode := nvArt27p1r3Mapping.decodeExact
+      "告知被传唤人传唤的原因和依据"
+      "传唤的原因和依据应当告知被传唤人。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第1款规范对照投影（i_42[4]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1r4Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1r4Scope : LegalModel (List NvArt27p1r4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "1"
+    "对无正当理由拒不接受传唤或者逃避传唤的人，可以强制传唤。").literalModel
+    "对应《反间谍法》第27条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1r4Mapping : LegalModel.EnumerationMapping nvArt27p1r4Scope :=
+  nvArt27p1r4Scope.mapSingle "对无正当理由拒不接受传唤或者逃避传唤的人，可以强制传唤。"
+
+@[norm_projection] def nvArt27p1r4Projection :
+    LegalModel.EnumerationProjection nvArt27p1r4Scope :=
+  nvArt27p1r4Mapping.statement .authority "国家安全机关"
+    (decode := nvArt27p1r4Mapping.decodeExact
+      "强制传唤"
+      "对无正当理由拒不接受传唤或者逃避传唤的人，可以强制传唤。")
+    (prerequisites := ["无正当理由拒不接受传唤或者逃避传唤"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第2款规范对照投影（i_43[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p2Scope : LegalModel (List NvArt27p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "2"
+    "国家安全机关应当在被传唤人所在市、县内的指定地点或者其住所进行询问。").literalModel
+    "对应《反间谍法》第27条第2款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p2Mapping : LegalModel.EnumerationMapping nvArt27p2Scope :=
+  nvArt27p2Scope.mapSingle "国家安全机关应当在被传唤人所在市、县内的指定地点或者其住所进行询问。"
+
+@[norm_projection] def nvArt27p2Projection :
+    LegalModel.EnumerationProjection nvArt27p2Scope :=
+  nvArt27p2Mapping.statement .procedure "国家安全机关"
+    (decode := nvArt27p2Mapping.decodeExact
+      "在被传唤人所在市、县内的指定地点或者其住所进行询问"
+      "国家安全机关应当在被传唤人所在市、县内的指定地点或者其住所进行询问。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第3款逐字原文映射：上游结构化字段遗漏“对被传唤人”对象限定，仅补齐逐字原文映射而不签发投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p3r0LexClause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p3r0LexScope : LegalModel (List NvArt27p3r0LexClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "3"
+    "国家安全机关对被传唤人应当及时询问查证。").literalModel
+    "对应第27条第3款原文实质字符映射。"
+    "上游结构化字段遗漏“对被传唤人”对象限定，仅补齐逐字原文映射而不签发投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt27p3r0LexMapping : LegalModel.EnumerationMapping nvArt27p3r0LexScope :=
+  nvArt27p3r0LexScope.mapSingle "国家安全机关对被传唤人应当及时询问查证。"
+
+/-- 第27条第3款规范对照投影（i_44[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p3r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p3r1Scope : LegalModel (List NvArt27p3r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "3"
+    "询问查证的时间不得超过八小时；情况复杂，可能适用行政拘留或者涉嫌犯罪的，询问查证的时间不得超过二十四小时。").literalModel
+    "对应《反间谍法》第27条第3款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p3r1Mapping : LegalModel.EnumerationMapping nvArt27p3r1Scope :=
+  nvArt27p3r1Scope.mapSingle "询问查证的时间不得超过八小时；情况复杂，可能适用行政拘留或者涉嫌犯罪的，询问查证的时间不得超过二十四小时。"
+
+@[norm_projection] def nvArt27p3r1Projection :
+    LegalModel.EnumerationProjection nvArt27p3r1Scope :=
+  nvArt27p3r1Mapping.statement .procedure "国家安全机关"
+    (decode := nvArt27p3r1Mapping.decodeExact
+      "询问查证的时间限制"
+      "询问查证的时间不得超过八小时；情况复杂，可能适用行政拘留或者涉嫌犯罪的，询问查证的时间不得超过二十四小时。")
+    (proceduralTiming := some "一般不超过八小时；情况复杂，可能适用行政拘留或者涉嫌犯罪的，不超过二十四小时")
+    (quantityConstraint := some "八小时；二十四小时")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第3款规范对照投影（i_44[2]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p3r2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p3r2Scope : LegalModel (List NvArt27p3r2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "3"
+    "国家安全机关应当为被传唤人提供必要的饮食和休息时间。").literalModel
+    "对应《反间谍法》第27条第3款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p3r2Mapping : LegalModel.EnumerationMapping nvArt27p3r2Scope :=
+  nvArt27p3r2Scope.mapSingle "国家安全机关应当为被传唤人提供必要的饮食和休息时间。"
+
+@[norm_projection] def nvArt27p3r2Projection :
+    LegalModel.EnumerationProjection nvArt27p3r2Scope :=
+  nvArt27p3r2Mapping.statement .duty "国家安全机关"
+    (decode := nvArt27p3r2Mapping.decodeExact
+      "为被传唤人提供必要的饮食和休息时间"
+      "国家安全机关应当为被传唤人提供必要的饮食和休息时间。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第3款规范对照投影（i_44[3]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p3r3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p3r3Scope : LegalModel (List NvArt27p3r3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "3"
+    "严禁连续传唤。").literalModel
+    "对应《反间谍法》第27条第3款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p3r3Mapping : LegalModel.EnumerationMapping nvArt27p3r3Scope :=
+  nvArt27p3r3Scope.mapSingle "严禁连续传唤。"
+
+@[norm_projection] def nvArt27p3r3Projection :
+    LegalModel.EnumerationProjection nvArt27p3r3Scope :=
+  nvArt27p3r3Mapping.statement .prohibition "国家安全机关"
+    (decode := nvArt27p3r3Mapping.decodeExact
+      "连续传唤"
+      "严禁连续传唤。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第4款规范对照投影（i_45[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p4r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p4r0Scope : LegalModel (List NvArt27p4r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "4"
+    "除无法通知或者可能妨碍调查的情形以外，国家安全机关应当及时将传唤的原因通知被传唤人家属。").literalModel
+    "对应《反间谍法》第27条第4款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p4r0Mapping : LegalModel.EnumerationMapping nvArt27p4r0Scope :=
+  nvArt27p4r0Scope.mapSingle "除无法通知或者可能妨碍调查的情形以外，国家安全机关应当及时将传唤的原因通知被传唤人家属。"
+
+@[norm_projection] def nvArt27p4r0Projection :
+    LegalModel.EnumerationProjection nvArt27p4r0Scope :=
+  nvArt27p4r0Mapping.statement .duty "国家安全机关"
+    (decode := nvArt27p4r0Mapping.decodeExact
+      "及时将传唤的原因通知被传唤人家属"
+      "除无法通知或者可能妨碍调查的情形以外，国家安全机关应当及时将传唤的原因通知被传唤人家属。")
+    (exceptions := ["无法通知", "可能妨碍调查"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第27条第4款规范对照投影（i_45[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt27p4r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p4r1Scope : LegalModel (List NvArt27p4r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 27) "4"
+    "在上述情形消失后，应当立即通知被传唤人家属。").literalModel
+    "对应《反间谍法》第27条第4款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p4r1Mapping : LegalModel.EnumerationMapping nvArt27p4r1Scope :=
+  nvArt27p4r1Scope.mapSingle "在上述情形消失后，应当立即通知被传唤人家属。"
+
+@[norm_projection] def nvArt27p4r1Projection :
+    LegalModel.EnumerationProjection nvArt27p4r1Scope :=
+  nvArt27p4r1Mapping.statement .duty "国家安全机关"
+    (decode := nvArt27p4r1Mapping.decodeExact
+      "立即通知被传唤人家属"
+      "在上述情形消失后，应当立即通知被传唤人家属。")
+    (prerequisites := ["无法通知或者可能妨碍调查的情形消失后"])
+    (proceduralTiming := some "情形消失后立即")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第30条第1款规范对照投影（i_49[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt30p1r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p1r0Scope : LegalModel (List NvArt30p1r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 30) "1"
+    "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；").literalModel
+    "对应《反间谍法》第30条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p1r0Mapping : LegalModel.EnumerationMapping nvArt30p1r0Scope :=
+  nvArt30p1r0Scope.mapSingle "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；"
+
+@[norm_projection] def nvArt30p1r0Projection :
+    LegalModel.EnumerationProjection nvArt30p1r0Scope :=
+  nvArt30p1r0Mapping.statement .authority "国家安全机关"
+    (decode := nvArt30p1r0Mapping.decodeExact
+      "对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结"
+      "国家安全机关调查间谍行为，经设区的市级以上国家安全机关负责人批准，可以对涉嫌用于间谍行为的场所、设施或者财物依法查封、扣押、冻结；")
+    (prerequisites := ["调查间谍行为", "经设区的市级以上国家安全机关负责人批准"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第30条第1款规范对照投影（i_49[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt30p1r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p1r1Scope : LegalModel (List NvArt30p1r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 30) "1"
+    "不得查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物。").literalModel
+    "对应《反间谍法》第30条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p1r1Mapping : LegalModel.EnumerationMapping nvArt30p1r1Scope :=
+  nvArt30p1r1Scope.mapSingle "不得查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物。"
+
+@[norm_projection] def nvArt30p1r1Projection :
+    LegalModel.EnumerationProjection nvArt30p1r1Scope :=
+  nvArt30p1r1Mapping.statement .prohibition "国家安全机关"
+    (decode := nvArt30p1r1Mapping.decodeExact
+      "查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物"
+      "不得查封、扣押、冻结与被调查的间谍行为无关的场所、设施或者财物。")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第31条第1款规范对照投影（i_50[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1Scope : LegalModel (List NvArt31p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 31) "1"
+    "国家安全机关工作人员在反间谍工作中采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施，应当由二人以上进行，依照有关规定出示工作证件及相关法律文书，并由相关人员在有关笔录等书面材料上签名、盖章。").literalModel
+    "对应《反间谍法》第31条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt31p1Mapping : LegalModel.EnumerationMapping nvArt31p1Scope :=
+  nvArt31p1Scope.mapSingle "国家安全机关工作人员在反间谍工作中采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施，应当由二人以上进行，依照有关规定出示工作证件及相关法律文书，并由相关人员在有关笔录等书面材料上签名、盖章。"
+
+@[norm_projection] def nvArt31p1Projection :
+    LegalModel.EnumerationProjection nvArt31p1Scope :=
+  nvArt31p1Mapping.statement .duty "国家安全机关工作人员"
+    (decode := nvArt31p1Mapping.decodeExact
+      "采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施应当由二人以上进行，出示工作证件及相关法律文书，并由相关人员在有关笔录等书面材料上签名、盖章"
+      "国家安全机关工作人员在反间谍工作中采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施，应当由二人以上进行，依照有关规定出示工作证件及相关法律文书，并由相关人员在有关笔录等书面材料上签名、盖章。")
+    (prerequisites := ["在反间谍工作中采取查阅、调取、传唤、检查、查询、查封、扣押、冻结等措施"])
+    (quantityConstraint := some "二人以上")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第31条第2款规范对照投影（i_51[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p2Scope : LegalModel (List NvArt31p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 31) "2"
+    "国家安全机关工作人员进行检查、查封、扣押等重要取证工作，应当对全过程进行录音录像，留存备查。").literalModel
+    "对应《反间谍法》第31条第2款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt31p2Mapping : LegalModel.EnumerationMapping nvArt31p2Scope :=
+  nvArt31p2Scope.mapSingle "国家安全机关工作人员进行检查、查封、扣押等重要取证工作，应当对全过程进行录音录像，留存备查。"
+
+@[norm_projection] def nvArt31p2Projection :
+    LegalModel.EnumerationProjection nvArt31p2Scope :=
+  nvArt31p2Mapping.statement .duty "国家安全机关工作人员"
+    (decode := nvArt31p2Mapping.decodeExact
+      "对全过程进行录音录像，留存备查"
+      "国家安全机关工作人员进行检查、查封、扣押等重要取证工作，应当对全过程进行录音录像，留存备查。")
+    (prerequisites := ["进行检查、查封、扣押等重要取证工作"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第33条第1款规范对照投影（i_53[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt33p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt33p1Scope : LegalModel (List NvArt33p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 33) "1"
+    "对出境后可能对国家安全造成危害，或者对国家利益造成重大损失的中国公民，国务院国家安全主管部门可以决定其在一定期限内不准出境，并通知移民管理机构。").literalModel
+    "对应《反间谍法》第33条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt33p1Mapping : LegalModel.EnumerationMapping nvArt33p1Scope :=
+  nvArt33p1Scope.mapSingle "对出境后可能对国家安全造成危害，或者对国家利益造成重大损失的中国公民，国务院国家安全主管部门可以决定其在一定期限内不准出境，并通知移民管理机构。"
+
+@[norm_projection] def nvArt33p1Projection :
+    LegalModel.EnumerationProjection nvArt33p1Scope :=
+  nvArt33p1Mapping.statement .authority "国务院国家安全主管部门"
+    (decode := nvArt33p1Mapping.decodeExact
+      "决定中国公民在一定期限内不准出境，并通知移民管理机构"
+      "对出境后可能对国家安全造成危害，或者对国家利益造成重大损失的中国公民，国务院国家安全主管部门可以决定其在一定期限内不准出境，并通知移民管理机构。")
+    (prerequisites := ["出境后可能对国家安全造成危害，或者对国家利益造成重大损失"])
+    (proceduralTiming := some "一定期限内")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第33条第2款规范对照投影（i_54[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt33p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt33p2Scope : LegalModel (List NvArt33p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 33) "2"
+    "对涉嫌间谍行为人员，省级以上国家安全机关可以通知移民管理机构不准其出境。").literalModel
+    "对应《反间谍法》第33条第2款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt33p2Mapping : LegalModel.EnumerationMapping nvArt33p2Scope :=
+  nvArt33p2Scope.mapSingle "对涉嫌间谍行为人员，省级以上国家安全机关可以通知移民管理机构不准其出境。"
+
+@[norm_projection] def nvArt33p2Projection :
+    LegalModel.EnumerationProjection nvArt33p2Scope :=
+  nvArt33p2Mapping.statement .authority "省级以上国家安全机关"
+    (decode := nvArt33p2Mapping.decodeExact
+      "通知移民管理机构不准涉嫌间谍行为人员出境"
+      "对涉嫌间谍行为人员，省级以上国家安全机关可以通知移民管理机构不准其出境。")
+    (prerequisites := ["涉嫌间谍行为人员"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第35条第1款规范对照投影（i_56[0]）。 -/
+@[legal_model, legal_non_action] inductive NvArt35p1r0Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt35p1r0Scope : LegalModel (List NvArt35p1r0Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 35) "1"
+    "对国家安全机关通知不准出境或者不准入境的人员，移民管理机构应当按照国家有关规定执行；").literalModel
+    "对应《反间谍法》第35条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt35p1r0Mapping : LegalModel.EnumerationMapping nvArt35p1r0Scope :=
+  nvArt35p1r0Scope.mapSingle "对国家安全机关通知不准出境或者不准入境的人员，移民管理机构应当按照国家有关规定执行；"
+
+@[norm_projection] def nvArt35p1r0Projection :
+    LegalModel.EnumerationProjection nvArt35p1r0Scope :=
+  nvArt35p1r0Mapping.statement .duty "移民管理机构"
+    (decode := nvArt35p1r0Mapping.decodeExact
+      "按照国家有关规定执行不准出境或者不准入境"
+      "对国家安全机关通知不准出境或者不准入境的人员，移民管理机构应当按照国家有关规定执行；")
+    (prerequisites := ["国家安全机关通知不准出境或者不准入境"])
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
+
+/-- 第35条第1款规范对照投影（i_56[1]）。 -/
+@[legal_model, legal_non_action] inductive NvArt35p1r1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt35p1r1Scope : LegalModel (List NvArt35p1r1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_08_002", "2023-04-26"⟩ (.ordinary 35) "1"
+    "不准出境、入境情形消失的，国家安全机关应当及时撤销不准出境、入境决定，并通知移民管理机构。").literalModel
+    "对应《反间谍法》第35条第1款原文规范对照。"
+    "逐条原文—规则类型化机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt35p1r1Mapping : LegalModel.EnumerationMapping nvArt35p1r1Scope :=
+  nvArt35p1r1Scope.mapSingle "不准出境、入境情形消失的，国家安全机关应当及时撤销不准出境、入境决定，并通知移民管理机构。"
+
+@[norm_projection] def nvArt35p1r1Projection :
+    LegalModel.EnumerationProjection nvArt35p1r1Scope :=
+  nvArt35p1r1Mapping.statement .duty "国家安全机关"
+    (decode := nvArt35p1r1Mapping.decodeExact
+      "及时撤销不准出境、入境决定，并通知移民管理机构"
+      "不准出境、入境情形消失的，国家安全机关应当及时撤销不准出境、入境决定，并通知移民管理机构。")
+    (prerequisites := ["不准出境、入境情形消失"])
+    (proceduralTiming := some "情形消失后及时")
+    (variants := [(fun _ => "非本条法定事项", none)])
+    (wrongActors := ["非本条法定主体"])
 
 end CnLaw.Semantics.Counterespionage.Measures

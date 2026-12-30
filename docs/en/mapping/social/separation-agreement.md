@@ -1,0 +1,12 @@
+# Validity and rescission of a separation compensation agreement
+
+[Supreme People's Court Interpretation (I) on labor disputes](https://www.court.gov.cn/fabu/xiangqing/282121.html), article 35, Judicial Interpretation No. 26 of 2020, adopted December 25 and dated December 29, 2020, effective January 1, 2021. The cited court webpage is dated December 30, 2020. [Interpretation (II), article 21](https://www.court.gov.cn/zixun/xiangqing/472691.html), effective September 1, 2025, expressly repeals article 32(1) of Interpretation (I) and gives Interpretation (II) priority where inconsistent. This does not exhaust later changes; temporal application requires separate review.
+
+Module `CnLaw.Semantics.Social.Labor.SeparationAgreement`, namespace `CnLaw.Semantics.Labor.SeparationAgreement`. The registered corpus key `labor_dispute_interp1` and corpus edition date identify the source; this is not national-law coverage registration or a claim of complete NormVerify verification.
+
+| Paragraph | Modeled rule | Public theorems |
+|---|---|---|
+| 1 and 2 | For an externally established agreement in scope, absence of violation of mandatory legal or administrative rules, fraud, duress and exploitation establishes paragraph 1's sufficient ground for validity. For the same scope, material mistake or manifest unfairness plus a party's rescission request establishes paragraph 2's support condition. Failure of the first ground does not establish invalidity. Absence of a request does not negate the existence of material mistake or manifest unfairness, but it negates this model’s paragraph 2 support condition for a rescission request. | `components`, `negated_components`, `pending_components`, `branches` |
+| 1 and 2 | Checks the recorded source identity, edition, paragraphs and quotations. | `source_checks`, `exact_quotations` |
+
+`combined` returns the paragraph 1 and paragraph 2 statuses in that order. `components` and `negated_components` characterize every component for all inputs; `pending_components` characterizes the third state by exhaustion. Facts and requests are assessed externally; undetermined is not negated. `branches` illustrates simultaneous positive outputs, established duress with unfairness undetermined, and no request. Concurrent outputs do not determine final validity; standing, time limits, procedure, effects and sequencing require separate legal review. Fraud, duress and exploitation are not automatically converted into paragraph 2 grounds; violation of mandatory rules is not automatically treated as invalidity.

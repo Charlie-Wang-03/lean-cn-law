@@ -182,6 +182,16 @@ theorem unknown_handover (b : Basis) (a : Option Bearer) (e d p : Option Nat) :
      let required := t.leaves.or relocation
      (required, required.and t.goodReason, t.leaves.and frequent, t.leaves.and t.approved.not)⟩
 
+/-- 离市县或迁居须报批，正当理由影响应否批准，经常跨区与未经批准离开分别核对。 -/
+theorem travel_duties_status (t : Travel) (relocation frequent : FactStatus) :
+    travelDuties.expected t relocation frequent =
+      (FactStatus.any [t.leaves, relocation],
+        (t.leaves.and t.goodReason).or (relocation.and t.goodReason),
+        FactStatus.all [t.leaves, frequent], FactStatus.all [t.leaves, t.approved.not]) := by
+  simp only [travelDuties, FactStatus.any, FactStatus.or_negated, FactStatus.all,
+    FactStatus.and_established]
+  cases t.leaves <;> cases relocation <;> cases t.goodReason <;> rfl
+
 theorem simplification_keeps_duty (r a : FactStatus) :
     travelDuties.expected ⟨.established, r, a⟩ .negated .established =
       (.established, r, .established, a.not) ∧
@@ -344,6 +354,13 @@ theorem segment_boundaries (n : FactStatus) (o : Option Ordering) :
      let judicial := newCrime.or discovered
      (judicial, judicial.not.and otherGround)⟩
 
+/-- 新罪或漏罪走法院撤销路径，排除两者后才由其他事由触发矫正机构建议。 -/
+theorem routes_status (newCrime discovered otherGround : FactStatus) :
+    routes.expected newCrime discovered otherGround =
+      (FactStatus.any [newCrime, discovered],
+        FactStatus.all [newCrime.not, discovered.not, otherGround]) := by
+  cases newCrime <;> cases discovered <;> cases otherGround <;> decide
+
 theorem proposal_route (a b r : FactStatus) :
     ((routes.expected a b r).1 = .established ↔ a = .established ∨ b = .established) ∧
     ((routes.expected a b r).2 = .established ↔
@@ -362,6 +379,14 @@ theorem proposal_route (a b r : FactStatus) :
    fun original localCourt copied reasons proof =>
      (original.or localCourt, (copied.and reasons).and proof)⟩
 
+/-- 撤销建议送达两法院之一即可，抄送、理由和证据则缺一不可。 -/
+theorem proposal_status (original localCourt copied reasons proof : FactStatus) :
+    proposal.expected original localCourt copied reasons proof =
+      (FactStatus.any [original, localCourt], FactStatus.all [copied, reasons, proof]) := by
+  simp only [proposal, FactStatus.any, FactStatus.or_negated, FactStatus.all,
+    FactStatus.and_established]
+  cases copied <;> cases reasons <;> cases proof <;> rfl
+
 theorem proposal_steps (o l c r e : FactStatus) :
     proposal.expected o l c r e = (.established, .established) ↔
       (o = .established ∨ l = .established) ∧
@@ -379,6 +404,13 @@ theorem proposal_steps (o l c r e : FactStatus) :
      scopeNote := "只核本款许可条件，不推定法院决定逮捕。"
      externalFacts := ["是否同时、逃跑可能、社会危险可能。"] },
    fun simultaneous flight danger => simultaneous.and (flight.or danger)⟩
+
+/-- 同时提出撤销建议且有逃跑或社会危险之一时，可提请法院决定逮捕。 -/
+theorem arrest_request_status (simultaneous flight danger : FactStatus) :
+    arrestRequest.expected simultaneous flight danger =
+      if simultaneous = .negated ∨ (flight = .negated ∧ danger = .negated) then .negated
+      else if flight = .established ∨ danger = .established then simultaneous else .undetermined := by
+  cases simultaneous <;> cases flight <;> cases danger <;> decide
 
 theorem request_conditions (s f d : FactStatus) :
     arrestRequest.expected s f d = .established ↔
@@ -476,6 +508,9 @@ theorem release_before_limit (d : Nat) (h : d < 30) :
     (∀ r a : FactStatus, releaseDuty.expected r a = .established ↔
       r = .established ∧ a = .established) := by
   exact ⟨by simp [arrestLimits, within, Nat.le_of_lt h], FactStatus.and_eq_established_iff⟩
+
+theorem release_status (refusal arrested : FactStatus) :
+    releaseDuty.expected refusal arrested = refusal.and arrested := rfl
 
 
 -- 按专题范围独立核对绑定位置，防止规则计算未变而条款误移。

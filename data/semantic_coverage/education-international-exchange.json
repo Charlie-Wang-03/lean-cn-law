@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.encouragement_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.support_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.principle_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.prohibited_grounds"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.encouragement_is_not_clearance"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.outbound_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.inbound_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.cumulative_requirements"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.lawful_interest"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.teaching_placement"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.credential_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.treaty_basis"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.distinct_treaties"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.basis_witness"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.basis_excluded"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.domestic_suffices_to_identify_basis"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Education.InternationalExchange",
+    "theorem": "CnLaw.Semantics.Administrative.Education.InternationalExchange.exchange_sources"
+  }
+]

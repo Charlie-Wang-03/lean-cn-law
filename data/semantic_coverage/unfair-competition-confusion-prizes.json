@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_confusion_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_confusion_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_confusion_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_confusion_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_confusion_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_deemed_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_deemed_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_deemed_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_deemed_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_deemed_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_helping_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_helping_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_helping_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_helping_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art7_helping_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_prize_sales_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_prize_sales_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_prize_sales_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_prize_sales_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_prize_sales_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.ConfusionAndPrizes.art11_max_prize_cap_literal"
+  }
+]

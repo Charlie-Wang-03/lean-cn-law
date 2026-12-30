@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_original_equiv"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.limit_unknown"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.controls_breach_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.controls_clear_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.distance_pending"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.permanent_overrides"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.tourism_components_status"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.tourism_audit_status"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.sea_breach_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.planning_status"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.continuing_farm"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.breach_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.clear_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.ConstructionReview.pending_iff"
+  }
+]

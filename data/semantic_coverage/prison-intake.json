@@ -21,7 +21,19 @@
     "law_id": "cn_04_022",
     "article": "31",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.courtService_status"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.transfer_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.transfer_status"
   },
   {
     "law_id": "cn_04_022",
@@ -45,7 +57,19 @@
     "law_id": "cn_04_022",
     "article": "32",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.papers_status"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.separate_grounds"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.screening_status"
   },
   {
     "law_id": "cn_04_022",
@@ -57,7 +81,19 @@
     "law_id": "cn_04_022",
     "article": "32",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.review_status"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.correction_or_compliance"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.admission_status"
   },
   {
     "law_id": "cn_04_022",
@@ -75,7 +111,19 @@
     "law_id": "cn_04_022",
     "article": "33",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.belongings_status"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.female_inspection"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.inspection_status"
   },
   {
     "law_id": "cn_04_022",
@@ -85,15 +133,33 @@
   },
   {
     "law_id": "cn_04_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.medical_status"
+  },
+  {
+    "law_id": "cn_04_022",
     "article": "36",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.substitution"
   },
   {
     "law_id": "cn_04_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.competentTransfer_status"
+  },
+  {
+    "law_id": "cn_04_022",
     "article": "37",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.dispatch_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.notice_status"
   },
   {
     "law_id": "cn_04_022",
@@ -109,9 +175,21 @@
   },
   {
     "law_id": "cn_04_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.appeal_status"
+  },
+  {
+    "law_id": "cn_04_022",
     "article": "40",
     "module": "CnLaw.Semantics.Administrative.Prison.Intake",
     "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.internal_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.namedNotice_status"
   },
   {
     "law_id": "cn_04_022",

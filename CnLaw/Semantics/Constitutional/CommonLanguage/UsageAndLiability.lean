@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.Interpretation
 
@@ -6,7 +7,7 @@ import CnLaw.Kernel.Interpretation
 # 《中华人民共和国国家通用语言文字法》用语用字义务与法律责任
 
 2000-10-31 第九届全国人大常委会第十八次会议通过，2025-12-27 第十四届全国人大常委会
-第十九次会议修订，2026-01-01 施行。版别日取施行日（全国目录 `cn_02_036`）。
+第十九次会议修订（法源登记版别 `2025-12-27`），2026-01-01 施行（全国目录 `cn_02_036`）。
 官方文本 https://www.npc.gov.cn/npc/c2/c30834/202512/t20251227_450731.html
 固定镜像 `lexifina/china-law@8cfb75cf` 与官方文本在本文所建模条款上逐字一致。
 
@@ -41,7 +42,7 @@ private theorem or_established_iff (a b : FactStatus) :
   otherByLawOrRegulation : FactStatus
 
 @[legal_source] def art15 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 15, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 15, "1"⟩
   quotation := "下列情形，应当以国家通用语言文字为基本的用语用字：\n（一）广播、电影、电视用语用字；\n（二）网络文艺节目、网络剧、网络电影等网络视听节目以及网络游戏等网络出版物用语用字；\n（三）公共场所的设施用字；\n（四）招牌、广告用字；\n（五）企业事业组织名称；\n（六）在境内销售的商品的名称、包装、说明；\n（七）法律、行政法规规定的其他情形。"
 
 /-- 第15条按项核定的基本用语用字义务条件。各项可同时成立。 -/
@@ -123,7 +124,7 @@ theorem basicUsageRequired_iff (c : UsageContext) :
   domesticIntlEvent.and foreignLangNeeded
 
 @[legal_source] def art16 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 16, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 16, "1"⟩
   quotation := "在境内举办的国际展览、国际会议等，其标识、标牌、宣传品等需要使用外国语言文字的，应当同时使用国家通用语言文字。"
 
 @[legal_model] def art16Binding : LegalModel (FactStatus → FactStatus → FactStatus) :=
@@ -142,7 +143,7 @@ theorem concurrentRequired_iff (d f : FactStatus) :
 /-! ## 第十八条、第十九条：方言与繁体字、异体字的许可 -/
 
 @[legal_source] def art18 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 18, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 18, "1"⟩
   quotation := "本章有关规定中，有下列情形的，可以使用方言：\n（一）国家机关工作人员执行公务时确需使用的；\n（二）经国务院广播电视主管部门或者省级人民政府广播电视主管部门批准的播音用语；\n（三）戏曲、影视等艺术形式中需要使用的；\n（四）出版、教学、研究中确需使用的。"
 
 /-- 第18条按项核定的方言许可条件。各项可同时成立。 -/
@@ -200,7 +201,7 @@ theorem dialectPermitted_iff (a b c d : FactStatus) :
   simp [dialectPermitted, art18Conditions, or_established_iff]
 
 @[legal_source] def art19 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 19, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 19, "1"⟩
   quotation := "本章有关规定中，有下列情形的，可以保留或者使用繁体字、异体字：\n（一）文物古迹；\n（二）姓氏中的异体字；\n（三）书法、篆刻等艺术作品；\n（四）题词和招牌的手书字；\n（五）出版、教学、研究中需要使用的；\n（六）经国务院有关部门批准的特殊情形。"
 
 /-- 第19条按项核定的繁体字、异体字许可条件。各项可同时成立。 -/
@@ -279,7 +280,7 @@ theorem variantPermitted_iff (a b c d e f : FactStatus) :
   art29CorrectiveDuty art21SecondPersonnel speechViolation |>.and refusesUnitOrder
 
 @[legal_source] def art29 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 29, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 29, "1"⟩
   quotation := "本法第二十一条第二款规定的人员用语违反本法第二章有关规定的，有关单位应当对直接责任人员进行批评教育，责令改正；拒不改正的，由有关单位作出处理。"
 
 @[legal_model] def art29Binding :
@@ -310,7 +311,7 @@ theorem art29Disposition_iff (p v r : FactStatus) :
   | _ => .undetermined
 
 @[legal_source] def art30 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 30, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 30, "1"⟩
   quotation := "违反本法第二章有关规定的，由教育、新闻出版、广播电视、市场监督管理、住房城乡建设、文化和旅游、电影、交通运输、民政、公安、文物、网信、工业和信息化等有关部门依据各自职责责令改正；拒不改正的，给予警告或者通报批评，对直接负责的主管人员和其他直接责任人员依法给予处分。法律、行政法规另有规定的，从其规定。"
 
 @[legal_model] def art30Binding :
@@ -350,11 +351,11 @@ theorem art30Sanction_negated_iff (v r o : FactStatus) :
   interference.and constitutesOffence
 
 @[legal_source] def art4p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 4, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 4, "1"⟩
   quotation := "公民有学习和使用国家通用语言文字的权利。任何组织或者个人都不得妨碍公民学习和使用国家通用语言文字。"
 
 @[legal_source] def art31 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_036", "2026-01-01", 31, "1"⟩
+  provision := ⟨.registered "cn_02_036", "2025-12-27", .ordinary 31, "1"⟩
   quotation := "违反本法规定，干涉他人学习和使用国家通用语言文字的，由有关部门进行批评教育，责令改正，可以给予警告；构成违反治安管理行为的，依法给予治安管理处罚。"
 
 @[legal_model] def art31Binding :
@@ -415,6 +416,17 @@ private def concurrenceDomain (c : ConcurrenceCase) : Prop :=
   | .negated => art30Sanction c.chapter2Violation c.refusesDepartmentOrder c.otherLawProvides
   | .undetermined => .undetermined
 
+/-- 特别条款优先读法下，单位纠正义务成立则排除部门制裁，义务待核时保留待核。 -/
+theorem art30UnderLexSpecialis_status (c : ConcurrenceCase) :
+    art30UnderLexSpecialis c =
+      if c.art21SecondPersonnel = .established ∧ c.speechViolation = .established then .negated
+      else if c.art21SecondPersonnel = .negated ∨ c.speechViolation = .negated then
+        art30Sanction c.chapter2Violation c.refusesDepartmentOrder c.otherLawProvides
+      else .undetermined := by
+  cases c with
+  | mk person speech violation unit department other =>
+    cases person <;> cases speech <;> rfl
+
 /-- 读法二（并行适用）：主管部门按职责责令改正后的拒改独立核定。 -/
 @[legal_model] def art30UnderCumulative (c : ConcurrenceCase) : FactStatus :=
   art30Sanction c.chapter2Violation c.refusesDepartmentOrder c.otherLawProvides
@@ -441,7 +453,7 @@ private def concurrenceDomain (c : ConcurrenceCase) : Prop :=
       externalFacts := ["主体身份、用语违规、一般第二章违规、有关单位和主管部门各自责令改正后的拒改事实、另有规定及有无排斥并用的规范依据。"] }
     art30UnderCumulative
 
-@[legal_model] private def lexSpecialisCandidate : CnLaw.Interpretation.Candidate ConcurrenceCase :=
+@[legal_model] def lexSpecialisCandidate : CnLaw.Interpretation.Candidate ConcurrenceCase :=
   { id := "common-language-art29-30-lex-specialis"
     provisionId := "cn_02_036:29/30"
     methods := [.systematic]
@@ -453,11 +465,11 @@ private def concurrenceDomain (c : ConcurrenceCase) : Prop :=
     applies := concurrenceDomain
     holds := fun c => art30UnderLexSpecialis c = .established }
 
-@[legal_model] private def lexSpecialisCandidateBinding :
+@[legal_model] def lexSpecialisCandidateBinding :
     LegalModel (CnLaw.Interpretation.Candidate ConcurrenceCase) :=
   ⟨lexSpecialisBinding.reading, lexSpecialisCandidate⟩
 
-@[legal_model] private def cumulativeCandidate : CnLaw.Interpretation.Candidate ConcurrenceCase :=
+@[legal_model] def cumulativeCandidate : CnLaw.Interpretation.Candidate ConcurrenceCase :=
   { id := "common-language-art29-30-cumulative"
     provisionId := "cn_02_036:29/30"
     methods := [.systematic]
@@ -469,7 +481,7 @@ private def concurrenceDomain (c : ConcurrenceCase) : Prop :=
     applies := concurrenceDomain
     holds := fun c => art30UnderCumulative c = .established }
 
-@[legal_model] private def cumulativeCandidateBinding :
+@[legal_model] def cumulativeCandidateBinding :
     LegalModel (CnLaw.Interpretation.Candidate ConcurrenceCase) :=
   ⟨cumulativeBinding.reading, cumulativeCandidate⟩
 
@@ -570,5 +582,197 @@ example :
     art31Warning .established .undetermined = .undetermined ∧
     art31PublicSecurity .established .negated = .negated ∧
     art31PublicSecurity .established .established = .established := by decide
+
+/-! ## 逐条原文机器核验投影（第15、16、18、19、29至31条） -/
+
+@[legal_model, legal_non_action] inductive UsageLiabilityNormClause where
+  | art15p1BasicUsage
+  | art16p1Concurrent
+  | art18p1DialectVerbatim
+  | art19p1Variant
+  | art29p1UnitCorrect
+  | art29p1UnitDispose
+  | art30p1DeptOrder
+  | art30p1DeptSanctionVerbatim
+  | art31p1InterferenceOrder
+  | art31p1PublicSecurityVerbatim
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt15p1Model : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 15) "1"
+    "下列情形，应当以国家通用语言文字为基本的用语用字：\n（一）广播、电影、电视用语用字；\n（二）网络文艺节目、网络剧、网络电影等网络视听节目以及网络游戏等网络出版物用语用字；\n（三）公共场所的设施用字；\n（四）招牌、广告用字；\n（五）企业事业组织名称；\n（六）在境内销售的商品的名称、包装、说明；\n（七）法律、行政法规规定的其他情形。").literalModel
+    "七项情形应当以国家通用语言文字为基本用语用字。"
+    "定位第15条第1款，七项规则见 art15Binding 与 art15Mapping。" [.art15p1BasicUsage]
+
+@[legal_model] def nvArt15p1Map : LegalModel.EnumerationMapping nvArt15p1Model :=
+  nvArt15p1Model.mapSingleExplicit
+    "下列情形，应当以国家通用语言文字为基本的用语用字：\n（一）广播、电影、电视用语用字；\n（二）网络文艺节目、网络剧、网络电影等网络视听节目以及网络游戏等网络出版物用语用字；\n（三）公共场所的设施用字；\n（四）招牌、广告用字；\n（五）企业事业组织名称；\n（六）在境内销售的商品的名称、包装、说明；\n（七）法律、行政法规规定的其他情形。"
+    [.art15p1BasicUsage]
+
+@[norm_projection] def nvArt15p1Projection : LegalModel.EnumerationProjection nvArt15p1Model :=
+  nvArt15p1Map.statement .duty "相关主体"
+    (decode := nvArt15p1Map.decodeExact
+      "以国家通用语言文字为基本的用语用字"
+      "下列情形，应当以国家通用语言文字为基本的用语用字：\n（一）广播、电影、电视用语用字；\n（二）网络文艺节目、网络剧、网络电影等网络视听节目以及网络游戏等网络出版物用语用字；\n（三）公共场所的设施用字；\n（四）招牌、广告用字；\n（五）企业事业组织名称；\n（六）在境内销售的商品的名称、包装、说明；\n（七）法律、行政法规规定的其他情形。")
+    (prerequisites := ["属于下列情形之一：广播、电影、电视用语用字；网络视听节目及网络出版物用语用字；公共场所设施用字；招牌、广告用字；企业事业组织名称；境内销售商品名称、包装、说明；法律、行政法规规定的其他情形"])
+    (joinPrintedLines := true)
+
+@[legal_model] def nvArt16p1Model : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 16) "1"
+    "在境内举办的国际展览、国际会议等，其标识、标牌、宣传品等需要使用外国语言文字的，应当同时使用国家通用语言文字。").literalModel
+    "境内国际展览会议等标识需要使用外文时应当同时使用国家通用语言文字。"
+    "定位第16条第1款，规则见 art16Binding。" [.art16p1Concurrent]
+
+@[legal_model] def nvArt16p1Map : LegalModel.EnumerationMapping nvArt16p1Model :=
+  nvArt16p1Model.mapSingleExplicit
+    "在境内举办的国际展览、国际会议等，其标识、标牌、宣传品等需要使用外国语言文字的，应当同时使用国家通用语言文字。"
+    [.art16p1Concurrent]
+
+@[norm_projection] def nvArt16p1Projection : LegalModel.EnumerationProjection nvArt16p1Model :=
+  nvArt16p1Map.statement .duty "在境内举办国际展览、国际会议等的主办方"
+    (decode := nvArt16p1Map.decodeExact
+      "标识、标牌、宣传品等同时使用国家通用语言文字"
+      "在境内举办的国际展览、国际会议等，其标识、标牌、宣传品等需要使用外国语言文字的，应当同时使用国家通用语言文字。")
+    (prerequisites := ["在境内举办的国际展览、国际会议等，其标识、标牌、宣传品等需要使用外国语言文字"])
+
+-- 上游 N-fidelity 缺漏留痕（第18条 i_28[0]）：
+-- 原文第（二）项明确限定「经国务院广播电视主管部门或者省级人民政府广播电视主管部门批准的播音用语」，
+-- 上游 `S036.i_28[0].cond` 漏掉了「国务院……或者省级人民政府」法定审批层级限定，仅写「经广播电视主管部门批准的播音用语」。
+-- 为避免放行漏层级的上游抽取记录，本条仅保留完整逐字原文映射而不声明 `@[norm_projection]`（如实呈现 `partial`）。
+@[legal_model] def nvArt18p1Model : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 18) "1"
+    "本章有关规定中，有下列情形的，可以使用方言：\n（一）国家机关工作人员执行公务时确需使用的；\n（二）经国务院广播电视主管部门或者省级人民政府广播电视主管部门批准的播音用语；\n（三）戏曲、影视等艺术形式中需要使用的；\n（四）出版、教学、研究中确需使用的。").literalModel
+    "定位第18条第1款完整原文；上游抽取遗漏第（二）项国务院及省级审批层级限定，暂不声明 norm_projection。"
+    "完整四项规则见 art18Binding 与 art18Mapping。" [.art18p1DialectVerbatim]
+
+@[legal_model] def nvArt18p1Map : LegalModel.EnumerationMapping nvArt18p1Model :=
+  nvArt18p1Model.mapSingleExplicit
+    "本章有关规定中，有下列情形的，可以使用方言：\n（一）国家机关工作人员执行公务时确需使用的；\n（二）经国务院广播电视主管部门或者省级人民政府广播电视主管部门批准的播音用语；\n（三）戏曲、影视等艺术形式中需要使用的；\n（四）出版、教学、研究中确需使用的。"
+    [.art18p1DialectVerbatim]
+
+@[legal_model] def nvArt19p1Model : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 19) "1"
+    "本章有关规定中，有下列情形的，可以保留或者使用繁体字、异体字：\n（一）文物古迹；\n（二）姓氏中的异体字；\n（三）书法、篆刻等艺术作品；\n（四）题词和招牌的手书字；\n（五）出版、教学、研究中需要使用的；\n（六）经国务院有关部门批准的特殊情形。").literalModel
+    "六项法定情形下可以保留或者使用繁体字、异体字。"
+    "定位第19条第1款，六项规则见 art19Binding 与 art19Mapping。" [.art19p1Variant]
+
+@[legal_model] def nvArt19p1Map : LegalModel.EnumerationMapping nvArt19p1Model :=
+  nvArt19p1Model.mapSingleExplicit
+    "本章有关规定中，有下列情形的，可以保留或者使用繁体字、异体字：\n（一）文物古迹；\n（二）姓氏中的异体字；\n（三）书法、篆刻等艺术作品；\n（四）题词和招牌的手书字；\n（五）出版、教学、研究中需要使用的；\n（六）经国务院有关部门批准的特殊情形。"
+    [.art19p1Variant]
+
+@[norm_projection] def nvArt19p1Projection : LegalModel.EnumerationProjection nvArt19p1Model :=
+  nvArt19p1Map.statement .permission "相关主体"
+    (decode := nvArt19p1Map.decodeExact
+      "保留或者使用繁体字、异体字"
+      "本章有关规定中，有下列情形的，可以保留或者使用繁体字、异体字：\n（一）文物古迹；\n（二）姓氏中的异体字；\n（三）书法、篆刻等艺术作品；\n（四）题词和招牌的手书字；\n（五）出版、教学、研究中需要使用的；\n（六）经国务院有关部门批准的特殊情形。")
+    (prerequisites := ["属于下列情形之一：文物古迹；姓氏中的异体字；书法、篆刻等艺术作品；题词和招牌的手书字；出版、教学、研究中需要使用；经国务院有关部门批准的特殊情形"])
+    (joinPrintedLines := true)
+
+@[legal_model] def nvArt29p1CorrectModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 29) "1"
+    "本法第二十一条第二款规定的人员用语违反本法第二章有关规定的，有关单位应当对直接责任人员进行批评教育，责令改正；").literalModel
+    "第二十一条第二款人员用语违反第二章时有关单位应批评教育、责令改正。"
+    "定位第29条第1款前段，规则见 art29Binding。" [.art29p1UnitCorrect]
+
+@[legal_model] def nvArt29p1CorrectMap : LegalModel.EnumerationMapping nvArt29p1CorrectModel :=
+  nvArt29p1CorrectModel.mapSingleExplicit
+    "本法第二十一条第二款规定的人员用语违反本法第二章有关规定的，有关单位应当对直接责任人员进行批评教育，责令改正；"
+    [.art29p1UnitCorrect]
+
+@[norm_projection] def nvArt29p1CorrectProjection :
+    LegalModel.EnumerationProjection nvArt29p1CorrectModel :=
+  nvArt29p1CorrectMap.statement .duty "有关单位"
+    (decode := nvArt29p1CorrectMap.decodeExact
+      "对直接责任人员进行批评教育，责令改正"
+      "本法第二十一条第二款规定的人员用语违反本法第二章有关规定的，有关单位应当对直接责任人员进行批评教育，责令改正；")
+    (prerequisites := ["本法第二十一条第二款规定的人员用语违反本法第二章有关规定"])
+
+@[legal_model] def nvArt29p1DisposeModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 29) "1"
+    "拒不改正的，由有关单位作出处理。").literalModel
+    "拒不改正的由有关单位作出处理。"
+    "定位第29条第1款后段，规则见 art29Binding。" [.art29p1UnitDispose]
+
+@[legal_model] def nvArt29p1DisposeMap : LegalModel.EnumerationMapping nvArt29p1DisposeModel :=
+  nvArt29p1DisposeModel.mapSingleExplicit
+    "拒不改正的，由有关单位作出处理。" [.art29p1UnitDispose]
+
+@[norm_projection] def nvArt29p1DisposeProjection :
+    LegalModel.EnumerationProjection nvArt29p1DisposeModel :=
+  nvArt29p1DisposeMap.statement .authority "有关单位"
+    (decode := nvArt29p1DisposeMap.decodeExact
+      "作出处理" "拒不改正的，由有关单位作出处理。")
+    (prerequisites := ["拒不改正"])
+
+@[legal_model] def nvArt30p1OrderModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 30) "1"
+    "违反本法第二章有关规定的，由教育、新闻出版、广播电视、市场监督管理、住房城乡建设、文化和旅游、电影、交通运输、民政、公安、文物、网信、工业和信息化等有关部门依据各自职责责令改正；").literalModel
+    "有关部门依据各自职责对违反第二章行为责令改正。"
+    "定位第30条第1款前段，规则见 art30Binding。" [.art30p1DeptOrder]
+
+@[legal_model] def nvArt30p1OrderMap : LegalModel.EnumerationMapping nvArt30p1OrderModel :=
+  nvArt30p1OrderModel.mapSingleExplicit
+    "违反本法第二章有关规定的，由教育、新闻出版、广播电视、市场监督管理、住房城乡建设、文化和旅游、电影、交通运输、民政、公安、文物、网信、工业和信息化等有关部门依据各自职责责令改正；"
+    [.art30p1DeptOrder]
+
+@[norm_projection] def nvArt30p1OrderProjection :
+    LegalModel.EnumerationProjection nvArt30p1OrderModel :=
+  nvArt30p1OrderMap.statement .duty
+    "教育、新闻出版、广播电视、市场监督管理、住房城乡建设、文化和旅游、电影、交通运输、民政、公安、文物、网信、工业和信息化等有关部门"
+    (decode := nvArt30p1OrderMap.decodeExact
+      "依据各自职责责令改正"
+      "违反本法第二章有关规定的，由教育、新闻出版、广播电视、市场监督管理、住房城乡建设、文化和旅游、电影、交通运输、民政、公安、文物、网信、工业和信息化等有关部门依据各自职责责令改正；")
+    (prerequisites := ["违反本法第二章有关规定"])
+    (territorialScope := some "依据各自职责")
+
+-- 上游 N-fidelity 处分机关错归留痕（第30条 i_45[1]）：
+-- 上游 `S036.i_45[1]` 将「对直接负责的主管人员和其他直接责任人员依法给予处分」与行政处罚「给予警告或者通报批评」
+-- 一并归属市场监管、交通运输等行业执法部门，但「处分」须由任免机关、单位或者监察机关依法作出。
+-- 本段仅保留完整逐字原文映射而不声明失真 `@[norm_projection]`（如实呈现 `partial`）。
+@[legal_model] def nvArt30p1SanctionModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 30) "1"
+    "拒不改正的，给予警告或者通报批评，对直接负责的主管人员和其他直接责任人员依法给予处分。法律、行政法规另有规定的，从其规定。").literalModel
+    "定位第30条第1款后段完整原文；上游抽取将「依法给予处分」并归行业执法部门，暂不声明 norm_projection。"
+    "拒改罚则及另有规定保留规则见 art30Binding。" [.art30p1DeptSanctionVerbatim]
+
+@[legal_model] def nvArt30p1SanctionMap : LegalModel.EnumerationMapping nvArt30p1SanctionModel :=
+  nvArt30p1SanctionModel.mapSingleExplicit
+    "拒不改正的，给予警告或者通报批评，对直接负责的主管人员和其他直接责任人员依法给予处分。法律、行政法规另有规定的，从其规定。"
+    [.art30p1DeptSanctionVerbatim]
+
+@[legal_model] def nvArt31p1OrderModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 31) "1"
+    "违反本法规定，干涉他人学习和使用国家通用语言文字的，由有关部门进行批评教育，责令改正，可以给予警告；").literalModel
+    "干涉他人学习和使用国家通用语言文字的，由有关部门批评教育、责令改正并可裁量给予警告。"
+    "定位第31条第1款前段，规则见 art31Binding。" [.art31p1InterferenceOrder]
+
+@[legal_model] def nvArt31p1OrderMap : LegalModel.EnumerationMapping nvArt31p1OrderModel :=
+  nvArt31p1OrderModel.mapSingleExplicit
+    "违反本法规定，干涉他人学习和使用国家通用语言文字的，由有关部门进行批评教育，责令改正，可以给予警告；"
+    [.art31p1InterferenceOrder]
+
+@[norm_projection] def nvArt31p1OrderProjection :
+    LegalModel.EnumerationProjection nvArt31p1OrderModel :=
+  nvArt31p1OrderMap.statement .penalty "有关部门"
+    (decode := nvArt31p1OrderMap.decodeExact
+      "进行批评教育，责令改正，可以给予警告"
+      "违反本法规定，干涉他人学习和使用国家通用语言文字的，由有关部门进行批评教育，责令改正，可以给予警告；")
+    (prerequisites := ["违反本法规定，干涉他人学习和使用国家通用语言文字"])
+
+-- 上游 N-fidelity 治安管理处罚主体错归留痕（第31条 i_46[1]）：
+-- 上游 `S036.i_46[1]` 将「依法给予治安管理处罚」的实施主体标为泛称「有关部门」，
+-- 但依照《治安管理处罚法》治安管理处罚须由公安机关依法决定实施。
+-- 本段仅保留完整逐字原文映射而不声明失真 `@[norm_projection]`（如实呈现 `partial`）。
+@[legal_model] def nvArt31p1PublicSecurityModel : LegalModel (List UsageLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_036", "2025-12-27"⟩ (.ordinary 31) "1"
+    "构成违反治安管理行为的，依法给予治安管理处罚。").literalModel
+    "定位第31条第1款后段完整原文；上游抽取将治安管理处罚主体错标为泛称「有关部门」，暂不声明 norm_projection。"
+    "跨法转致规则见 art31PublicSecurity。" [.art31p1PublicSecurityVerbatim]
+
+@[legal_model] def nvArt31p1PublicSecurityMap :
+    LegalModel.EnumerationMapping nvArt31p1PublicSecurityModel :=
+  nvArt31p1PublicSecurityModel.mapSingleExplicit
+    "构成违反治安管理行为的，依法给予治安管理处罚。" [.art31p1PublicSecurityVerbatim]
 
 end CnLaw.Semantics.CommonLanguage

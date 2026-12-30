@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "258",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime",
+    "theorem": "CnLaw.Semantics.CriminalBigamy.art258_bigamy_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "258",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime",
+    "theorem": "CnLaw.Semantics.CriminalBigamy.art258_fixed_term_bounds_iff"
+  }
+]

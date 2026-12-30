@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_02_023",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.evidence_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.restoration_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.legacy_agreement"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.termination_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.two_absences_block"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.route_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.closure_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview",
+    "theorem": "CnLaw.Semantics.Constitutional.Deputies.QualificationReview.reports_separate"
+  }
+]

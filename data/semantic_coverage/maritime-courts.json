@@ -112,5 +112,11 @@
     "article": "body",
     "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
     "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.personnelProcedure_unknown_locality"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.appellateJurisdiction_status"
   }
 ]

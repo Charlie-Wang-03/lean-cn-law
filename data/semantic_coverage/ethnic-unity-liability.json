@@ -112,5 +112,11 @@
     "article": "64",
     "module": "CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies",
     "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies.art64_legislative_competence_iff"
+  },
+  {
+    "law_id": "cn_02_055",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies.art62_status"
   }
 ]

@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.art2p1_application_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.inScope_established_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.inScope_negated_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.expropriation_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.nationalization_forbidden_literal"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.nationalization_functional_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.readings_diverge_on_nationalization"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.requisition_unresolved"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.compensation_required"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Expropriation.literal_gate_ignores_timeliness_and_fairness"
+  }
+]

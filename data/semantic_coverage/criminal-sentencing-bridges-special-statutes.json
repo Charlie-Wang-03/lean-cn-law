@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "37_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art37ExemptionBlocksPenalty_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "76",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art72_art76_probation_non_execution_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "37_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art37_1Order_and_violation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "76",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art37_1_probation_completion_start_date_gap"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "37_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art37_1_start_anchor_candidates_disagree"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "133_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art133_1Conviction_and_competition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art42_art45_art69_bounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art69LiteralExecutedMonths_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art69_fixed_absorbs_detention_inversion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art69_floor_patch_monotone_and_agrees_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.SentencingBridgesAndSpecialStatutes.art69_absorption_candidates_disagree"
+  }
+]

@@ -1,0 +1,296 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.outside"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.unknown_product"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.nonprimary_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.direct_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.cooperative_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.resale_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.purchased_input_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.unresolved_origin"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.incomplete_direct"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatOwnAgriculturalProducts",
+    "theorem": "CnLaw.Semantics.VatOwnAgriculturalProducts.cooperative_refusal"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.scope_mismatch"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.missing_scope"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.confirmed_pass"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.before_effective"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.commission_out"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.unsupported"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.at_limit"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.above_limit"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.patient_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.public_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.patient_outside"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.public_outside"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.patient_unresolved"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatMedicalExemption",
+    "theorem": "CnLaw.Semantics.VatMedicalExemption.public_unresolved"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.scope_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.within_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.outside_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.unresolved_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.child_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.elder_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.disability_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.marriage_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.funeral_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCareAndCivilServices",
+    "theorem": "CnLaw.Semantics.VatCareAndCivilServices.grave_sale_excluded"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.ground_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.none_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.institution_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.venue_culture_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.venue_religion_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.first_gate_required"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.mismatch"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.site_required"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.early_transition"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.current_rules_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_required"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.current_rules_required"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.receipt_attribution_contrast"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFirstGateAdmission",
+    "theorem": "CnLaw.Semantics.VatFirstGateAdmission.current_rules_contrast"
+  }
+]

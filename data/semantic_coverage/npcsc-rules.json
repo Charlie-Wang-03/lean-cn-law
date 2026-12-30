@@ -31,6 +31,12 @@
   },
   {
     "law_id": "cn_02_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.videoPermission_status"
+  },
+  {
+    "law_id": "cn_02_012",
     "article": "9",
     "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
     "theorem": "CnLaw.Semantics.NpcscRules.notice_cutoff"
@@ -61,6 +67,12 @@
   },
   {
     "law_id": "cn_02_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.institutionalMotion_status"
+  },
+  {
+    "law_id": "cn_02_012",
     "article": "39",
     "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
     "theorem": "CnLaw.Semantics.NpcscRules.interpellation_conditions"
@@ -70,6 +82,12 @@
     "article": "39",
     "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
     "theorem": "CnLaw.Semantics.NpcscRules.distinct_roles"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.interpellation_status"
   },
   {
     "law_id": "cn_02_012",
@@ -94,6 +112,12 @@
     "article": "46",
     "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
     "theorem": "CnLaw.Semantics.NpcscRules.amendment_pending"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.priority_status"
   },
   {
     "law_id": "cn_02_012",

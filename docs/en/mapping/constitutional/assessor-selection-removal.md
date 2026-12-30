@@ -1,0 +1,31 @@
+## Selection, term and referral for removal of people’s assessors
+
+Module `CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval`, namespace `CnLaw.Semantics.PeopleAssessors.SelectionRemoval`.
+
+The [People’s Assessors Law of the People’s Republic of China](https://www.court.gov.cn/shenpan/xiangqing/94492.html) (`cn_02_044`) was adopted, promulgated and effective on 2018-04-27. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=6) records this edition as of 2026-03-12. On 2026-12-18 the quoted text on the Supreme People’s Court website matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/人民陪审员法`. A search for changes after 2026-08-28 found no amendment or repeal of this law.
+
+Each fact can be established, negated or undetermined. Missing or conflicting evidence for a fact leaves it undetermined. Age may be absent. Counts and proposed term lengths must be verified. The checks below do not establish actual appointment or removal.
+
+| Article | Facts and boundaries | Proofs |
+| --- | --- | --- |
+| 5 | Citizens must support the Constitution, be at least 28, observe discipline and law, show good conduct and impartiality, and be physically fit for duty. Age 27 fails, 28 and 29 pass. Other failures remain decisive when age is missing. | `assessor_positive_iff`, `assessor_age_edges` |
+| 6 | Standing committee membership, employment by any of 6 listed types of organ, any of 4 listed professions including lawyers, or other office-related unsuitability suffices. Every listed status and any other office-related unsuitability must be ruled out to clear this bar. | `assessor_occupation_iff`, `assessor_occupation_negated_iff` |
+| 7 | Criminal punishment, dismissal from public office, revocation of a lawyer’s or notary’s licence, listing as a dishonest judgment debtor or disciplinary removal as assessor each bars service. Other serious breaches also require a possible impact on judicial credibility. Clearance requires ruling out each of the first five grounds and at least one element of the sixth. | `assessor_history_iff`, `assessor_history_negated_iff` |
+| 5–7 | Ordinary clearance requires Article 5(1), at least high-school education and both sets of bars ruled out. With all else satisfied, lower education leaves exceptions open. If no Article 6 bar is confirmed and at least one remains unresolved, screening stays pending even when all other requirements are met. | `assessor_screening_iff`, `assessor_screening_raw_iff`, `assessor_screening_occupation_pending`, `assessor_education_open` |
+| 8 | For a basic court with a corresponding congress, a needs-based court proposal precedes determination by the same-level standing committee. The quota must be at least 3 times the court’s judge count. | `assessor_quota_iff`, `assessor_quota_edges` |
+| 9 | The judicial administration works with the basic court and public security organ to draw randomly from local permanent residents, at least 5 times the planned appointments. Review and consultation follow. | `assessor_initial_iff`, `assessor_initial_edges` |
+| 10 | After the initial process the judicial administration and basic court draw again at random from those who passed review. The court president then submits the names to the same-level standing committee for appointment. | `assessor_second_draw_iff` |
+| 11 | Paragraph 1 verifies the full application/recommendation procedure (trial need, personal application or grassroots/organization recommendation, three-organ qualification review, and president submission). Paragraph 2 counts distinct assessors from both channels together: their count times 5 may equal the quota (1/5 passes; zero quota stays undetermined). | `assessor_special_route_procedure_iff`, `assessor_fifth_iff`, `assessor_fifth_edges` |
+| 13 | Proposed terms of 4 or 6 years fail. Only 5 years with no consecutive service clears the ordinary rule. With 5 years, consecutive or uncertain service requires further review. | `assessor_term_iff`, `assessor_term_edges` |
+| 27 | Paragraph 1 covers personal resignation for good reason, an Article 6 or 7 bar, unjustified refusal disrupting trials, or trial-rule breaches with malpractice causing an erroneous decision or other serious consequence, verified by the basic court and judicial administration before presidential removal referral. Paragraph 2 confirms that public-notice disciplinary measures and criminal escalation apply strictly to items (3) and (4), never to resignation or disqualification under items (1) and (2). | `assessor_referral_iff`, `assessor_referral_scope`, `assessor_bar_pending`, `assessor_art27p2_discipline_and_crime_iff` |
+
+For 10 planned appointments, drawing 49 falls short and 50 meets the numerical minimum. With a quota of 30, 6 assessors from applications and recommendations reach the cap and 7 exceed it. See [panel formation and deliberation](people-assessors-panel.md) for Article 19 case assignments.
+
+Questions 3, 6, 7 and 9 of the [joint implementation guidance (II)](https://www.court.gov.cn/fabu/xiangqing/488991.html) address the initial draw, the combined cap, loss of eligibility and pending cases at term expiry. Question 7 also covers loss of Article 5 qualifications, suspension and public security participation in verification. Those implementing rules, consecutive-service exceptions and pending cases at expiry remain outside this model.
+
+### Provision-to-Rule Verification (NormVerify) Status
+
+All 9 articles in this module are registered in `scripts/norm_verify_registrations/cn_02_044.json` (projecting 12 faithful records out of 14 corresponding records in `CnLawNational.N.Constitutional.S044`):
+
+- **Complete verification** (8 articles): Arts. 5–11 and 13 pass full verbatim text mapping and typed projection verification (with `joinPrintedLines` on Arts. 5–7 and subject-focus projections on Arts. 6 and 7).
+- **Honestly reported as partial** (1 article): Art. 27(1) upstream quotes truncate the opening clause and items (1)–(4), while Art. 27(2) upstream records invert `"人民陪审员"` into the disciplining actor and use the clause fragment `"构成犯罪的"` as `who`; the verified Art. 27(1) excerpt is projected while truncated spans and Art. 27(2) stay as unprojected verbatim text mappings.

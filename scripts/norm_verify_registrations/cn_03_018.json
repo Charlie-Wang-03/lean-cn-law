@@ -1,0 +1,11 @@
+{
+  "law": "cn_03_018",
+  "edition": "2015-04-24",
+  "models": [
+    "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_03_018/source.json",
+    "file": "articles"
+  }
+}

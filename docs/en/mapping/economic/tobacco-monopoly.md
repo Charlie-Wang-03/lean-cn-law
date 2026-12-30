@@ -6,7 +6,7 @@
 
 | Provision | Question tested | Theorems |
 |---|---|---|
-| Art. 2(1)–(2) | Of nine monopoly goods, cigarettes, cigars, cut tobacco and redried leaf are the four listed tobacco products. | `product_iff` |
+| Art. 2(1)–(2) | All nine monopoly goods are mapped and the four listed tobacco products (cigarettes, cigars, cut tobacco, redried leaf) match `product` (para. 1 keeps `"本法所称"` as an unprojected text mapping; whole-law registration is in `scripts/norm_verify_registrations/cn_05_010.json`). | `product_iff`, `art2_goods_complete`, `art2p2_products_match_pred` |
 | Art. 22 | Mailing and carrying between localities each use their own limit. Leaf or products must strictly exceed it. | `excess_iff`, `breach22_iff` |
 | Art. 23 | Personal carriage into China covers products only and uses a separate entry limit. | `breach23_iff` |
 | Art. 29(3) | Referral to paragraph 1 requires carriage between localities, excess and a large quantity. Once excess is established, uncertainty about the last condition leaves referral unresolved. | `refer29_iff`, `carry_large_decides` |

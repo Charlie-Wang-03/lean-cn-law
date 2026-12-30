@@ -1,0 +1,14 @@
+{
+  "law": "cn_06_014",
+  "edition": "1999-06-28",
+  "models": [
+    "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_06_014/source.json",
+    "file": "articles"
+  }
+}

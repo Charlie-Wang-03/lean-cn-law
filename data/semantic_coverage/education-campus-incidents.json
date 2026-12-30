@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_consequences_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.occupation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.danger_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.criminal_conditions_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.property_loss_alone"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.one_record_required"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.exclusion_requires_complete"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.unconfirmed_inventory"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.separate_sites"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.civil_liability_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.occupation_and_harm"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.Education.CampusIncidents",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CampusIncidents.incident_sources"
+  }
+]

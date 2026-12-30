@@ -1,0 +1,236 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_bus_gap"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_no_bus_insurance"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_discovery_trigger"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_discovery_gaps"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_suspicion_alone"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_emergency_response"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_emergency_measures"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_notice_either"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_notice_gap"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_report_without_notice"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_daily_outdoors"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_partner_criteria"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_partner_search"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_inclusion_response"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_inclusion_gaps"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_admission_trigger"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_commercial_independent"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.Preschool.CareSafety",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.CareSafety.preschool_language_components"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_correction_grounds"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_transfer_alone"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_staff_conduct"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_staff_measures"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_ethics_scope"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_referral_test"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_referral_uncertain"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_injury_witness"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_injury_exclusion"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_inconsistent_injury"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_civil_routes"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_no_pooling"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_military_compliance"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_care_compliance"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_special_subject"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_correction_result"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_joint_results"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_binding"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_branches"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_pending"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.LiabilityRoutes.preschool_scope_controls"
+  }
+]

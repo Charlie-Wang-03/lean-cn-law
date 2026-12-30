@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "979",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art979_claims_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "980",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art980_amount_cap_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "981",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art981_rules_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "982",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art982_rules_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "983",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art983_rules_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "984",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.VoluntaryManagement",
+    "theorem": "CnLaw.Semantics.VoluntaryManagement.art984_established_iff"
+  }
+]

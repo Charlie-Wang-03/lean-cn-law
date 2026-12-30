@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_05_054",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art4_and_art5_exact_ten_percent"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art5_from_art6_fail_closed_and_exact"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art8_fx_conversion_characterization"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art9_para1_exempt_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art9_para2_full_characterization"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art10_collection_exclusive_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art13_para2_registration_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art13_para2_exempt_path_and_missing_info_bar"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art14_recapture_characterization"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art14_annual_reduction_bounds_and_monotone"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art14_calendar_leap_and_invalid_boundaries"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art15_refund_characterization"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art16_cooperation_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art17_dual_statute_administration_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art18_liability_triggered_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art19_in_force_characterization"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.art19_effective_day_boundaries"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_gross_scale"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_net_exact"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.recapture_positive_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.unknown_credit_consensus"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.paid_tax_opposite_effects"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.refund_zero_vs_unverified"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin.refund_unknown_amount_iff"
+  }
+]

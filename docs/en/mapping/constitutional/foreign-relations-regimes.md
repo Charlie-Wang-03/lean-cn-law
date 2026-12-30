@@ -3,6 +3,7 @@
 Chapter IV of the [Foreign Relations Law of the People's Republic of China](http://www.npc.gov.cn/npc/c2/c30834/202306/t20230628_430341.html) (`cn_02_051`, adopted on 28 June 2023 by the 3rd Session of the Standing Committee of the 14th NPC, effective 1 July 2023) establishes statutory redlines for treaty conclusion and implementation, countermeasures and restrictive measures with finality, and domestic execution of UN Security Council Chapter VII sanctions. [TreatiesCountermeasuresSanctions.lean](../../../../CnLaw/Semantics/Constitutional/ForeignRelations/TreatiesCountermeasuresSanctions.lean) provides the initial formal model and universal theorems for Arts. 30, 31, 33, 35 and 45; see the [article register](../../../../data/semantic_coverage/foreign-relations-regimes.json).
 
 All modeled quotations were verified verbatim against the official NPC publication, the MFA publication, and the repository mirror `lexifina/china-law@8cfb75cf`. No textual discrepancies were found across Arts. 30, 31, 33, 35 or 45.
+Module `CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions`, namespace `CnLaw.Semantics.Constitutional.ForeignRelations`.
 
 | Authority | Check | Representative theorems |
 |---|---|---|
@@ -11,6 +12,13 @@ All modeled quotations were verified verbatim against the official NPC publicati
 | Art. 31 | Implementing or applying a treaty or agreement must not harm state sovereignty, national security, or public interest; even when a treaty is validly concluded under Art. 30, an implementation mode harming any of these three interests is barred by Art. 31(2) | `treaty_implementation_permitted_iff`, `treaty_valid_conclusion_still_barred_by_implementation_harm` |
 | Art. 33 | Distinguishes the three core interests (sovereignty, security, development interests), two measure types (countermeasures and restrictive measures), and authorized bodies (State Council and its departments). Following the No-Hiding Rule, both a strict conjunctive reading and a broad disjunctive reading of "violating international law and basic norms of international relations" are modeled in parallel, proving their divergence when only one limb is satisfied. Art. 33(3) finality requires the Art. 33(1) trigger, an Art. 33(2) authorized body, and a decision made pursuant to Arts. 33(1)–(2); acts by unauthorized bodies do not attain finality | `countermeasure_trigger_strict_iff`, `countermeasure_trigger_divergence`, `final_decision_iff`, `unauthorized_body_not_final` |
 | Art. 35 | Art. 35(1) requires all three limbs: adopted by the UN Security Council, under Chapter VII of the UN Charter, and legally binding sanctions or related measures (non-Chapter-VII or non-binding resolutions do not trigger). Art. 35(2) separates the MFA's exclusive notice-and-announcement function from execution within statutory powers by relevant state departments and provincial-level people's governments (municipal/county governments are outside the enumerated list). Art. 35(3) compares a single announcement prerequisite with separate tests for each duty | `unsc_sanction_trigger_iff`, `unsc_non_chapter7_not_triggered`, `unsc_notice_exclusive_to_mfa`, `domestic_compliance_required_iff`, `extraterritorial_outside_art35p3`, `unannounced_sanction_not_established`, `domestic_duties_by_object`, `domestic_compliance_divergence` |
+| 31(2) | Implementation requires absence of harm to sovereignty, security and the public interest. | `treatyImplementationPermitted_status` |
+| 33(1) | Harm to any of sovereignty, security or development interests suffices. | `endangersAnyCoreInterest_status` |
+| 33(1) | The strict reading requires both violations and harm to a core interest. | `countermeasureTriggerStrict_status` |
+| 33(1) | The broad reading requires at least one violation and harm to a core interest. | `countermeasureTriggerBroad_status` |
+| 33(1–3) | Finality requires the State Council or a department, a trigger and an Article 33 basis. | `isFinalCountermeasureDecision_status` |
+| 35(1) | Execution requires binding Security Council sanctions under Chapter VII. | `unscSanctionTrigger_status` |
+| 35(1–3) | Domestic compliance requires qualifying sanctions, announcement and presence in China. | `domesticComplianceRequired_status` |
 
 ### Key Boundaries and Open Questions for Legal Review
 

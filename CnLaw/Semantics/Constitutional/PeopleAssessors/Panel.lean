@@ -1,5 +1,7 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitutional.PublicOffice.Deliberation
 
 /-!
@@ -349,6 +351,13 @@ example : threeVotes.expected .law 1 2 .established 0 2 = .established ∧
      externalFacts := ["该陪审员与其他成员是否有分歧，其意见是否已写入笔录。"] },
    fun differs recorded => differs.and recorded.not⟩
 
+/-- 陪审员意见有分歧且尚未记入笔录时仍须记载。 -/
+theorem recordPending_status (differs recorded : FactStatus) :
+    recordPending.expected differs recorded =
+      if differs = .negated ∨ recorded = .established then .negated
+      else if differs = .established ∧ recorded = .negated then .established else .undetermined := by
+  cases differs <;> cases recorded <;> decide
+
 @[legal_model, legal_non_action] inductive Member where
   | assessor -- 本庭人民陪审员
   | judge -- 本庭法官
@@ -401,5 +410,350 @@ example : (ordinary.supporting ++ seven.supporting ++ threeVotes.supporting).map
     (fun s => (s.provision.article, s.provision.paragraph)) =
     [(15,"1.1"), (15,"1.2"), (15,"1.3"), (16,"1.1"), (16,"1.2"),
      (16,"1.3"), (16,"1.4"), (14,"1"), (23,"1")] := by rfl
+
+/-! ## 第22条七人合议庭参审权限迁移封装与本模块逐条机器核验投影（第14至16、19、21至23条）
+
+第22条既有七人庭多数证明保留登记于 `CnLaw.Semantics.Constitutional.PublicOffice.Deliberation`（本模块已显式导入），
+此处提供迁移后的法源绑定模型与类型化投影以支持全法机器核验。
+第14条上游抽取截去“人民陪审员和法官组成合议庭审判案件，由法官担任审判长”，
+第15条第1款与第16条上游抽取截去各项列举，第15条第2款结构化字段省略“审判前款规定的案件”；
+上述截断与省略部分均保留无投影原文字符映射，诚实保留部分核验状态。 -/
+
+/-- 第 22 条：七人合议庭中人民陪审员对事实认定独立发表意见并与法官共同表决，对法律适用可发表意见但不参加表决。 -/
+@[legal_model] def sevenPanelParticipation : LegalModel (Issue → Participation) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 22) "1"
+    "人民陪审员参加七人合议庭审判案件，对事实认定，独立发表意见，并与法官共同表决；对法律适用，可以发表意见，但不参加表决。").literalModel
+    "七人合议庭中陪审员在事实认定上拥有意见与表决权，在法律适用上仅发表意见而不参加表决。"
+    "复用于 `CnLaw.Semantics.PublicOffice.AssessorVote.role .seven`，七人庭表决多数算术边界见该模块。"
+    (role .seven)
+
+theorem seven_panel_fact_vs_law :
+    sevenPanelParticipation.expected .fact = .opinionAndVote ∧
+    sevenPanelParticipation.expected .law = .opinionOnly :=
+  ⟨rfl, rfl⟩
+
+@[legal_model, legal_non_action] inductive PanelNormClause where
+  | art14p1LeadGap
+  | art14p1ChairGap
+  | art14p1Sizes
+  | art15p1Lead
+  | art15p1Item1
+  | art15p1Item2
+  | art15p1Item3
+  | art15p2Gap
+  | art15p2Court
+  | art15p2Override
+  | art16p1Lead
+  | art16p1Item1
+  | art16p1Item2
+  | art16p1Item3
+  | art16p1Item4
+  | art19p1Basic
+  | art19p2Higher
+  | art21p1ThreeVote
+  | art22p1SevenVote
+  | art23p1Majority
+  | art23p2MajorDiff
+  deriving DecidableEq, Repr
+
+-- 第14条（上游截去合议庭前提与“由法官担任审判长”，诚实保留无投影映射）
+@[legal_model] def nvArt14p1GapModel : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 14) "1"
+    "人民陪审员和法官组成合议庭审判案件，由法官担任审判长").literalModel
+    "人民陪审员和法官组成合议庭审判案件并由法官担任审判长。"
+    "上游抽取记录 `i_20` 引文截去本部分且结构字段缺失“由法官担任审判长”，此处作无投影原文字符映射；规则见 `composition`。"
+    [.art14p1LeadGap, .art14p1ChairGap]
+
+@[legal_model] def nvArt14p1GapMapping : LegalModel.EnumerationMapping nvArt14p1GapModel :=
+  nvArt14p1GapModel.mapAtoms
+    [("人民陪审员和法官组成合议庭审判案件", .art14p1LeadGap),
+     ("由法官担任审判长", .art14p1ChairGap)]
+
+@[legal_model] def nvArt14p1SizesModel : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 14) "1"
+    "可以组成三人合议庭，也可以由法官三人与人民陪审员四人组成七人合议庭。").literalModel
+    "可以组成三人合议庭，也可以由法官三人与人民陪审员四人组成七人合议庭。"
+    "仅核对第14条 `i_20` 实际引文片段，可执行规则见 `composition`。"
+    [.art14p1Sizes]
+
+@[legal_model] def nvArt14p1SizesMapping : LegalModel.EnumerationMapping nvArt14p1SizesModel :=
+  nvArt14p1SizesModel.mapSingleExplicit
+    "可以组成三人合议庭，也可以由法官三人与人民陪审员四人组成七人合议庭"
+    [.art14p1Sizes]
+
+@[norm_projection] def nvArt14p1SizesProjection : LegalModel.EnumerationProjection nvArt14p1SizesModel :=
+  nvArt14p1SizesMapping.statement .permission "人民法院"
+    (decode := nvArt14p1SizesMapping.decodeExact
+      "可以组成三人合议庭，也可以由法官三人与人民陪审员四人组成七人合议庭"
+      "可以组成三人合议庭，也可以由法官三人与人民陪审员四人组成七人合议庭")
+    (prerequisites := ["人民陪审员和法官组成合议庭审判案件"])
+    (quantityConstraint := some "三人合议庭；七人合议庭（法官三人+人民陪审员四人）")
+
+-- 第15条（第1款上游截去3项列举；第2款结构字段省略“审判前款规定的案件”）
+@[legal_model] def nvArt15p1LeadModel : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "1"
+    "人民法院审判第一审刑事、民事、行政案件，有下列情形之一的，由人民陪审员和法官组成合议庭进行：").literalModel
+    "一审刑事、民事、行政案件有法定情形之一的由人民陪审员和法官组成合议庭进行。"
+    "仅核对第15条第1款导语，可执行规则见 `ordinary`。"
+    [.art15p1Lead]
+
+@[legal_model] def nvArt15p1LeadMapping : LegalModel.EnumerationMapping nvArt15p1LeadModel :=
+  nvArt15p1LeadModel.mapSingleExplicit
+    "人民法院审判第一审刑事、民事、行政案件，有下列情形之一的，由人民陪审员和法官组成合议庭进行"
+    [.art15p1Lead]
+
+@[norm_projection] def nvArt15p1LeadProjection : LegalModel.EnumerationProjection nvArt15p1LeadModel :=
+  nvArt15p1LeadMapping.statement .duty "人民法院"
+    (decode := nvArt15p1LeadMapping.decodeExact
+      "由人民陪审员和法官组成合议庭进行审判"
+      "人民法院审判第一审刑事、民事、行政案件，有下列情形之一的，由人民陪审员和法官组成合议庭进行")
+    (prerequisites := ["审判第一审刑事、民事、行政案件", "有列举情形之一"])
+
+@[legal_model] def nvArt15p1Item1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "1.1"
+    "（一）涉及群体利益、公共利益的；").literalModel
+    "第15条第1款第1项：涉及群体利益、公共利益。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art15p1Item1]
+
+@[legal_model] def nvArt15p1Item1Mapping : LegalModel.EnumerationMapping nvArt15p1Item1Model :=
+  nvArt15p1Item1Model.mapSingleExplicit "涉及群体利益、公共利益的" [.art15p1Item1]
+
+@[legal_model] def nvArt15p1Item2Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "1.2"
+    "（二）人民群众广泛关注或者其他社会影响较大的；").literalModel
+    "第15条第1款第2项：人民群众广泛关注或者其他社会影响较大。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art15p1Item2]
+
+@[legal_model] def nvArt15p1Item2Mapping : LegalModel.EnumerationMapping nvArt15p1Item2Model :=
+  nvArt15p1Item2Model.mapSingleExplicit "人民群众广泛关注或者其他社会影响较大的" [.art15p1Item2]
+
+@[legal_model] def nvArt15p1Item3Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "1.3"
+    "（三）案情复杂或者有其他情形，需要由人民陪审员参加审判的。").literalModel
+    "第15条第1款第3项：案情复杂或者有其他情形，需要由人民陪审员参加审判。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art15p1Item3]
+
+@[legal_model] def nvArt15p1Item3Mapping : LegalModel.EnumerationMapping nvArt15p1Item3Model :=
+  nvArt15p1Item3Model.mapSingleExplicit "案情复杂或者有其他情形，需要由人民陪审员参加审判的" [.art15p1Item3]
+
+-- 第15条第2款：上游结构字段省略“审判前款规定的案件”，收窄带投影映射并将省略短语单独无投影映射
+@[legal_model] def nvArt15p2GapModel : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "2"
+    "审判前款规定的案件").literalModel
+    "第15条第2款例外规则仅针对前款规定的案件。"
+    "上游结构字段省略本短语，单独作无投影原文字符映射；可执行规则见 `mixed`。"
+    [.art15p2Gap]
+
+@[legal_model] def nvArt15p2GapMapping : LegalModel.EnumerationMapping nvArt15p2GapModel :=
+  nvArt15p2GapModel.mapSingleExplicit "审判前款规定的案件" [.art15p2Gap]
+
+@[legal_model] def nvArt15p2Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 15) "2"
+    "人民法院审判前款规定的案件，法律规定由法官独任审理或者由法官组成合议庭审理的，从其规定。").literalModel
+    "法律另定法官独任或纯法官合议审理的，从其规定（不含上游省略的“审判前款规定的案件”）。"
+    "仅核对第15条第2款已提取部分，可执行规则见 `mixed`。"
+    [.art15p2Court, .art15p2Override]
+
+@[legal_model] def nvArt15p2Mapping : LegalModel.EnumerationMapping nvArt15p2Model :=
+  nvArt15p2Model.mapAtoms
+    [("人民法院", .art15p2Court),
+     ("法律规定由法官独任审理或者由法官组成合议庭审理的，从其规定", .art15p2Override)]
+
+@[legal_model, legal_organization_use] def nvArt15p2OrgRefs :
+    OrganizationReferences nvArt15p2Mapping :=
+  nvArt15p2Mapping.orgRefs fun
+    | .art15p2Court => some (.organizationType CnLaw.Semantics.OrganizationAuthority.peopleCourtType)
+    | _ => none
+
+@[norm_projection] def nvArt15p2Projection : LegalModel.EnumerationProjection nvArt15p2Model :=
+  nvArt15p2Mapping.statement .exemption "人民法院"
+    (decode := fun text => do
+      guard (text == "不适用人民陪审员和法官组成合议庭，而适用法官独任审理或法官合议庭审理")
+      let a ← nvArt15p2Mapping.decode "人民法院"
+      let b ← nvArt15p2Mapping.decode "法律规定由法官独任审理或者由法官组成合议庭审理的，从其规定"
+      return a ++ b)
+    (prerequisites := ["法律规定由法官独任审理或者由法官组成合议庭审理"])
+
+-- 第16条（上游引文截去4项列举，导语投影 + 4项无投影原文字符映射）
+@[legal_model] def nvArt16p1LeadModel : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 16) "1"
+    "人民法院审判下列第一审案件，由人民陪审员和法官组成七人合议庭进行：").literalModel
+    "法定四类第一审案件由人民陪审员和法官组成七人合议庭进行。"
+    "仅核对第16条导语，可执行规则见 `seven` 与 `sevenPlan`。"
+    [.art16p1Lead]
+
+@[legal_model] def nvArt16p1LeadMapping : LegalModel.EnumerationMapping nvArt16p1LeadModel :=
+  nvArt16p1LeadModel.mapSingleExplicit
+    "人民法院审判下列第一审案件，由人民陪审员和法官组成七人合议庭进行"
+    [.art16p1Lead]
+
+@[norm_projection] def nvArt16p1LeadProjection : LegalModel.EnumerationProjection nvArt16p1LeadModel :=
+  nvArt16p1LeadMapping.statement .duty "人民法院"
+    (decode := nvArt16p1LeadMapping.decodeExact
+      "由人民陪审员和法官组成七人合议庭进行审判"
+      "人民法院审判下列第一审案件，由人民陪审员和法官组成七人合议庭进行")
+    (prerequisites := ["审判第一审案件", "属于列举情形之一"])
+    (quantityConstraint := some "七人合议庭")
+
+@[legal_model] def nvArt16p1Item1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 16) "1.1"
+    "（一）可能判处十年以上有期徒刑、无期徒刑、死刑，社会影响重大的刑事案件；").literalModel
+    "第16条第1项：可能判处十年以上有期徒刑、无期徒刑、死刑且社会影响重大的刑事案件。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art16p1Item1]
+
+@[legal_model] def nvArt16p1Item1Mapping : LegalModel.EnumerationMapping nvArt16p1Item1Model :=
+  nvArt16p1Item1Model.mapSingleExplicit "可能判处十年以上有期徒刑、无期徒刑、死刑，社会影响重大的刑事案件" [.art16p1Item1]
+
+@[legal_model] def nvArt16p1Item2Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 16) "1.2"
+    "（二）根据民事诉讼法、行政诉讼法提起的公益诉讼案件；").literalModel
+    "第16条第2项：根据民事诉讼法、行政诉讼法提起的公益诉讼案件。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art16p1Item2]
+
+@[legal_model] def nvArt16p1Item2Mapping : LegalModel.EnumerationMapping nvArt16p1Item2Model :=
+  nvArt16p1Item2Model.mapSingleExplicit "根据民事诉讼法、行政诉讼法提起的公益诉讼案件" [.art16p1Item2]
+
+@[legal_model] def nvArt16p1Item3Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 16) "1.3"
+    "（三）涉及征地拆迁、生态环境保护、食品药品安全，社会影响重大的案件；").literalModel
+    "第16条第3项：涉及征地拆迁、生态环境保护、食品药品安全且社会影响重大的案件。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art16p1Item3]
+
+@[legal_model] def nvArt16p1Item3Mapping : LegalModel.EnumerationMapping nvArt16p1Item3Model :=
+  nvArt16p1Item3Model.mapSingleExplicit "涉及征地拆迁、生态环境保护、食品药品安全，社会影响重大的案件" [.art16p1Item3]
+
+@[legal_model] def nvArt16p1Item4Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 16) "1.4"
+    "（四）其他社会影响重大的案件。").literalModel
+    "第16条第4项：其他社会影响重大的案件。"
+    "上游抽取记录截去本项，作无投影原文字符映射。"
+    [.art16p1Item4]
+
+@[legal_model] def nvArt16p1Item4Mapping : LegalModel.EnumerationMapping nvArt16p1Item4Model :=
+  nvArt16p1Item4Model.mapSingleExplicit "其他社会影响重大的案件" [.art16p1Item4]
+
+-- 第19条
+@[legal_model] def nvArt19p1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 19) "1"
+    "基层人民法院审判案件需要由人民陪审员参加合议庭审判的，应当在人民陪审员名单中随机抽取确定。").literalModel
+    "基层法院在人民陪审员名单中随机抽取确定参审陪审员。"
+    "仅核对第19条第1款，可执行规则见 `basicDraw`。"
+    [.art19p1Basic]
+
+@[legal_model] def nvArt19p1Mapping : LegalModel.EnumerationMapping nvArt19p1Model :=
+  nvArt19p1Model.mapSingleExplicit
+    "基层人民法院审判案件需要由人民陪审员参加合议庭审判的，应当在人民陪审员名单中随机抽取确定"
+    [.art19p1Basic]
+
+@[norm_projection] def nvArt19p1Projection : LegalModel.EnumerationProjection nvArt19p1Model :=
+  nvArt19p1Mapping.statement .procedure "基层人民法院"
+    (decode := nvArt19p1Mapping.decodeExact
+      "应当在人民陪审员名单中随机抽取确定"
+      "基层人民法院审判案件需要由人民陪审员参加合议庭审判的，应当在人民陪审员名单中随机抽取确定")
+    (prerequisites := ["审判案件需要由人民陪审员参加合议庭审判"])
+
+@[legal_model] def nvArt19p2Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 19) "2"
+    "中级人民法院、高级人民法院审判案件需要由人民陪审员参加合议庭审判的，在其辖区内的基层人民法院的人民陪审员名单中随机抽取确定。").literalModel
+    "中级、高级法院在辖区内基层法院人民陪审员名单中随机抽取确定。"
+    "仅核对第19条第2款，可执行规则见 `higherDraw`。"
+    [.art19p2Higher]
+
+@[legal_model] def nvArt19p2Mapping : LegalModel.EnumerationMapping nvArt19p2Model :=
+  nvArt19p2Model.mapSingleExplicit
+    "中级人民法院、高级人民法院审判案件需要由人民陪审员参加合议庭审判的，在其辖区内的基层人民法院的人民陪审员名单中随机抽取确定"
+    [.art19p2Higher]
+
+@[norm_projection] def nvArt19p2Projection : LegalModel.EnumerationProjection nvArt19p2Model :=
+  nvArt19p2Mapping.statement .procedure "中级人民法院、高级人民法院"
+    (decode := nvArt19p2Mapping.decodeExact
+      "在其辖区内的基层人民法院的人民陪审员名单中随机抽取确定"
+      "中级人民法院、高级人民法院审判案件需要由人民陪审员参加合议庭审判的，在其辖区内的基层人民法院的人民陪审员名单中随机抽取确定")
+    (prerequisites := ["审判案件需要由人民陪审员参加合议庭审判"])
+
+-- 第21条
+@[legal_model] def nvArt21p1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 21) "1"
+    "人民陪审员参加三人合议庭审判案件，对事实认定、法律适用，独立发表意见，行使表决权。").literalModel
+    "三人合议庭中陪审员对事实认定和法律适用独立发表意见并行使表决权。"
+    "仅核对第21条，可执行规则见 `threeVotes`。"
+    [.art21p1ThreeVote]
+
+@[legal_model] def nvArt21p1Mapping : LegalModel.EnumerationMapping nvArt21p1Model :=
+  nvArt21p1Model.mapSingleExplicit
+    "人民陪审员参加三人合议庭审判案件，对事实认定、法律适用，独立发表意见，行使表决权"
+    [.art21p1ThreeVote]
+
+@[norm_projection] def nvArt21p1Projection : LegalModel.EnumerationProjection nvArt21p1Model :=
+  nvArt21p1Mapping.statement .right "人民陪审员"
+    (decode := nvArt21p1Mapping.decodeExact
+      "对事实认定、法律适用，独立发表意见，行使表决权"
+      "人民陪审员参加三人合议庭审判案件，对事实认定、法律适用，独立发表意见，行使表决权")
+    (prerequisites := ["参加三人合议庭审判案件"])
+
+-- 第22条
+@[legal_model] def nvArt22p1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 22) "1"
+    "人民陪审员参加七人合议庭审判案件，对事实认定，独立发表意见，并与法官共同表决；对法律适用，可以发表意见，但不参加表决。").literalModel
+    "七人合议庭中陪审员对事实认定共同表决、对法律适用可发表意见但不表决。"
+    "仅核对第22条，可执行规则见 `sevenPanelParticipation` 与 `AssessorVote`。"
+    [.art22p1SevenVote]
+
+@[legal_model] def nvArt22p1Mapping : LegalModel.EnumerationMapping nvArt22p1Model :=
+  nvArt22p1Model.mapSingleExplicit
+    "人民陪审员参加七人合议庭审判案件，对事实认定，独立发表意见，并与法官共同表决；对法律适用，可以发表意见，但不参加表决"
+    [.art22p1SevenVote]
+
+@[norm_projection] def nvArt22p1Projection : LegalModel.EnumerationProjection nvArt22p1Model :=
+  nvArt22p1Mapping.statement .right "人民陪审员"
+    (decode := nvArt22p1Mapping.decodeExact
+      "对事实认定，独立发表意见，并与法官共同表决；对法律适用，可以发表意见，但不参加表决"
+      "人民陪审员参加七人合议庭审判案件，对事实认定，独立发表意见，并与法官共同表决；对法律适用，可以发表意见，但不参加表决")
+    (prerequisites := ["参加七人合议庭审判案件"])
+
+-- 第23条
+@[legal_model] def nvArt23p1Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 23) "1"
+    "合议庭评议案件，实行少数服从多数的原则。人民陪审员同合议庭其他组成人员意见分歧的，应当将其意见写入笔录。").literalModel
+    "合议庭评议实行少数服从多数，陪审员意见分歧应当写入笔录。"
+    "仅核对第23条第1款，可执行规则见 `recordPending`。"
+    [.art23p1Majority]
+
+@[legal_model] def nvArt23p1Mapping : LegalModel.EnumerationMapping nvArt23p1Model :=
+  nvArt23p1Model.mapSingleExplicit
+    "合议庭评议案件，实行少数服从多数的原则。人民陪审员同合议庭其他组成人员意见分歧的，应当将其意见写入笔录"
+    [.art23p1Majority]
+
+@[norm_projection] def nvArt23p1Projection : LegalModel.EnumerationProjection nvArt23p1Model :=
+  nvArt23p1Mapping.statement .procedure "合议庭"
+    (decode := nvArt23p1Mapping.decodeExact
+      "实行少数服从多数的原则；人民陪审员同合议庭其他组成人员意见分歧的，应当将其意见写入笔录"
+      "合议庭评议案件，实行少数服从多数的原则。人民陪审员同合议庭其他组成人员意见分歧的，应当将其意见写入笔录")
+    (prerequisites := ["评议案件"])
+
+@[legal_model] def nvArt23p2Model : LegalModel (List PanelNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_044", "2018-04-27"⟩ (.ordinary 23) "2"
+    "合议庭组成人员意见有重大分歧的，人民陪审员或者法官可以要求合议庭将案件提请院长决定是否提交审判委员会讨论决定。").literalModel
+    "合议庭意见有重大分歧时，陪审员或法官可要求提请院长决定是否提交审委会。"
+    "仅核对第23条第2款，可执行规则见 `mayRequest`。"
+    [.art23p2MajorDiff]
+
+@[legal_model] def nvArt23p2Mapping : LegalModel.EnumerationMapping nvArt23p2Model :=
+  nvArt23p2Model.mapSingleExplicit
+    "合议庭组成人员意见有重大分歧的，人民陪审员或者法官可以要求合议庭将案件提请院长决定是否提交审判委员会讨论决定"
+    [.art23p2MajorDiff]
+
+@[norm_projection] def nvArt23p2Projection : LegalModel.EnumerationProjection nvArt23p2Model :=
+  nvArt23p2Mapping.statement .permission "人民陪审员或者法官"
+    (decode := nvArt23p2Mapping.decodeExact
+      "可以要求合议庭将案件提请院长决定是否提交审判委员会讨论决定"
+      "合议庭组成人员意见有重大分歧的，人民陪审员或者法官可以要求合议庭将案件提请院长决定是否提交审判委员会讨论决定")
+    (prerequisites := ["合议庭组成人员意见有重大分歧"])
 
 end CnLaw.Semantics.PeopleAssessors.Panel

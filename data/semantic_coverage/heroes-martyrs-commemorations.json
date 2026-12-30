@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.annual_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.invalid_pending"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.state_gap_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.grade_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.duty_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.distinct_omissions"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.invitation_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.reading_split"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.assessment_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.occasion_pending"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.concurrent"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.day_only_complete"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_negated_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.assessment_negated_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.Commemorations",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.Commemorations.local_omission_roles_equivalent"
+  }
+]

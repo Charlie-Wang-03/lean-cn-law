@@ -73,6 +73,12 @@
   },
   {
     "law_id": "cn_07_023",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art54AggravatedTriggered_status"
+  },
+  {
+    "law_id": "cn_07_023",
     "article": "55",
     "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
     "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55_fine_in_range_iff"
@@ -88,6 +94,12 @@
     "article": "55",
     "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
     "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55_demolished_without_restore_triggers"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55EnforcementTriggered_status"
   },
   {
     "law_id": "cn_07_023",

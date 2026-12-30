@@ -10,6 +10,12 @@
 | 36 → 26(1)–(2) | Establish mandatory coverage separately. A product is sold or supplied, or a service supplied, with the applicable testing and certification (certification for services) missing or failed. | `art36_iff`, `supply_cases` |
 | 39 → 29 | Electronic certification services for e-government using commercial cryptography without recognition. Unknown recognition status remains unresolved. | `art39_iff`, `recognition_cases` |
 
+| Article | Three-valued result | Theorem |
+| --- | --- | --- |
+| Art. 35 | Either testing breach suffices for the fine check | `art35_status` |
+| Art. 36 | Products may be sold or supplied, services must be supplied | `supply_status` |
+| Art. 36 | Supply requires missing or failed certification for the fine check | `art36_status` |
+
 The check covers only the additional fine under each article. Amounts use integer fen. Zero means confirmed absence of gains. Missing gain evidence prevents approval of a proposed amount (`missing_gain`). Where the provision applies, omitting the fine is permitted (`omission`), whereas a proposed zero fine fails. For an imposed fine, `amount_iff` and `endpoints` establish inclusive endpoints and rejection one fen beyond either end. Warnings, confiscation, revocation, enforcement authority and case-specific relief require separate review.
 
 ### Screening leads for legal review
@@ -21,4 +27,10 @@ The check covers only the additional fine under each article. Amounts use intege
 
 `positive_jumps` and `crossing` establish increases of CNY 200,000 and 70,000 in the minimum positive fine. The two adjacent ranges intersect only at the threshold amount. One fen further, that amount falls below one times the gains. Neither a mandatory fine nor an inevitable increase in actual burden follows. Review the policy rationale and whether either referenced paragraph independently triggers Art. 35. [Commercial Cryptography Regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_10e1c1e13f6d49bda70487902a92112d.html) (effective 2023-07-01), Arts. 50–53, were consulted for amounts. Specific testing and certification violations and enforcement roles require separate review.
 
-Art. 37(1) is credited to [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771). Where a critical information infrastructure operator breaches use or assessment requirements and refuses correction or causes the specified consequences, its fine range and that of the directly responsible supervisor overlap only at CNY 100,000. The unchanged module `CnLaw.Semantics.Administrative.FixedFines.Administrative` supplies `admissible_iff`, `edges1`, `edges2` and `common_positive_iff` under `CnLaw.Semantics.FixedFine.CommercialCrypto`.
+Art. 37(1) is credited to [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771). Where a critical information infrastructure operator breaches use or assessment requirements and refuses correction or causes the specified consequences, its fine range and that of the directly responsible supervisor overlap only at CNY 100,000.
+
+Unchanged module `CnLaw.Semantics.Administrative.FixedFines.Administrative`, namespace `CnLaw.Semantics.FixedFine.CommercialCrypto`.
+
+| Article | Theorems |
+| --- | --- |
+| 37(1) | `admissible_iff`, `edges1`, `edges2`, `common_positive_iff` |

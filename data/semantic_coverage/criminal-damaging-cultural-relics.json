@@ -1,0 +1,10 @@
+[
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_damaging_cultural_relics_elements_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_aggravated_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_scenic_site_elements_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_scenic_site_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_negligent_damaging_elements_iff"},
+  {"law_id": "cn_08_001", "article": "324", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DamagingCulturalRelicsCrime", "theorem": "CnLaw.Semantics.CriminalDamagingCulturalRelics.art324_negligent_damaging_fixed_term_bounds_iff"}
+]

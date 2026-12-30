@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_04_076",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.assistantExam_status"
+  },
+  {
+    "law_id": "cn_04_076",
     "article": "11",
     "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
     "theorem": "CnLaw.Semantics.Physicians.Practice.apprenticeship"
@@ -22,6 +28,12 @@
     "article": "11",
     "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
     "theorem": "CnLaw.Semantics.Physicians.Practice.recommendations"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.specialty_status"
   },
   {
     "law_id": "cn_04_076",
@@ -73,6 +85,12 @@
   },
   {
     "law_id": "cn_04_076",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.changeRequired_status"
+  },
+  {
+    "law_id": "cn_04_076",
     "article": "19",
     "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
     "theorem": "CnLaw.Semantics.Physicians.Practice.shared_anniversary"
@@ -82,6 +100,12 @@
     "article": "19",
     "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
     "theorem": "CnLaw.Semantics.Physicians.Practice.authorized_assessment"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.reentry_status"
   },
   {
     "law_id": "cn_04_076",

@@ -4,15 +4,15 @@
 
 [Enterprise Income Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html) · cn_05_040 · in force from 2008-01-01 · [second amendment](https://hbj.nea.gov.cn/xxgk/fdzdgknr/hbjgfl/flwj/202311/t20231105_196016.html) effective 2018-12-29. The cited statutory passages match the pinned mirror against the official web text checked on 2026-12-17.
 
-Module and namespace · `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment` · `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`
+Module `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment`, namespace `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`.
 
 | Provision | Conditions and limits | Theorems |
 | --- | --- | --- |
 | 2.1–3 | Domestic formation suffices. For foreign formation, check actual management. If both are abroad, a domestic establishment or China-source income is required. Insufficient facts or neither category yields no classification. | `resident_iff`, `nonresident_iff`, `unclassified_iff` |
-| 3.1–3 | Residents cover worldwide income. For nonresidents with a domestic establishment, test acquisition by it for domestic income and actual connection for foreign income. Claiming acquisition or connection without an establishment leaves both outputs unresolved. | `resident_worldwide`, `foreign_connection`, `inconsistent_office` |
-| 37.1 | Article 3(3) requires domestic source and either no establishment or no actual connection to it. The payer’s duty under Article 37 also requires tax due. | `no_office`, `domestic_routes` |
+| 3.1–3 | Residents cover worldwide income. For nonresidents with a domestic establishment, test acquisition by it for domestic income and actual connection for foreign income. Claiming acquisition or connection without an establishment leaves both outputs unresolved. | `resident_worldwide`, `foreign_connection`, `inconsistent_office`, `sourceIncome_status`, `scope_status` |
+| 37.1 | Article 3(3) requires domestic source and either no establishment or no actual connection to it. The payer’s duty under Article 37 also requires tax due. | `no_office`, `domestic_routes`, `withholding_status` |
 | 9 | Prior balances take priority within a shared 12% cap on annual accounting profit. Nonpositive profit gives zero capacity. Test the whole-fen residual limit and 1 fen either side. Unused eligible amounts enter years 1 to 3 and leave in year 4. | `shared_cap`, `priority_and_fen`, `no_room`, `donation_years` |
-| 10.1.5 | Donations outside Article 9 are barred. Unverified eligibility leaves the bar unresolved. Exceeding the cap alone does not trigger it. | `outside_donation` |
+| 10.1.5 | Donations outside Article 9 are barred. Unverified eligibility leaves the bar unresolved. Exceeding the cap alone does not trigger it. | `outside_donation`, `donationWindow_status` |
 | 18 | Years 1 to 5 follow the loss. Years 6 to 10 require high-tech enterprise or technology-based SME status in at least one of the first 5 years after the loss, in 2018 or later. Evidence may be inconclusive. Year 11 is outside both windows. | `loss_limits`, `extension_iff`, `missing_qualification` |
 | 54.1–3 | Filing and prepayment are due by day 15 after the assigned month or quarter ends. Annual filing, reconciliation and settlement are due by the end of month 5 after year-end. Missing required periods leave the result open. | `advance_limits`, `missing_period` |
 | 55.1 | Midyear cessation switches reconciliation to 60 days from actual cessation. Day 61 is outside even if the ordinary comparison would indicate month 2. | `settlement_limits` |

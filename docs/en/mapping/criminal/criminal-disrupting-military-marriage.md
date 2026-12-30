@@ -1,0 +1,19 @@
+## Criminal Law Art. 259: disrupting a military marriage
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 259: knowingly cohabiting with or marrying the spouse of an active-duty serviceman — up to three years or criminal detention. Where a person exploits official authority or a subordinate relationship and, by coercion, has sexual intercourse with the wife of an active-duty serviceman, the offender is convicted and punished under Article 236 of this Law. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingMilitaryMarriageCrime` · namespace `CnLaw.Semantics.CriminalDisruptingMilitaryMarriage`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 259(1) (elements) | Knows the person is the spouse of an active-duty serviceman ∧ (cohabits with ∨ marries that spouse) → elements established. | `art259_disrupting_military_marriage_elements_iff`, `art259_disrupting_military_marriage_elements_negated_iff`, `art259_disrupting_military_marriage_elements_edges` |
+| Article 259(1) fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention not modeled here. | `art259_fixed_term_bounds_iff`, `art259_fixed_term_bounds_negated_iff`, `art259_fixed_term_bounds_edges` |
+| Article 259(2) (referral to Article 236) | (Exploits official authority ∨ exploits a subordinate relationship) ∧ by coercion ∧ has sexual intercourse with the wife of an active-duty serviceman → referral conditions established; convicted and punished under Article 236. | `art259_referral_iff`, `art259_referral_negated_iff`, `art259_referral_edges` |
+
+**Outside this module.** The assessment of “knowingly”, “spouse of an active-duty serviceman”, “wife of an active-duty serviceman”, “cohabits”, “marries”, “exploits official authority or a subordinate relationship”, “coercion” and “has sexual intercourse”; the elements and statutory penalties of Article 236 (rape); surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The elements of Article 259(1) are “knows the person is the spouse of an active-duty serviceman ∧ (cohabits ∨ marries)”; the fixed-term months follow Articles 45 and 99 (6–36); paragraph 2 is a referral clause, checking only the referral conditions ((exploits official authority ∨ exploits a subordinate relationship) ∧ by coercion ∧ has sexual intercourse with the wife of an active-duty serviceman), whereupon Article 236 governs conviction and punishment. Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingMilitaryMarriageCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/DisruptingMilitaryMarriageCrime.lean --check-downstream` (local sample of 24 from 37 candidate mutations, all 24 valid and detected). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第259条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-disrupting-military-marriage.json`](../../../../data/semantic_coverage/criminal-disrupting-military-marriage.json).

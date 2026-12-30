@@ -1,0 +1,344 @@
+[
+  {
+    "law_id": "cn_03_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.program_report_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.program_independent_breaches"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.program_trigger_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.program_manual_no_breaches"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_listing_steps"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_bond_authority"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_listing_joint_test"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_criteria_complete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_criteria_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_delist_basis"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_delist_notices"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_decision_without_confirmed_ground"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.exchange_review_routes"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.securities_reporter_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.securities_discovery_in_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Securities.ListingReview.securities_reporter_unconfirmed"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_fifteen_result"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_report_unready"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_report_deadline"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_report_incomplete"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization",
+    "theorem": "CnLaw.Semantics.SecuritiesTakeover.takeover_report_components"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_trustee_by_procedure"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesTrading.VenueAndOrders.exchange_regionalScope_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "109",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_marketDisclosure_criteria"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "109",
+    "module": "CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls",
+    "theorem": "CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_redistribution_permission"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_category_order"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_item_access"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_floor_missing"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_portfolio_tiers"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_duplicate_item"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_adjustment_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_adjustment_limit"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_adjustment_cent"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.firm_change_review"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.margin_expansion_gap"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.margin_expansion_access"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_change_trigger"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_change_outstanding"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_change_gap_cases"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessAccess.broker_unverified_company"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.firm_conflict_controls"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls",
+    "theorem": "CnLaw.Semantics.SecuritiesCompany.BusinessControls.margin_controls_pending"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.holder_record_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.holder_record_checks"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.holder_record_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_fund_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_fund_controls"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_recourse_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_recourse_gap"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_recourse_conflict"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_recourse_after_payment"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.CustodyAndDelivery.settlement_fund_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.securities_document_status"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.securities_document_gap"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.securities_exception_scope"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.securities_pending_exception"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection",
+    "theorem": "CnLaw.Semantics.SecuritiesSettlement.ClientProtection.settlement_account_by_asset"
+  }
+]

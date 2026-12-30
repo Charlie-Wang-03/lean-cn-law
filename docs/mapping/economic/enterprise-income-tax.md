@@ -4,15 +4,15 @@
 
 [《中华人民共和国企业所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html) · cn_05_040 · 2008-01-01 施行，[第二次修正决定](https://hbj.nea.gov.cn/xxgk/fdzdgknr/hbjgfl/flwj/202311/t20231105_196016.html)自 2018-12-29 施行。2026-12-17 通过官方网页逐字核对，本专题所引法律条文与固定镜像一致。
 
-模块与命名空间 · `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment` · `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`
+模块 `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment`，命名空间 `CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment`。
 
 | 条款项 | 前提、结果与边界 | 定理 |
 | --- | --- | --- |
 | 2.1–3 | 依法在境内成立即可。依外国（地区）法律成立的，看实际管理机构。两者均在境外，还须有境内机构、场所或境内来源所得。均不满足或不能归类时不输出身份。 | `resident_iff`, `nonresident_iff`, `unclassified_iff` |
-| 3.1–3 | 居民覆盖境内外。设有境内机构的非居民，境内看机构取得，境外看实际联系。无机构却称机构取得或有联系，两项结果均未定。 | `resident_worldwide`, `foreign_connection`, `inconsistent_office` |
-| 37.1 | 第3条第3款限境内来源。无机构或虽有但无实际联系，且确有应缴税款，才确认支付人本条扣缴义务。 | `no_office`, `domestic_routes` |
+| 3.1–3 | 居民覆盖境内外。设有境内机构的非居民，境内看机构取得，境外看实际联系。无机构却称机构取得或有联系，两项结果均未定。 | `resident_worldwide`, `foreign_connection`, `inconsistent_office`, `sourceIncome_status`, `scope_status` |
+| 37.1 | 第3条第3款限境内来源。无机构或虽有但无实际联系，且确有应缴税款，才确认支付人本条扣缴义务。 | `no_office`, `domestic_routes`, `withholding_status` |
 | 9 | 新旧合计以年度会计利润的 12% 为限，先旧后新。利润非正无正额度。限额恰为整分时，验证剩余额度及上下 1 分。未扣部分可在次年起第 1 至 3 年使用，第 4 年退出。 | `shared_cap`, `priority_and_fen`, `no_room`, `donation_years` |
-| 10.1.5 | 第9条以外的捐赠不得扣除。资格未核不推定禁止，合格但超限也不因此转为禁止。 | `outside_donation` |
+| 10.1.5 | 第9条以外的捐赠不得扣除。资格未核不推定禁止，合格但超限也不因此转为禁止。 | `outside_donation`, `donationWindow_status` |
 | 18 | 普通期限为亏损后第 1 至 5 年。第 6 至 10 年须在亏损后前 5 年中至少有一年自 2018 年起具备高新技术企业或科技型中小企业资格。资格未明可待核。第 11 年即使有资格也超期。 | `loss_limits`, `extension_iff`, `missing_qualification` |
 | 54.1–3 | 按核定月末或季末起算，申报和预缴最迟第 15 日。普通年度申报、汇缴、结清最迟年度终了后第 5 个月届满。所需周期或期间未核则待定。 | `advance_limits`, `missing_period` |
 | 55.1 | 年中终止经营按实际终止后 60 日核当期汇缴。即使按普通期限尚在第 2 个月，第 61 日仍超出本款期间。 | `settlement_limits` |

@@ -55,6 +55,12 @@
   },
   {
     "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.windClauses_status"
+  },
+  {
+    "law_id": "cn_07_013",
     "article": "19",
     "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
     "theorem": "CnLaw.Semantics.MarineProject.Approval.council_steps"

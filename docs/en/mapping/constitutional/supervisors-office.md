@@ -13,6 +13,11 @@ Module `CnLaw.Semantics.Constitutional.Supervisors.Office` · namespace `CnLaw.S
 | 34 | Check a personal written request and competent approval, then procedural removal after approval. Denial of approval together with reported removal after approval leaves both checks unresolved. | `resignation_order`, `contradictory_sequence` |
 | 53 | Suspicion, formal initiation of at least one listed proceeding and unsuitability to continue are jointly required. Check authority and procedure separately for implementation. Suspension can be required while neither item 4 nor item 5 of Article 21 applies. | `suspension_trigger`, `suspension_process`, `suspension_without_removal` |
 | 54(2) | Suspected serious duty-related illegality, suspected duty-related crime or a major case-handling error opens the inquiry. An error alone suffices to reach this stage. Leadership and direct responsibility each need separate evidence. | `handling_error`, `responsibility_required` |
+| 13 | Any bar suffices unless the spouse records conflict. | `barred_status` |
+| 24 | Check both supervisors, consistent locations, concurrent service, kinship and a listed pairing. | `incompatibility_status` |
+| 21(4–5) | Resignation, required dismissal or disciplinary transfer or expulsion triggers removal for a confirmed supervisor. | `removal_status` |
+| 53 | Check grounds for suspension separately from compliance with authority and procedure. | `suspension_status` |
+| 54(2) | Apply the common grounds separately to responsible leaders and directly responsible personnel. | `accountability_status` |
 
 Unverified facts remain unresolved where decisive. With no children, supply an unresolved finding for “all children moved abroad”. Reporting a relocated spouse while denying any spouse is inconsistent. Generation counts come from external review, counting oneself as 1. Values below 2 or a reported count with denied collateral kinship require review. A missing count alone cannot establish the relationship. Close affinity and responsibility also require external findings. The officer-specific procedures return unresolved for an unconfirmed or excluded subject (`unverified_officer`).
 

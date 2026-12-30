@@ -1,0 +1,13 @@
+{
+  "law": "cn_02_021",
+  "edition": "2020-10-17",
+  "models": [
+    "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_021/source.json",
+    "file": "articles"
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.martial_concurrent_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.concurrent_other_states"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.expiry_separates"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.statutory_items"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.martial_detention_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_excluded_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_pending_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.exception_by_kind"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.procedural_review_components"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_established_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.candidates_pending_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.single_measure"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.detention_duties"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.hold_alone"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.mixed_review"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.arrest_proviso"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.release_and_registration"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview.procedure_for_all"
+  }
+]

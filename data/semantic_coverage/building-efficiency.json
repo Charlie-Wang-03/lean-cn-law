@@ -25,6 +25,12 @@
   },
   {
     "law_id": "cn_07_011",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.project_status"
+  },
+  {
+    "law_id": "cn_07_011",
     "article": "36",
     "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
     "theorem": "CnLaw.Semantics.BuildingEfficiency.compliance_iff"
@@ -43,6 +49,12 @@
   },
   {
     "law_id": "cn_07_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.disclosure_status"
+  },
+  {
+    "law_id": "cn_07_011",
     "article": "37",
     "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
     "theorem": "CnLaw.Semantics.BuildingEfficiency.temperature_iff"
@@ -52,6 +64,12 @@
     "article": "37",
     "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
     "theorem": "CnLaw.Semantics.BuildingEfficiency.cooling_suffices"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.temperature_status"
   },
   {
     "law_id": "cn_07_011",

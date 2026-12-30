@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_one_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_one_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_one_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_one_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_two_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_two_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_two_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "291_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FabricatedDangerousInformationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFabricatedDangerousInformation.art291_1_paragraph_two_aggravated_fixed_term_bounds_iff"
+  }
+]

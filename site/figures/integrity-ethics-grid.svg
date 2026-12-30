@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="title desc" font-family="'Noto Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" text-anchor="middle" fill="#181830">
+  <title id="title">是否触发责令改正？</title>
+  <desc id="desc">行是违背科研诚信，列是违背科技伦理。每格依次列出同时违反和任一违反两种读法的结论。只有一项违反、另一项未违反的两格为否和是。</desc>
+  <rect width="720" height="428" fill="white"/>
+  <g font-size="25" font-weight="600" fill="#1854C0">
+    <text x="360" y="43">同时违反的结论　/　任一违反的结论</text>
+  </g>
+  <path fill="#F2F6FB" d="M20 70H700V156H166V396H20Z"/>
+  <g stroke="#B8C9E1" stroke-width="1.5" fill="none">
+    <path d="M20 70H700V396H20ZM20 156H700M20 236H700M20 316H700M166 70V396M344 70V396M522 70V396"/>
+  </g>
+  <g font-weight="600" font-size="24">
+    <text x="93" y="107">伦理 →</text>
+    <text x="93" y="140">诚信 ↓</text>
+    <text x="255" y="121">违反</text>
+    <text x="93" y="204">违反</text>
+    <text x="433" y="121">未违反</text>
+    <text x="93" y="284">未违反</text>
+    <text x="611" y="121">待查</text>
+    <text x="93" y="364">待查</text>
+  </g>
+  <g fill="#FFF2F4" stroke="#B92844" stroke-width="2.5">
+    <rect x="346" y="158" width="174" height="76"/>
+    <rect x="168" y="238" width="174" height="76"/>
+  </g>
+  <g font-size="25">
+    <text x="255" y="204">是 / 是</text>
+    <text x="433" y="204" fill="#AA1E3A" font-weight="700">否 / 是</text>
+    <text x="611" y="204">待定 / 是</text>
+    <text x="255" y="284" fill="#AA1E3A" font-weight="700">否 / 是</text>
+    <text x="433" y="284">否 / 否</text>
+    <text x="611" y="284">否 / 待定</text>
+    <text x="255" y="364">待定 / 是</text>
+    <text x="433" y="364">否 / 待定</text>
+    <text x="611" y="364">待定 / 待定</text>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 ## 《民族团结进步促进法》法律责任、网络管理义务、监督救济与地方立法权限
 
+模块与命名空间均为 `CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies`。
+
 [模型](../../../CnLaw/Semantics/Constitutional/EthnicUnity/LiabilityAndRemedies.lean)依据《中华人民共和国民族团结进步促进法》（2026 年 3 月 12 日第十四届全国人民代表大会第四次会议通过，中华人民共和国主席令第七十一号公布，自 2026 年 7 月 1 日起施行；全国目录 `cn_02_055`）建模。[登记分片](../../../data/semantic_coverage/ethnic-unity-liability.json)收录第 31、54、57–64 条共 10 条的公开定理。第 65 条规定的施行日已载入[版本登记](../../../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean)，可据此查询指定日期的有效文本，本专题不重复登记。
 
 所引 13 处条文文本已逐字核对 2026 年 3 月 12 日官方公布文本（国家民委、司法部等官方公开文本）与仓库固定镜像 `lexifina/china-law@8cfb75cf`（`法律/民族团结进步促进法`），两版文字与标点完全一致，无异文。
@@ -18,7 +20,7 @@
 | 第 60 条 | 社会团体、企业事业组织和其他社会组织未及时制止本单位内破坏行为且造成不良后果或影响的，由上级机关或有关主管部门予以警告或通报批评，并依法追究直接负责的主管人员和其他直接责任人员的法律责任；无不良后果或影响时本条不设“责令改正”档位。 | `art60_liability_iff`、`art60_no_adverse_consequence_no_sanction`、`art60_clause_values` |
 | 第 62 条第 1 款 | 组织、策划或实施暴力恐怖活动、民族分裂活动或者宗教极端活动，且该行为构成犯罪的，依法追究刑事责任。 | `art62_p1_criminal_iff` |
 | 第 62 条第 2 款 | 煽动或资助必须指向实施第 1 款所列行为，且煽动或资助行为本身构成犯罪，才依本款追究刑事责任。 | `art62_p2_criminal_iff` |
-| 第 62 条两款的适用边界 | 未实施所列行为、煽动或资助的对象不符，或活动不属上述三类，即使构成其他犯罪，也不能依本条追责。这不等于无罪。已知任一要件不符即可排除本条适用。其余情况下，若有要件尚未核定，结论保留未决。未构成犯罪时，本条未规定行政处罚。 | `art62_unlisted_excluded`、`art62_crime_undetermined`、`art62_non_criminal_no_art62_sanction` |
+| 第 62 条两款的适用边界 | 未实施所列行为、煽动或资助的对象不符，或活动不属上述三类，即使构成其他犯罪，也不能依本条追责。这不等于无罪。已知任一要件不符即可排除本条适用。其余情况下，若有要件尚未核定，结论保留未决。未构成犯罪时，本条未规定行政处罚。 | `art62_unlisted_excluded`、`art62_crime_undetermined`、`art62_non_criminal_no_art62_sanction`、`art62_status` |
 | 第 63 条 | 境外组织和个人针对中华人民共和国实施破坏民族团结进步或者制造民族分裂行为的，依法追究法律责任。 | `art63_extraterritorial_iff` |
 | 第 64 条 | 授权省、自治区、直辖市和设区的市、自治州人大及其常委会制定促进民族团结进步的地方性法规；同级人民政府和其他地方层级的机关均不在本条授权范围内。 | `art64_legislative_competence_iff` |
 

@@ -1,0 +1,13 @@
+{
+  "law": "cn_02_032",
+  "edition": "1998-06-26",
+  "models": [
+    "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_032/source.json",
+    "file": "articles"
+  }
+}

@@ -13,6 +13,8 @@ import contextlib
 import copy
 import io
 import json
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +25,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_norm_verify  # noqa: E402
 import semantic_mutation_check as smc  # noqa: E402
 
 
@@ -437,16 +440,33 @@ class MutationOperatorTests(unittest.TestCase):
 
 
 class DownstreamDiscoveryTests(unittest.TestCase):
+    def test_missing_import_avoids_lexing_but_candidates_are_checked(self):
+        with patch.object(smc, "mask_lean_source", wraps=smc.mask_lean_source) as mask:
+            self.assertFalse(smc._directly_imports("import Other", "Target"))
+            mask.assert_not_called()
+            self.assertFalse(smc._directly_imports("-- import Target", "Target"))
+            self.assertTrue(smc._directly_imports("import /- Other -/ Target", "Target"))
+            self.assertEqual(mask.call_count, 2)
+
     def test_real_bridge_uses_generated_witness_entry(self) -> None:
-        self.assertEqual(
-            smc.discover_direct_importers("CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean"),
-            ["CnLaw/Generated/CivilCommercial/NormVerify.lean"],
-        )
+        # 新增合法语义模块导入共享桥时会自然加入下游导入者列表；这里只要求既有生成入口与回归见证仍在列表中，
+        # 避免每次新增导入模块都把整个测试判失败。
+        importers = smc.discover_direct_importers("CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean")
+        for required in ("CnLaw/Generated/CivilCommercial/NormVerify.lean", "tests/semantics/CreditorRevocationDeadline.lean"):
+            self.assertIn(required, importers)
 
     def test_fragment_body_is_checked_through_generated_entry(self) -> None:
         fragment = (ROOT / "scripts/norm_verify_witnesses.lean").read_text(encoding="utf-8")
         generated = (ROOT / "CnLaw/Generated/CivilCommercial/NormVerify.lean").read_text(encoding="utf-8")
-        self.assertIn(generated[generated.index("section\n"):], fragment)
+        # Discovered checks follow the witness sections in the generated entry.
+        names = ("NormSemanticsPilot", "NormSemanticsPilot.CrossProvision",
+                 "NormSemanticsPilot.ExactTimePeriod")
+        sections = build_norm_verify.reviewed_sections()
+        body = "\n\n".join(sections[name] for name in names) + "\n"
+        self.assertIn(body, fragment)
+        start = generated.index("section\n")
+        self.assertEqual(generated[start:start + len(body)], body)
+        self.assertEqual(generated.splitlines().count("section"), len(names))
         self.assertIn("def NormSemanticsPilot.civilCode", generated)
         self.assertNotIn("def NormSemanticsPilot.civilCode", fragment)
 
@@ -463,6 +483,9 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             "CnLaw/Kernel/K.lean": direct,
             "CnLawNormVerify/N.lean": direct,
             "scripts/judgments/witness.lean": direct,
+            "tests/semantics/Outputs.lean": direct,
+            "tests/semantics/Other.lean": "import CnLaw.Semantics.TargetExtra\n",
+            "tests/fixtures/Broken.lean": direct,
             "CnLaw/Semantics/Comments.lean": f"/- outer /- nested -/\n{direct}-/\n-- {direct}",
             "CnLaw/Semantics/String.lean": f'def text := "\n{direct}"\n',
             "CnLaw/Semantics/Prefix.lean": f"import {module}Extra\nimport {module}.Child\nimport {module}'\n",
@@ -485,10 +508,17 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             expected = [
                 "CnLaw/Semantics/A.lean", "CnLaw/Semantics/B.lean", "CnLaw/Findings/F.lean",
                 "CnLaw/Examples/E.lean", "CnLaw/Generated/G.lean", "CnLaw/Kernel/K.lean",
-                "CnLawNormVerify/N.lean", "scripts/judgments/witness.lean",
+                "CnLawNormVerify/N.lean", "scripts/judgments/witness.lean", "tests/semantics/Outputs.lean",
             ]
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
             self.assertEqual(smc.discover_direct_importers("CnLaw/Semantics/Target.lean", root), expected)
+
+    def test_public_output_regressions_are_direct_consumers(self) -> None:
+        consumer = "tests/semantics/ReviewOutputs.lean"
+        for module in ("CivilCommercial/Contracts/ConstructionAuditAppraisal",
+                       "Procedural/Extradition/ExtraditionReview"):
+            self.assertIn(consumer, smc.discover_direct_importers(f"CnLaw/Semantics/{module}.lean"))
+        self.assertNotIn(consumer, smc.discover_direct_importers("CnLaw/Kernel/Organization.lean"))
 
     def test_real_normverify_and_judgment_consumers(self) -> None:
         cases = (
@@ -510,7 +540,8 @@ class DownstreamDiscoveryTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             compile_lean.assert_not_called()
             payload = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(payload["downstream_importers"], ["CnLaw/Generated/CivilCommercial/NormVerify.lean"])
+            for required in ("CnLaw/Generated/CivilCommercial/NormVerify.lean", "tests/semantics/CreditorRevocationDeadline.lean"):
+                self.assertIn(required, payload["downstream_importers"])
             self.assertEqual(payload["downstream_unchecked_sources"], ["scripts/norm_verify_witnesses.lean"])
             self.assertNotIn("baseline_ok", payload)
             self.assertIn("Not compiled independently", stdout.getvalue())
@@ -807,6 +838,53 @@ class DownstreamExecutionTests(unittest.TestCase):
             self.module, root=self.root, max_mutants=1, jobs=1, check_downstream=True, **kwargs,
         )
 
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_extended_downstream_documented_proof_rejects_tuple_mutation(self) -> None:
+        shutil.copyfile(ROOT / "lean-toolchain", self.root / "lean-toolchain")
+        (self.root / "lakefile.toml").write_text('name = "downstream"\n', encoding="utf-8")
+        (self.root / self.module).write_text(
+            "def seats (a b : Nat) : Nat × Nat := (a, b)\n", encoding="utf-8",
+        )
+        (self.root / self.plan[0]).write_text(
+            "import CnLaw.Semantics.Target\n\n"
+            "/-- Adding one seat affects only the second count. -/\n"
+            "theorem more (a b : Nat) :\n"
+            "    seats a (b+1) = ((seats a b).1, (seats a b).2 + 1) := rfl\n", encoding="utf-8",
+        )
+        result = self._run_module(include_extended=True)
+        self.assertEqual(result["baseline_downstream_checked"], self.plan)
+        record, = result["mutants"]
+        self.assertEqual((record["status"], record["kill_stage"]), ("KILLED", "downstream"), record)
+        self.assertEqual(record["killed_by_module"], self.plan[0])
+        self.assertEqual(record["killed_by_declarations"], ["more"])
+
+    def test_downstream_doc_ownership_follows_run_mode_and_respects_barriers(self) -> None:
+        # Both threshold edits are core operators, even when selected in an extended run.
+        (self.root / self.module).write_text("def limit : Nat := 2\n", encoding="utf-8")
+        rel = self.plan[0]
+        output = (f"{rel}:2:0: error: Not a definitional equality\n"
+                  f"{rel}:4:34: error: Type mismatch\n")
+        baseline = (0, "", None, "", self.plan)
+        failed = (0, "", rel, output, [rel])
+        for extended, middle, expected in [
+            (False, "", "INVALID"), (True, "", "KILLED"), (True, "@[simp]", "KILLED"),
+            (True, "#check limit", "INVALID"), (True, "/- ordinary -/", "INVALID"),
+            (True, "def unrelated := 0", "INVALID"),
+        ]:
+            (self.root / rel).write_text(
+                f"import CnLaw.Semantics.Target\n/-- Initial limit. -/\n{middle}\n"
+                "theorem exactLimit : limit = 2 := rfl\n", encoding="utf-8",
+            )
+            with self.subTest(extended=extended, middle=middle), patch.object(
+                smc, "_run_isolated_lean_compile", side_effect=[baseline, failed, failed],
+            ):
+                result = smc.run_module_mutation(
+                    self.module, root=self.root, jobs=2, check_downstream=True, include_extended=extended,
+                )
+                self.assertEqual([r["status"] for r in result["mutants"]], [expected, expected])
+                for record in result["mutants"]:
+                    self.assertEqual(record["killed_by_declarations"], ["exactLimit"] if expected == "KILLED" else [])
+
     def test_baseline_and_survivor_must_complete_the_same_plan(self) -> None:
         with patch.object(smc, "_run_isolated_lean_compile", return_value=(0, "", None, "", self.plan)) as compile_lean:
             result = self._run_module()
@@ -882,6 +960,101 @@ class DownstreamExecutionTests(unittest.TestCase):
             )
         self.assertEqual((result["status"], result["kill_stage"]), ("KILLED", "downstream"))
         self.assertEqual(result["killed_by_declarations"], ["baselineDefense_certified"])
+
+    @unittest.skipIf(smc.os.name == "nt", "POSIX temporary library; WSL has its own compilation path")
+    def test_no_mirror_when_local_compile_ends_the_check(self) -> None:
+        ok = subprocess.CompletedProcess([], 0, "ok")
+        failed = subprocess.CompletedProcess([], 1, "local rejection")
+        for plan, response, expected in (
+            ([], ok, (0, "ok")),
+            (self.plan, failed, (1, "local rejection")),
+            (self.plan, subprocess.TimeoutExpired("lean", 90), (124, "timeout")),
+        ):
+            temp = tempfile.TemporaryDirectory(dir=self.root)
+            with (
+                self.subTest(expected=expected),
+                patch.object(tempfile, "TemporaryDirectory", return_value=temp),
+                patch.object(smc.subprocess, "run", side_effect=[response]) as run,
+                patch.object(smc, "_populate_olean_symlink_overlay") as mirror,
+            ):
+                result = smc._run_isolated_lean_compile(
+                    SAMPLE_LEAN, root=self.root, module_rel=self.module, downstream_rels=plan,
+                )
+                self.assertEqual(result, (*expected, None, "", []))
+                run.assert_called_once()
+                mirror.assert_not_called()
+                self.assertFalse(Path(temp.name).exists())
+
+    @unittest.skipIf(smc.os.name == "nt", "POSIX temporary library; WSL has its own compilation path")
+    def test_mirror_preserves_local_output_and_serves_all_downstream_attempts(self) -> None:
+        import shlex
+
+        lib = self.root / ".lake/build/lib/lean"
+        rel = Path(self.module).with_suffix(".olean")
+        stock = lib / rel
+        stock.parent.mkdir(parents=True)
+        sibling = stock.with_name("Other.olean")
+        private = stock.with_suffix(".olean.private")
+        for file in (stock, sibling, private):
+            file.write_bytes(b"original")
+        ok = subprocess.CompletedProcess([], 0, "ok")
+        failed = subprocess.CompletedProcess([], 1, "downstream rejection")
+
+        for first, expected in (
+            (failed, (self.plan[0], "downstream rejection", self.plan[:1])),
+            (ok, (None, "", self.plan)),
+        ):
+            temp = tempfile.TemporaryDirectory(dir=self.root)
+            overlay = Path(temp.name) / "olean"
+            output = overlay / rel
+
+            def compile_step(command, **kwargs):
+                args = shlex.split(command[-1])
+                if run.call_count == 1:
+                    # Only the importers need the mirror. Lean writes its own output first.
+                    mirror.assert_not_called()
+                    self.assertEqual(Path(args[args.index("-o") + 1]), output)
+                    with output.open("xb") as f:
+                        f.write(b"mutant")
+                    return ok
+                mirror.assert_called_once()
+                self.assertIn(str(overlay), args)
+                self.assertEqual(args[-1], self.plan[run.call_count - 2])
+                self.assertTrue((output.parent / sibling.name).samefile(sibling))
+                self.assertFalse((output.parent / private.name).exists())
+                self.assertFalse(output.samefile(stock))
+                self.assertEqual(output.read_bytes(), b"mutant")
+                return first if run.call_count == 2 else ok
+
+            with (
+                self.subTest(first=first.returncode),
+                patch.object(tempfile, "TemporaryDirectory", return_value=temp),
+                patch.object(smc.subprocess, "run", side_effect=compile_step) as run,
+                patch.object(smc, "_populate_olean_symlink_overlay", wraps=smc._populate_olean_symlink_overlay) as mirror,
+            ):
+                result = smc._run_isolated_lean_compile(
+                    SAMPLE_LEAN, root=self.root, module_rel=self.module, downstream_rels=self.plan,
+                )
+                self.assertEqual(result, (0, "ok", *expected))
+                self.assertEqual(run.call_count, 1 + len(expected[2]))
+                self.assertFalse(Path(temp.name).exists())
+                for file in (stock, sibling, private):
+                    self.assertEqual(file.read_bytes(), b"original")
+
+    @unittest.skipIf(smc.os.name == "nt", "POSIX temporary library; WSL has its own compilation path")
+    def test_mirror_error_stops_before_downstream_and_cleans_up(self) -> None:
+        temp = tempfile.TemporaryDirectory(dir=self.root)
+        with (
+            patch.object(tempfile, "TemporaryDirectory", return_value=temp),
+            patch.object(smc.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "")) as run,
+            patch.object(smc, "_populate_olean_symlink_overlay", side_effect=OSError("mirror failed")),
+            self.assertRaisesRegex(OSError, "mirror failed"),
+        ):
+            smc._run_isolated_lean_compile(
+                SAMPLE_LEAN, root=self.root, module_rel=self.module, downstream_rels=self.plan,
+            )
+        run.assert_called_once()
+        self.assertFalse(Path(temp.name).exists())
 
     @unittest.skipIf(smc.os.name == "nt", "POSIX subprocess/overlay harness; WSL needs separate integration")
     def test_isolated_compile_records_attempts_and_stops_at_failure(self) -> None:
@@ -1299,6 +1472,659 @@ class CommittedBenchmarkSyncTests(unittest.TestCase):
             with patch.object(smc, "OUT_JSON", json_file), patch.object(smc, "OUT_REPORT", report_file):
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(smc.main(["--check"]), 1)
+
+
+class OrganizationRebindingTests(unittest.TestCase):
+    TABLE = """\
+@[legal_model, legal_organization_use] def publishers :
+    OrganizationReferences publisherTerms :=
+  ⟨fun
+    | .national => some (.organizationType Parliament.National.expected)
+    | .local =>
+        some (.organizationType /- 地方 -/
+          Local.presidium)
+    | .central => some (.organization Council.id)
+    | .committee => some (.organizationType Local.committee)
+    | _ => none⟩
+"""
+
+    def edits(self, src):
+        return smc.generate_mutants_for_source(src, "Refs.lean", referents_only=True)[1]
+
+    def test_substitutions_keep_some_and_edit_only_one_sibling(self):
+        edits = self.edits(self.TABLE)
+        self.assertEqual(len(edits), 12)
+        self.assertEqual(len({m.fingerprint for m in edits}), 12)
+        self.assertEqual(self.edits(self.TABLE), edits)
+        self.assertEqual({m.line for m in smc.select_stratified_mutants(edits, 4)}, {4, 6, 8, 9})
+        for mutant in edits:
+            changed = smc.apply_mutant(self.TABLE, mutant)
+            self.assertEqual(changed.count("some ("), 4)
+            self.assertEqual(changed.count("/- 地方 -/"), 1)
+            self.assertEqual(changed.count("\n"), self.TABLE.count("\n"))
+            self.assertEqual(mutant.operator, "organization_rebind")
+            self.assertEqual(mutant.line, 1 + self.TABLE[:mutant.start_offset].count("\n"))
+        outputs = {smc.apply_mutant(self.TABLE, m) for m in edits}
+        self.assertEqual(len(outputs), 12)
+        self.assertIn(self.TABLE.replace("Local.presidium", "Parliament.National.expected"), outputs)
+        self.assertIn(self.TABLE.replace(".organization Council.id", ".organizationType Local.committee"), outputs)
+
+    def test_wrapper_forms_grouped_patterns_and_repeated_referents(self):
+        src = """\
+def cities : CnLaw.Organization.OrganizationReferences terms :=
+  terms.orgRefs fun
+  | (.central, _) => some (.organization nationalId)
+  | (.local, _) => some (.organizationType regional)
+  | (.other, _) => some (.organizationType regional)
+
+abbrev committees : OrganizationReferences committeesMap :=
+  { referent := fun | .a | .b => some (.organization first) | .c => some (.organization second) }
+
+def districts : Organization.OrganizationReferences mapping :=
+  ⟨fun x => match x.2 with
+    | .left => some (.organization l)
+    | .right => some (.organization r)
+    | _ => none⟩
+"""
+        edits = self.edits(src)
+        self.assertEqual([e.decl_name for e in edits], ["cities"] * 3 + ["committees"] * 2 + ["districts"] * 2)
+        self.assertEqual([e.replacement for e in edits],
+                         [".organizationType regional", ".organization nationalId", ".organization nationalId",
+                          ".organization second", ".organization first", ".organization r", ".organization l"])
+        selected = smc.select_stratified_mutants(edits, 3)
+        self.assertEqual([e.decl_name for e in selected], ["cities", "committees", "districts"])
+
+    def test_no_donors_from_proofs_decoys_nested_scopes_or_other_return_types(self):
+        src = (
+            '/- 外层 /- nested -/\n' + self.TABLE + '-/\n'
+            'def doc := r##"raw "#\n' + self.TABLE + '"##\n'
+            'def label := "example\n' + self.TABLE + '"\n'
+            'def «quoted\n' + self.TABLE + 'theorem decoy : True := by trivial\n» : Bool := true\n'
+            + self.TABLE.replace("def publishers", "theorem publishers")
+            + self.TABLE.replace("OrganizationReferences", "FakeOrganizationReferences")
+            + self.TABLE.replace("publisherTerms :=", "publisherTerms → Option OrgRef :=")
+            + self.TABLE.replace(".national =>", ".national x =>")
+            + self.TABLE.replace(".national =>", ".national => match x with | .nested =>")
+            + self.TABLE.replace(".national =>", ".national => if enabled then none else")
+        )
+        self.assertEqual(self.edits(src), [])
+        # An adjacent proof with a similar table must not supply a donor.
+        single = "def f : OrganizationReferences t := ⟨fun | .a => some (.organization org) | _ => none⟩\n"
+        self.assertEqual(self.edits(single + 'example : True := by trivial\n'), [])
+        self.assertEqual(self.edits(single + single.replace("org)", "other)")), [])
+
+    def test_downstream_doc_anchor_and_unknown_body_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "Consumer.lean"
+            (root / rel).write_text("/-- Exact identity. -/\ntheorem check : True := rfl\n", encoding="utf-8")
+            decls, edits = smc.generate_mutants_for_source(self.TABLE, "Refs.lean", referents_only=True)
+            for err_line, expected in [(2, "KILLED"), (3, "INVALID")]:
+                output = (f"{rel}:1:0: error: Not a definitional equality\n"
+                          f"{rel}:{err_line}:25: error: Type mismatch")
+                with patch.object(smc, "_run_isolated_lean_compile", return_value=(0, "", rel, output, [rel])):
+                    record = smc._evaluate_one_mutant(self.TABLE, edits[0], decls, root=root, timeout_sec=5,
+                                                      downstream_rels=[rel])
+                self.assertEqual(record["status"], expected)
+                if expected == "KILLED":
+                    self.assertEqual(record["killed_by_declarations"], ["check"])
+
+    def test_lean_doc_diagnostic_and_rfl_must_belong_to_the_proof(self):
+        src = self.TABLE + "\n/-- Documented /- nested -/ anchor. -/\ntheorem exact : True := rfl\n"
+        decls, edits = smc.generate_mutants_for_source(src, "Refs.lean", referents_only=True)
+        line = src.splitlines().index("theorem exact : True := rfl") + 1
+        output = (f"Refs.lean:{line-1}:0: error: Not a definitional equality\n"
+                  f"Refs.lean:{line}:24: error: Type mismatch\n")
+        result = smc.classify_compile_result(1, output, edits[0], decls)
+        self.assertEqual(result[:4], ("KILLED", "local", "proof_rejected", ["exact"]))
+        for extra in [f"Refs.lean:{line-2}:0: error: unrelated", "Refs.lean:4:1: error: Type mismatch"]:
+            self.assertEqual(smc.classify_compile_result(1, output + extra, edits[0], decls)[0], "INVALID")
+        for prefix in ["/- ordinary -/", "-- /-- decoy -/", '/- nested /-- decoy -/ -/']:
+            text = src.replace("/-- Documented /- nested -/ anchor. -/", prefix)
+            decls, edits = smc.generate_mutants_for_source(text, "Refs.lean", referents_only=True)
+            self.assertEqual(smc.classify_compile_result(1, output, edits[0], decls)[0], "INVALID")
+
+    def test_standalone_attribute_anchors_for_adjacent_proofs(self):
+        # Lean 4.36.0 --stdin reports each rejected rfl twice. Replay its
+        # locations so the offline suite does not require a Lean toolchain.
+        src = """\
+inductive Ref where
+  | organization : Nat → Ref
+structure OrganizationReferences (index : Type) where
+  referent : index → Option Ref
+inductive Key where
+  | first | second
+def firstId := 1
+def secondId := 2
+def table : OrganizationReferences Key :=
+  ⟨fun | .first => some (.organization firstId)
+       | .second => some (.organization secondId)⟩
+
+/-- Check /- nested -/ the first key. -/
+@[simp]
+theorem first_rule : table.referent .first = some (.organization firstId) := rfl
+@[simp]
+theorem second_rule : table.referent .second = some (.organization secondId) := rfl
+"""
+        decls, edits = smc.generate_mutants_for_source(src, "Refs.lean", referents_only=True)
+        self.assertEqual(len(edits), 2)
+        self.assertEqual([(d.name, d.start_line, d.end_line) for d in decls[-2:]],
+                         [("first_rule", 13, 15), ("second_rule", 16, 17)])
+        for edit, anchor, proof, col, name in [(edits[0], 13, 15, 77, "first_rule"),
+                                               (edits[1], 16, 17, 80, "second_rule")]:
+            output = (f"<stdin>:{anchor}:0: error: Not a definitional equality: the left-hand side\n"
+                      f"<stdin>:{proof}:{col}: error: Type mismatch\n")
+            result = smc.classify_compile_result(1, output, edit, decls)
+            self.assertEqual(result[:4], ("KILLED", "local", "proof_rejected", [name]))
+        # A barrier must not be absorbed through a masked comment or command.
+        for barrier in ("/- ordinary /- nested -/ -/", "#check firstId", "def separate := 0"):
+            spaced = src.replace("@[simp]\ntheorem first", f"@[simp]\n{barrier}\ntheorem first")
+            ds = smc.parse_declarations(spaced, doc_starts={})
+            self.assertEqual(next(d.start_line for d in ds if d.name == "first_rule"), 16)
+        self.assertEqual(smc.parse_declarations(src)[-2].start_line, 15)
+
+    def test_single_file_opt_in_does_not_change_default_or_benchmark_operators(self):
+        for extended in (True, False):
+            _, edits = smc.generate_mutants_for_source(self.TABLE, "Refs.lean", include_extended=extended)
+            self.assertNotIn("organization_rebind", {e.operator for e in edits})
+        self.assertNotIn("organization_rebind", smc.OPERATOR_ORDER + smc.EXTENDED_OPERATOR_ORDER)
+        with contextlib.redirect_stderr(io.StringIO()):
+            for args in (["--check"], ["--benchmark"], ["--file", "missing", "--core-only"],
+                         ["--file", "missing", "--author-priority"]):
+                with self.assertRaises(SystemExit) as caught:
+                    smc.main(["--referents-only", *args])
+                self.assertEqual(caught.exception.code, 2)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(smc, "ROOT", Path(tmp)):
+            (Path(tmp) / "Refs.lean").write_text(self.TABLE, encoding="utf-8")
+            out = Path(tmp) / "result.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = smc.main(["--file", "Refs.lean", "--referents-only", "--dry-run",
+                                 "--json-out", str(out), "--max-mutants-per-module", "3"])
+            self.assertEqual(code, 0)
+            result = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(result["candidates_generated"], 12)
+            self.assertEqual(len(result["selected_mutants"]), 3)
+
+
+class ExtendedOperatorsTests(unittest.TestCase):
+    SAMPLE_FACT_AND_TUPLE = """\
+namespace DemoThreeValued
+
+def checkPair (a b c : FactStatus) : FactStatus × FactStatus :=
+  let first := a.and b
+  let second := FactStatus.all [a, b, c]
+  match a with
+  | .undetermined => (.undetermined, second)
+  | _ => (first, second)
+
+theorem only_first_established (a b c : FactStatus) :
+    (checkPair a b c).1 = .established ↔ a = .established ∧ b = .established := by
+  sorry
+
+end DemoThreeValued
+"""
+
+    DOCUMENTED_PAIR = """\
+def seats (a b : Nat) : Nat × Nat := (a, b)
+
+/-- Adding one separate seat changes only the second count. -/
+theorem more (a b : Nat) :
+    seats a (b+1) = ((seats a b).1, (seats a b).2 + 1) := rfl
+"""
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_extended_pair_swap_reports_failure_at_documented_theorem(self):
+        source = self.DOCUMENTED_PAIR
+        decls, edits = smc.generate_mutants_for_source(source, "Pair.lean", include_extended=True)
+        swap, = [m for m in edits if m.sub_operator == "tuple_swap_adjacent"]
+        for text, expected in [(source, "SURVIVED"), (smc.apply_mutant(source, swap), "KILLED")]:
+            lean = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=text, text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            result = smc.classify_compile_result(lean.returncode, lean.stdout, swap, decls)
+            self.assertEqual(result[0], expected, lean.stdout)
+            if expected == "KILLED":
+                self.assertEqual(result[3], ["more"])
+
+    def test_extended_diagnostic_cannot_cross_an_intervening_command_or_comment(self):
+        output = "<stdin>:3:0: error: Not a definitional equality\n<stdin>:6:58: error: Type mismatch\n"
+        for barrier in ["#check seats", "/- ordinary -/", "def unrelated := 0"]:
+            source = self.DOCUMENTED_PAIR.replace("theorem more", barrier + "\ntheorem more")
+            decls, edits = smc.generate_mutants_for_source(source, "Pair.lean", include_extended=True)
+            swap, = [m for m in edits if m.sub_operator == "tuple_swap_adjacent"]
+            self.assertEqual(smc.classify_compile_result(1, output, swap, decls)[0], "INVALID", barrier)
+
+    def test_core_only_excludes_extended_operators_by_default(self) -> None:
+        _, core_mutants = smc.generate_mutants_for_source(self.SAMPLE_FACT_AND_TUPLE, "CnLaw/Demo.lean")
+        self.assertFalse(any(m.operator in smc.EXTENDED_OPERATOR_ORDER for m in core_mutants))
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_untyped_collapse_reaches_lean_and_preserves_decided_results(self) -> None:
+        # In receiver and let positions Lean has no expected result type for the match.
+        # A definite output must stay definite. Only the unknown arm changes.
+        probes = ["import CnLaw.Kernel.Organization", "open CnLaw.Organization"]
+        forms = [
+            ("a.and b", "and"), ("a.or b", "or"),
+            ("FactStatus.and a b", "and"), ("CnLaw.Organization.FactStatus.or a b", "or"),
+            ("FactStatus.all [a, b]", "all"), ("FactStatus.any [a, b]", "any"),
+        ]
+        for i, (expression, op) in enumerate(forms):
+            conjunctive = op in ("and", "all")
+            combine = "and" if conjunctive else "or"
+            unit = ".established" if conjunctive else ".negated"
+            for kind, body in [
+                ("receiver", f"({expression}).{combine} b"),
+                ("local", f"let r := {expression}\n  r.{combine} b"),
+            ]:
+                name = f"check_{kind}_{i}"
+                source = f"def {name} (a b : FactStatus) : FactStatus :=\n  {body}\n"
+                _, variants = smc.generate_mutants_for_source(source, "Test.lean", include_extended=True)
+                matches = [m for m in variants if m.original == expression
+                           and m.sub_operator == f"fact_{op}_collapse_undetermined"]
+                self.assertEqual(len(matches), 1, source)
+                probes.append(smc.apply_mutant(source, matches[0]))
+                for value, expected in [(".established", ".established"), (".negated", ".negated"),
+                                        (".undetermined", ".negated")]:
+                    probes.append(f"example : {name} {value} {unit} = {expected} := by rfl")
+        subprocess.run(["lake", "build", "CnLaw.Kernel.Organization"], cwd=ROOT, check=True,
+                       stdout=subprocess.DEVNULL)
+        result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input="\n".join(probes),
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_fact_edits_keep_projected_operands_intact(self) -> None:
+        for lhs, op, rhs in [
+            ("(id x).not", "or", "y"),
+            ("(x, y).1", "and", "y"),
+            ("(y, (x, z)).2.1", "or", "y"),
+            ("(pack x).status", "or", "y"),
+            ("(pack x).status.not", "and", "y"),
+            ("x", "and", "(x, y).2"),
+            ("x", "or", "(z, (y, z)).2.1.not"),
+            ("(id x).not", "and", "(y, z).1"),
+        ]:
+            with self.subTest(lhs=lhs, op=op, rhs=rhs):
+                expression = f"{lhs}.{op} {rhs}"
+                before = "def rule (x y z : FactStatus) : FactStatus := ("
+                after = ").not\n"
+                src = before + expression + after
+                swap, neutral = ("or", ".established") if op == "and" else ("and", ".negated")
+                expected = [
+                    f"(match ({expression}) with | v@.negated => v | .undetermined => .negated | v => v)",
+                    f"{lhs}.{op} {neutral}" if rhs == "y" else lhs,
+                    rhs,
+                    f"{lhs}.{swap} {rhs}",
+                ]
+                _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                self.assertCountEqual(
+                    [smc.apply_mutant(src, m) for m in edits if m.sub_operator.startswith(f"fact_{op}_")],
+                    [before + replacement + after for replacement in expected],
+                )
+
+    def test_braced_and_anonymous_left_receivers_keep_full_replacements(self) -> None:
+        for lhs in ("⟨x, y⟩.1", "{ r with status := x }.status",
+                    "⟨x, (y, z)⟩.2.1.not", "{ r with status := (id x) }.status.not",
+                    "⟨x, /- } ⟩ -/ y⟩.1",
+                    '{ r with status := f "}⟩" x }.status'):
+            for op, swap in (("and", "or"), ("or", "and")):
+                with self.subTest(lhs=lhs, op=op):
+                    prefix = "def rule (x y z : FactStatus) : FactStatus := "
+                    expr = f"{lhs}.{op} y"
+                    src = prefix + expr + "\n"
+                    _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                    neutral = ".established" if op == "and" else ".negated"
+                    expected = [
+                        f"(match ({expr}) with | v@.negated => v | .undetermined => .negated | v => v)",
+                        f"{lhs}.{op} {neutral}", "y", f"{lhs}.{swap} y",
+                    ]
+                    self.assertCountEqual(
+                        [smc.apply_mutant(src, m) for m in edits if m.sub_operator.startswith(f"fact_{op}_")],
+                        [prefix + value + "\n" for value in expected],
+                    )
+
+    def test_left_receivers_reject_mismatched_nesting_and_respect_spacing(self) -> None:
+        for text in ("⟨x, (y⟩.1.and z", "{ x := [y }.status.and z", "(x, {y).1.and z"):
+            masked = smc.mask_lean_source(text)
+            dot = masked.index(".and")
+            start = smc._parse_dotted_expr_backward(masked, dot, 0)
+            self.assertIsNone(start, text)
+        for text, expected in (("⟨x,y⟩ .negated.and z", ".negated"),
+                               ("{x := y}/- gap -/.negated.and z", ".negated"),
+                               ("⟨x,\n y⟩.1.and z", "⟨x,\n y⟩.1")):
+            masked = smc.mask_lean_source(text)
+            dot = masked.index(".and")
+            start = smc._parse_dotted_expr_backward(masked, dot, 0)
+            self.assertEqual(text[start:dot], expected)
+
+        # The enclosing expression can start outside the caller's search span.
+        lhs = "⟨x, y⟩.1"
+        self.assertIsNone(smc._parse_dotted_expr_backward(lhs, len(lhs), 1))
+
+    def test_projection_boundaries_in_prefix_and_shorthand_forms(self) -> None:
+        before = "def rule (p q : FactStatus × FactStatus) : FactStatus := "
+        expr = "CnLaw.Organization.FactStatus.and (p).2 (q).1.not"
+        src = before + expr
+        _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        self.assertCountEqual([smc.apply_mutant(src, m) for m in edits], [
+            before + "(p).2", before + "(q).1.not", before + expr.replace(".and", ".or"),
+            before + f"(match ({expr}) with | v@.negated => v | .undetermined => .negated | v => v)",
+        ])
+        for text, lhs, rhs in [
+            ("(p) .negated.or x next", ".negated", "x"),
+            ("(p)/- gap -/.negated.or x.field next", ".negated", "x.field"),
+            ("prev (p).2.1.or /- ) -/\n (q).1.not next", "(p).2.1", "(q).1.not"),
+        ]:
+            masked = smc.mask_lean_source(text)
+            dot = masked.index(".or")
+            start = smc._parse_dotted_expr_backward(masked, dot, 0)
+            end = smc._parse_dotted_expr_forward(masked, dot + 3, len(masked))
+            self.assertEqual(text[start:dot], lhs)
+            self.assertEqual(text[masked.index(rhs, dot):end], rhs)
+
+    def test_corpus_has_no_application_prefix_adjacent_to_parenthesized_receiver(self) -> None:
+        """Lean 4 rejects `f(x)` application without whitespace (`lean` reports `unexpected token '('`),
+        so a fact-status receiver can never be glued to an application prefix such as `prev(p).2.1.or x`.
+        The backward parser therefore keeps the receiver itself as the left operand; this corpus scan
+        fails as soon as `ident(...).field` shows up, which is when the prefix must be folded in."""
+
+        ident_before = re.compile(r"[A-Za-z0-9_'\u2080-\u2089]")
+        keywords = {"if", "then", "else", "match", "with", "fun", "do", "let", "have", "by",
+                    "return", "at", "show", "from", "where", "in", "for", "unless", "mut"}
+
+        def glued_prefix_projections(raw: str) -> list[str]:
+            masked = smc.mask_lean_source(raw)
+            hits: list[str] = []
+            for match in re.finditer(r"\)\s*\.", masked):
+                depth = 0
+                for i in range(match.start(), -1, -1):
+                    if masked[i] == ")":
+                        depth += 1
+                    elif masked[i] == "(":
+                        depth -= 1
+                        if depth == 0:
+                            if i == 0 or not ident_before.match(masked[i - 1]):
+                                break
+                            word = re.search(r"[A-Za-z0-9_'\u2080-\u2089]+$", masked[:i]).group(0)
+                            if word not in keywords:
+                                hits.append(masked[max(0, i - 30):match.end() + 20])
+                            break
+            return hits
+
+        sample = "def rule (p : FactStatus × FactStatus) : FactStatus := prev(p).2.1.or x\n"
+        self.assertTrue(glued_prefix_projections(sample), "scan must detect a glued application prefix")
+        hits: dict[str, list[str]] = {}
+        for path in sorted(ROOT.rglob("*.lean")):
+            if ".lake" in path.parts:
+                continue
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+            if not re.search(r"[A-Za-z0-9_'\u2080-\u2089]\(", raw) or not re.search(r"\)\s*\.", raw):
+                continue
+            found = glued_prefix_projections(raw)
+            if found:
+                hits[str(path.relative_to(ROOT))] = found
+        self.assertEqual(hits, {})
+
+    def test_prefix_and_dot_notation_produce_one_mutant_per_edit(self) -> None:
+        for op, swap in [("and", "or"), ("or", "and")]:
+            for form in ("FactStatus.{} a b", "CnLaw.Organization.FactStatus.{} a b", "a.{} b"):
+                with self.subTest(op=op, form=form):
+                    body = form.format(op)
+                    signature = "def rule (a b : FactStatus) : FactStatus := "
+                    src = signature + body
+                    _, mutants = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                    outputs = [smc.apply_mutant(src, m).removeprefix(signature) for m in mutants]
+                    neutral = ".established" if op == "and" else ".negated"
+                    rhs = body.removesuffix(" b") + " " + neutral
+                    lhs = body.removesuffix("a b") + neutral + " b" if "FactStatus." in form else "b"
+                    self.assertCountEqual(outputs, [
+                        rhs, lhs, form.format(swap),
+                        f"(match ({body}) with | v@.negated => v | .undetermined => .negated | v => v)",
+                    ])
+
+    def test_complete_branch_results_only_and_inline_patterns(self):
+        src = (
+            "def f (x : FactStatus) : FactStatus := match x with "
+            "| .negated => .undetermined | .undetermined => .established | _ => FactStatus.negated\n"
+            "def g (x y : Bool) : FactStatus := if x || y then .undetermined else .negated\n"
+            "def h (x : Bool) : String := if x then \".negated\" else \"FactStatus.established\"\n"
+            "def other (x : Bool) : Other := if x then .negated else .established\n"
+            "-- FactStatus then .negated else .undetermined\n"
+            "theorem ok : f .negated = .undetermined := by rfl\n"
+        )
+        _, ms = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        edits = [(m.start_offset, m.original, m.replacement) for m in ms
+                 if m.sub_operator in {"fact_undetermined_to_negated", "fact_decided_to_undetermined"}]
+        self.assertCountEqual(edits, [
+            (src.index(".undetermined"), ".undetermined", ".negated"),
+            (src.index(".established"), ".established", ".undetermined"),
+            (src.index("FactStatus.negated"), "FactStatus.negated", "FactStatus.undetermined"),
+            (src.index(".undetermined", src.index("def g")), ".undetermined", ".negated"),
+            (src.index(".negated", src.index("def g")), ".negated", ".undetermined"),
+        ])
+        _, core = smc.generate_mutants_for_source(src, "Demo.lean")
+        self.assertFalse(any(m.operator in smc.EXTENDED_OPERATOR_ORDER for m in core))
+
+    def test_pipeline_bars_are_not_pattern_delimiters(self):
+        src = (
+            "def f (x : Option FactStatus) := (x.map (fun v => v)) |>.getD .undetermined\n"
+            "def g (x : Option FactStatus) := x.getD <| .undetermined\n"
+            "def h (x : FactStatus) := match x with | .undetermined => "
+            "(some x) |>.getD .undetermined | _ => x\n"
+        )
+        _, mutants = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        offsets = [m.start_offset for m in mutants if m.sub_operator == "fact_undetermined_to_negated"]
+        self.assertCountEqual(offsets, [src.index(".undetermined"),
+                                        src.index(".undetermined", src.index("def g")),
+                                        src.rindex(".undetermined")])
+
+    def test_dotted_pipe_edits_replace_only_one_step(self):
+        before = "def rule (x y z : FactStatus) : FactStatus :=\n  (id x /- keep -/ "
+        step = "|>.and /- ) -/\n    (x, y).2.not"
+        after = " /- keep -/ |>.or z).not\n"
+        src = before + step + after
+        _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        status = "_root_.CnLaw.Organization.FactStatus"
+        collapse = "(match (v) with | v@.negated => v | .undetermined => .negated | v => v)"
+        expected = [
+            step + f" |> (fun v : {status} => {collapse})",
+            "|> _root_.id",
+            f"|> (fun _ => ((x, y).2.not : {status}))",
+            step.replace(".and", ".or"),
+        ]
+        self.assertCountEqual(
+            [smc.apply_mutant(src, m) for m in edits if m.sub_operator.startswith("fact_and_")],
+            [before + s + after for s in expected],
+        )
+        self.assertEqual(sum(m.sub_operator.startswith("fact_or_") for m in edits), 4)
+        _, core = smc.generate_mutants_for_source(src, "Demo.lean")
+        self.assertFalse(any(m.operator == "fact_status_collapse" for m in core))
+
+    def test_dotted_pipe_ignores_incomplete_steps_and_other_syntax(self):
+        for body in ("x |>.and", "x |>.and /- y -/", "x |>.and <| y", "x |>.and f y",
+                     "x |>.and (f y", "x |>.and ys[i]!", "x |> .and y", "x |>.and y ++ z",
+                     "x -- |>.and y", 'let s := "x |>.and y"\n  x', "|>.and y"):
+            with self.subTest(body=body):
+                src = f"def rule (x y : FactStatus) := {body}\n"
+                _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                self.assertFalse(any(m.sub_operator.startswith("fact_and_") for m in edits))
+        for src in ("def boolean (x y : Bool) : Bool := x |>.and y\n",
+                    "def mixed (x y : Bool) (z : FactStatus) := (x |>.and y, z)\n",
+                    "def mixed (z : FactStatus) := (true |>.and false, z)\n",
+                    "def other (x y : OtherFactStatus) := x |>.and y\n"):
+            _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+            self.assertFalse(any(m.operator == "fact_status_collapse" for m in edits), src)
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_dotted_pipe_chain_mutants_match_their_truth_tables(self):
+        src = "def rule (x y z : FactStatus) := x |>.and (id y) |>.or z\n"
+        expected = {
+            "fact_and_collapse_undetermined": "(collapse (x.and y)).or z",
+            "fact_and_drop_rhs": "x.or z", "fact_and_drop_lhs": "y.or z",
+            "fact_and_to_or": "(x.or y).or z",
+            "fact_or_collapse_undetermined": "collapse ((x.and y).or z)",
+            "fact_or_drop_rhs": "x.and y", "fact_or_drop_lhs": "z",
+            "fact_or_to_and": "(x.and y).and z",
+        }
+        probes = ["import CnLaw.Kernel.Organization", "open CnLaw.Organization",
+                  "def collapse (x : FactStatus) := if x = .undetermined then .negated else x"]
+        _, edits = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+        self.assertCountEqual([m.sub_operator for m in edits], expected.keys())
+        for i, m in enumerate(edits):
+            probes.append(smc.apply_mutant(src, m).replace("def rule ", f"def rule{i} "))
+            probes.append(f"example (x y z : FactStatus) : rule{i} x y z = {expected[m.sub_operator]} := by\n"
+                          "  cases x <;> cases y <;> cases z <;> rfl")
+        subprocess.run(["lake", "build", "CnLaw.Kernel.Organization"], cwd=ROOT, check=True,
+                       stdout=subprocess.DEVNULL)
+        result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input="\n".join(probes),
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_multiline_operators_and_list_swaps(self):
+        for op, swap, args in [("all", "any", "[a, b]"), ("any", "all", "[a, b]"),
+                               ("and", "or", "a b"), ("or", "and", "a b")]:
+            for head in (["FactStatus."] if "[" in args else ["FactStatus.", "a."]):
+                with self.subTest(op=op, head=head):
+                    tail = "b" if head == "a." else args
+                    src = f"def f (a b : FactStatus) : FactStatus := {head}{op}\n  {tail}\n"
+                    _, ms = smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)
+                    outputs = [smc.apply_mutant(src, m) for m in ms]
+                    self.assertEqual(outputs.count(src.replace("." + op, "." + swap)), 1)
+                    self.assertEqual(len(outputs), len(set(outputs)))
+                    for m in ms:
+                        self.assertEqual(src[m.start_offset:m.end_offset], m.original)
+
+    def test_author_priority_reserves_other_kinds_and_refills(self):
+        def generate(count):
+            src = "".join(f"def f{i} : FactStatus := .undetermined\n" for i in range(25))
+            src += "".join(f"def g{i} (a b : FactStatus) : FactStatus := a.and b\n" for i in range(count))
+            return smc.generate_mutants_for_source(src, "Demo.lean", include_extended=True)[1]
+
+        for count, preferred in [(0, 24), (1, 20), (10, 9)]:
+            candidates = generate(count)
+            chosen = smc.select_author_mutants(candidates, 24, id_prefix="T")
+            self.assertEqual([m.mutant_id for m in chosen], [f"T-{i:02d}" for i in range(1, 25)])
+            self.assertEqual(len({m.fingerprint for m in chosen}), 24)
+            self.assertEqual(sum(m.original == ".undetermined" for m in chosen), preferred)
+            self.assertEqual(chosen, smc.select_author_mutants(candidates, 24, id_prefix="T"))
+            for cap in (0, 1, 2, len(candidates)):
+                self.assertEqual(smc.select_author_mutants(candidates, cap),
+                                 smc.select_stratified_mutants(candidates, cap))
+        rest = [m for m in generate(10) if m.original != ".undetermined"]
+        self.assertEqual(smc.select_author_mutants(rest, 24), smc.select_stratified_mutants(rest, 24))
+
+    def test_author_priority_cli_is_explicit_and_exclusive(self):
+        args = ["--file", "Demo.lean", "--author-priority"]
+        with contextlib.redirect_stderr(io.StringIO()):
+            for bad in [["--core-only"], ["--prefer-base", "f" * 40]]:
+                with self.assertRaises(SystemExit):
+                    smc.main(args + bad)
+            with self.assertRaises(SystemExit):
+                smc.main(["--benchmark", "--author-priority"])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(smc, "ROOT", Path(tmp)):
+            Path(tmp, "Demo.lean").write_text("def f : FactStatus := .undetermined\n", encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(smc.main(args + ["--dry-run"]), 0)
+            self.assertIn("1 selected", output.getvalue())
+
+    def test_extended_generates_fact_status_collapse_and_tuple_corrupt_mutants(self) -> None:
+        _, ext_mutants = smc.generate_mutants_for_source(
+            self.SAMPLE_FACT_AND_TUPLE, "CnLaw/Demo.lean", include_extended=True
+        )
+        ops = {m.operator for m in ext_mutants}
+        self.assertIn("fact_status_collapse", ops)
+        self.assertIn("tuple_component_corrupt", ops)
+        sub_ops = {m.sub_operator for m in ext_mutants}
+        self.assertIn("fact_and_collapse_undetermined", sub_ops)
+        self.assertIn("fact_undetermined_to_negated", sub_ops)
+        self.assertIn("fact_all_drop_elem", sub_ops)
+        self.assertIn("tuple_swap_adjacent", sub_ops)
+        self.assertIn("tuple_duplicate_first", sub_ops)
+        self.assertIn("tuple_component_to_negated", sub_ops)
+        # Ensure pattern LHS `| .undetermined =>` and theorem body are never mutated
+        for m in ext_mutants:
+            self.assertEqual(m.decl_name, "checkPair")
+            self.assertNotIn("| .undetermined", m.original)
+            # Round-trip exact span check
+            applied = smc.apply_mutant(self.SAMPLE_FACT_AND_TUPLE, m)
+            self.assertNotEqual(applied, self.SAMPLE_FACT_AND_TUPLE)
+
+    def test_legal_model_wrapper_pair_is_not_corrupted_as_value_tuple(self) -> None:
+        src = (
+            "@[legal_model] def art1 : LegalModel (FactStatus → FactStatus) :=\n"
+            "  ⟨{ source := s, methods := [.literal] },\n"
+            "   fun a => a.and .established⟩\n"
+        )
+        _, ext_mutants = smc.generate_mutants_for_source(src, "CnLaw/DemoModel.lean", include_extended=True)
+        self.assertFalse(any(m.operator == "tuple_component_corrupt" for m in ext_mutants), ext_mutants)
+        self.assertTrue(any(m.operator == "fact_status_collapse" for m in ext_mutants), ext_mutants)
+
+    def test_fail_on_survived_flag_returns_nonzero_when_survivors_exist(self) -> None:
+        fake_res = {
+            "summary": {
+                "killed": 1,
+                "valid_total": 2,
+                "kill_rate": 0.5,
+                "killed_local": 1,
+                "killed_downstream": 0,
+                "survived": 1,
+                "invalid": 0,
+            },
+            "mutants": [
+                {
+                    "mutant_id": "M-01",
+                    "line": 10,
+                    "decl_name": "rule",
+                    "operator": "fact_status_collapse",
+                    "sub_operator": "fact_and_collapse_undetermined",
+                    "original": "a.and b",
+                    "replacement": "(match (a.and b) with | .undetermined => .negated | v => v)",
+                    "status": "SURVIVED",
+                }
+            ],
+            "downstream_importers": [],
+            "downstream_unchecked_sources": [],
+        }
+        with patch.object(smc, "run_module_mutation", return_value=fake_res):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(smc.main(["--file", "CnLaw/Demo.lean", "--fail-on-survived"]), 1)
+                self.assertEqual(smc.main(["--file", "CnLaw/Demo.lean"]), 0)
+
+    def test_fail_on_survived_flag_returns_nonzero_when_zero_valid_samples(self) -> None:
+        cases = [
+            ("zero_candidates", 0, 0, 0, 1),
+            ("all_invalid", 2, 0, 2, 1),
+            ("all_killed", 2, 2, 0, 0),
+        ]
+        for label, cands, killed, invalid, expected_rc in cases:
+            fake_res = {
+                "candidates_generated": cands,
+                "summary": {
+                    "killed": killed,
+                    "valid_total": killed,
+                    "kill_rate": 1.0 if killed else 0.0,
+                    "killed_local": killed,
+                    "killed_downstream": 0,
+                    "survived": 0,
+                    "invalid": invalid,
+                },
+                "mutants": [],
+                "downstream_importers": [],
+                "downstream_unchecked_sources": [],
+            }
+            with self.subTest(case=label), patch.object(smc, "run_module_mutation", return_value=fake_res):
+                with tempfile.TemporaryDirectory() as tmp:
+                    output = Path(tmp) / "report.json"
+                    args = ["--file", "CnLaw/Demo.lean", "--json-out", str(output)]
+                    with contextlib.redirect_stdout(io.StringIO()) as log:
+                        self.assertEqual(smc.main(args), 0)
+                    self.assertEqual("no valid samples" in log.getvalue(), killed == 0)
+                    self.assertEqual(json.loads(output.read_text(encoding="utf-8")), fake_res)
+                    output.unlink()
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                        self.assertEqual(smc.main([*args, "--fail-on-survived"]), expected_rc)
+                    self.assertEqual(json.loads(output.read_text(encoding="utf-8")), fake_res)
+                if expected_rc:
+                    self.assertIn("at least 1 valid mutant sample", err.getvalue())
 
 
 if __name__ == "__main__":

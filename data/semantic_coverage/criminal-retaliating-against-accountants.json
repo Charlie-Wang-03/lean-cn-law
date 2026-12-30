@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "255",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstAccountantsCrime",
+    "theorem": "CnLaw.Semantics.CriminalRetaliatingAgainstAccountants.art255_retaliating_against_accountants_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "255",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstAccountantsCrime",
+    "theorem": "CnLaw.Semantics.CriminalRetaliatingAgainstAccountants.art255_fixed_term_bounds_iff"
+  }
+]

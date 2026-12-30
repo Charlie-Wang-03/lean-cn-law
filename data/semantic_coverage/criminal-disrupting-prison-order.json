@@ -1,0 +1,4 @@
+[
+  {"law_id": "cn_08_001", "article": "315", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime", "theorem": "CnLaw.Semantics.CriminalDisruptingPrisonOrder.art315_disrupting_prison_order_elements_iff"},
+  {"law_id": "cn_08_001", "article": "315", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DisruptingPrisonOrderCrime", "theorem": "CnLaw.Semantics.CriminalDisruptingPrisonOrder.art315_fixed_term_bounds_iff"}
+]

@@ -97,6 +97,12 @@
   },
   {
     "law_id": "cn_04_055",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.compensation_status"
+  },
+  {
+    "law_id": "cn_04_055",
     "article": "73",
     "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
     "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.special_iff"

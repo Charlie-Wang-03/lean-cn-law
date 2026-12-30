@@ -1,0 +1,13 @@
+# Protection of property rights acquired by effective legal instruments before registration
+
+Module `CnLaw.Semantics.CivilCommercial.Property.JudicialInstrumentPropertyProtection`; namespace `CnLaw.Semantics.Property.JudicialInstrumentPropertyProtection`.
+
+Articles 7 and 8 of the [Supreme People's Court Interpretation (I) on the Property Part of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/282101.html), Judicial Interpretation No. 24 of 2020, adopted December 25 and published December 29, 2020, effective January 1, 2021. The model binds the published edition; temporal application and subsequent changes require separate verification.
+
+Article 7 distinguishes effective judgments, awards and mediation documents changing existing property relations from three kinds of court enforcement rulings. The case list is open: qualification of other instruments requires independent assessment and an unknown result is not a negative one. The effectiveness and timing of property changes for enforcement rulings require separate legal assessment; the model does not decide a particular right.
+
+Article 8 covers rights acquired under Civil Code articles 229 through 231, including but not limited to legal instruments. Inputs separately represent an existing right, undelivered movables or unregistered immovables, a claim under articles 235 through 238, and the particular claim's remaining requirements. When a requirement is undetermined, the other inputs also matter: the route is negated if a known condition is sufficient to negate it, and is undetermined only if it is neither established nor negated. Those requirements and their proof are independently assessed; the output concerns the modeled support route, not a final adjudication of all disputes.
+
+The two outputs are instrument classification and the protection route, in that order. `combined_components` and `combined_negated_components` characterize all established and negated conditions; `combined_undetermined` uses exhaustion of the three states. Classification does not automatically establish a particular claimant's right: the holder, property right and other legal facts still require independent assessment.
+
+The source identity `civil_code_property_interp1` is registered; this does not claim article-by-article NormVerify or full national-law semantic coverage. Civil Code article 232 addresses registration for disposition and differs from article 8's protection claims; this module does not determine the effect of a subsequent disposition. The connection and the specific requirements for each remedy under articles 235 through 238 remain for complete modeling and legal review.

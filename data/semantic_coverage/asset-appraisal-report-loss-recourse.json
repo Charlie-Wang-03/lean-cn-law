@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_scope"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recover_original"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compensation_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_barred_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.unpaid_open_defense"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.disputed_scope"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.source_positions"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.protected_actor_exhaustive"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_full"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.resolve_full"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.defense_negated_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compliant_unknown_identity"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.open_identity_and_violation"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.non_user_no_defense"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.compensation_inputs_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.ReportLossRecourse.recourse_inputs_iff"
+  }
+]

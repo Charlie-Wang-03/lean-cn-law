@@ -51,6 +51,20 @@ attribute [legal_auxiliary "缺少可比较的尺寸资料，仅记录证据状�
   | .measured x low => .ofBool (decide (x < low))
   | .unknown => .undetermined
 
+/-- 未用网排除网目过小，缺少可比资料保留待核，实测值等于下限时不违规。 -/
+theorem undersized_status (m : Mesh) :
+    undersized m =
+      match m with
+      | .unknown => .undetermined
+      | .noNet => .negated
+      | .measured x low => if low ≤ x then .negated else .established := by
+  cases m with
+  | measured x low =>
+    by_cases h : x < low
+    · simp [undersized, FactStatus.ofBool, h, Nat.not_le_of_gt h]
+    · simp [undersized, FactStatus.ofBool, h, Nat.le_of_not_gt h]
+  | _ => rfl
+
 @[legal_model] def gear : LegalModel (FactStatus → Mesh → FactStatus) :=
   ⟨{ source := art45p2
      supporting := [⟨art45p3, .relatedProvision, "同版目录和尺寸标准的制定主体与调整依据。"⟩]

@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_02_028",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.strengthenGuardDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.necessitySpecialControlAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.measurePublishDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.cessationPublishDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.publicAreaCheckAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.immediateDetentionAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.immediateDetentionAllowed_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.martialSearchAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.detaineeRegisterAndQuestionDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.detaineeImmediateReleaseDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.martialCustodyProcedurePermitted_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.art27_arrest_requires_procuratorate"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.dutyDisciplineSatisfied_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.lawfulDutyProtected_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.dutyAbuseLiabilityTriggered_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.art32_commencement_boundary"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary.art32_enacted_1996_03_01_boundaries"
+  }
+]

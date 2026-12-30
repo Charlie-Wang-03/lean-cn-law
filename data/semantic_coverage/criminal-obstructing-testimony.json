@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_obstruction_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_helping_destroy_fabricate_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_paragraph_two_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime",
+    "theorem": "CnLaw.Semantics.CriminalObstructingTestimony.art307_judicial_officer_aggravation_iff"
+  }
+]

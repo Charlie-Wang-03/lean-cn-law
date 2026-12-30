@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.public_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.disruption_matters"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.conditions_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.cooperation_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.conditions_do_not_settle_cooperation"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.guidance_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.venue_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.preference_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.convenience_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.venue_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.gap_decisive"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.preference_is_not_enough"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.teacher_without_study"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.programme_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.facility_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.joint_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.culture_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.individual_organizer"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.Education.CommunityLearning",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CommunityLearning.community_sources"
+  }
+]

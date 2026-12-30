@@ -106,5 +106,11 @@
     "article": "43",
     "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
     "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.evaluation_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.aftercare_status"
   }
 ]

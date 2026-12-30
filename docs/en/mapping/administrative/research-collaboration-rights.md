@@ -13,6 +13,10 @@
 | 41 | Collaborators must agree on confidentiality. Disclosure or permission for others to use the technology is prohibited if it breaches the agreement or the right holder’s secrecy requirements. The latter still matter without an agreement. | `secrecy_agreement_pending`, `prohibition_iff`, `implementation_not_release`, `pending_holder_requirement` |
 | 42(3) | Employees may neither transfer a service result without authorization nor disguise a transfer. Prior agreed conversion gives no immunity for a separate disguised transfer. | `transfer_iff`, `agreement_no_immunity` |
 
+| Article | Three-valued result | Theorem |
+| --- | --- | --- |
+| Art. 42 | Either unauthorized or disguised transfer satisfies the conduct test for employee service results | `prohibited_transfer_status` |
+
 In Article 40 the parenthesized numbers denote items. Check one matter at a time if a contract covers only some rights. For example, if it allocates ownership but says nothing explicit about transfer, first determine whether its terms cover transfer. Keep that question open until verified. Only use the corresponding output for each matter.
 
 Article 40 allows a party to implement a result in the stated circumstances. Article 41 can still prohibit letting another person use the technology in breach of the right holder’s requirements. These are separate acts. No statutory defect is inferred.

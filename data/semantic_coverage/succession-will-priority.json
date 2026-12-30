@@ -15,6 +15,24 @@
     "law_id": "cn_03_001",
     "article": "1142",
     "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.strictly_last_inputs_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.applies_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.strictly_last_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
     "theorem": "CnLaw.Semantics.WillPriority.no_rival"
   },
   {
@@ -28,6 +46,24 @@
     "article": "1142",
     "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
     "theorem": "CnLaw.Semantics.WillPriority.strict_priority_asymmetric"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.dated_rival_fields"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.later_date_scope"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.earlier_date_disputed"
   },
   {
     "law_id": "cn_03_001",

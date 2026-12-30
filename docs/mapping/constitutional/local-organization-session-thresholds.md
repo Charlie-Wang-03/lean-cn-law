@@ -7,10 +7,10 @@
 | 条款 | 法定条件和判断范围 | 证明 |
 | --- | --- | --- |
 | 14(3–4) | 县级以上常委会或乡级主席团认为必要，或者至少 1/5 代表提议，即有临时召集事由。举行大会还需至少 2/3 代表出席。 | `proposal_threshold`, `necessity_suffices`, `independent_ground`, `plenary_outcome` |
-| 22(2–3) | 本级职权内议案，乡级至少 5 人、县级以上至少 10 人联名。列入议程后，提案人在交付表决前要求撤回且主席团同意，审议即终止。 | `filings`, `termination_iff` |
-| 24(1) | 质询各级均需至少 10 人联名，须书面写明对象、问题和内容。乡级 5 人只够上述议案人数。 | `filings`, `incomplete_filings` |
+| 22(2–3) | 本级职权内议案，乡级至少 5 人、县级以上至少 10 人联名。列入议程后，提案人在交付表决前要求撤回且主席团同意，审议即终止。 | `filings`, `termination_iff`、`withdrawal_status` |
+| 24(1) | 质询各级均需至少 10 人联名，须书面写明对象、问题和内容。乡级 5 人只够上述议案人数。 | `filings`, `incomplete_filings`、`interpellation_status` |
 | 25 | 选举和决议均须全体代表过半数赞成。60 人中 40 人出席，30 票未过，31 票达到门槛。选举另核排名和名额。 | `plenary_outcome`, `present_majority_insufficient` |
-| 26(2–3) | 书面联名下限依次为省、自治区、直辖市 30 人，设区的市、自治州 20 人，县级 10 人，乡级 10 人。主席团、每一代表参与联合提名的候选人数各自不得超过应选名额。 | `nomination_threshold`, `nomination_limit`, `unresolved_inputs` |
+| 26(2–3) | 书面联名下限依次为省、自治区、直辖市 30 人，设区的市、自治州 20 人，县级 10 人，乡级 10 人。主席团、每一代表参与联合提名的候选人数各自不得超过应选名额。 | `nomination_threshold`, `nomination_limit`, `unresolved_inputs`、`withinSeats_status` |
 | 31(1–3,5) | 会议期间代表联名罢免，县级以上至少 1/10，乡级至少 1/5，并须写明理由。县级以上转入调查须主席团提议、全体会议决定。 | `removal_threshold`, `investigation_route`, `removal_missing`, `removal_unknown_level` |
 | 51(3–4) | 常委会出席和决议赞成均须超过全体组成人员的 1/2。列席人员不计入。 | `standing_outcome`, `missing_counts` |
 

@@ -1,9 +1,21 @@
 [
   {
     "law_id": "cn_02_042",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art3_symbol_and_emblem_iff"
+  },
+  {
+    "law_id": "cn_02_042",
     "article": "4",
     "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
     "theorem": "CnLaw.Semantics.NationalAnthem.required_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art4_required_negated_iff"
   },
   {
     "law_id": "cn_02_042",
@@ -13,15 +25,33 @@
   },
   {
     "law_id": "cn_02_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art4_omission_negated_iff"
+  },
+  {
+    "law_id": "cn_02_042",
     "article": "6",
     "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
     "theorem": "CnLaw.Semantics.NationalAnthem.mannerBreach_iff"
   },
   {
     "law_id": "cn_02_042",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art6_mannerBreach_negated_iff"
+  },
+  {
+    "law_id": "cn_02_042",
     "article": "10",
     "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
     "theorem": "CnLaw.Semantics.NationalAnthem.versionBreach_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art10_versionBreach_negated_iff"
   },
   {
     "law_id": "cn_02_042",
@@ -34,5 +64,35 @@
     "article": "10",
     "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
     "theorem": "CnLaw.Semantics.NationalAnthem.recording_unknown"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art10_p2_diplomatic_supply_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art10_p3_sports_supply_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art10_p4_publication_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.art10_use_disjunctive_vs_supply_and_portal_conjunctive"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art11_curriculum_inclusion_iff"
   }
 ]

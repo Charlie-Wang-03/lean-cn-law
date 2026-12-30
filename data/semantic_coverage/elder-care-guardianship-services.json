@@ -81,6 +81,12 @@
     "law_id": "cn_06_012",
     "article": "48",
     "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.service_agreement_status"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
     "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.inconsistent_document"
   },
   {
@@ -88,6 +94,12 @@
     "article": "46",
     "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
     "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.placement_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.transition_status"
   },
   {
     "law_id": "cn_06_012",
@@ -115,8 +127,20 @@
   },
   {
     "law_id": "cn_06_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.responsibility_status"
+  },
+  {
+    "law_id": "cn_06_012",
     "article": "48",
     "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
     "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.other_interest"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.infringement_status"
   }
 ]

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="title desc" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#181830">
+  <title id="title">Does the activity trigger an order to correct?</title>
+  <desc id="desc">Rows show integrity, columns ethics. Each cell gives the both and either answers. Only a confirmed breach paired with a ruled-out breach produces No and Yes.</desc>
+  <rect width="720" height="428" fill="white"/>
+  <g font-size="25" font-weight="600" fill="#1854C0">
+    <text x="360" y="43">Both required  /  Either sufficient</text>
+  </g>
+  <path fill="#F2F6FB" d="M20 70H700V156H166V396H20Z"/>
+  <g stroke="#B8C9E1" stroke-width="1.5" fill="none">
+    <path d="M20 70H700V396H20ZM20 156H700M20 236H700M20 316H700M166 70V396M344 70V396M522 70V396"/>
+  </g>
+  <g font-weight="600" font-size="22">
+    <text x="93" y="107">Ethics →</text>
+    <text x="93" y="140">Integrity ↓</text>
+    <text x="255" y="121">Breach</text>
+    <text x="93" y="204">Breach</text>
+    <text x="433" y="121">Ruled out</text>
+    <text x="93" y="284">Ruled out</text>
+    <text x="611" y="121">Unknown</text>
+    <text x="93" y="364">Unknown</text>
+  </g>
+  <g fill="#FFF2F4" stroke="#B92844" stroke-width="2.5">
+    <rect x="346" y="158" width="174" height="76"/>
+    <rect x="168" y="238" width="174" height="76"/>
+  </g>
+  <g font-size="22">
+    <text x="255" y="204">Yes / Yes</text>
+    <text x="433" y="204" fill="#AA1E3A" font-weight="700">No / Yes</text>
+    <text x="611" y="204">Open / Yes</text>
+    <text x="255" y="284" fill="#AA1E3A" font-weight="700">No / Yes</text>
+    <text x="433" y="284">No / No</text>
+    <text x="611" y="284">No / Open</text>
+    <text x="255" y="364">Open / Yes</text>
+    <text x="433" y="364">No / Open</text>
+    <text x="611" y="364">Open / Open</text>
+  </g>
+</svg>

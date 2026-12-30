@@ -21,6 +21,10 @@
 - 同一 90 厘米样例，四项均满足且无破损、污损时，规格鉴定缺失使禁挂判断未定，确认符合规格可排除本条禁因。此时单改为破损即禁挂。排除禁因不授予许可。
 - 2026-12-13 核对了 [GB 15093-2025《国徽》](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=997D1DA5948EAAFDFA486CB9904BC8BF)的标准信息。模型只比标称值，实测公差、规格鉴定和需要性均须另核。非通用尺度本身不足以推出不合规格。
 
-### 待审核的抽取差异
+### 待审核的抽取差异与逐条机器核验状态
 
-`CnLawNational.N.Constitutional.S021.i_25` 的引句保留“应当”，规范类型却为 `.permission`，动作写作“可以”。本模块按条件义务处理。请审核抽取类型与动作，以及第一款 `i_24` 引句未含三项的覆盖范围。尚无本专题独立 NormVerify 对照，未据此认定立法缺陷。
+本专题已接入全法逐条原文—规则机器核验（NormVerify，统一采用修正版别日 `2020-10-17`，单法注册分片见 `scripts/norm_verify_registrations/cn_02_021.json`）：
+
+- 第十四条已完成类型化投影核验并达到整条完整覆盖（`art14p1Projection`）。
+- 第十六条第一款统领句已完成类型化投影核验（`art16p1LeadProjection`），三档通用直径尺度原文映射由 `standardDiametersMapping` 完整覆盖；因上游 `CnLawNational.N.Constitutional.S021.i_24` 引句未收录第（一）至（三）项，该条在机器核验中维持部分覆盖。
+- `CnLawNational.N.Constitutional.S021.i_25`（第十六条第二款）的引句保留“应当”，规范类型却误抽为 `.permission`、动作改写为“可以”。本模块按条件义务建模，仅保留第二款完整逐字原文映射（`art16p2NormMapping`），不为该失真记录伪造许可投影，留待上游重抽复核；未据此认定立法缺陷。

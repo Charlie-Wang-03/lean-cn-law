@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_05_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration.art9_id_designation_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration.art14_state_fullyPerformed_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.IndividualTaxAdministration.art15_unchecked_no_invalidity"
+  }
+]

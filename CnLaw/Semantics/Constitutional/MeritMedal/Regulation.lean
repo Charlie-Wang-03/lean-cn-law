@@ -286,6 +286,15 @@ example :
 @[legal_model] def matchesArt2Literal (f : RedStarFacts) : FactStatus :=
   f.majorGeneralOrAbove.or f.provincialMinisterialOrAbove
 
+/-- 在红星章共同前提下，少将以上军衔或省部级以上领导职务任一成立即符合第二条字面条件。 -/
+theorem matchesArt2Literal_status (f : RedStarFacts) :
+    matchesArt2Literal f =
+      if f.majorGeneralOrAbove = .established ∨ f.provincialMinisterialOrAbove = .established then .established
+      else if f.majorGeneralOrAbove = .negated ∧ f.provincialMinisterialOrAbove = .negated then .negated
+      else .undetermined := by
+  rcases f with ⟨a, b, c, d⟩
+  cases a <;> cases c <;> rfl
+
 @[legal_model] def art2LiteralModel : LegalModel (RedStarFacts → FactStatus) :=
   ⟨{ source := art2Source
      methods := [.literal]
@@ -298,6 +307,15 @@ example :
 @[legal_model] def matchesArt3Literal (f : RedStarFacts) : FactStatus :=
   f.seniorColonelOrBelowOrUnranked.or
     ((f.majorGeneralOrAbove.or f.provincialMinisterialOrAbove).and f.demotedAfter19650522)
+
+/-- 第三条大校以下或未授衔一项独立成立，少将以上与省部级以上两项分别须有规定处分。 -/
+theorem matchesArt3Literal_status (f : RedStarFacts) :
+    matchesArt3Literal f =
+      f.seniorColonelOrBelowOrUnranked.or
+        ((f.majorGeneralOrAbove.and f.demotedAfter19650522).or
+          (f.provincialMinisterialOrAbove.and f.demotedAfter19650522)) := by
+  rcases f with ⟨a, b, c, d⟩
+  cases a <;> cases c <;> cases d <;> rfl
 
 @[legal_model] def art3LiteralModel : LegalModel (RedStarFacts → FactStatus) :=
   ⟨{ source := art3Source
@@ -619,6 +637,12 @@ example :
 @[legal_model] def cmcDeprivationPowerTriggered (awarded criminallySentenced : FactStatus) : FactStatus :=
   awarded.and criminallySentenced
 
+/-- 获章且被判刑才触发军委决定是否剥夺的权限，不自动剥夺。 -/
+theorem cmcDeprivationPowerTriggered_status (a s : FactStatus) :
+    cmcDeprivationPowerTriggered a s =
+      if a = .negated ∨ s = .negated then .negated else if a = .established ∧ s = .established then .established else .undetermined := by
+  cases a <;> cases s <;> rfl
+
 @[legal_model] def deprivationPowerModel : LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art10Source
      methods := [.literal]
@@ -630,6 +654,12 @@ example :
 /-- 第十条第二句与第九条衔接：已获授且未被中央军委剥夺者继续享受第九条优待；被剥夺者不再享受。 -/
 @[legal_model] def retainsArt9Privileges (awarded deprivedByCmc : FactStatus) : FactStatus :=
   awarded.and deprivedByCmc.not
+
+/-- 获章且未被军委剥夺才确认保留优待，未获章或已被剥夺则否。 -/
+theorem retainsArt9Privileges_status (a d : FactStatus) :
+    retainsArt9Privileges a d =
+      if a = .negated ∨ d = .established then .negated else if a = .established ∧ d = .negated then .established else .undetermined := by
+  cases a <;> cases d <;> rfl
 
 @[legal_model] def privilegeRetentionModel : LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art10Source

@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_018",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art1_purpose_aligned_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art3_protection_and_compliance_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art7_enterprise_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art8_autonomy_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art9_association_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art11_proxy_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art12_preferential_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art13_dispute_resolution_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art13_arbitration_litigation_mutually_exclusive"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art14_commencement_tri_state_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.EnterpriseAndDisputes.art14_commencement_boundary_witness"
+  }
+]

@@ -37,6 +37,16 @@ def checked (valid result : FactStatus) : FactStatus :=
      externalFacts := ["首项核主体、账户归属及记录一致性。两项批准均须核实机关层级。"] },
    fun valid a => checked valid (a.principal.or a.otherHead)⟩
 
+/-- 核验通过后任一负责人批准即可查询账户，两人均未批准才否定。 -/
+theorem account_status (valid : FactStatus) (a : Approval) :
+    account.expected valid a =
+      if valid ≠ .established then .undetermined
+      else if a.principal = .established ∨ a.otherHead = .established then .established
+      else if a.principal = .negated ∧ a.otherHead = .negated then .negated
+      else .undetermined := by
+  obtain ⟨p, h⟩ := a
+  cases valid <;> cases p <;> cases h <;> rfl
+
 /-- 第三款中的收款人类型。 -/
 @[legal_model, legal_non_action] inductive Recipient where
   | otherUnit | individual
@@ -131,6 +141,18 @@ example : deposit.expected .established .individual ⟨.established, .negated⟩
         | none => .undetermined
         | some t => .ofBool (decide (t ∈ freezeCourt.expected)))⟩⟩
 
+/-- 分别核对封存条件、申请冻结义务和受理法院，主体或材料未核实时三项均待核。 -/
+theorem preserve_status (valid breach necessary : FactStatus) (a : Approval)
+    (need : FactStatus) (forum : Option OrgType) :
+    preserve.expected valid breach necessary a need forum =
+      if valid = .established then
+        ⟨(breach.and necessary).and (a.principal.or a.otherHead), breach.and need,
+          match forum with
+          | none => .undetermined
+          | some t => .ofBool (decide (t = peopleCourtType))⟩
+      else ⟨.undetermined, .undetermined, .undetermined⟩ := by
+  cases valid <;> cases forum <;> simp [preserve, checked, freezeCourt]
+
 theorem seal_iff (b n f : FactStatus) (a : Approval) (t : Option OrgType) :
     (preserve.expected .established b n a f t).maySeal = .established ↔
       (b = .established ∧ n = .established) ∧
@@ -179,6 +201,20 @@ theorem protection_iff (b o : FactStatus) :
        | none => FactStatus.undetermined
        | some d => .ofBool (decide (3 ≤ d))
      checked valid (ordinary.or ((special.and (a.principal.or a.otherHead)).and carrying))⟩
+
+/-- 提前三日送达或特殊情况下经批准持书实施均可满足通知要求。 -/
+theorem notice_status (valid : FactStatus) (days : Option Int) (special : FactStatus)
+    (a : Approval) (carrying : FactStatus) :
+    notice.expected valid days special a carrying =
+      if valid = .established then
+        let ordinary := days.map (fun d => FactStatus.ofBool (decide (3 ≤ d)))
+        (ordinary.getD .undetermined).or
+          (FactStatus.all [special, a.principal.or a.otherHead, carrying])
+      else .undetermined := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  cases valid <;> cases days <;>
+    simp [notice, checked, FactStatus.all, FactStatus.and_established, assoc]
 
 theorem ordinary_notice_iff (d : Int) (a : Approval) (c : FactStatus) :
     notice.expected .established (some d) .negated a c = .established ↔ 3 ≤ d := by
@@ -283,6 +319,15 @@ theorem execution_iff (d : Int) (c s : FactStatus) :
      externalFacts := ["主体及记录一致性、依法作出该缴款命令、对该命令拒不执行。"] },
    fun valid order refusal => checked valid (order.and refusal)⟩
 
+/-- 审计机关的通报义务须有缴款命令且被审计单位拒不执行。 -/
+theorem notify_status (valid order refusal : FactStatus) :
+    notify.expected valid order refusal =
+      if valid ≠ .established then .undetermined
+      else if order = .negated ∨ refusal = .negated then .negated
+      else if order = .established ∧ refusal = .established then .established
+      else .undetermined := by
+  cases valid <;> cases order <;> cases refusal <;> rfl
+
 theorem notification_iff (v o r : FactStatus) :
     notify.expected v o r = .established ↔
       v = .established ∧ o = .established ∧ r = .established := by
@@ -347,6 +392,18 @@ theorem notification_iff (v o r : FactStatus) :
        | .undetermined => .undetermined
      ⟨financialText, fiscalText, checked (valid.and aligned) (disputed.and basis.not),
        checked (valid.and aligned) (disputed.and basis)⟩⟩
+
+/-- 财务与财政文字条件分别判断，监督依据与相应收支类型吻合才确定救济路径。 -/
+theorem remedy_status (valid disputed financial fiscal basis : FactStatus) :
+    remedy.expected valid disputed financial fiscal basis =
+      if valid = .established then
+        let routes : FactStatus × FactStatus :=
+          if basis = .established ∧ fiscal = .established then (.negated, disputed)
+          else if basis = .negated ∧ financial = .established then (disputed, .negated)
+          else (.undetermined, .undetermined)
+        ⟨disputed.and financial, disputed.and fiscal, routes.1, routes.2⟩
+      else ⟨.undetermined, .undetermined, .undetermined, .undetermined⟩ := by
+  cases valid <;> cases basis <;> cases disputed <;> cases financial <;> cases fiscal <;> rfl
 
 /-- 同一混合决定的两个文字条件可同时成立。仅变动监督依据，合并判断即分流。 -/
 theorem mixed_decision (basis : FactStatus) :

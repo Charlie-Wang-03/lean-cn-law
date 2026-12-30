@@ -13,9 +13,21 @@
   },
   {
     "law_id": "cn_02_001",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.withdrawal_status"
+  },
+  {
+    "law_id": "cn_02_001",
     "article": "24",
     "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
     "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.filings"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.interpellation_status"
   },
   {
     "law_id": "cn_02_001",
@@ -40,6 +52,12 @@
     "article": "26",
     "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
     "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.nomination_limit"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.withinSeats_status"
   },
   {
     "law_id": "cn_02_001",

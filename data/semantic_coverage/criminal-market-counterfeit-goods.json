@@ -1,0 +1,230 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier_none_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier1_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier2_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier3_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier4_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_sales_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_tier_monotone"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_completed_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_unsold_attempt_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_partial_sale_filing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_uncompleted_routes_partition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_attempt_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFineValid_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFine_zero_base_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.proportionalFine_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_property_penalty_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art140_standalone_and_confiscation_tiers"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "145",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art145_conduct_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "145",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art145_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "145",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art145_zero_sales_fine_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "146",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art146_conduct_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "146",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art146_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "146",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art146_zero_sales_fine_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "147",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art147_loss_amount_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "147",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art147_loss_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "147",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art147_tier_selection_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "147",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art147_zero_sales_fine_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "148",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art148_conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "148",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art148_zero_sales_fine_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "148",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.patched_fine_base_eliminates_zero_collapse"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "149",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art149_fallback_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "149",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art149_specific_only_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "149",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art149_competition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "149",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art149_neither_and_pending_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "149",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art149_boundaries_and_crossover"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "150",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art150_individual_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "150",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art150_dual_punishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "150",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CounterfeitGoods.art150_single_punishment_rejected"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "244_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime",
+    "theorem": "CnLaw.Semantics.CriminalChildLaborDangerousWork.art244_1_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime",
+    "theorem": "CnLaw.Semantics.CriminalChildLaborDangerousWork.art244_1_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime",
+    "theorem": "CnLaw.Semantics.CriminalChildLaborDangerousWork.art244_1_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime",
+    "theorem": "CnLaw.Semantics.CriminalChildLaborDangerousWork.art244_1_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ChildLaborDangerousWorkCrime",
+    "theorem": "CnLaw.Semantics.CriminalChildLaborDangerousWork.art244_1_combined_punishment_rule_iff"
+  }
+]

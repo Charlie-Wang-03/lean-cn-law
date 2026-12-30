@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_05_066",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
+    "theorem": "CnLaw.Semantics.CustomsDuty.Collection.origin_status"
+  },
+  {
+    "law_id": "cn_05_066",
     "article": "12",
     "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
     "theorem": "CnLaw.Semantics.CustomsDuty.Collection.origin_grounds"
@@ -45,6 +51,12 @@
     "law_id": "cn_05_066",
     "article": "44",
     "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
+    "theorem": "CnLaw.Semantics.CustomsDuty.Collection.security_status"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
     "theorem": "CnLaw.Semantics.CustomsDuty.Collection.order_first"
   },
   {
@@ -52,6 +64,12 @@
     "article": "50",
     "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
     "theorem": "CnLaw.Semantics.CustomsDuty.Collection.execution_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
+    "theorem": "CnLaw.Semantics.CustomsDuty.Collection.enforcement_status"
   },
   {
     "law_id": "cn_05_066",
@@ -94,6 +112,12 @@
     "article": "66",
     "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
     "theorem": "CnLaw.Semantics.CustomsDuty.Collection.other_choice"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.Collection",
+    "theorem": "CnLaw.Semantics.CustomsDuty.Collection.other_review_status"
   },
   {
     "law_id": "cn_05_066",

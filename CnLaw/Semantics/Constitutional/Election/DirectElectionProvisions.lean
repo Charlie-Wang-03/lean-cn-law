@@ -581,6 +581,12 @@ theorem valid_constituency_seats_iff (seats : Nat) :
     (temporarilyAwayCannotReturn committeeApproved writtenAuthorization proxyHasVotingRight : FactStatus) : FactStatus :=
   FactStatus.all [temporarilyAwayCannotReturn, committeeApproved, writtenAuthorization, proxyHasVotingRight]
 
+/-- 临时在外不能返回、原地认可、书面委托与受托人有选举权缺一不可。 -/
+theorem item9ProxyConditions_status (away approved written eligible : FactStatus) :
+    item9ProxyConditions away approved written eligible =
+      away.and (approved.and (written.and eligible)) := by
+  simp [item9ProxyConditions, FactStatus.all, FactStatus.and_established]
+
 /-- 结合2020年《选举法》第42条规定的“每一选民接受的委托不得超过三人”上限（`existingProxies` 为受托人本次接受前已承接的委托份数，不含本次）。 -/
 @[legal_model] def item9ConditionsWithArt42Cap
     (temporarilyAwayCannotReturn committeeApproved writtenAuthorization proxyHasVotingRight : FactStatus)
@@ -589,10 +595,26 @@ theorem valid_constituency_seats_iff (seats : Nat) :
     (item9ProxyConditions temporarilyAwayCannotReturn committeeApproved writtenAuthorization proxyHasVotingRight)
     (FactStatus.ofBool (existingProxies + 1 ≤ 3))
 
+/-- 受托人已有三份委托时不能再接收，否则保留四项核验结果。 -/
+theorem item9ConditionsWithArt42Cap_status (away approved written eligible : FactStatus) (n : Nat) :
+    item9ConditionsWithArt42Cap away approved written eligible n =
+      if n < 3 then away.and (approved.and (written.and eligible)) else .negated := by
+  by_cases h : n < 3
+  · simp [item9ConditionsWithArt42Cap, item9ProxyConditions_status, h,
+      show n + 1 ≤ 3 by omega, FactStatus.ofBool, FactStatus.and_established]
+  · simp [item9ConditionsWithArt42Cap, h, show ¬ n + 1 ≤ 3 by omega, FactStatus.ofBool, FactStatus.and_negated]
+
 /-- 第九项第二款：迁居外地未转户口选民在现居住地选区参选的条件（实际迁居未转户口且取得原选区选民资格证明）。 -/
 @[legal_model] def relocatedVoteAllowed
     (actuallyRelocatedWithoutHukouTransfer hasOriginalEligibilityProof : FactStatus) : FactStatus :=
   FactStatus.and actuallyRelocatedWithoutHukouTransfer hasOriginalEligibilityProof
+
+/-- 实际迁居未转户口且有原选区资格证明才可在现居地参选。 -/
+theorem relocatedVoteAllowed_status (moved proof : FactStatus) :
+    relocatedVoteAllowed moved proof =
+      if moved = .negated ∨ proof = .negated then .negated
+      else if moved = .established ∧ proof = .established then .established else .undetermined := by
+  cases moved <;> cases proof <;> decide
 
 def item9Reading : Interpretation.Reading LawSource.SourceText where
   source := sourceItem9p1

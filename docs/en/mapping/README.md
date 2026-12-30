@@ -17,3 +17,5 @@ To eliminate merge conflicts on the monolithic [`docs/en/legal-mapping.md`](../l
 | Criminal Law | [`criminal.md`](criminal.md) / `criminal/<topic>.md` | `CnLaw/Semantics/Criminal/` |
 | Procedural & Non-Litigation Procedural Law | [`procedural.md`](procedural.md) / `procedural/<topic>.md` | `CnLaw/Semantics/Procedural/` |
 | Cross-Department & Shared Infrastructure | [`cross-department.md`](cross-department.md) / `cross-department/<topic>.md` | `CnLaw/Semantics/Shared/ & CnLaw/Findings/` |
+
+> Files under `CnLaw/Findings/` should still be filed under the mapping of their substantive legal department (e.g., a criminal-law finding goes to `docs/en/mapping/criminal/<topic>.md`) and paired with `docs/mapping/`. Use `cross-department/` only when a finding spans multiple departments or is shared infrastructure.

@@ -21,6 +21,12 @@
     "law_id": "cn_06_007",
     "article": "24",
     "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.school_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
     "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.minor_notice"
   },
   {
@@ -31,9 +37,21 @@
   },
   {
     "law_id": "cn_06_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.employer_status"
+  },
+  {
+    "law_id": "cn_06_007",
     "article": "26",
     "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
     "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.lodging_checks"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.lodging_status"
   },
   {
     "law_id": "cn_06_007",

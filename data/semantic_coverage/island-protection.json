@@ -57,6 +57,12 @@
     "law_id": "cn_07_016",
     "article": "53",
     "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53GroundTriggered_status"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
     "theorem": "CnLaw.Semantics.IslandProtection.art53_provincial_exceeding_void"
   },
   {

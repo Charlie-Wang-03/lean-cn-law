@@ -7,9 +7,21 @@
   },
   {
     "law_id": "cn_02_023",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.leaveRequest_status"
+  },
+  {
+    "law_id": "cn_02_023",
     "article": "15",
     "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
     "theorem": "CnLaw.Semantics.Deputies.Duties.withdrawal_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.endDeliberation_status"
   },
   {
     "law_id": "cn_02_023",
@@ -49,6 +61,12 @@
   },
   {
     "law_id": "cn_02_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.immunity_status"
+  },
+  {
+    "law_id": "cn_02_023",
     "article": "39",
     "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
     "theorem": "CnLaw.Semantics.Deputies.Duties.permission_switch"
@@ -79,9 +97,27 @@
   },
   {
     "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.safeguards_status"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.caughtInAct_status"
+  },
+  {
+    "law_id": "cn_02_023",
     "article": "40",
     "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
     "theorem": "CnLaw.Semantics.Deputies.Duties.recess_activity"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.timeOff_status"
   },
   {
     "law_id": "cn_02_023",
@@ -94,6 +130,12 @@
     "article": "41",
     "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
     "theorem": "CnLaw.Semantics.Deputies.Duties.subsidy_condition"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.subsidy_status"
   },
   {
     "law_id": "cn_02_023",

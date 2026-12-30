@@ -1,0 +1,21 @@
+## Criminal Law Art. 248: abuse of detainees
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 248: supervisory personnel of prisons, detention houses, custodial houses or other custodial institutions who beat or corporally punish a detainee under serious circumstances — up to three years or criminal detention; especially serious circumstances — three to ten years. Causing disability or death is convicted and punished under Articles 234 and 232 with a heavier punishment. Supervisory personnel who direct a detainee to beat or corporally punish another detainee are punished under the preceding paragraph. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime` · namespace `CnLaw.Semantics.CriminalAbuseOfDetainees`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 248(1) (elements) | Supervisory personnel ∧ beats or corporally punishes a detainee ∧ serious circumstances → elements established; any one failing defeats it. | `art248_abuse_of_detainees_elements_iff`, `art248_abuse_of_detainees_elements_negated_iff`, `art248_abuse_of_detainees_elements_edges` |
+| Article 248(1) (two penalty tiers) | Elements established without especially serious circumstances → up to three years or criminal detention; with especially serious circumstances → three to ten years; the tiers are mutually exclusive. | `art248_penalty_tiers_iff`, `art248_penalty_tiers_negated_iff`, `art248_penalty_tiers_exclusive`, `art248_penalty_tiers_edges` |
+| Basic-tier fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive). | `art248_basic_fixed_term_bounds_iff`, `art248_basic_fixed_term_bounds_negated_iff`, `art248_basic_fixed_term_bounds_edges` |
+| Aggravated-tier fixed-term bounds | Three to ten years is 36 to 120 months (inclusive). | `art248_aggravated_fixed_term_bounds_iff`, `art248_aggravated_fixed_term_bounds_negated_iff`, `art248_aggravated_fixed_term_bounds_edges` |
+| Article 248(2) (directing a detainee) | Supervisory personnel ∧ directs a detainee to beat or corporally punish another detainee → punished under the preceding paragraph. | `art248_directing_detainee_abuse_iff`, `art248_directing_detainee_abuse_negated_iff`, `art248_directing_detainee_abuse_edges` |
+
+**Outside this module.** The assessment of “supervisory personnel of custodial institutions”, “detainee”, “beating or corporal punishment”, “serious circumstances”, “especially serious circumstances” and “directing”; the conversion clause (disability or death → Arts. 234, 232 with heavier punishment); surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The elements of Article 248(1) are “supervisory personnel ∧ beats or corporally punishes a detainee ∧ serious circumstances”; the two tiers separated by “especially serious circumstances” are mutually exclusive; paragraph 2 punishes supervisory personnel who direct a detainee to beat or corporally punish another detainee under the preceding paragraph. Fixed-term months follow Articles 45 and 99 (6–36 / 36–120). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AbuseOfDetaineesCrime.lean --check-downstream` (24 candidates: 23 valid, 1 invalid; killed 23/23, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第248条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-abuse-of-detainees.json`](../../../../data/semantic_coverage/criminal-abuse-of-detainees.json).

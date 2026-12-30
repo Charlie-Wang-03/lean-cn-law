@@ -84,6 +84,19 @@ private theorem orYes (a b : FactStatus) :
         ((interferenceList.expected.map need).foldr FactStatus.or .negated))
      if covered = .established then consents transport safety police else .undetermined⟩
 
+/-- 建设单位、工程和用路需要均确认后才核交通同意，影响安全时还须公安同意。 -/
+theorem works_consent_status (p : Project → FactStatus) (n : Interference → FactStatus)
+    (builder transport safety police : FactStatus) :
+    worksConsent.expected p n builder transport safety police =
+      if builder = .established ∧
+          (p .rail = .established ∨ p .airport = .established ∨ p .power = .established ∨
+           p .communications = .established ∨ p .water = .established ∨ p .other = .established) ∧
+          (n .occupy = .established ∨ n .dig = .established ∨ n .divert = .established) then
+        FactStatus.all [transport, FactStatus.any [safety.not, police]]
+      else .undetermined := by
+  simp [worksConsent, projectList, interferenceList, consents, FactStatus.all, FactStatus.any,
+    FactStatus.and_established, FactStatus.or_negated, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff]
+
 theorem excavation_consent (p : Project → FactStatus) (h : p .other = .established)
     (n : Interference → FactStatus) (hn : n .dig = .established) (t s a : FactStatus) :
     worksConsent.expected p n .established t s a = .established ↔
@@ -139,6 +152,14 @@ theorem wrong_builder (p n t s a) :
      if (work .cross).or (work .land) = .established then
        (consents transport safety police).and standard
      else .undetermined⟩
+
+/-- 跨穿公路或用地内施工确认后，设施须同时满足同意条件和技术标准。 -/
+theorem facility_check_status (w : Installation → FactStatus) (t s p standard : FactStatus) :
+    facilityCheck.expected w t s p standard =
+      if w .cross = .established ∨ w .land = .established then
+        FactStatus.all [consents t s p, standard]
+      else .undetermined := by
+  simp [facilityCheck, FactStatus.or_eq_established_iff, FactStatus.all, FactStatus.and_established]
 
 theorem facilities_safety (w : Installation → FactStatus) (t p q : FactStatus) :
     facilityCheck.expected w t .established p q = .established ↔
@@ -279,6 +300,16 @@ theorem unknown_distance (s r) :
      ((measured.or above).or side).and
        (((operationList.expected.map acts).foldr FactStatus.or .negated).or otherDanger)⟩
 
+/-- 禁令须同时满足区域条件和列举作业或其他危险活动条件。 -/
+theorem prohibition_status (measured above side : FactStatus) (a : Operation → FactStatus) (other : FactStatus) :
+    prohibition.expected measured above side a other =
+      FactStatus.all [FactStatus.any [measured, above, side],
+        FactStatus.any [a .sand, a .quarry, a .soil, a .dump, a .blast, other]] := by
+  rw [FactStatus.eq_iff_established_and_negated]
+  simp [prohibition, operationList, FactStatus.all, FactStatus.any, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff,
+    and_assoc, or_assoc]
+
 theorem blasting_zone (m a s other : FactStatus) (ops : Operation → FactStatus)
     (h : ops .blast = .established) :
     prohibition.expected m a s ops other = .established ↔
@@ -331,6 +362,22 @@ theorem blasting_zone (m a s other : FactStatus) (ops : Operation → FactStatus
      if trigger = .established then
        ((province.and water).and protection, (province.and (water.or agency)).and protection)
      else (.undetermined, .undetermined)⟩
+
+/-- 区域、抢险或防汛需要及河道工程确认后，两项核查都要求防护，条例另允许流域管理机构会同。 -/
+theorem river_checks_status (zone rescue flood : FactStatus) (w : RiverWork → FactStatus)
+    (province water agency protection : FactStatus) :
+    riverChecks.expected zone rescue flood w province water agency protection =
+      if zone = .established ∧ rescue.or flood = .established ∧
+          (w .dam = .established ∨ w .narrow = .established ∨ w .widen = .established) then
+        (FactStatus.all [province, water, protection], FactStatus.all [province, water.or agency, protection])
+      else (.undetermined, .undetermined) := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  simp only [riverChecks]
+  generalize rescue.or flood = emergencyNeed
+  cases emergencyNeed <;>
+    simp [riverWorkList, FactStatus.all, FactStatus.and_established, assoc,
+      FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff]
 
 /-- 在防汛筑堤中，精确刻画法律所列会同条件欠缺而条例所列条件齐备的情形。 -/
 theorem joint_approval (p w b m : FactStatus) :
@@ -481,6 +528,16 @@ example : vehicleCheck.expected (fun x => .ofBool (decide (x = .tracked)))
        | _ => (anyLimit.and need).and indivisible
      (anyLimit, loadCase, applyCase)⟩
 
+/-- 逐一核对超限、道路桥梁超载审批和不可解体物品许可申请，渡船只保留超限判断。 -/
+theorem routes_status (site : Facility) (o : Limit → FactStatus) (need indivisible : FactStatus) :
+    routes.expected site o need indivisible =
+      let excess := FactStatus.any [o .load, o .height, o .width, o .length]
+      (excess, if site = .road ∨ site = .bridge then (o .load).and need else .negated,
+       if site = .ferry then .negated else FactStatus.all [excess, need, indivisible]) := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  cases site <;> simp [routes, limitList, FactStatus.any, FactStatus.all, FactStatus.and_established, assoc]
+
 @[legal_model] def carriage :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := limits
@@ -491,6 +548,12 @@ example : vehicleCheck.expected (fun x => .ofBool (decide (x = .tracked)))
    fun carrying time route speed sign =>
      if carrying = .established then FactStatus.all [time, route, speed, sign]
      else .undetermined⟩
+
+/-- 确认运载不可解体超限物品后，时间、路线、时速和标志缺一不可。 -/
+theorem carriage_status (carrying time route speed sign : FactStatus) :
+    carriage.expected carrying time route speed sign =
+      if carrying = .established then time.and (route.and (speed.and sign)) else .undetermined := by
+  simp [carriage, FactStatus.all, FactStatus.and_established]
 
 theorem travel_conditions (t r v s) :
     carriage.expected .established t r v s = .established ↔
@@ -506,6 +569,12 @@ theorem travel_conditions (t r v s) :
    fun triggered approved effective asRequired =>
      if triggered = .established then approved.and (effective.and asRequired)
      else .undetermined⟩
+
+/-- 超载审批前提未确认时保留待核，确认后同时核批准、防护有效和符合要求。 -/
+theorem load_safeguards_status (trigger approved effective required : FactStatus) :
+    loadSafeguards.expected trigger approved effective required =
+      if trigger = .established then FactStatus.all [approved, effective, required] else .undetermined := by
+  simp [loadSafeguards, FactStatus.all, FactStatus.and_established]
 
 theorem strict_excess (d : Int) :
     (excess.expected (some d) = .established ↔ 1 ≤ d) ∧
@@ -581,6 +650,18 @@ theorem approval_alone (p e r : FactStatus) :
      let construction := (buildingList.expected.map build).foldr FactStatus.or .negated
      let approval := inside.and ((buriedList.expected.map bury).foldr FactStatus.or .negated)
      ((inside.and construction).and (protect.or maintain).not, approval, approval.and prior.not)⟩
+
+/-- 防护养护例外仅限建造禁令，埋设审批及未批埋设另行判断。 -/
+theorem zone_check_status (inside : FactStatus) (b : Building → FactStatus) (protect maintain : FactStatus)
+    (u : Buried → FactStatus) (prior : FactStatus) :
+    zoneCheck.expected inside b protect maintain u prior =
+      let permit := inside.and (FactStatus.any [u .line, u .cable, u .similar])
+      (FactStatus.all [inside, (b .building).or (b .structureAboveGround), (protect.or maintain).not],
+       permit, permit.and prior.not) := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  simp [zoneCheck, buildingList, buriedList, FactStatus.any, FactStatus.all, FactStatus.or_negated,
+    FactStatus.and_established, assoc]
 
 theorem maintenance_cable (build protect prior) :
     zoneCheck.expected .established build protect .established

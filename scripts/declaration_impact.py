@@ -52,8 +52,10 @@ def check_modules(modules):
 def extract(modules, *, cwd, command, env=None):
     """The caller supplies a freshly built, isolated search path."""
     check_modules(modules)
-    raw = subprocess.check_output([*command, "--run", str(EXTRACTOR), *sorted(modules)],
-                                  cwd=cwd, env=env, timeout=240)
+    # Use only the fixed local source here. Modules travel as argv, never as Lean code.
+    driver = EXTRACTOR.read_bytes() + b"\ndef main := CnLawAudit.declarationSnapshot\n"
+    raw = subprocess.check_output([*command, "--stdin", "--run", "-", *sorted(modules)],
+                                  input=driver, cwd=cwd, env=env, timeout=240)
     return read_nodes(raw.splitlines())
 
 

@@ -1,6 +1,192 @@
 [
   {
     "law_id": "cn_07_014",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art2_applies_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art2_stove_exemption_dominates"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art2_hydropower_without_approval_negated"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art3_territorial_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art4_rights_protected_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art5_below_county_excluded"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art5_central_local_disjoint"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art6_publish_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art6_secret_excludes_publication"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art7_national_requires_state_council_approval"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art7_regional_requires_national_and_joint_determination"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art8_provincial_requires_dual_filing"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art8_modification_requires_original_approval"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art8_secret_excludes_plan_publication"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.GeneralAndPlanning.art9_drafting_complete_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art10_catalog_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art11_sector_standard_requires_national_gap"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art11_national_standard_blocks_sector_override"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art12_education_requires_both_tracks"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art13_bidding_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art13_filing_only_no_mandatory_bidding"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art14_acquisition_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art14_noncompliant_standard_negates_acquisition"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art15_offgrid_support_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art16_biomass_duties_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art17_resident_install_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art17_contrary_agreement_bars_install"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.IndustryAndGrid.art18_rural_fiscal_support_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art19_tender_cap_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art19_applicable_tariff_never_exceeds_benchmark"
+  },
+  {
+    "law_id": "cn_07_014",
     "article": "20",
     "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
     "theorem": "CnLaw.Semantics.RenewableEnergy.positive_gap_iff"
@@ -25,6 +211,18 @@
   },
   {
     "law_id": "cn_07_014",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art22_positive_deficit_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art23_pricing_iff"
+  },
+  {
+    "law_id": "cn_07_014",
     "article": "24",
     "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
     "theorem": "CnLaw.Semantics.RenewableEnergy.application_iff"
@@ -37,8 +235,86 @@
   },
   {
     "law_id": "cn_07_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.fund_use_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art25_loan_requires_both"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art26_tax_incentive_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.PricingAndIncentives.art27_supervision_duties_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art28_official_liability_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art29_order_status"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art29_grid_penalty_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art29_to_31_zero_loss_rejects_positive_fine"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art30_order_status"
+  },
+  {
+    "law_id": "cn_07_014",
     "article": "30",
     "module": "CnLaw.Findings.NationalAudit.Ecological",
     "theorem": "CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art31_order_status"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art31_petroleum_penalty_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art32_definitions_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.RenewableEnergy.LiabilityAndSupplementary.art33_calendar_partition_iff"
   }
 ]

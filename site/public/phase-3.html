@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学术造假怎么罚？数学证明器卡在了一个“和”字上 — LEAN-CHINA-LAW</title>
+  <meta name="description" content="LEAN-CHINA-LAW 第三期公众报告。一篇论文多了一位挂名作者。我们用 Lean 4 检验《科学技术进步法》第一百零七条、第一百一十二条中“和”的两种读法，找出它们在什么情况下对责令改正给出相反答案。">
+  <link rel="canonical" href="https://lean-cn-law.com/public/phase-3.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="index.html" aria-current="page">公众报告</a>
+        <a href="../research/index.html">研究报告</a>
+        <a href="../theorem-map/index.html">定理地图</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/dashboard.html">进度仪表盘</a>
+        <a href="../defects/index.html">复核中心</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/public/phase-3.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="报告目录">
+      <a class="toc-back" href="index.html">← 返回公众报告系列</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+        <li><a href="#byline">一、第四位作者做了什么？</a></li>
+        <li><a href="#readings">二、一个“和”字，两种读法</a></li>
+        <li><a href="#orders">三、同一篇论文，两份答案</a></li>
+        <li><a href="#proof">四、九格里，哪两格答案相反？</a></li>
+        <li><a href="#review">五、把问题交回给读法条的人</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>学术造假怎么罚？数学证明器卡在了一个“和”字上</h1>
+        <p class="article-lead">
+          设想你是一名期刊编辑。论文发表第二天，你收到了一封只有一句话的读者来信。<strong>“论文署名有四个人，为什么作者贡献声明里只有三个？”</strong>
+        </p>
+        <p class="article-lead">
+          你以为漏写了一行。联系课题组才知道，第四个人从头到尾都没参与研究。他只是挂了个名。
+        </p>
+        <p class="article-lead">
+          我们在开源项目 LEAN-CHINA-LAW 里，用数学证明器做了一次对照实验。同一份调查结论，按《科学技术进步法》第一百一十二条第一款，是否应当责令改正？一套规则答<strong>是</strong>，另一套答<strong>否</strong>。
+        </p>
+        <p class="article-lead">
+          两套规则只差一个地方。怎么读“违背科研诚信<strong>和</strong>科技伦理”中的那个“和”？
+        </p>
+        <div class="article-meta-line">
+          <span>LEAN-CHINA-LAW 开源社区</span>
+          <span>公众报告系列 第三期</span>
+          <span>2026年12月</span>
+          <span><a href="../research/phase-3.html">查阅第三期研究报告 →</a></span>
+        </div>
+      </header>
+
+      <!-- Section 1 -->
+      <section id="byline">
+        <h2>一、第四位作者做了什么？</h2>
+        <div class="editorial-plate">
+          <img src="../figures/research-integrity-editorial.jpg" width="1672" height="941" alt="显微镜、论文和钢笔的水彩插画，笔尖的红色墨线分成两支" loading="lazy">
+        </div>
+        <p>
+          在这个假想案例里，课题组把原始记录全发来了。你花了一个下午，把论文里的曲线重新画了一遍。每个点都对得上。
+        </p>
+        <p>
+          那么，这篇论文到底哪里不实？翻回第一页就看到了。署名告诉读者，<strong>谁做了这项研究</strong>。哪怕图上一个点都没动，这一行也能写假。
+        </p>
+        <p>
+          科技部等二十二部门在 2022 年印发的<a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2022/202209/t20220907_182313.html">《科研失信行为调查处理规则》第二条第（六）项</a>，就把“无实质学术贡献署名”列入了科研失信行为。
+        </p>
+        <p>
+          作为编辑，你会要求课题组更正作者名单。法律上还有个问题。<strong>单凭这项失信行为，科学技术人员所在单位或者有关主管部门，是否就应当依据《科学技术进步法》第一百一十二条第一款责令改正？</strong>
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="readings">
+        <h2>二、一个“和”字，两种读法</h2>
+        <blockquote>
+          <p>“禁止危害国家安全、损害社会公共利益、危害人体健康、违背科研诚信和科技伦理的科学技术研究开发和应用活动。”</p>
+          <cite><a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html">《中华人民共和国科学技术进步法》第一百零七条第一款</a>（2021 年修订，2022 年 1 月 1 日起施行）</cite>
+        </blockquote>
+        <p>
+          先把这句话放一放。假如实验室门口贴着“禁止饮食和吸烟”，你端着碗面进去，能靠一句“可我没抽烟啊”过关吗？
+        </p>
+        <p>
+          再看另一张通知。“领钥匙请带学生证和身份证。”这次只带学生证，大概就得回宿舍跑一趟了。
+        </p>
+        <p>
+          同一个“和”，可以列出几件各自禁止的事，也可以把几个缺一不可的条件连起来。全国人大常委会法工委的<a href="https://www.samr.gov.cn/fgs/zfjd/art/2023/art_6e7ad21c6e9243e69b41dee1108d4f73.html">《立法技术规范（试行）（一）》第 12.2 项</a>也提到，“和”可以连接列举中最后两个并列词语。读通知时我们凭语境就能会意。写成计算机能检查的规则，每一步都得说清楚。
+        </p>
+
+        <h3>2.1 把两种读法画出来</h3>
+        <p>
+          回到法条。“违背”这个动词后面跟着两个宾语。我们先保留两种假设，看看各自会把哪些活动圈进禁令。
+        </p>
+        <ul>
+          <li><strong>同时违反</strong>。既违背科研诚信，又违背科技伦理，这一项才成立。</li>
+          <li><strong>任一违反</strong>。两条要求分别生效，违反其中一条就够了。</li>
+        </ul>
+        <figure class="figure-block">
+          <img src="../figures/integrity-ethics-readings.svg" alt="两个相交的圆分别代表违背科研诚信和违背科技伦理。仅违背诚信的红点在交集外、并集内。">
+          <figcaption class="figure-caption">图 1　蓝色表示这组措辞所涵盖的活动。红点始终在同一个位置，变的是蓝色区域的边界。</figcaption>
+        </figure>
+
+        <h3>2.2 怎样把挂名这件事放进图里？</h3>
+        <p>
+          假设论文来自一项属于本款范围的研发活动。我们先排除条文开头的三种危害，再给调查表填入两项结论。<strong>确认违背科研诚信，确认未违背科技伦理。</strong>这就是图里的红点。
+        </p>
+        <p>
+          第二项是为了单独检验“和”字特意设定的条件。现实里，挂名是否也涉及科技伦理，需要另行判断。复算实验数据，回答不了这个问题。
+        </p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="orders">
+        <h2>三、同一篇论文，两份答案</h2>
+        <p>
+          从第一百零七条往后翻五条，“违背科研诚信和科技伦理”又出现了一次。这回，<a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html">第一百一十二条第一款</a>紧接着写明了由谁责令改正。前面读“和”时做的选择，一路影响到了这里。
+        </p>
+        <div class="table-scroll">
+          <table aria-label="仅违背科研诚信且已排除前三种危害时，两种读法对同一活动的判断">
+            <thead>
+              <tr>
+                <th scope="col">怎样读“和”</th>
+                <th scope="col">第 107 条第 1 款<br>是否落入禁令</th>
+                <th scope="col">第 112 条第 1 款<br>是否触发责令改正</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>同时违反</td>
+                <td>否，已排除伦理违规</td>
+                <td>否</td>
+              </tr>
+              <tr>
+                <td>任一违反</td>
+                <td>是，诚信这一项就够了</td>
+                <td><strong>是</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <span class="kind-label is-gap">［待法学复核］</span>表里的“否”只说明按这种读法，单凭这一款推不出责令改正。无实质学术贡献署名仍属科研失信行为，其他规定也可能适用。两种读法都保留在模型里，哪一种应当适用，还有待法学复核。
+        </p>
+        <h3>3.1 那要罚多少钱？</h3>
+        <p>
+          这张表算不出罚款。第一百一十二条<strong>第二款</strong>另行列出了虚构、伪造科研成果，发布、传播虚假科研成果等行为及相应的罚款规定。要走到那一步，得拿出相应的事实。作者名单多了一个名字，不能直接推出实验结果也是编的。
+        </p>
+        <h3>3.2 项目会被叫停吗？</h3>
+        <p>
+          再给故事补两个条件。假设这项研究没有获得用于科学技术进步的财政性资金，也没有违法所得。模型显示，按第一款有关终止或者撤销活动的规定，<strong>两种读法都不触发这项措施</strong>。在责令改正这一步意见相反的两套规则，到了这里又给出了相同的答案。
+        </p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="proof">
+        <h2>四、九格里，哪两格答案相反？</h2>
+        <p>
+          如果只想知道那篇论文会落在哪边，拿笔画两个圆也够了。数学证明器能多做一步。我们可以问它，<strong>还有没有别的情况，能让一边答“是”、另一边答“否”？</strong>
+        </p>
+        <p>
+          我们把每种读法分别写成一套规则，再用数学证明器 <a href="../docs/about-lean.html">Lean 4</a> 逐步检查推理。对本款范围内的活动，先看开头三项。只要危害国家安全、损害社会公共利益、危害人体健康中的任一项成立，两套规则就都会答“是”。
+        </p>
+        <p>
+          如果三项都已排除，就剩下诚信和伦理。每一项都有三种可能，违反、未违反、待查。把它们排一排，一共九格。
+        </p>
+        <figure class="figure-block">
+          <img src="../figures/integrity-ethics-grid.svg" alt="九格对照表。仅一项确认违反、另一项确认未违反的两格是“否、是”。一项违反、另一项待查时是“待定、是”。">
+          <figcaption class="figure-caption">图 2　按行看科研诚信，按列看科技伦理。每格先读“同时违反”，再读“任一违反”。红框标出一否一是的两格。待定表示已有事实还不足以下结论。</figcaption>
+        </figure>
+        <p>
+          看第一行。要是调查组把“科技伦理”那一栏从“未违反”改成“待查”，第一种读法的答案就从“否”变成了<strong>“待定”</strong>。即使调查组已经查过，只要还没查清，就不能顺手填一个“否”。
+        </p>
+        <p>
+          这就是<a href="https://github.com/lean-cn-law/lean-cn-law/blob/994bcae249039eb252579d36a18cce6efb72b804/CnLaw/Semantics/Administrative/SciTechProgress/IntegrityEthics.lean#L209-L225">我们证明的分歧条件</a>。排除前三项危害后，<strong>只要一项确认违反、另一项确认未违反，两边就会给出相反的答案。反过来，凡是明确的一“是”一“否”，也一定落在这两格里。</strong><a href="https://github.com/lean-cn-law/lean-cn-law/blob/994bcae249039eb252579d36a18cce6efb72b804/CnLaw/Semantics/Administrative/SciTechProgress/IntegrityEthics.lean#L247-L292">另一组证明</a>还核对了这个分歧如何传到责令改正这一步。
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="review">
+        <h2>五、把问题交回给读法条的人</h2>
+        <p>
+          项目主页上有<a href="../index.html">两项进度到了 100%</a>。项目收录的 300 部现行全国性法律都完成了基础建模和排查，每部也都至少有一个专题建立了规则模型、做了数学证明。逐条核对原文和模型的工作还在继续。
+        </p>
+        <p>
+          拿这次的“和”字来说，证明器顺利检查完了两套推理。真正让我们停下来的，是下一步该选哪一套。仅凭两个答案不同，还不能认定法条有漏洞。
+        </p>
+        <p>
+          如果你也想核对这条规则，翻看一份处理决定时，可以先找找图中的红点。<strong>有没有哪份决定，明确排除了前三种危害和科技伦理违规，只认定违反了科研诚信，仍然依据第一百一十二条第一款责令改正？</strong>
+        </p>
+        <p>
+          我们把<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/mapping/administrative/sci-tech-integrity-ethics.md">条文、建模假设与证明对照表</a>放在了一起。如果你见过这样的决定，或者有支持另一种读法的依据，欢迎带着出处<a href="../docs/contributing.html">参与复核</a>。
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="index.html">公众报告系列</a>
+        <a href="../research/index.html">研究报告系列</a>
+        <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+        <a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_042",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.card_registration_complete_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.citizen_id_standard_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.standard_filling_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.autonomous_script_decision_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.validity_issuance_spec"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.card_content_compliance_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.card_production_competence_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.police_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.issuing_authority_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.settler_filing_duty_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.application_materials_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.identity_use_and_no_refusal_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.unit_staff_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.mandatory_presentation_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.General",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.General.mandatory_presentation_exclusive"
+  }
+]

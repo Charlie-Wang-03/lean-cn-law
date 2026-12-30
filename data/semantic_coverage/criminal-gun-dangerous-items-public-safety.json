@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "129",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety",
+    "theorem": "CnLaw.Semantics.CriminalGunDangerousItemsPublicSafety.art129_lost_gun_failure_to_report_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "129",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety",
+    "theorem": "CnLaw.Semantics.CriminalGunDangerousItemsPublicSafety.art129_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "130",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety",
+    "theorem": "CnLaw.Semantics.CriminalGunDangerousItemsPublicSafety.art130_carrying_dangerous_items_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "130",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GunAndDangerousItemsPublicSafety",
+    "theorem": "CnLaw.Semantics.CriminalGunDangerousItemsPublicSafety.art130_fixed_term_bounds_iff"
+  }
+]

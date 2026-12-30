@@ -1,0 +1,12 @@
+{
+  "law": "cn_02_034",
+  "edition": "1999-06-28",
+  "models": [
+    "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_034/source.json",
+    "file": "articles"
+  }
+}

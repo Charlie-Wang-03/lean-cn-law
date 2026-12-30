@@ -65,6 +65,15 @@ open CnLaw.Semantics.MarketDuties.CentralBank
      let duty := (prior.expected covers .undetermined).1.not
      (duty, duty.and filed.not)⟩
 
+/-- 排除四类报批事项后即予执行，未备案另行判断。 -/
+theorem immediate_status (c : Matter → FactStatus) (filed : FactStatus) :
+    immediate.expected c filed =
+      let duty := (FactStatus.any [c .annualSupply, c .interest, c .exchange, c .designated]).not
+      (duty, (duty.not.or filed).not) := by
+  have missing (d : FactStatus) : d.and filed.not = (d.not.or filed).not := by
+    cases d <;> cases filed <;> rfl
+  simp only [immediate, prior, priorMatters, List.map, List.foldr, FactStatus.any, missing]
+
 theorem approval_iff (c : Matter → FactStatus) (a : FactStatus) :
     (prior.expected c a).2 = .established ↔
       (c .annualSupply = .established ∨ c .interest = .established ∨

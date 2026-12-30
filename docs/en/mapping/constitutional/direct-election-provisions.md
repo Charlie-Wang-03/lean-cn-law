@@ -16,6 +16,9 @@ Module: `CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions` ([sou
 | Item 8 | Each constituency is demarcated for strictly 1 to 3 deputies (0 and 4+ fail). | `valid_constituency_seats_iff` |
 | Item 9 | Temporary absence proxy voting requires inability to return, approval by the original residence election committee, written authorization, and an eligible proxy; relocated voters without hukou transfer may vote in their current constituency upon obtaining an eligibility certificate from their original constituency. | `proxy_cap_divergence`, `relocated_vote_iff` |
 | Item 10 | Assume one initiator plus at least three seconders and 1 to as many nominees as seats (1–3). Item 10(2) compares counts per candidate ID. Reversing two distinct IDs passes this test but fails the alternative reading of substitution as including position swaps. Item 10(3) independently checks non-increasing vote counts in final list order after a primary. Ties pass. | `nomination_1983_bounds`, `nomination_threshold_divergence`, `candidate_list_unaltered_iff`, `candidate_list_same_order_iff`, `candidate_order_divergence`, `ordered_by_votes_desc_iff` |
+| 9(1) | Absence preventing return, approval, written authorization and an eligible proxy are all required. | `item9ProxyConditions_status` |
+| 9(1) and Election Law 42 | Three existing mandates preclude another. Otherwise retain the four proxy checks. | `item9ConditionsWithArt42Cap_status` |
+| 9(2) | Voting after relocation without household transfer requires proof of eligibility from the original district. | `relocatedVoteAllowed_status` |
 
 ### Textual differences and questions for legal review
 

@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "285",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art285Evaluation_three_routes_and_critical_zero_plot_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "285",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art285_critical_vs_noncritical_plot_and_unit_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art285_vs_art286_custodial_pivot_and_fine_divergence"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art286Evaluation_three_modalities_and_60m_pivot_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art1ProviderQualifies_three_categories_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art2RegulatorOrderRefusalGate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art3MassiveIllegalInfoSpread_iff_and_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art4UserInfoLeakSerious_iff_and_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art5AndArt6EvidenceLossAndOtherSerious_iff_and_60m_cliff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art286_1_no_regulator_order_strictly_negates_despite_all_harms"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "286_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art286_1Evaluation_iff_and_heavier_competition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art287RouteToSpecificOffence_iff_and_completeness"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art7IllegalCrimeConceptScope_iff_and_exclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art10IllegalNetworkUseSerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art10_all_nine_cliffs_and_two_year_recidivism"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art10_count_and_fen_monotonicity"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art287_1Evaluation_iff_and_heavier_competition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art11KnowingDetermination_three_layer_separation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art13UpstreamCrimeConfirmed_invariant_under_non_prosecution"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art16CumulativeTotal_excludes_handled_and_stale"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art12AidSeriousDetermination_three_regimes_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art12_1x_vs_recidivist_vs_5x_fen_and_count_cliffs"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art17PreventiveMeasureValid_36_to_60m_and_penalty_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art287_2Evaluation_iff_and_heavier_competition"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "287_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CybercrimeAndNetworkAid.art287_2_abnormal_signal_pending_holistic_finding_no_conviction"
+  }
+]

@@ -46,5 +46,47 @@
     "article": "45",
     "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
     "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.in_force_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.treatyImplementationPermitted_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.endangersAnyCoreInterest_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.countermeasureTriggerStrict_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.countermeasureTriggerBroad_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.isFinalCountermeasureDecision_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.unscSanctionTrigger_status"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.domesticComplianceRequired_status"
   }
 ]

@@ -111,6 +111,16 @@ theorem training_does_not_supply_degree (q : Qualifications) (h : q.bachelorOrHi
          (b.jointDiscreditSanction.or (family.or b.otherStatutory)))))))
      if b.hasSpouse = .negated ∧ b.spouseMoved = .established then .undetermined else result⟩
 
+/-- 监察官禁任事由择一即可，无配偶却确认配偶移居的记录留待核实。 -/
+theorem barred_status (b : Bars) :
+    barred.expected b =
+      if b.hasSpouse = .negated ∧ b.spouseMoved = .established then .undetermined
+      else FactStatus.any [b.criminalPenalty, b.minorCrimeNonProsecution, b.minorCrimeExemption,
+        b.partySanctionInItemTwo, b.removedFromPost, b.expelledFromService,
+        b.jointDiscreditSanction, FactStatus.any [FactStatus.all [b.hasSpouse, b.spouseMoved],
+          FactStatus.all [b.hasSpouse.not, b.allChildrenMoved]], b.otherStatutory] := by
+  simp [barred, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 theorem family_switch (m : FactStatus) :
     let b : Bars := ⟨.negated,.negated,.negated,.negated,.negated,.negated,.negated,
       .established,.negated,m,.negated⟩
@@ -250,6 +260,25 @@ theorem missing_generation (r : FactStatus) (n : Nat) :
        let levels := p.adjacent.and ((principal p.left).and (principal p.right))
        p.simultaneous.and (kin.and (same.or (levels.or (p.sameDepartment.or p.sameAgency))))⟩
 
+/-- 身份未确认或地点矛盾时待核，否则同时任职、亲属关系和四类职务组合之一须同时满足。 -/
+theorem incompatibility_status (p : Pair) (kin : Kin → FactStatus) :
+    incompatibility.expected p kin =
+      let senior := fun (post : Option Post) => match post with
+        | none => FactStatus.undetermined
+        | some x => FactStatus.ofBool (adjacentPosts.expected.contains x)
+      let samePair := match p.left, p.right with
+        | some x, some y => FactStatus.ofBool
+            (samePosts.expected.contains (x,y) || samePosts.expected.contains (y,x))
+        | _, _ => FactStatus.any [senior p.left, senior p.right]
+      if p.bothSupervisors ≠ .established ∨
+          (p.adjacent = .established ∧ (p.sameCommission = .established ∨ p.sameDepartment = .established)) ∨
+          (p.sameDepartment = .established ∧ p.sameCommission = .negated) then .undetermined
+      else FactStatus.all [p.simultaneous,
+        FactStatus.any [kin .spouse, kin .lineal, kin .collateralWithinThree, kin .closeAffinity],
+        FactStatus.any [FactStatus.all [p.sameCommission, samePair], FactStatus.all [p.adjacent, senior p.left, senior p.right],
+          p.sameDepartment, p.sameAgency]] := by
+  simp [incompatibility, kinTypes, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 theorem mixed_posts (k : Kin) (t : FactStatus) :
     let e := fun x => FactStatus.ofBool (decide (x = k))
     let p : Pair := ⟨.established,t,some .member,some .other,.established,
@@ -300,6 +329,14 @@ example (e : Kin → FactStatus) (x y : Option Post) :
        resigned.or (discharge.or (cause.and (transfer.or expulsion)))
      else .undetermined⟩
 
+/-- 身份确认后，辞职、应辞退或因违纪违法调离或开除均触发免职。 -/
+theorem removal_status (officer resigned discharge cause transfer expulsion : FactStatus) :
+    removal.expected officer resigned discharge cause transfer expulsion =
+      if officer = .established then
+        FactStatus.any [resigned, discharge, FactStatus.all [cause, FactStatus.any [transfer, expulsion]]]
+      else .undetermined := by
+  simp [removal, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 theorem disciplinary_removal (c t e : FactStatus) :
     removal.expected .established .negated .negated c t e = .established ↔
       c = .established ∧ (t = .established ∨ e = .established) := by
@@ -344,6 +381,15 @@ theorem contradictory_sequence (w p : FactStatus) :
        (duty, duty.and (authority.and procedure))
      else (.undetermined, .undetermined)⟩
 
+/-- 分别核实监察官停职事由和权限程序，事由不成立时程序齐备也不足以停职。 -/
+theorem suspension_status (officer suspected review investigation criminal unsuitable authority procedure : FactStatus) :
+    suspension.expected officer suspected review investigation criminal unsuitable authority procedure =
+      if officer = .established then
+        let grounds := FactStatus.all [suspected, FactStatus.any [review, investigation, criminal], unsuitable]
+        (grounds, FactStatus.all [grounds, authority, procedure])
+      else (.undetermined, .undetermined) := by
+  simp [suspension, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 theorem suspension_trigger (s r i c u a p : FactStatus) :
     (suspension.expected .established s r i c u a p).1 = .established ↔
       s = .established ∧
@@ -374,6 +420,14 @@ theorem suspension_without_removal (a p : FactStatus) (cause : FactStatus) :
        let trigger := serious.or (crime.or mistake)
        (trigger.and leader, trigger.and direct)
      else (.undetermined, .undetermined)⟩
+
+/-- 确认监察官身份后，按共同事由分别核领导责任与直接责任。 -/
+theorem accountability_status (officer serious crime mistake leader direct : FactStatus) :
+    accountability.expected officer serious crime mistake leader direct =
+      if officer = .established then
+        (FactStatus.all [FactStatus.any [serious, crime, mistake], leader], FactStatus.all [FactStatus.any [serious, crime, mistake], direct])
+      else (.undetermined, .undetermined) := by
+  simp [accountability, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
 
 theorem handling_error (l d : FactStatus) :
     accountability.expected .established .negated .negated .established l d = (l,d) := by

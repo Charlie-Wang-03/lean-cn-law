@@ -109,6 +109,12 @@
   },
   {
     "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82Measures_status"
+  },
+  {
+    "law_id": "cn_05_037",
     "article": "85",
     "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
     "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85_triggers_items1_to_4_iff"
@@ -148,6 +154,12 @@
     "article": "85",
     "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
     "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85Fine_threshold_jump"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85Measures_status"
   },
   {
     "law_id": "cn_05_037",

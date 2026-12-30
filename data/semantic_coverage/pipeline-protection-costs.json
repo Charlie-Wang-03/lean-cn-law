@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_05_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.plan_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.prevention_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.response_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.cost_assignment"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.mining_costs_distinct"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.precautions_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.works_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.strict_notice"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.omission_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.notice_edges"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.expansion_despite_care"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_conditions"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_costs"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.ProtectionCosts.joint_inquiry_scope_cases"
+  }
+]

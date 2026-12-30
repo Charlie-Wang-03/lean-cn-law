@@ -1,0 +1,9 @@
+[
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_1_elements_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_1_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_1_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_1_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_2_elements_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_2_under_fourteen_bound_iff"},
+  {"law_id": "cn_08_001", "article": "359", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SolicitingProstitutionCrimes", "theorem": "CnLaw.Semantics.CriminalSolicitingProstitution.art359_2_fixed_term_bounds_iff"}
+]

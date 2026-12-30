@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "251",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ReligiousFreedomAndEthnicCustomsCrime",
+    "theorem": "CnLaw.Semantics.CriminalReligiousFreedomAndEthnicCustoms.art251_religious_freedom_and_ethnic_customs_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "251",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ReligiousFreedomAndEthnicCustomsCrime",
+    "theorem": "CnLaw.Semantics.CriminalReligiousFreedomAndEthnicCustoms.art251_fixed_term_bounds_iff"
+  }
+]

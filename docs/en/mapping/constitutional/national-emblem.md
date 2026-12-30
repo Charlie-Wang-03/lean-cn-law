@@ -21,6 +21,10 @@ Module `CnLaw.Semantics.Constitutional.NationalEmblem.Display`, namespace `CnLaw
 - At the same 90 cm with all four requirements met and no damage or soiling, missing specification evidence leaves the bar unresolved. Confirmed conformity excludes the Art. 14 grounds. Changing only damage to present bars display. Exclusion confers no permission.
 - On 2026-12-13 we checked the listing for [GB 15093-2025, National emblem](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=997D1DA5948EAAFDFA486CB9904BC8BF). The model compares nominal dimensions only. Tolerances, conformity and need require separate findings. A nonstandard diameter alone cannot establish nonconformity.
 
-### Extraction discrepancy awaiting review
+### Extraction discrepancies and article-level NormVerify status
 
-`CnLawNational.N.Constitutional.S021.i_25` quotes “应当” (shall) but records `.permission` and “可以” (may) in the action. The module models a conditional duty. Review the modality and action, and check quotation coverage for the three items absent from the quotation in `i_24`. Independent NormVerify comparison is pending. No legislative defect is claimed.
+This topic is registered for whole-statute article-level NormVerify checking under the authoritative amendment edition `2020-10-17` (shard `scripts/norm_verify_registrations/cn_02_021.json`):
+
+- Article 14 passes typed projection verification with full article-level completeness (`art14p1Projection`).
+- Article 16 paragraph 1 lead-in passes typed projection verification (`art16p1LeadProjection`), with all three standard diameters mapped verbatim (`standardDiametersMapping`); the article remains partial because upstream `CnLawNational.N.Constitutional.S021.i_24` omitted printed items (1)–(3) from its quotation.
+- `CnLawNational.N.Constitutional.S021.i_25` (Article 16 paragraph 2) quotes “应当” (shall) but misclassifies the modality as `.permission` and rewrites the action as “可以” (may). The module models a conditional duty and retains complete verbatim text mapping (`art16p2NormMapping`) without forging a permissive projection; no legislative defect is claimed.

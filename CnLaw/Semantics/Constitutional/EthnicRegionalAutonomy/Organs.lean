@@ -50,6 +50,14 @@ open AutonomousRepresentation AutonomousLegislation
        (joint.and consultation).and (ordered.and (submitted matter))
      else .undetermined⟩
 
+/-- 建立、划界和命名均须会同、充分协商、遵循顺序并就该事项报批。 -/
+theorem initial_status (m : Subject) (joint consulted ordered : FactStatus) (filed : Subject → FactStatus) :
+    initial.expected m joint consulted ordered filed =
+      .all [joint, consulted, ordered, filed m] := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> decide
+  cases m <;> simp [initial, subjects, FactStatus.all, FactStatus.and_established, assoc]
+
 theorem initial_steps (s : Subject) (j c o : FactStatus) (r : Subject → FactStatus) :
     initial.expected s j c o r = .established ↔
       (j = .established ∧ c = .established) ∧ (o = .established ∧ r s = .established) := by
@@ -74,6 +82,17 @@ theorem initial_steps (s : Subject) (j c o : FactStatus) (r : Subject → FactSt
                        FactStatus.undetermined else procedure.not
        (barred, steps)
      else (.undetermined, .undetermined)⟩
+
+/-- 界线确定后分别核程序禁止和确需变动时的协商报批，程序记录矛盾时禁止结论待核。 -/
+theorem boundary_change_status (fixed procedure need agreed reported : FactStatus) :
+    boundaryChange.expected fixed procedure need agreed reported =
+      let steps := if fixed = .established ∧ need = .established then agreed.and reported
+        else .undetermined
+      (if fixed ≠ .established then .undetermined
+       else if procedure = .negated then .established
+       else if procedure = .established ∧ steps ≠ .negated then .negated else .undetermined,
+       steps) := by
+  cases fixed <;> cases procedure <;> simp [boundaryChange, FactStatus.not] <;> grind
 
 theorem need_no_waiver (c r : FactStatus) :
     boundaryChange.expected .established .negated .established c r =
@@ -123,6 +142,13 @@ example : regularRefs.referent .sameLevelCongress = some (.organizationType loca
      let regular := regularRecipients.expected.foldr (fun target acc => (duties target).and acc) .established
      regular.and (recess.not.or (duties .sameLevelStandingCommittee))⟩
 
+/-- 本级人大和上一级行政机关的两项责任始终保留，闭会期间另核本级常委会。 -/
+theorem accountability_status (recess : FactStatus) (d : Recipient → FactStatus) :
+    accountability.expected recess d =
+      ((d .sameLevelCongress).and (d .upperAdministration)).and
+        (recess.not.or (d .sameLevelStandingCommittee)) := by
+  simp [accountability, regularRecipients, FactStatus.and_established]
+
 theorem recess_requirements (d : Recipient → FactStatus) :
     accountability.expected .established d = .established ↔
       (d .sameLevelCongress = .established ∧ d .upperAdministration = .established) ∧
@@ -165,6 +191,13 @@ theorem recess_matters (d : Recipient → FactStatus)
      if ethnicAutonomousAreas.contains area then
        offices.expected.foldr (fun role acc => (evidence role).or acc) .negated
      else .undetermined⟩
+
+/-- 民族自治地方人大常委会主任或副主任任一满足民族身份要求即可，范围外待核。 -/
+theorem standing_status (area : Constitution.LocalOrgans.Unit) (e : StandingOffice → FactStatus) :
+    standing.expected area e =
+      if ethnicAutonomousAreas.contains area then (e .director).or (e .deputyDirector)
+      else .undetermined := by
+  simp [standing, offices, FactStatus.or_negated]
 
 theorem standing_iff (area : Constitution.LocalOrgans.Unit) (e : StandingOffice → FactStatus) :
     standing.expected area e = .established ↔
@@ -260,6 +293,13 @@ example : standing.expected .autonomousCounty
          governmentGroups.expected.all (fun group => s.assessed group == .established) then
        s.reasonable else .undetermined⟩
 
+/-- 政府其他组成人员范围和两类民族配备评估均已核实时才采用合理性判断。 -/
+theorem members_status (s : Staffing) :
+    members.expected s =
+      if s.inScope = .established ∧ s.assessed .exercisingAutonomy = .established ∧
+          s.assessed .otherMinorities = .established then s.reasonable else .undetermined := by
+  simp [members, governmentGroups]
+
 /-- 第一项查所属工作部门，第二项联核政府其他组成人员与部门干部两项要求。 -/
 @[legal_model] def departments : LegalModel (Staffing → Staffing → FactStatus × FactStatus) :=
   ⟨{ source := subjects.reading.source.atPosition 18 "1"
@@ -332,6 +372,14 @@ theorem government_not_congress (kind : Ordinance) (localBody : FactStatus)
      externalFacts := ["制定核验结果、同一条例报各机关并获有效批准的事实。"] },
    fun made approvals => if made == .established then approvals npcscOrgId else .undetermined⟩
 
+/-- 自治区条例制定已确认时取全国人大常委会批准状态，否则未定。 -/
+theorem regional_status (made : FactStatus) (a : OrgId → FactStatus) :
+    regional.expected made a =
+      match made with
+      | .established => a npcscOrgId
+      | .negated | .undetermined => .undetermined := by
+  cases made <;> rfl
+
 @[legal_model] def parents : LegalModel (List Constitution.LocalOrgans.Unit) :=
   ⟨{ source := subjects.reading.source.atPosition 19 "1" "省、自治区、直辖市"
      methods := [.literal]
@@ -371,6 +419,17 @@ theorem government_not_congress (kind : Ordinance) (localBody : FactStatus)
        (if parents.expected.contains parent then approval else .undetermined,
         recipients.expected.foldr (fun id acc => (filed id).and acc) .established)
      else (.undetermined, .undetermined)⟩
+
+/-- 自治州县条例制定确认后分查省级批准和两处备案，备案不替代批准。 -/
+theorem lower_status (made : FactStatus) (parent : Constitution.LocalOrgans.Unit)
+    (approval : FactStatus) (filed : OrgId → FactStatus) :
+    lower.expected made parent approval filed =
+      (if made = .established ∧
+          (parent = .province ∨ parent = .autonomousRegion ∨ parent = .municipality)
+       then approval else .undetermined,
+       if made = .established then (filed npcscOrgId).and (filed stateCouncilOrgId)
+       else .undetermined) := by
+  cases made <;> simp [lower, parents, recipients, FactStatus.and_established]
 
 theorem regional_requires_national (m : FactStatus) (a : OrgId → FactStatus) :
     regional.expected m a = .established ↔

@@ -697,3 +697,7 @@
 ## 网络司法拍卖成交后悔拍
 
 [议题 #1179](https://github.com/lean-cn-law/lean-cn-law/issues/1179) 的独立只读审查对照[法释〔2016〕18号第二十四条](https://www.court.gov.cn/zixun/xiangqing/24391.html)，复核了保证金四项分配、未分余额与原买受人禁入。修订后，尚未决定重拍与已启动重拍分开处理。算术示例明确起拍价，另列符合第十七条比例的例子。九条定理、公理登记及双语页面均经复核。
+
+## 《个人所得税法》综合所得税后净额表述勘误
+
+[PR #2572](https://github.com/lean-cn-law/lean-cn-law/pull/2572) 复核综合所得税后净额表述，并恢复一期修法建议表第 24 行的归档原文。`comprehensive_net_monotone` 只证明年度应纳税所得额增加时税后净额不下降；`comprehensive_net_strictly_monotone_yuan` 在年度应纳税所得额至少增加 1 元（`x₁ + 100 ≤ x₂`，以分为单位）时证明严格增加。例如年度应纳税所得额从 33 分增至 34 分，模型税额从 0 分增至 1 分，税后净额均为 33 分。更正说明见[修法建议对照表 v0.3 勘误](../site/research/phase-3.html#amendments)，未改动模型或算例。

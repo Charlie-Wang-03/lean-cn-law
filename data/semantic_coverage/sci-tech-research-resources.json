@@ -94,5 +94,11 @@
     "article": "111",
     "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
     "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.uncertain_subject"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.sharing_triggers_status"
   }
 ]

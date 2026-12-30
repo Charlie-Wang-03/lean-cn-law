@@ -106,6 +106,15 @@ theorem unknown_term (m k : Option Nat) (d a c : FactStatus) :
    fun need solo both joint general destination party =>
      (need.and (solo.or both)).and (joint.and (general.or (destination.or party)))⟩
 
+/-- 禁止出口须有法定需要、满足一种批准路径、会同有关部门并落入至少一种禁止范围。 -/
+theorem prohibition_status (need solo both joint general destination party : FactStatus) :
+    prohibition.expected need solo both joint general destination party =
+      FactStatus.all [need, FactStatus.any [solo, both], joint, FactStatus.any [general, destination, party]] := by
+  rw [FactStatus.eq_iff_established_and_negated]
+  simp [prohibition, FactStatus.all, FactStatus.any, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff,
+    and_assoc, or_assoc]
+
 theorem targeted_power (s b j d p : FactStatus) :
     prohibition.expected .established s b j .negated d p = .established ↔
       (s = .established ∨ b = .established) ∧ j = .established ∧
@@ -234,6 +243,17 @@ example : mustApply.expected .negated .negated (fun _ =>
    fun listed contrary special necessary =>
      (listed.and contrary, listed.and (special.and necessary))⟩
 
+/-- 列名是违规交易禁令和特殊申请的共同前提，申请另须特殊情况和确有需要。 -/
+theorem trade_status (listed contrary special necessary : FactStatus) :
+    trade.expected listed contrary special necessary =
+      match listed with
+      | .established => (contrary, special.and necessary)
+      | .negated => (.negated, .negated)
+      | .undetermined =>
+        (if contrary = .negated then .negated else .undetermined,
+         if special = .negated ∨ necessary = .negated then .negated else .undetermined) := by
+  cases listed <;> cases contrary <;> cases special <;> cases necessary <;> decide
+
 theorem trade_separation (v s n : FactStatus) :
     trade.expected .established v s n = (.established, .established) ↔
       v = .established ∧ s = .established ∧ n = .established := by
@@ -256,6 +276,13 @@ theorem trade_separation (v s n : FactStatus) :
      let clear := FactStatus.all (grounds.expected.map fun g => (remains g).not)
      (listed.and (remedied.and clear), listed,
        if listed = .established then decided else .undetermined)⟩
+
+/-- 列名者采取措施且三项事由全消才可申请移出，决定权限和实际决定分别核查。 -/
+theorem removal_status (listed remedied : FactStatus) (r : Ground → FactStatus) (decided : FactStatus) :
+    removal.expected listed remedied r decided =
+      (FactStatus.all [listed, remedied, (r .endControl).not, (r .security).not, (r .terror).not],
+       listed, if listed = .established then decided else .undetermined) := by
+  simp [removal, grounds, FactStatus.all]
 
 theorem removal_iff (l m d : FactStatus) (g : Ground → FactStatus) :
     (removal.expected l m g d).1 = .established ↔
@@ -282,6 +309,15 @@ theorem no_automatic_removal (d : FactStatus) :
      externalFacts := ["发货人未交验法定许可证件、海关证据、实际质疑和鉴别期间。"] },
    fun missing evidence questioning identifying =>
      (missing.and evidence, questioning.or identifying)⟩
+
+/-- 海关质疑须未交验且有证据，质疑或鉴别任一在途即不放行。 -/
+theorem customs_status (missing evidence questioning identifying : FactStatus) :
+    customs.expected missing evidence questioning identifying =
+      (if missing = .negated ∨ evidence = .negated then .negated
+       else if missing = .established then evidence else .undetermined,
+       if questioning = .established ∨ identifying = .established then .established
+       else if questioning = .negated then identifying else .undetermined) := by
+  cases missing <;> cases evidence <;> cases questioning <;> cases identifying <;> decide
 
 theorem customs_grounds (m e q i : FactStatus) :
     ((customs.expected m e q i).1 = .established ↔ m = .established ∧ e = .established) ∧

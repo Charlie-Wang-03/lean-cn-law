@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "256",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime",
+    "theorem": "CnLaw.Semantics.CriminalElectionDisruption.art256_election_disruption_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "256",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ElectionDisruptionCrime",
+    "theorem": "CnLaw.Semantics.CriminalElectionDisruption.art256_fixed_term_bounds_iff"
+  }
+]

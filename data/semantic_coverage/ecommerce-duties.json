@@ -19,9 +19,21 @@
   },
   {
     "law_id": "cn_05_052",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.missingChoice_status"
+  },
+  {
+    "law_id": "cn_05_052",
     "article": "19",
     "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
     "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.tie_breach"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.tieBreach_status"
   },
   {
     "law_id": "cn_05_052",
@@ -67,6 +79,12 @@
   },
   {
     "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.preserve_status"
+  },
+  {
+    "law_id": "cn_05_052",
     "article": "53",
     "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
     "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.safeguards"
@@ -79,9 +97,21 @@
   },
   {
     "law_id": "cn_05_052",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.security_status"
+  },
+  {
+    "law_id": "cn_05_052",
     "article": "55",
     "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
     "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.error_compensation"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.paymentError_status"
   },
   {
     "law_id": "cn_05_052",
@@ -106,6 +136,12 @@
     "article": "57",
     "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
     "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.enlargement_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.mitigation_status"
   },
   {
     "law_id": "cn_05_052",

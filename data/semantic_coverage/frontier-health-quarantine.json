@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_04_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.movement_status"
+  },
+  {
+    "law_id": "cn_04_009",
     "article": "17",
     "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
     "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.reportDue_iff"

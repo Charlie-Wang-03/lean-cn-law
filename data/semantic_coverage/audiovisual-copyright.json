@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.commissioned_established_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.commissioned_known"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.commissioned_pending"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.independent_agreements"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.owner_from_clauses_iff"
+  }
+]

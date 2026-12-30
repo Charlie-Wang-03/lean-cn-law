@@ -1,0 +1,12 @@
+{
+  "law": "cn_02_042",
+  "edition": "2017-09-01",
+  "models": [
+    "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "CnLaw.Semantics.Constitutional.NationalAnthem.Performance"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_042/source.json",
+    "file": "articles"
+  }
+}

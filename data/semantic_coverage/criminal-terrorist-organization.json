@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "120",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerroristOrganizationCrime",
+    "theorem": "CnLaw.Semantics.CriminalTerroristOrganization.art120_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerroristOrganizationCrime",
+    "theorem": "CnLaw.Semantics.CriminalTerroristOrganization.art120_organizes_or_leads_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerroristOrganizationCrime",
+    "theorem": "CnLaw.Semantics.CriminalTerroristOrganization.art120_actively_participates_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerroristOrganizationCrime",
+    "theorem": "CnLaw.Semantics.CriminalTerroristOrganization.art120_otherwise_participates_fixed_term_bounds_iff"
+  }
+]

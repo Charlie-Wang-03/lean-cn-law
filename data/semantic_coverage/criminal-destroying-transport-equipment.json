@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "116",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art116_destroying_vehicles_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "116",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art116_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art117_destroying_facilities_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art117_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "118",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art118_destroying_equipment_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "118",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art118_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art119_aggravated_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art119_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art119_negligent_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art119_negligent_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DestroyingTransportAndEquipmentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalDestroyingTransportFacilities.art119_negligent_lesser_fixed_term_bounds_iff"
+  }
+]

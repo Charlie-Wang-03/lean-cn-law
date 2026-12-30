@@ -7,7 +7,7 @@
 | 条款 | 同一次捕捞的判断 | 定理 |
 | --- | --- | --- |
 | 第44条第2款第一句捕捞部分 | 违反禁渔区或禁渔期规定任一成立即可。须核对当时当地的作业限制，不能只看位置或日期。 | `closure_iff` |
-| 第45条第2、3款 | 使用禁用渔具独立触发。网目低于适用下限才触发尺寸禁令。目录和标准从外部核定。 | `gear_iff`、`mesh_boundary` |
+| 第45条第2、3款 | 使用禁用渔具独立触发。网目低于适用下限才触发尺寸禁令。目录和标准从外部核定。未用网排除网目过小，缺少比较资料则待核。 | `gear_iff`、`mesh_boundary`、`undersized_status` |
 | 第45条第4款 | 幼鱼占比严格超过上限才触发。比例按正分母交叉相乘，等值不超限，缺测或标准未明保留未定。 | `juvenile_iff`、`juvenile_equal` |
 | 第78条第1款第1至3项 | 任一项成立即没收渔获物、违法所得和渔具并处罚款。严重时另吊销捕捞许可证，可以没收船舶。 | `confiscation_iff`、`outside_iff`、`aggravated_iff` |
 | 第78条第1款罚额 | 普通档为正额至20万元，严重档为20万至200万元，含端点。严重性未定时，仅20万元在两档均合格。 | `fine_iff`、`unresolved_band` |
@@ -19,4 +19,6 @@
 
 **待法学复核**　[全国审计第46项](../../../reports/national_300_semantic_audit/07_ecological_environment.md#L573)（`10ebf933f47e`）涉及幼鱼比例的制定依据。第45条第3款未列明幼鱼比例。[福建省权责清单](https://bb.fujian.gov.cn/xxgk/wjgk/202108/W020210825571046661231.pdf#page=5)引述当地实施办法第35条第2款，提供按同品种重量核算的地方线索。固定幼鱼15千克、假设上限1/4，分母100千克时未超，50千克时超。须另核适用水域、物种、计量口径和配套规定的时效，不将地方标准推广至全国，不据此认定立法缺陷。
 
-**补登记**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的 `CnLaw.Semantics.Administrative.FixedFines.Ecology` 第76条第1款，前缀 `CnLaw.Semantics.FixedFine.Fishery`。未经批准捕捞指定对象或在保护区内捕捞，普通档1万至20万元、严重档20万至200万元。补录 `admissible_iff`、`edges1`、`edges2`、`common_positive_iff`，保留原模型。
+| 条款 | 原有证明范围 | 定理 |
+| --- | --- | --- |
+| [第76条(1)](https://github.com/lean-cn-law/lean-cn-law/pull/1771) | 未经批准捕捞指定对象或在保护区内捕捞，普通档1万至20万元、严重档20万至200万元。 | `CnLaw.Semantics.FixedFine.Fishery.admissible_iff`、`CnLaw.Semantics.FixedFine.Fishery.edges1`、`CnLaw.Semantics.FixedFine.Fishery.edges2`、`CnLaw.Semantics.FixedFine.Fishery.common_positive_iff` |

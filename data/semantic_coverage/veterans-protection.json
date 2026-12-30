@@ -15,6 +15,18 @@
     "law_id": "cn_06_026",
     "article": "22",
     "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.regulation_basis_status"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.lump_sum_status"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
     "theorem": "CnLaw.Semantics.VeteransProtection.nco_scope_difference"
   },
   {

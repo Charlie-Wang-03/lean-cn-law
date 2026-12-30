@@ -113,6 +113,15 @@ theorem unverified_founder (f : Formation) : branch.expected none f = .undetermi
          FactStatus.ofBool (decide (doc ∈ replyObjects.expected)) else .undetermined
      ⟨oversight, issue, cooperate, duty, if duty = .established then written.and timely else .undetermined⟩⟩
 
+/-- 检察院调查和提出文书的权限、有关单位的配合义务分别判断，只有纠正意见和检察建议涉及采纳情况回复，履行须及时且书面。 -/
+theorem supervision_status (o : FactStatus) (d : Instrument) (l r w t : FactStatus) :
+    supervision.expected o d l r w t =
+      let reply := if r = .established ∧ o = .established ∧ l = .established then
+          FactStatus.ofBool (decide (d ≠ .protest)) else .undetermined
+      ⟨o, o.and l, if r = .established then o else .undetermined, reply,
+       if reply = .established then w.and t else .undetermined⟩ := by
+  cases d <;> simp [supervision, instruments, replyObjects, FactStatus.and_eq_established_iff, FactStatus.ofBool]
+
 theorem reply_iff (d : Instrument) (w t : FactStatus) :
     (supervision.expected .established d .established .established w t).fulfilled = .established ↔
       d ≠ .protest ∧ w = .established ∧ t = .established := by
@@ -201,6 +210,19 @@ example : (supervision.expected .established .correction .undetermined
      else if a ∈ deployment.expected then g.personnelInArea.and g.forCaseWork
      else .undetermined⟩
 
+/-- 上下级关系确证后，指令纠正看错误判断，撤销变更另查依据，指定和办理看管辖，调用看地域和用途，其余动作待核。 -/
+theorem power_status (g : Grounds) (a : Action) :
+    power.expected g a =
+      if g.hierarchy = .established then
+        if a = .supervise then g.considersWrong
+        else if a = .revoke ∨ a = .change then g.considersWrong.and g.legalBasisForRemedy
+        else if a = .assign ∨ a = .conduct then g.lowerJurisdiction
+        else if a = .mobilize then g.personnelInArea.and g.forCaseWork
+        else .undetermined
+      else .undetermined := by
+  simp [power, correction, designation, handling, deployment]
+  grind
+
 theorem correction_limits (g : Grounds) (h : g.hierarchy = .established) :
     power.expected g .supervise = g.considersWrong ∧
     (power.expected g .revoke = .established ↔
@@ -226,6 +248,13 @@ theorem outside_hierarchy (g : Grounds) (a : Action) (h : g.hierarchy ≠ .estab
      conclusion := "确定属于上级决定才检查书面形式。"
      scopeNote := "不判断形式欠缺对决定效力的影响。" },
    fun decision written => if decision = .established then written else .undetermined⟩
+
+/-- 仅对确属上级检察院的决定核查书面形式，其余情形待核。 -/
+theorem form_status (d w : FactStatus) :
+    form.expected d w = (match d with
+      | .established => w
+      | _ => .undetermined) := by
+  cases d <;> rfl
 
 @[legal_model] def execution : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
     FactStatus × FactStatus × FactStatus) :=
@@ -262,6 +291,15 @@ theorem disputed_application (w d e : FactStatus) :
    fun count => match count with
      | none => (.undetermined, .undetermined)
      | some n => (.ofBool (decide (n = 1)), .ofBool (decide (2 ≤ n)))⟩
+
+/-- 检察官人数缺失时两项待核，零人均不满足，一人可独任，两人以上可组队。 -/
+theorem staffing_status (count : Option Nat) :
+    staffing.expected count = (match count with
+      | none => (.undetermined, .undetermined)
+      | some 0 => (.negated, .negated)
+      | some 1 => (.established, .negated)
+      | some (_ + 2) => (.negated, .established)) := by
+  rcases count with _ | (_ | _ | n) <;> rfl
 
 /-- 核办案组方案。分别返回人数条件与指定人数条件；名册矛盾时保留前一项。 -/
 @[legal_model] def team : LegalModel (Option Nat → Option Nat → FactStatus × FactStatus) :=
@@ -344,6 +382,16 @@ theorem team_boundaries (n : Nat) :
      p.discussed.and p.castVote,
      if p.discussed = .negated ∧ p.committeeDecided = .established then .undetermined
      else p.committeeDecided⟩⟩
+
+/-- 检委会讨论案件时分查事实、意见和表决责任，决定与未讨论记录冲突时执行义务待核。 -/
+theorem deliberation_status (p : Participation) :
+    deliberation.expected p =
+      ⟨p.reportedFacts.and p.discussed, p.expressedOpinion.and p.discussed,
+       p.castVote.and p.discussed,
+       if p.committeeDecided = .established ∧ p.discussed = .negated then .undetermined
+       else p.committeeDecided⟩ := by
+  have swap (x y : FactStatus) : x.and y = y.and x := by cases x <;> cases y <;> rfl
+  simp only [deliberation, swap p.discussed, and_comm]
 
 theorem opinion_without_vote (p : Participation) (h : p.discussed = .established)
     (o : p.expressedOpinion = .established) (v : p.castVote = .negated) :

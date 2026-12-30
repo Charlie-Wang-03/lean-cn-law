@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_escape_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_escape_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_seizure_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_seizure_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_seizure_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "316",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.EscapeAndSeizureCrime",
+    "theorem": "CnLaw.Semantics.CriminalEscapeAndSeizure.art316_seizure_aggravated_fixed_term_bounds_iff"
+  }
+]

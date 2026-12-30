@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -22,6 +23,18 @@ private def anyFact {α : Type} (xs : List α) (test : α → FactStatus) : Fact
   | [x] => test x
   | x :: y :: rest => (test x).or (anyFact (y :: rest) test)
 
+/-- 出境定居待遇所用的任一项判断按三值析取合并，空表为否，单项保留原值。 -/
+@[legal_auxiliary "三值析取辅助函数与内核列表析取在任意名单上的结果一致"]
+theorem any_fact_status {α : Type} (xs : List α) (test : α → FactStatus) :
+    anyFact xs test =
+      FactStatus.any (xs.map test) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases xs with
+    | nil => exact (FactStatus.or_negated (test x)).symm
+    | cons y ys => exact congrArg (test x).or ih
+
 @[legal_auxiliary "三值析取成立的通用充要条件"]
 private theorem either_iff (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
@@ -35,11 +48,11 @@ private theorem either_iff (a b : FactStatus) :
   approved : FactStatus
 
 @[legal_source] def art20p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_003", "2009-08-27", 20, "1"⟩
+  provision := ⟨.registered "cn_06_003", "2009-08-27", .ordinary 20, "1"⟩
   quotation := "归侨、侨眷可以按照国家有关规定申请出境定居，经批准出境定居的，任何组织或者个人不得损害其合法权益。"
 
 @[legal_source] def art20p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_003", "2009-08-27", 20, "2"⟩
+  provision := ⟨.registered "cn_06_003", "2009-08-27", .ordinary 20, "2"⟩
   quotation := "离休、退休、退职的归侨、侨眷职工出境定居的，其离休金、退休金、退职金、养老金照发。"
 
 @[legal_model, legal_non_action] inductive Identity where
@@ -178,7 +191,7 @@ example (a b : FactStatus) :
   cases a <;> cases b <;> decide
 
 @[legal_source] def art28 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_003", "2009-08-27", 28, "1"⟩
+  provision := ⟨.registered "cn_06_003", "2009-08-27", .ordinary 28, "1"⟩
   quotation := "违反本法第二十条第二款规定，停发、扣发、侵占或者挪用出境定居的归侨、侨眷的离休金、退休金、退职金、养老金的，有关单位或者有关主管部门应当责令补发，并依法给予赔偿；对直接负责的主管人员和其他直接责任人员，依法给予行政处分；构成犯罪的，依法追究刑事责任。"
 
 @[legal_model, legal_action] inductive Interference where
@@ -309,5 +322,79 @@ example :
       ⟨.established, .undetermined, .negated⟩ ∧
     remedies.expected s p { i with withheld := .negated } =
       ⟨.negated, .negated, .negated⟩ := by decide
+
+/-! ## 逐条机器核验投影（第20、28条） -/
+
+@[legal_model, legal_non_action] inductive SettlementNormClause where
+  | art20p1ApplySettlement
+  | art20p1NoImpairAfterApproval
+  | art20p2ContinueBenefits
+  | art28p1BenefitInterferenceLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20p1ApplyModel : LegalModel (List SettlementNormClause) :=
+  art20p1.literalModel
+    "归侨、侨眷可以按照国家有关规定申请出境定居。"
+    "仅核对第20条第1款前句的申请出境定居许可。"
+    [.art20p1ApplySettlement]
+
+@[legal_model] def art20p1ApplyMapping : LegalModel.EnumerationMapping art20p1ApplyModel :=
+  art20p1ApplyModel.mapSingleExplicit
+    "归侨、侨眷可以按照国家有关规定申请出境定居"
+    [.art20p1ApplySettlement]
+
+@[norm_projection] def art20p1ApplyProjection : LegalModel.EnumerationProjection art20p1ApplyModel :=
+  art20p1ApplyMapping.statement .permission "归侨、侨眷"
+    (decode := art20p1ApplyMapping.decodeWrapped "归侨、侨眷可以")
+
+@[legal_model] def art20p1NoImpairModel : LegalModel (List SettlementNormClause) :=
+  (art20p1.atPosition (.ordinary 20) "1"
+    "经批准出境定居的，任何组织或者个人不得损害其合法权益。").literalModel
+    "经批准出境定居的，任何组织或者个人不得损害归侨、侨眷的合法权益。"
+    "仅核对第20条第1款后句的不得损害禁令。"
+    [.art20p1NoImpairAfterApproval]
+
+@[legal_model] def art20p1NoImpairMapping : LegalModel.EnumerationMapping art20p1NoImpairModel :=
+  art20p1NoImpairModel.mapSingleExplicit
+    "经批准出境定居的，任何组织或者个人不得损害其合法权益"
+    [.art20p1NoImpairAfterApproval]
+
+@[norm_projection] def art20p1NoImpairProjection :
+    LegalModel.EnumerationProjection art20p1NoImpairModel :=
+  art20p1NoImpairMapping.statement .prohibition "任何组织或者个人"
+    (decode := art20p1NoImpairMapping.decodeExact
+      "损害经批准出境定居的归侨、侨眷的合法权益"
+      "经批准出境定居的，任何组织或者个人不得损害其合法权益")
+    (prerequisites := ["归侨、侨眷经批准出境定居"])
+
+@[legal_model] def art20p2BenefitModel : LegalModel (List SettlementNormClause) :=
+  art20p2.literalModel
+    "离休、退休、退职的归侨、侨眷职工出境定居的，其离休金、退休金、退职金、养老金照发。"
+    "仅核对第20条第2款的既有待遇照发权利。"
+    [.art20p2ContinueBenefits]
+
+@[legal_model] def art20p2BenefitMapping : LegalModel.EnumerationMapping art20p2BenefitModel :=
+  art20p2BenefitModel.mapSingleExplicit
+    "离休、退休、退职的归侨、侨眷职工出境定居的，其离休金、退休金、退职金、养老金照发"
+    [.art20p2ContinueBenefits]
+
+@[norm_projection] def art20p2BenefitProjection :
+    LegalModel.EnumerationProjection art20p2BenefitModel :=
+  art20p2BenefitMapping.statement .right "离休、退休、退职的归侨、侨眷职工"
+    (decode := art20p2BenefitMapping.decodeWrapped "离休、退休、退职的归侨、侨眷职工出境定居的，其")
+    (prerequisites := ["出境定居"])
+
+/-- 第28条第1款上游 N 记录（`S003.i_41[0]`）将分号后属司法机关管辖的“构成犯罪的，依法追究刑事责任”
+一并归于主体“有关单位或者有关主管部门”，存在跨分号主体错合并缺陷；仅保留逐字原文映射，不建立 `@[norm_projection]`。 -/
+@[legal_model] def art28p1Model : LegalModel (List SettlementNormClause) :=
+  art28.literalModel
+    "违反第20条第2款停发、扣发、侵占或者挪用出境定居归侨侨眷四类待遇的，触发责令补发赔偿、行政处分与犯罪追刑。"
+    "仅作第28条第1款逐字原文映射；上游 `S003.i_41[0]` 将刑事追责错误合并至有关单位或者有关主管部门，不伪造投影。"
+    [.art28p1BenefitInterferenceLiability]
+
+@[legal_model] def art28p1Mapping : LegalModel.EnumerationMapping art28p1Model :=
+  art28p1Model.mapSingleExplicit
+    "违反本法第二十条第二款规定，停发、扣发、侵占或者挪用出境定居的归侨、侨眷的离休金、退休金、退职金、养老金的，有关单位或者有关主管部门应当责令补发，并依法给予赔偿；对直接负责的主管人员和其他直接责任人员，依法给予行政处分；构成犯罪的，依法追究刑事责任"
+    [.art28p1BenefitInterferenceLiability]
 
 end CnLaw.Semantics.ReturnedOverseasChinese

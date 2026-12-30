@@ -52,5 +52,29 @@
     "article": "22",
     "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
     "theorem": "CnLaw.Semantics.ConsularPrivileges.unknown_role"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.official_basis_status"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.referral_status"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.invocable_status"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.private_servant_status"
   }
 ]

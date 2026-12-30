@@ -1,0 +1,11 @@
+{
+  "law": "cn_06_005",
+  "edition": "2024-04-26",
+  "models": [
+    "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_06_005/source.json",
+    "file": "articles"
+  }
+}

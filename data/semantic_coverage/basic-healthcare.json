@@ -25,6 +25,12 @@
   },
   {
     "law_id": "cn_04_071",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.cooperation_ban_status"
+  },
+  {
+    "law_id": "cn_04_071",
     "article": "100",
     "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
     "theorem": "CnLaw.Semantics.BasicHealthcare.trigger_iff"

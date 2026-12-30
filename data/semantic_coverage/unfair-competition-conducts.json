@@ -1,0 +1,488 @@
+[
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_bribery_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_bribery_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_bribery_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_bribery_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_bribery_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_receiving_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_receiving_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_receiving_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_receiving_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_receiving_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_duty_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_violation_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_discount_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_duty_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_violation_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art8_received_discount_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_aid_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_aid_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_aid_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_aid_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art9_aid_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_nonoperator_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_nonoperator_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_nonoperator_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_nonoperator_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_nonoperator_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_thirdparty_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_thirdparty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_thirdparty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_thirdparty_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art10_thirdparty_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art12_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art12_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art12_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art12_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art12_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_data_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_data_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_data_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_data_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_data_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_platform_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_platform_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_platform_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_platform_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art13_platform_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art14_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art14_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art14_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art14_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art14_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art15_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art15_negated_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art15_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art15_boundaries"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.Conducts.art15_unknown_boundaries"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.budget_met_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.budget_fails_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.standards_met_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.standards_fail_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.allocation_met_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.allocation_fails_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.missing_payment"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.missing_standard"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.offset_banned_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.offset_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.one_fen_short"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.private_met_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.private_fails_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.operating_only"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.protection_breached_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.protection_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.encouragement_in_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.encouragement_out_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.use_gap_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.withheld_gift"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.aid_outside_earmarks"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.either_gap_iff"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.Funding",
+    "theorem": "CnLaw.Semantics.Administrative.VocationalEducation.Funding.both_excluded_iff"
+  }
+]

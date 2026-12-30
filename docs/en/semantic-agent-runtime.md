@@ -23,7 +23,9 @@ python scripts/evaluate_semantic_agents.py
 
 The [evaluator](../../scripts/evaluate_semantic_agents.py) checks the plan digest and all three runs. It reconstructs observations, prompt digests, counterexamples and proofs in order before aggregating results. Missing tasks, excess turns, protocol drift, mismatched verdicts and Lean failures abort scoring. Routine unit tests cover structure and recovery. Run full replay separately.
 
-The original plan and three traces retain protocol `921417e1`. Upstream turned `scripts/verify.py` into a forwarding entry point without changing the audit function's source. The new protocol pins the actual audit function source alongside task sources, runtime, proof templates and toolchain declaration. The runner reads structured Lean diagnostics and accepts one information result alongside deprecated-module warnings. Errors and other warnings stop the run. Sources, prompts and proof templates are unchanged from main. Only the offline suite accepts this specific pair of full digests, from the frozen plan to `67ada3ba`. It reconstructs the configuration in memory and leaves the records intact. Ordinary `evaluate` and resume still require an exact match. Use commit `8c0e2568` to replay individual legacy traces.
+The original plan and three traces retain protocol `921417e1`. The protocol pins the audit function source alongside task sources, runtime, proof templates and toolchain declaration. The runner reads structured Lean diagnostics and accepts one information result alongside deprecated-module warnings. Errors and other warnings stop the run.
+
+[The audit parser optimization](https://github.com/lean-cn-law/lean-cn-law/pull/2735) changed the function source, invalidating the previous target `67ada3ba`. The offline suite accepts only the exact pair of full digests from the original plan to `53348d70`. It rebuilds the configuration in memory and rechecks proofs and axioms. Ordinary `evaluate` and resume still require an exact match. Use commit `8c0e2568` to replay individual legacy traces.
 
 ## Conditions and results
 

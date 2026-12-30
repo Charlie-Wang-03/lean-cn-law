@@ -27,6 +27,12 @@
     "law_id": "cn_05_046",
     "article": "28",
     "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.bars_status"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
     "theorem": "CnLaw.Semantics.Waterways.Assessment.exempt_unassessed"
   },
   {

@@ -1,0 +1,13 @@
+{
+  "law": "cn_02_029",
+  "edition": "2021-04-29",
+  "models": [
+    "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_029/source.json",
+    "file": "articles"
+  }
+}

@@ -6,8 +6,8 @@
 
 | Provision | Rule checked | Theorems |
 | --- | --- | --- |
-| Art. 20, sentence 2 | Any organization or individual engaging in clandestine excavation, excessive excavation or illegal trade in black soil falls under this prohibition. | `ban_iff` |
-| Art. 37 | In forest land and other listed or similar areas, apply Art. 32 by reference only if relevant laws lack a provision for the conduct. Unverified coverage remains open. | `access_iff`, `special_boundary`, `special_pending` |
+| Art. 20, sentence 2 | Any organization or individual engaging in clandestine excavation, excessive excavation or illegal trade in black soil falls under this prohibition. | `ban_iff`, `black_soil_ban_status` |
+| Art. 37 | In forest land and other listed or similar areas, apply Art. 32 by reference only if relevant laws lack a provision for the conduct. Unverified coverage remains open. A confirmed out-of-scope case rules out this route. | `access_iff`, `special_boundary`, `special_pending`, `black_soil_access_status` |
 | Art. 32(1) | Either form of excavation triggers heavier punishment under land administration or other applicable rules. Trade rates do not determine this penalty. | `digging_iff` |
 | Art. 32(2), seller | Confiscate illegally sold soil and unlawful proceeds and impose CNY 500–5000 per cubic metre. | `seller_iff`, `volume_iff`, `volume_endpoints` |
 | Art. 32(2), buyer | A knowing purchase entails confiscation of the purchased soil and a fine of 1–3 times its value. Unknown knowledge and disproved knowledge are distinct. | `buyer_iff`, `knowledge_boundary`, `value_outside_iff`, `value_endpoints` |

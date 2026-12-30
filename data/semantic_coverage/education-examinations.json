@@ -40,5 +40,11 @@
     "article": "80",
     "module": "CnLaw.Semantics.Administrative.Education.Examinations",
     "theorem": "CnLaw.Semantics.Education.Examinations.detention_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.monetary_status"
   }
 ]

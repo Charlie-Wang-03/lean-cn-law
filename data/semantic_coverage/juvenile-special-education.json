@@ -9,6 +9,12 @@
     "law_id": "cn_06_013",
     "article": "38",
     "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.age_ground_status"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
     "theorem": "CnLaw.Semantics.JuvenileEducation.age_edges"
   },
   {
@@ -43,15 +49,33 @@
   },
   {
     "law_id": "cn_06_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.by_application_status"
+  },
+  {
+    "law_id": "cn_06_013",
     "article": "44",
     "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
     "theorem": "CnLaw.Semantics.JuvenileEducation.refusal_depends_on_measure"
   },
   {
     "law_id": "cn_06_013",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.ground_status_cases"
+  },
+  {
+    "law_id": "cn_06_013",
     "article": "45",
     "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
     "theorem": "CnLaw.Semantics.JuvenileEducation.necessity_separate"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.correction_status"
   },
   {
     "law_id": "cn_06_013",
@@ -87,7 +111,19 @@
     "law_id": "cn_06_013",
     "article": "46",
     "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.procedure_status"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
     "theorem": "CnLaw.Semantics.JuvenileEducation.special_transfer"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.reception_status"
   },
   {
     "law_id": "cn_06_013",

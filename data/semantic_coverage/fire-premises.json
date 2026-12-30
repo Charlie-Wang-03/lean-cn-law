@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_04_034",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.MixedPremises",
+    "theorem": "CnLaw.Semantics.FireProtection.MixedPremises.shared_standard"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.MixedPremises",
+    "theorem": "CnLaw.Semantics.FireProtection.MixedPremises.hazardous_proposal"
+  }
+]

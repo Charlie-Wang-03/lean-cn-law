@@ -1,3 +1,5 @@
+import CnLaw.Kernel.Organization
+
 /-!
 # 全国 300 部现行法律语义体检与 Z3 发现：刑法与诉讼程序法部门纯 Lean 4.36.0 形式化证明
 
@@ -14,9 +16,7 @@
 
 namespace CnLaw.Findings.NationalAudit.CriminalProcedural
 
-/-! ========================================================================== -/
-/-! # 第一部分：刑法部门（08_criminal.md）                                       -/
-/-! ========================================================================== -/
+/-! # 第一部分：刑法部门（08_criminal.md） -/
 
 /-! ## 1. 刑法第37条之一 × 第76条：职业禁止起算点遗漏缓刑考验期满（刑法高优先级 #02） -/
 
@@ -625,5 +625,121 @@ theorem maritimeProcedure_art108_guarantee_double_interest_or_indeterminate
     omega
   · simp only [maritimeFundAmount, maritimeGuaranteeReadingB]
     omega
+
+/-! ## 7.5 《反电信网络诈骗法》第18条和第25条的支付结算监测范围
+
+仅比较第25条第二款第四项及第18条第一、三款。第15条另有客户尽调义务，
+第43条处罚违反第25条第二款的行为。此处不推定机构持牌、违法或受罚。
+身份允许兼具。第25条的常设注意义务与对某次涉诈活动的处置分开判断，
+不能要求先确认涉诈才开始监测。第18条第三款的措施选择仍取决于风险情况。 -/
+
+open CnLaw.Organization
+
+/-- 四个名称是可同时适用的身份词项。 -/
+inductive TelecomRole where
+  | telecomOperator
+  | internetServiceProvider
+  | bankingInstitution
+  | nonBankPaymentInstitution
+  deriving DecidableEq, Repr
+
+def TelecomRole.text : TelecomRole → String
+  | .telecomOperator => "电信业务经营者"
+  | .internetServiceProvider => "互联网服务提供者"
+  | .bankingInstitution => "银行业金融机构"
+  | .nonBankPaymentInstitution => "非银行支付机构"
+
+def art25Roles : List TelecomRole := [.telecomOperator, .internetServiceProvider]
+def art18Roles : List TelecomRole := [.bankingInstitution, .nonBankPaymentInstitution]
+
+/-- 仅就支付结算业务逐案核对。第18条第三款的异常风险由监测识别，独立于涉诈用途。 -/
+structure PaymentMonitoringFacts where
+  holds : TelecomRole → FactStatus
+  paymentService : FactStatus
+  fraudSupport : FactStatus
+  abnormalAccountOrSuspiciousTransaction : FactStatus
+
+/-- 判断某主体是否具有至少一种明列身份。缺乏其他身份信息时，不从已知身份反推。 -/
+def listedRole (roles : List TelecomRole) (f : PaymentMonitoringFacts) : FactStatus :=
+  FactStatus.any (roles.map f.holds)
+
+/-- 第25条第二款第四项的常设监测范围，只核该机构涉及的支付结算业务。 -/
+def art25PaymentMonitoring (f : PaymentMonitoringFacts) : FactStatus :=
+  (listedRole art25Roles f).and f.paymentService
+
+/-- 对利用该业务实施涉诈支持、帮助活动的个案处置。 -/
+def art25PaymentResponse (f : PaymentMonitoringFacts) : FactStatus :=
+  (art25PaymentMonitoring f).and f.fraudSupport
+
+/-- 第18条第一款要求两类金融机构建立监测机制，账户也在范围内。 -/
+def art18Monitoring (f : PaymentMonitoringFacts) : FactStatus :=
+  listedRole art18Roles f
+
+/-- 第18条第三款要求对识别出的异常账户和可疑交易采取必要防范措施。 -/
+def art18RiskResponse (f : PaymentMonitoringFacts) : FactStatus :=
+  (art18Monitoring f).and f.abnormalAccountOrSuspiciousTransaction
+
+/-- 两个金融身份名称未在第25条第二款中明列。这里比较词项，不排斥身份重叠。 -/
+theorem antiTelecomFraud_art25_named_roles :
+    TelecomRole.bankingInstitution ∉ art25Roles ∧
+    TelecomRole.nonBankPaymentInstitution ∉ art25Roles ∧
+    TelecomRole.bankingInstitution ∈ art18Roles ∧
+    TelecomRole.nonBankPaymentInstitution ∈ art18Roles := by decide
+
+theorem art25_payment_monitoring_exact (f : PaymentMonitoringFacts) :
+    art25PaymentMonitoring f =
+      ((f.holds .telecomOperator).or (f.holds .internetServiceProvider)).and f.paymentService := by
+  simp [art25PaymentMonitoring, listedRole, art25Roles, FactStatus.any, FactStatus.or_negated]
+
+theorem art25_payment_response_iff (f : PaymentMonitoringFacts) :
+    (art25PaymentResponse f = .established ↔
+      ((f.holds .telecomOperator = .established ∨ f.holds .internetServiceProvider = .established) ∧
+        f.paymentService = .established) ∧ f.fraudSupport = .established) ∧
+    (art25PaymentResponse f = .negated ↔
+      ((f.holds .telecomOperator = .negated ∧ f.holds .internetServiceProvider = .negated) ∨
+        f.paymentService = .negated) ∨ f.fraudSupport = .negated) := by
+  simp only [art25PaymentResponse, art25_payment_monitoring_exact, FactStatus.and_eq_established_iff,
+    FactStatus.or_eq_established_iff, FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff, and_self]
+
+theorem art18_monitoring_exact (f : PaymentMonitoringFacts) :
+    art18Monitoring f = (f.holds .bankingInstitution).or (f.holds .nonBankPaymentInstitution) := by
+  simp [art18Monitoring, listedRole, art18Roles, FactStatus.any, FactStatus.or_negated]
+
+theorem art18_risk_response_iff (f : PaymentMonitoringFacts) :
+    (art18RiskResponse f = .established ↔
+      (f.holds .bankingInstitution = .established ∨ f.holds .nonBankPaymentInstitution = .established) ∧
+      f.abnormalAccountOrSuspiciousTransaction = .established) ∧
+    (art18RiskResponse f = .negated ↔
+      (f.holds .bankingInstitution = .negated ∧ f.holds .nonBankPaymentInstitution = .negated) ∨
+      f.abnormalAccountOrSuspiciousTransaction = .negated) := by
+  simp only [art18RiskResponse, art18_monitoring_exact, FactStatus.and_eq_established_iff,
+    FactStatus.or_eq_established_iff, FactStatus.and_eq_negated_iff, FactStatus.or_eq_negated_iff, and_self]
+
+/-- 两个纯金融身份分别受第18条约束。只有明确排除另两种身份时，才按此例排除第25条。 -/
+theorem art18_financial_only (r : TelecomRole) (hr : r ∈ art18Roles) :
+    let f : PaymentMonitoringFacts :=
+      ⟨fun s => FactStatus.ofBool (s == r), .established, .negated, .established⟩
+    art25PaymentMonitoring f = .negated ∧ art18Monitoring f = .established ∧
+    art18RiskResponse f = .established := by
+  cases r <;> first | decide | contradiction
+
+/-- 合成的兼具身份反例，与现实资质认定无关。 -/
+theorem art25_and_art18_can_overlap :
+    let f : PaymentMonitoringFacts :=
+      ⟨fun r => if r == .internetServiceProvider || r == .nonBankPaymentInstitution then
+        .established else .negated, .established, .established, .negated⟩
+    art25PaymentResponse f = .established ∧ art18Monitoring f = .established ∧
+    art18RiskResponse f = .negated := by decide
+
+theorem payment_monitoring_pending_facts :
+    let f : PaymentMonitoringFacts :=
+      ⟨fun r => if r == .internetServiceProvider then .established else .undetermined,
+       .established, .undetermined, .undetermined⟩
+    art25PaymentMonitoring f = .established ∧ art25PaymentResponse f = .undetermined ∧
+    art25PaymentResponse { f with paymentService := .undetermined, fraudSupport := .established } =
+      .undetermined ∧
+    art25PaymentResponse { f with paymentService := .negated } = .negated ∧
+    art18Monitoring f = .undetermined ∧
+    art18RiskResponse { f with holds := fun _ => .established } = .undetermined := by decide
 
 end CnLaw.Findings.NationalAudit.CriminalProcedural

@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_025",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.management_paths"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.payment_identity"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_account"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.use_paths"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.project_paths"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_project"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.accounting_requirements"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.inquiry_and_cooperation"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.approval_boundary"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.freeze_routes"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.supervision_scope"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_management"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds",
+    "theorem": "CnLaw.Semantics.Social.OverseasNGO.ProjectFunds.unresolved_use"
+  }
+]

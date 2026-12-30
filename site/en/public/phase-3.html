@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Misconduct and the Law — A Theorem Prover Meets the Word “And” — LEAN-CHINA-LAW</title>
+  <meta name="description" content="LEAN-CHINA-LAW Public Report 3. How should the law respond to research misconduct? One Chinese character changes the answer in a model of Articles 107 and 112 of China’s Law on Scientific and Technological Progress.">
+  <link rel="canonical" href="https://lean-cn-law.com/en/public/phase-3.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261213reader">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="index.html" aria-current="page">Public Reports</a>
+        <a href="../research/index.html">Research Reports</a>
+        <a href="../theorem-map/index.html">Theorem Map</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/dashboard.html">Dashboard</a>
+        <a href="../defects/index.html">Defects</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../public/phase-3.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="index.html">← All Public Reports</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#byline">I. What did the fourth author do?</a></li>
+        <li><a href="#readings">II. Two ways to read “and”</a></li>
+        <li><a href="#orders">III. One paper, two answers</a></li>
+        <li><a href="#proof">IV. Which two of nine cells give opposite answers?</a></li>
+        <li><a href="#review">V. A question for legal readers</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Research Misconduct and the Law — A Theorem Prover Meets the Word “And”</h1>
+        <p class="article-lead">
+          Imagine you edit a scientific journal. The day after a paper appears, a reader sends a one-line email. <strong>“Why are there four names on the paper but only three in the author contributions statement?”</strong>
+        </p>
+        <p class="article-lead">
+          You suspect a line got lost in production. A call to the lab clears that up. The fourth author took no part in the research. Someone simply added a name.
+        </p>
+        <p class="article-lead">
+          At the open-source project LEAN-CHINA-LAW, we used a theorem prover to test two readings of Article 112(1) of China’s Law on Scientific and Technological Progress. On the same assumptions about this fictional case, does the provision call for an order to correct the violation? One reading says <strong>yes</strong>. The other says <strong>no</strong>.
+        </p>
+        <p class="article-lead">
+          The entire difference comes down to one character, <strong>和</strong> (<em>hé</em>), the “and” between research integrity and ethics in science and technology.
+        </p>
+        <div class="article-meta-line">
+          <span>LEAN-CHINA-LAW Open-Source Community</span>
+          <span>Public Reports Series — Phase 3</span>
+          <span>December 2026</span>
+          <span><a href="../research/phase-3.html">Read the Phase 3 Research Report →</a></span>
+        </div>
+      </header>
+
+      <!-- Section 1 -->
+      <section id="byline">
+        <h2>I. What did the fourth author do?</h2>
+        <div class="editorial-plate">
+          <img src="../../figures/research-integrity-editorial.jpg" width="1672" height="941" alt="Watercolor of a microscope, a manuscript and a fountain pen whose red ink line splits in two" loading="lazy">
+        </div>
+        <p>
+          The lab sends over the raw data. You spend an afternoon plotting the curve from scratch. Every point matches the published figure.
+        </p>
+        <p>
+          So where is the falsehood? Turn back to page one. The byline tells readers <strong>who did the work</strong>. That line can be wrong even when every data point is right.
+        </p>
+        <p>
+          The <a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2022/202209/t20220907_182313.html">2022 Rules for the Investigation and Handling of Research Misconduct, Article 2(6)</a>, issued by China’s Ministry of Science and Technology and 21 other bodies, expressly list authorship without a substantive academic contribution as research misconduct.
+        </p>
+        <p>
+          As an editor, you would want the lab to fix the byline. We wanted to know something else. <strong>When does the statute require the researcher’s institution or the competent authority to order the violation corrected?</strong>
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="readings">
+        <h2>II. Two ways to read “and”</h2>
+        <blockquote>
+          <p>“禁止危害国家安全、损害社会公共利益、危害人体健康、违背科研诚信和科技伦理的科学技术研究开发和应用活动。”</p>
+          <cite><a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html">Law of the People’s Republic of China on Scientific and Technological Progress, Article 107(1)</a> (revised in 2021, effective January 1, 2022)</cite>
+        </blockquote>
+        <p>
+          The provision prohibits research, development and application activities that endanger national security, harm the public interest, endanger human health or breach “research integrity and ethics in science and technology.” It is the final pair that interests us.
+        </p>
+        <p>
+          Imagine a sign on the lab door. “Eating and smoking prohibited.” You walk in with a bowl of noodles. Would it help to point out that you aren’t smoking?
+        </p>
+        <p>
+          Now try the key office. “Bring your student card and government ID.” Show up with just the student card and you’ll probably have to go back for the other one.
+        </p>
+        <p>
+          One “and” lists two separate prohibitions. The other joins two requirements that must both be met. <a href="https://www.samr.gov.cn/fgs/zfjd/art/2023/art_6e7ad21c6e9243e69b41dee1108d4f73.html">Section 12.2 of the legislative drafting guidelines issued by the Legislative Affairs Commission of the NPC Standing Committee</a> describes using 和 to join the last two items in a list. A reader can draw on context. A programmer has to spell out how the list works.
+        </p>
+
+        <h3>2.1 Drawing the two boundaries</h3>
+        <p>
+          In Article 107, a single verb, 违背 (“breach”), governs two objects. We tested two hypotheses about this part of the prohibition.
+        </p>
+        <ul>
+          <li><strong>Both required.</strong> The activity must breach both research integrity and ethics.</li>
+          <li><strong>Either sufficient.</strong> Each requirement stands on its own. A breach of either suffices.</li>
+        </ul>
+        <figure class="figure-block">
+          <img src="../../figures/en/integrity-ethics-readings.svg" alt="Two overlapping circles represent breaches of integrity and ethics. A red dot for an integrity breach alone lies outside the intersection but inside the union.">
+          <figcaption class="figure-caption">Figure 1. Blue marks the activities covered by this phrase. The red dot stays put. Only the boundary moves.</figcaption>
+        </figure>
+
+        <h3>2.2 Where does the paper belong?</h3>
+        <p>
+          Suppose the paper reports on R&amp;D within the scope of Article 107(1). We rule out the first three harms and enter two findings. <strong>An integrity breach is established. An ethics breach has been ruled out.</strong> That gives us the red dot.
+        </p>
+        <p>
+          We chose the second finding to isolate the effect of “and.” Whether improper authorship also breaches ethics in a real case calls for a separate assessment. Reproducing the graph cannot settle that question.
+        </p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="orders">
+        <h2>III. One paper, two answers</h2>
+        <p>
+          Five articles later, the very same phrase appears in <a href="https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html">Article 112(1)</a>. This time it is followed by a duty to order corrective action. Our choice of how to read “and” in the prohibition carries through to that duty.
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Results for an integrity breach alone, with all three harms ruled out">
+            <thead>
+              <tr>
+                <th scope="col">Reading</th>
+                <th scope="col">Art. 107(1)<br>Prohibited?</th>
+                <th scope="col">Art. 112(1)<br>Order required?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Both required</td>
+                <td>No. An ethics breach was ruled out.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Either sufficient</td>
+                <td>Yes. The integrity breach suffices.</td>
+                <td><strong>Yes</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <span class="kind-label is-gap">[Pending legal review]</span> A “no” applies only to the order under this paragraph on that reading. Gift authorship still qualifies as research misconduct, and other provisions may apply. The model keeps both hypotheses open for legal review.
+        </p>
+        <h3>3.1 What about a fine?</h3>
+        <p>
+          The table cannot tell us how much anyone owes. <strong>Article 112(2)</strong> separately provides for fines for acts such as fabricating or falsifying research results, or publishing or disseminating false results. Those acts need their own evidence. An extra name on the byline does not establish that anyone invented the data.
+        </p>
+        <h3>3.2 Will the project be shut down?</h3>
+        <p>
+          Suppose the project received no public funds earmarked for scientific and technological progress and generated no unlawful gains. Under those assumptions, <strong>neither reading triggers termination or cancellation of the activity</strong> under the relevant part of Article 112(1). The two rules agree again.
+        </p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="proof">
+        <h2>IV. Which two of nine cells give opposite answers?</h2>
+        <p>
+          A pencil and two circles would do for one paper. A theorem prover lets us go further. <strong>Are there any other circumstances in which one reading says yes and the other says no?</strong>
+        </p>
+        <p>
+          We turn each reading into an explicit rule and use the theorem prover <a href="../docs/about-lean.html">Lean 4</a> to check each step of the reasoning. For activities within the scope of the provision, the two readings agree on the first three harms. Any one of them is enough to give two yeses.
+        </p>
+        <p>
+          With all three ruled out, we have two questions left. Each breach can be established, ruled out or still unknown. Three possibilities for each give nine combinations.
+        </p>
+        <figure class="figure-block">
+          <img src="../../figures/en/integrity-ethics-grid.svg" alt="Only two of nine cells give No and Yes. In each, one breach is established and the other ruled out. If one breach is established and the other unknown, the answers are Open and Yes.">
+          <figcaption class="figure-caption">Figure 2. Rows track integrity, columns track ethics. Each cell gives the “both” answer first and the “either” answer second. The two outlined cells give opposite answers. “Open” means the available facts do not settle the question.</figcaption>
+        </figure>
+        <p>
+          Look along the first row. Change the ethics finding from “ruled out” to “unknown” and the first answer changes from “no” to <strong>“open.”</strong> Even a thorough investigation can leave a question unanswered.
+        </p>
+        <p>
+          Here is <a href="https://github.com/lean-cn-law/lean-cn-law/blob/994bcae249039eb252579d36a18cce6efb72b804/CnLaw/Semantics/Administrative/SciTechProgress/IntegrityEthics.lean#L209-L225">the precise result we proved</a>. Once the first three harms have been ruled out, the two readings give opposite, definite answers <strong>if and only if one breach is established and the other is ruled out</strong>. Either breach can be the one established. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/994bcae249039eb252579d36a18cce6efb72b804/CnLaw/Semantics/Administrative/SciTechProgress/IntegrityEthics.lean#L247-L292">A second set of proofs</a> shows how that difference carries over to the order to correct.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="review">
+        <h2>V. A question for legal readers</h2>
+        <p>
+          <a href="../index.html">Two measures of project coverage have reached 100%</a>. All 300 current national statutes in our collection have undergone basic modeling and screening. For every one of those statutes, contributors have also modeled and proved rules for at least one topic. Checking the models against the text article by article continues.
+        </p>
+        <p>
+          The theorem prover checked both chains of reasoning. That brought us to the question it cannot settle on its own. Which reading should apply? The difference between the answers alone cannot establish a flaw in the statute.
+        </p>
+        <p>
+          If you read a published enforcement decision, look for the red dot. <strong>Did the decision expressly rule out the first three harms and an ethics breach, establish an integrity breach alone and still order corrective action under Article 112(1)?</strong>
+        </p>
+        <p>
+          We have put the <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/mapping/administrative/sci-tech-integrity-ethics.md">provisions, assumptions and proofs side by side</a>. If you know of such a decision or have evidence for the other reading, please <a href="../docs/contributing.html">join the review</a> and share your source.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>Published for legislative research and public discussion; not formal legal advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a>
+        <a href="index.html">All Public Reports</a>
+        <a href="../research/index.html">Research Reports</a>
+        <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+        <a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

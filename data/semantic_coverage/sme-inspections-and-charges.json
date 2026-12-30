@@ -13,6 +13,18 @@
   },
   {
     "law_id": "cn_05_033",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.coercion_status"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.localViolations_status"
+  },
+  {
+    "law_id": "cn_05_033",
     "article": "54",
     "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
     "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.refusal_iff"
@@ -40,6 +52,12 @@
     "article": "55",
     "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
     "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.catalogue_scope"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.feeBreach_status"
   },
   {
     "law_id": "cn_05_033",
@@ -94,5 +112,11 @@
     "article": "60",
     "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
     "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.coercion_beyond_government"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.enforcement_status"
   }
 ]

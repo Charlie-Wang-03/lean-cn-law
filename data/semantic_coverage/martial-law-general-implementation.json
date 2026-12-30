@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_028",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.art1BasisGrounded_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.martialLawDecisionAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.martialLawDecisionAllowed_negated_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.specialRightsRuleAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.govProtectionDutyDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.subjectComplianceAssistDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.lawfulRightsProtectionDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.isMartialImplementingOrgan_cases"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.commandBodyAuthorityActive_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.plaMilitaryCommandValid_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation.martialOrderContainsRequired_iff"
+  }
+]

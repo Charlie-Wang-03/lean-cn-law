@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "301",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime",
+    "theorem": "CnLaw.Semantics.CriminalGroupPromiscuity.art301_group_promiscuity_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "301",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime",
+    "theorem": "CnLaw.Semantics.CriminalGroupPromiscuity.art301_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "301",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GroupPromiscuityCrime",
+    "theorem": "CnLaw.Semantics.CriminalGroupPromiscuity.art301_luring_minor_aggravation_iff"
+  }
+]

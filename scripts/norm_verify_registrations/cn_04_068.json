@@ -1,0 +1,13 @@
+{
+  "law": "cn_04_068",
+  "edition": "2018-10-26",
+  "models": [
+    "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_04_068/source.json",
+    "file": "articles"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "law": "cn_05_010",
+  "edition": "2015-04-24",
+  "models": [
+    "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "CnLaw.Semantics.Economic.TobaccoMonopoly.SupplyPermits",
+    "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_010/source.json",
+    "file": "articles"
+  }
+}

@@ -150,6 +150,10 @@ The PDF SHA-256 is `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249b
 
 <!-- phase:v0.3 -->
 
+## v0.3 erratum: non-decreasing comprehensive net income and strict increase for a rise of at least CNY 1
+
+The Phase 1 Path A wording "strictly monotone increasing with zero cliffs for any fen- or yuan-level income increase" is preserved as archived text. `comprehensive_net_monotone` proves only that after-tax net income does not decrease when annual taxable income increases. `comprehensive_net_strictly_monotone_yuan` proves a strict increase when annual taxable income rises by at least CNY 1 (`x₁ + 100 ≤ x₂`, in fen). For example, raising annual taxable income from 33 to 34 fen raises modeled tax from 0 to 1 fen, leaving 33 fen net in both cases. The rest of the Path A policy comparison is unchanged.
+
 ## Review of open-ended renewal and the earlier drafting options
 
 The earlier drafting options for labor contract renewal remain available as historical comparisons. An SPC typical case and the 2025 interpretation address the main scenario. The current model selects the rule by its effective date and case applicability. Further textual amendments need a specific unresolved scenario and case evidence. [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239)

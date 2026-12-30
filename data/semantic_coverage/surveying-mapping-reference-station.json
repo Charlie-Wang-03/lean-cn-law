@@ -1,0 +1,182 @@
+[
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.missing_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_routes"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.defective_submission"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.notification_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.station_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.transmission_boundary"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.station_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.missing_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.breach_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.security_independent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.safeguards_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.guidance_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.breach_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_fine_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.no_order"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.unresolved_deadline"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.initial_and_personal_measures"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.consequences_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.unresolved_evidence"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.technical_fine_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.equipment_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.timely_correction"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.maintenance_only"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.common_endpoint"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.cent_limits"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.compared_fines"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_required_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.filing_compliant_routes"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.ReferenceStation.security_breach_iff"
+  }
+]

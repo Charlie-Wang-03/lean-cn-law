@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -44,11 +45,11 @@ open CnLaw.Semantics.Shared.ActionVocabulary
 /-! ## 一、适用范围：涉密网络叠加适用与军事网络排除（第79条、第80条） -/
 
 @[legal_source] def art79Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 79, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 79, "1"⟩
   quotation := "存储、处理涉及国家秘密信息的网络的运行安全保护，除应当遵守本法外，还应当遵守保密法律、行政法规的规定。"
 
 @[legal_source] def art80Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 80, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 80, "1"⟩
   quotation := "军事网络的安全保护，由中央军事委员会另行规定。"
 
 /-- 第79条、第80条区分的特殊网络类别，以及未落入该两条的一般网络与未核定状态。 -/
@@ -101,6 +102,12 @@ attribute [legal_auxiliary "网络类别尚未核定的认识状态，不默认�
   | .military => .undetermined
   | .unresolved => .undetermined
 
+/-- 涉密网络叠加保密法，一般网络否定，军事或类别未明时待核。 -/
+theorem requires_secrecy_law_too_status (c : NetworkCategory) :
+    requiresSecrecyLawToo c =
+      if c = .stateSecret then .established else if c = .general then .negated else .undetermined := by
+  cases c <;> decide
+
 @[legal_model] def scopeModel : LegalModel (NetworkCategory → FactStatus) :=
   ⟨{ source := art79Source
      methods := [.literal, .systematic]
@@ -138,7 +145,7 @@ theorem military_excluded :
 /-! ## 二、网络关键设备和网络安全专用产品准入（第25条） -/
 
 @[legal_source] def art25Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 25, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 25, "1"⟩
   quotation := "网络关键设备和网络安全专用产品应当按照相关国家标准的强制性要求，由具备资格的机构安全认证合格或者安全检测符合要求后，方可销售或者提供。国家网信部门会同国务院有关部门制定、公布网络关键设备和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测。"
 
 /-- 第25条明列的两类目录内产品。 -/
@@ -202,6 +209,15 @@ theorem military_excluded :
   let _ := kind
   inCatalogue.and (art25ClearanceMet certifiedQualified inspectedCompliant)
 
+/-- 目录内产品认证或检测任一路达标即满足准入，目录明确不符或两路均失败才否定。 -/
+theorem art25_supply_cleared_status (k : ListedProductKind) (listed cert test : FactStatus) :
+    (art25SupplyCleared k listed cert test = .established ↔
+      listed = .established ∧ (cert = .established ∨ test = .established)) ∧
+    (art25SupplyCleared k listed cert test = .negated ↔
+      listed = .negated ∨ (cert = .negated ∧ test = .negated)) := by
+  simp [art25SupplyCleared, art25ClearanceMet, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff]
+
 @[legal_model] def art25ClearanceModel : LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art25Source
      methods := [.literal]
@@ -242,7 +258,7 @@ theorem art25_supplyCleared_iff (kind : ListedProductKind) (inCat cert insp : Fa
 /-! ## 三、违反第25条的法律责任与违法所得10万元分档（第63条） -/
 
 @[legal_source] def art63Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 63, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 63, "1"⟩
   quotation := "违反本法第二十五条规定，销售或者提供未经安全认证、安全检测或者安全认证不合格、安全检测不符合要求的网络关键设备和网络安全专用产品的，由有关主管部门责令停止销售或者提供，给予警告，没收违法所得；没有违法所得或者违法所得不足十万元的，并处二万元以上十万元以下罚款；违法所得十万元以上的，并处违法所得一倍以上五倍以下罚款；情节严重的，并可以责令暂停相关业务、停业整顿、吊销相关业务许可证或者吊销营业执照。法律、行政法规另有规定的，依照其规定。"
 
 /-- 第63条明列的行政处罚与处置措施（前3项为基本必处措施，后4项为情节严重时的可选附加措施）。 -/
@@ -314,6 +330,15 @@ theorem art25_supplyCleared_iff (kind : ListedProductKind) (inCat cert insp : Fa
     FactStatus :=
   let breach := inCatalogue.and (soldOrProvided.and (art25ClearanceMet certifiedQualified inspectedCompliant).not)
   breach.and specialLawOtherwise.not
+
+/-- 目录内销售或提供须两路均未通过且无特别规定才适用本条罚则。 -/
+theorem art63_applicable_status (listed sold cert test special : FactStatus) :
+    art63Applicable listed sold cert test special =
+      FactStatus.all [listed, sold, cert.not, test.not, special.not] := by
+  rw [FactStatus.eq_iff_established_and_negated]
+  simp [art63Applicable, art25ClearanceMet, FactStatus.all, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.not_eq_established_iff, FactStatus.not_eq_negated_iff,
+    FactStatus.or_eq_established_iff, FactStatus.or_eq_negated_iff, and_assoc, or_assoc]
 
 /-- 第63条各项措施触发判断：前3项随本条适用即触发，后4项另须“情节严重”成立。 -/
 @[legal_model] def art63MeasureTriggered
@@ -476,11 +501,11 @@ theorem art63_fineBand_monotone {p1 p2 : Nat} (h : p1 ≤ p2) :
 /-! ## 四、关键信息基础设施采购国家安全审查与使用罚则（第37条、第67条） -/
 
 @[legal_source] def art37Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 37, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 37, "1"⟩
   quotation := "关键信息基础设施的运营者采购网络产品和服务，可能影响国家安全的，应当通过国家网信部门会同国务院有关部门组织的国家安全审查。"
 
 @[legal_source] def art67Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 67, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 67, "1"⟩
   quotation := "关键信息基础设施的运营者违反本法第三十七条规定，使用未经安全审查或者安全审查未通过的网络产品或者服务的，由有关主管部门责令限期改正、停止使用、消除对国家安全的影响，处采购金额一倍以上十倍以下罚款，对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款。"
 
 /-- 第37条与第67条涉及的国家安全审查状态。 -/
@@ -586,10 +611,25 @@ attribute [legal_auxiliary "国家安全审查结果尚未核定的认识状态�
   | .passed => .negated
   | .unknown => .undetermined
 
+/-- 审查通过排除审查缺失，未审和未通过均确认缺失，结果未知则待核。 -/
+theorem review_deficient_status (r : SecurityReviewOutcome) :
+    reviewDeficient r =
+      if r = .passed then .negated else if r = .unknown then .undetermined else .established := by
+  cases r <;> decide
+
 /-- 第37条国家安全审查义务触发条件：落入本法范围、主体为关基运营者、实施采购网络产品和服务、且可能影响国家安全。 -/
 @[legal_model] def art37ReviewRequired
     (cat : NetworkCategory) (isCiiOperator procuring mayAffectNatSec : FactStatus) : FactStatus :=
   FactStatus.all [subjectToCybersecurityLaw cat, isCiiOperator, procuring, mayAffectNatSec]
+
+/-- 审查义务以本法适用、关基运营、采购及可能影响国家安全为共同条件，一般和涉密网络适用本法，军事网络除外。 -/
+theorem art37_review_required_status (c : NetworkCategory) (op buy risk : FactStatus) :
+    art37ReviewRequired c op buy risk =
+      let covered : FactStatus :=
+        if c = .general ∨ c = .stateSecret then .established
+        else if c = .military then .negated else .undetermined
+      covered.and (op.and (buy.and risk)) := by
+  cases c <;> simp [art37ReviewRequired, subjectToCybersecurityLaw, FactStatus.all, FactStatus.and_established]
 
 /-- 违反第37条审查义务：第37条审查义务触发，且审查结果为未经安全审查或安全审查未通过。 -/
 @[legal_model] def art37DutyBreached
@@ -597,11 +637,28 @@ attribute [legal_auxiliary "国家安全审查结果尚未核定的认识状态�
     (review : SecurityReviewOutcome) : FactStatus :=
   (art37ReviewRequired cat isCiiOperator procuring mayAffectNatSec).and (reviewDeficient review)
 
+/-- 审查义务成立且审查缺失才构成采购环节违反。 -/
+theorem art37_duty_breached_status (c : NetworkCategory) (op buy risk : FactStatus) (r : SecurityReviewOutcome) :
+    art37DutyBreached c op buy risk r =
+      FactStatus.all [subjectToCybersecurityLaw c, op, buy, risk, reviewDeficient r] := by
+  rw [FactStatus.eq_iff_established_and_negated]
+  simp [art37DutyBreached, art37ReviewRequired, FactStatus.all,
+    FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff, and_assoc, or_assoc]
+
 /-- 第67条处罚触发条件：在违反第37条规定的基础上，实际“使用”了未经安全审查或者安全审查未通过的网络产品或者服务。 -/
 @[legal_model] def art67PenaltyTriggered
     (cat : NetworkCategory) (isCiiOperator procuring mayAffectNatSec used : FactStatus)
     (review : SecurityReviewOutcome) : FactStatus :=
   (art37DutyBreached cat isCiiOperator procuring mayAffectNatSec review).and used
+
+/-- 采购违反之外还须实际使用才触发使用罚则。 -/
+theorem art67_penalty_triggered_status (c : NetworkCategory) (op buy risk : FactStatus) (used : FactStatus)
+    (r : SecurityReviewOutcome) :
+    art67PenaltyTriggered c op buy risk used r =
+      FactStatus.all [art37ReviewRequired c op buy risk, reviewDeficient r, used] := by
+  have assoc (a b d : FactStatus) : (a.and b).and d = a.and (b.and d) := by
+    cases a <;> cases b <;> cases d <;> decide
+  simp [art67PenaltyTriggered, art37DutyBreached, FactStatus.all, FactStatus.and_established, assoc]
 
 /-- 第67条单位罚款幅度：采购金额一倍以上十倍以下（单位：人民币分）。 -/
 @[legal_model] def art67EntityFineBand (procurementAmountFen : Nat) : FineBand :=
@@ -723,7 +780,7 @@ theorem art67_positive_procurement_positive_fine {amountFen fineFen : Nat}
 /-! ## 五、从轻、减轻或者不予处罚转致《行政处罚法》（第73条，2025年新增） -/
 
 @[legal_source] def art73Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", 73, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2025-10-28", 73, "1"⟩
   quotation := "违反本法规定，但具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形的，依照其规定从轻、减轻或者不予处罚。"
 
 /-- 第73条明列的三类转致《行政处罚法》处理方式。 -/
@@ -759,6 +816,12 @@ theorem art67_positive_procurement_positive_fine {amountFen fineFen : Nat}
     (violationEstablished adminPenaltyCircumstance : FactStatus)
     (_ : AdministrativePenaltyAdjustment) : FactStatus :=
   violationEstablished.and adminPenaltyCircumstance
+
+/-- 违法和法定调整情形均成立才转致，任一否定则排除转致。 -/
+theorem art73_referral_applies_status (v g : FactStatus) (a : AdministrativePenaltyAdjustment) :
+    (art73ReferralApplies v g a = .established ↔ v = .established ∧ g = .established) ∧
+    (art73ReferralApplies v g a = .negated ↔ v = .negated ∨ g = .negated) := by
+  simp [art73ReferralApplies, FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff]
 
 @[legal_model] def art73ReferralModel :
     LegalModel (FactStatus → FactStatus → AdministrativePenaltyAdjustment → FactStatus) :=
@@ -836,5 +899,157 @@ example :
     art37ReviewModel.expected .stateSecret .established .established .established = .established ∧
     art67PenaltyModel.expected .stateSecret .established .established .established .established .failed = .established := by
   decide
+
+/-! ## 七、NormVerify 逐条原文—规则机器对照投影（第25、37、63、67、73、79、80条） -/
+
+@[legal_model] def art25CertDutyScope : LegalModel (List ClearancePath) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 25) "1"
+    "网络关键设备和网络安全专用产品应当按照相关国家标准的强制性要求，由具备资格的机构安全认证合格或者安全检测符合要求后，方可销售或者提供。").literalModel
+    "网络关键设备和网络安全专用产品须经安全认证合格或安全检测符合要求后方可销售或提供。"
+    "对应第25条前句强制认证或检测准入义务。"
+    [.securityCertification, .securityInspection]
+
+@[legal_model] def art25CertDutyMap : LegalModel.EnumerationMapping art25CertDutyScope :=
+  art25CertDutyScope.mapAtoms
+    [("网络关键设备和网络安全专用产品应当按照相关国家标准的强制性要求，由具备资格的机构安全认证合格", .securityCertification),
+     ("或者安全检测符合要求后，方可销售或者提供", .securityInspection)]
+
+theorem art25CertDutyMap_decode_pinned :
+    art25CertDutyMap.decode "网络关键设备和网络安全专用产品应当按照相关国家标准的强制性要求，由具备资格的机构安全认证合格" = some [.securityCertification] ∧
+    art25CertDutyMap.decode "或者安全检测符合要求后，方可销售或者提供" = some [.securityInspection] := by
+  simp [art25CertDutyMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art25CertDutyProj : LegalModel.EnumerationProjection art25CertDutyScope :=
+  art25CertDutyMap.statement .duty "网络关键设备和网络安全专用产品生产者、销售者"
+    (decode := fun text => do
+      guard (text == "网络关键设备和网络安全专用产品应当经具备资格的机构安全认证合格或者安全检测符合要求后方可销售或者提供")
+      return art25CertDutyScope.expected)
+    (prerequisites := ["相关国家标准有强制性要求"])
+
+@[legal_model] def art25CatalogueScope : LegalModel (List ListedProductKind) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 25) "1"
+    "国家网信部门会同国务院有关部门制定、公布网络关键设备和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测。").literalModel
+    "国家网信部门会同国务院有关部门制定公布目录并推动认证检测结果互认。"
+    "对应第25条后句目录制定与互认职权。"
+    [.criticalEquipment, .specializedSecurityProduct]
+
+@[legal_model] def art25CatalogueMap : LegalModel.EnumerationMapping art25CatalogueScope :=
+  art25CatalogueScope.mapAtoms
+    [("国家网信部门会同国务院有关部门制定、公布网络关键设备", .criticalEquipment),
+     ("和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测", .specializedSecurityProduct)]
+
+theorem art25CatalogueMap_decode_pinned :
+    art25CatalogueMap.decode "国家网信部门会同国务院有关部门制定、公布网络关键设备" = some [.criticalEquipment] ∧
+    art25CatalogueMap.decode "和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测" = some [.specializedSecurityProduct] := by
+  simp [art25CatalogueMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art25CatalogueProj : LegalModel.EnumerationProjection art25CatalogueScope :=
+  art25CatalogueMap.statement .authority "国家网信部门会同国务院有关部门"
+    (decode := fun text => do
+      guard (text == "制定、公布网络关键设备和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测")
+      return art25CatalogueScope.expected)
+
+@[legal_model] def art37ClauseScope : LegalModel (List SecurityReviewOutcome) :=
+  ⟨art37ReviewModel.reading, [.passed]⟩
+
+@[legal_model] def art37ClauseMap : LegalModel.EnumerationMapping art37ClauseScope :=
+  art37ClauseScope.mapSingleExplicit
+    "关键信息基础设施的运营者采购网络产品和服务，可能影响国家安全的，应当通过国家网信部门会同国务院有关部门组织的国家安全审查"
+    [.passed]
+
+@[norm_projection] def art37ClauseProj : LegalModel.EnumerationProjection art37ClauseScope :=
+  art37ClauseMap.statement .duty "关键信息基础设施的运营者"
+    (decode := art37ClauseMap.decodeWrapped "关键信息基础设施的运营者采购网络产品和服务，可能影响国家安全的，应当")
+    (prerequisites := ["采购网络产品和服务可能影响国家安全"])
+
+@[legal_model, legal_non_action] inductive SupplyChainRuleClause where
+  | art63PenaltyClause
+  | art67PenaltyClause
+  | art73ExemptionClause
+  deriving DecidableEq, Repr
+
+@[legal_model] def art63ClauseScope : LegalModel (List SupplyChainRuleClause) :=
+  ⟨art63ListedMeasures.reading, [.art63PenaltyClause]⟩
+
+@[legal_model] def art63ClauseMap : LegalModel.EnumerationMapping art63ClauseScope :=
+  art63ClauseScope.mapSingleExplicit
+    "违反本法第二十五条规定，销售或者提供未经安全认证、安全检测或者安全认证不合格、安全检测不符合要求的网络关键设备和网络安全专用产品的，由有关主管部门责令停止销售或者提供，给予警告，没收违法所得；没有违法所得或者违法所得不足十万元的，并处二万元以上十万元以下罚款；违法所得十万元以上的，并处违法所得一倍以上五倍以下罚款；情节严重的，并可以责令暂停相关业务、停业整顿、吊销相关业务许可证或者吊销营业执照。法律、行政法规另有规定的，依照其规定"
+    [.art63PenaltyClause]
+
+@[norm_projection] def art63ClauseProj : LegalModel.EnumerationProjection art63ClauseScope :=
+  art63ClauseMap.statement .penalty
+    "违反本法第二十五条规定，销售或者提供未经安全认证、安全检测或者安全认证不合格、安全检测不符合要求的网络关键设备和网络安全专用产品的单位或个人"
+    (decode := fun text => do
+      guard (text == "由有关主管部门责令停止销售或者提供，给予警告，没收违法所得，并处罚款；情节严重的，并可以责令暂停相关业务、停业整顿、吊销相关业务许可证或者吊销营业执照")
+      return art63ClauseScope.expected)
+    (prerequisites :=
+      ["违反本法第二十五条规定",
+       "销售或者提供未经安全认证、安全检测或者安全认证不合格、安全检测不符合要求的网络关键设备和网络安全专用产品"])
+    (exceptions := ["法律、行政法规另有规定的，依照其规定"])
+    (quantityConstraint := some
+      "没有违法所得或者违法所得不足十万元的，并处二万元以上十万元以下罚款；违法所得十万元以上的，并处违法所得一倍以上五倍以下罚款")
+
+@[legal_model] def art67ClauseScope : LegalModel (List SupplyChainRuleClause) :=
+  ⟨art67ListedMeasures.reading, [.art67PenaltyClause]⟩
+
+@[legal_model] def art67ClauseMap : LegalModel.EnumerationMapping art67ClauseScope :=
+  art67ClauseScope.mapSingleExplicit
+    "关键信息基础设施的运营者违反本法第三十七条规定，使用未经安全审查或者安全审查未通过的网络产品或者服务的，由有关主管部门责令限期改正、停止使用、消除对国家安全的影响，处采购金额一倍以上十倍以下罚款，对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款"
+    [.art67PenaltyClause]
+
+@[norm_projection] def art67ClauseProj : LegalModel.EnumerationProjection art67ClauseScope :=
+  art67ClauseMap.statement .penalty "关键信息基础设施的运营者"
+    (decode := fun text => do
+      guard (text == "违反本法第三十七条规定，使用未经安全审查或者安全审查未通过的网络产品或者服务的，由有关主管部门责令限期改正、停止使用、消除对国家安全的影响，处以罚款")
+      return art67ClauseScope.expected)
+    (prerequisites := ["违反本法第三十七条规定", "使用未经安全审查或者安全审查未通过的网络产品或者服务"])
+    (quantityConstraint := some "处采购金额一倍以上十倍以下罚款，对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款")
+
+@[legal_model] def art73ClauseScope : LegalModel (List SupplyChainRuleClause) :=
+  ⟨art73ListedAdjustments.reading, [.art73ExemptionClause]⟩
+
+@[legal_model] def art73ClauseMap : LegalModel.EnumerationMapping art73ClauseScope :=
+  art73ClauseScope.mapSingleExplicit
+    "违反本法规定，但具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形的，依照其规定从轻、减轻或者不予处罚"
+    [.art73ExemptionClause]
+
+@[norm_projection] def art73ClauseProj : LegalModel.EnumerationProjection art73ClauseScope :=
+  art73ClauseMap.statement .exemption "违反本法规定的行为人"
+    (decode := fun text => do
+      guard (text == "依照《中华人民共和国行政处罚法》的规定从轻、减轻或者不予处罚")
+      return art73ClauseScope.expected)
+    (prerequisites := ["违反本法规定", "具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形"])
+
+@[legal_model] def art79ClauseScope : LegalModel (List NetworkCategory) :=
+  art79Source.literalModel
+    "存储、处理涉及国家秘密信息的网络的运行安全保护，除应当遵守本法外，还应当遵守保密法律、行政法规的规定。"
+    "对应第79条涉密网络叠加适用保密法律法规义务。"
+    [.stateSecret]
+
+@[legal_model] def art79ClauseMap : LegalModel.EnumerationMapping art79ClauseScope :=
+  art79ClauseScope.mapSingleExplicit "存储、处理涉及国家秘密信息的网络的运行安全保护，除应当遵守本法外，还应当遵守保密法律、行政法规的规定" [.stateSecret]
+
+@[norm_projection] def art79ClauseProj : LegalModel.EnumerationProjection art79ClauseScope :=
+  art79ClauseMap.statement .duty "存储、处理涉及国家秘密信息的网络的运营者"
+    (decode := art79ClauseMap.decodeWrapped "存储、处理涉及国家秘密信息的网络的运行安全保护，")
+    (prerequisites := ["存储、处理涉及国家秘密信息的网络"])
+
+@[legal_model] def art80ClauseScope : LegalModel (List NetworkCategory) :=
+  art80Source.literalModel
+    "军事网络的安全保护，由中央军事委员会另行规定。"
+    "对应第80条军事网络安全保护另行规定条款。"
+    [.military]
+
+@[legal_model] def art80ClauseMap : LegalModel.EnumerationMapping art80ClauseScope :=
+  art80ClauseScope.mapSingleExplicit "军事网络的安全保护，由中央军事委员会另行规定" [.military]
+
+@[norm_projection] def art80ClauseProj : LegalModel.EnumerationProjection art80ClauseScope :=
+  art80ClauseMap.statement .other "中央军事委员会"
+    (decode := art80ClauseMap.decodeExact
+      "军事网络的安全保护由中央军事委员会另行规定"
+      "军事网络的安全保护，由中央军事委员会另行规定")
+    (territorialScope := some "军事网络的安全保护")
 
 end CnLaw.Semantics.Cybersecurity.SupplyChainReview

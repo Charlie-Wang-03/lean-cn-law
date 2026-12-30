@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art93QualifiesAsStateFunctionary_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art93_each_category_sufficient_and_undetermined_preserved"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "382",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art382GraftLiability_three_routes_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "382",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art382_public_vs_state_property_object_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383CustodialBoundsAndExtremes_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383CumulativeUnprocessedFen_excludes_processed"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383_spp2017_social_insurance_funds_lower_all_three_tiers"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383GraftSentencing_four_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383_all_six_fen_cliffs_and_death_floor"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383_amount_monotonicity"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383ConcurrentFineValid_iff_and_singleton_at_100k"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383LifeImprisonmentLock_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383_life_lock_rejects_direct_life_and_permanently_bars_release"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art21SupervisoryDeemedSurrender_iff_and_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art22ActiveRestitution_three_prongs_and_relative_equivalence_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art383ThirdParaLeniencyGate_tier_bifurcation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "383",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art23DetermineRecoveryMode_iff_and_bona_fide_shield"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "384",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art384MonthBoundsAndLife_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "384",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art9PersonalUseQualification_evasion_deemed_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "384",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art10HugeUnreturnedStatus_ex_officio_exclusion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "384",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art384SinglePathwayTier_iff_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "384",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art384Evaluation_subject_specific_relief_and_graft_scope_contrast"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "394",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art394GiftGraftConversion_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "394",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.GraftAndPublicFunds.art394_fen_boundary_and_subject_exclusion"
+  }
+]

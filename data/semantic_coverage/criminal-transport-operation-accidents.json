@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art131_major_flight_accident_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art131_aggravated_outcome_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art131_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art131_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art131_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "132",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art132_railway_operation_accident_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "132",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art132_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "132",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art132_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "132",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TransportOperationAccidentCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTransportOperationAccidents.art132_aggravated_fixed_term_bounds_iff"
+  }
+]

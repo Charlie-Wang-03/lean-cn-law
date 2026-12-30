@@ -2,20 +2,39 @@
 
 ## 深海海底区域资源勘探开发法 · 许可、合同履约与分级法律责任
 
-[《中华人民共和国深海海底区域资源勘探开发法》](http://www.npc.gov.cn/npc/c2/c10134/201905/t20190521_290521.html)（2016-02-26 第十二届全国人大常委会第十九次会议通过，2016-05-01 施行，现行唯一版本，未修正；与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对一致，无异文）。模块 [`CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability`](../../../CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean)，定理前缀 `CnLaw.Semantics.DeepSeabed`。
+[《中华人民共和国深海海底区域资源勘探开发法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019565.shtml)（2016-02-26 第十二届全国人大常委会第十九次会议通过，权威版别键 `2016-02-26`，2016-05-01 施行，现行唯一版本，未修正；第24条引句末冒号按固定语料使用全角）。模块 [`CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability`](../../../CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean)，命名空间 `CnLaw.Semantics.DeepSeabed`。
 
 | 条款 | 可核验的判断 | 定理 |
 | --- | --- | --- |
 | 第8条第1款 | 申请者同时符合国家利益并具备资金、技术、装备等能力条件方满足许可实质要件（未核定事实保留 `.undetermined`）；审查期限为60个工作日内（含第60个工作日，第61个工作日超期）。 | `permitReview_iff`、`permitDeadline_iff` |
-| 第8条第2款 | 须同时取得国内许可并与国际海底管理局签订勘探、开发合同成为承包者，方可从事勘探、开发活动，缺一不可。 | `authorization_iff` |
+| 第8条第2款 | 须同时取得国内许可并与国际海底管理局签订勘探、开发合同成为承包者，方可从事勘探、开发活动，缺一不可。已有许可而合同待核时，作业资格待核。 | `authorization_iff`、`authorization_status` |
 | 第8条第3款 | 承包者自合同签订之日起30日内（含第30日，第31日超期）报合同副本备案。 | `contractCopyFiling_iff` |
-| 第10条第1–2款 | 合同转让与重大变更须事前报经同意；转让、变更（含重大与非重大变更）与终止均须在30日内备案。非重大变更与终止不触发第1款事前同意，但仍受第2款30日备案约束。 | `priorConsent_iff`、`changeFiling_iff`、`art10_consent_filing_asymmetry` |
+| 第8条第4款 | 国务院海洋主管部门应当将承包者及其勘探、开发的区域位置、面积等信息通报有关机关。 | `contractorInfoNotification_iff` |
+| 第10条第1–3款 | 合同转让与重大变更须事前报经同意；转让、变更（含重大与非重大变更）与终止均须在30日内备案。非重大变更与终止不触发第1款事前同意，但仍受第2款30日备案约束；国务院海洋主管部门应当及时将变动信息通报有关机关（第3款）。 | `priorConsent_iff`、`changeFiling_iff`、`art10_consent_filing_asymmetry`、`contractChangeNotification_iff` |
 | 第23条第1–2款 | 提交虚假材料、合同违约、未经同意转让或重大变更三项事由均可触发撤销许可并撤回相关文件；本条第2款法定赔偿责任仅指向第（二）项合同违约。 | `revocation_iff`、`compensation_iff` |
 | 第24条 | 未按规定备案合同副本、未备案合同转让/变更/终止、未汇交资料样本目录、未报告履约事项、不配合监督检查五项违法行为，必处2万元至10万元罚款（2000000分至10000000分闭区间；0分、1999999分、10000001分均不合法）。 | `art24Fine_iff` |
-| 第26条 | 违反第9条第3款、第11条或第12条且造成海洋环境污染损害或作业区域内文物、铺设物等损害的，必处50万元至100万元罚款（50000000分至100000000分闭区间；0分、49999999分、100000001分均不合法）；无损害结果时不落入本条罚款；且第24条与第26条合法罚款区间严格不相交。 | `art26Fine_iff`、`art26_no_damage_no_fine`、`art24_strictly_below_art26` |
+| 第25条 | 未经许可或者未签订勘探、开发合同从事深海海底区域资源勘探、开发活动的，责令停止违法行为、处10万元至50万元罚款（10000000分至50000000分闭区间），有违法所得的并处没收违法所得；并证明与 `FixedFine.SeabedContract` 的精确等价桥接。 | `art25Liability_iff`、`art25_fixedFine_bridge` |
+| 第26条 | 违反第9条第3款、第11条或第12条且造成海洋环境污染损害或作业区域内文物、铺设物等损害的，必处50万元至100万元罚款（50000000分至100000000分闭区间；0分、49999999分、100000001分均不合法）；无损害结果时不落入本条罚款；证明第24、25、26条三档罚款严格递增且第24条严格低于第26条。 | `art26Fine_iff`、`art26_no_damage_no_fine`、`art24_strictly_below_art26`、`art24_le_art25_le_art26` |
 
 金额统一采用整数“分”（1元 = 100分），闭区间按立法惯例包含两端点。第8条第1款按“工作日”计（60/61），第8条第3款与第10条第2款按“日”计（30/31），均以已外部核定的经过日数作为精确输入，不自行推算节假日或程序中止扣除。配套规范性文件已于 2026-12-14 核查《深海海底区域资源勘探开发许可管理办法》（国海规范〔2017〕6号，原国家海洋局规范性文件，印发通知落款日 2017-04-27，通知载明已审议通过但未给出会议通过日期，机构改革后由自然资源部/国家海洋局实施）及样品、资料管理暂行办法。
 
-**既有成果补登记**　（1）[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 在 `CnLaw.Semantics.Administrative.FixedFines.Ecology` 中已建模第25条第1款无许可或未签合同处10万至50万元罚款（`CnLaw.Semantics.FixedFine.SeabedContract.admissible_iff`），本专题按第25条补登记一次，不重复建模；（2）[PR #1718](https://github.com/lean-cn-law/lean-cn-law/pull/1718) 在 `CnLaw.Findings.NationalAudit.Ecological` 中已证明全国审计第37项（`CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized`，第11条“可能发生”应急义务与第26条“造成损害”罚则前提的落差），本专题按第26条补登记一次。
+| 条款 | 已有成果 | 定理 |
+| --- | --- | --- |
+| 第25条 | [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 在 `CnLaw.Semantics.Administrative.FixedFines.Ecology` 中已建模第25条第1款无许可或未签合同处10万至50万元罚款。 | `CnLaw.Semantics.FixedFine.SeabedContract.admissible_iff` |
+| 第26条 | [PR #1718](https://github.com/lean-cn-law/lean-cn-law/pull/1718) 在 `CnLaw.Findings.NationalAudit.Ecological` 中已证明全国审计第37项（第11条“可能发生”应急义务与第26条“造成损害”罚则前提的落差）。 | `CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized` |
 
-**待法学复核事项**　（1）第10条第1款“重大变更”的界定标准及与第10条第2款一般“变更”在《许可管理办法》与国际海底管理局合同实践中的具体划分；（2）第23条第1款虽援引第9条第2款，但第（二）项仅列举合同义务违约而未单列作业人员人身安全违约（第9条第4款另转致安全生产、劳动保护法律法规），属有意分工（`constructiveLeave`）抑或衔接缺口；（3）第26条仅援引第9条第3款、第11条、第12条且以“造成损害”为前提，未覆盖第13条（环境基线与监测）和第14条（生物多样性保护）的直接行政罚则，需结合部门规章与合同违约机制进一步定性。
+**待法学复核事项**　（1）第10条第1款“重大变更”的界定标准及与第10条第2款一般“变更”在《许可管理办法》与国际海底管理局合同实践中的具体划分；（2）第23条第1款虽援引第9条第2款，但第（二）项仅列举合同义务违约而未单列作业人员人身安全违约（第9条第4款另转致安全生产、劳动保护法律法规），属有意分工抑或衔接缺口；（3）第26条仅援引第9条第3款、第11条、第12条且以“造成损害”为前提，未覆盖第13条（环境基线与监测）和第14条（生物多样性保护）的直接行政罚则，需结合部门规章与合同违约机制进一步定性。
+
+### 合同终止后按期备案，继续勘探还会被责令停止吗？
+
+甲获许可后与国际海底管理局签约。合同终止，甲在第30日按规定备案，仍持许可继续勘探，且没有覆盖该作业的新合同。按[生态环境部所载法律全文](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019565.shtml)第10条第2款，甲没有逾期。依第8条第2款持续要求承包者资格的读法，备案不能恢复作业资格。第25条能否据此处罚，取决于怎样理解“未签订”。
+
+| 条款 | 可核验的结论 | 定理 |
+| --- | --- | --- |
+| 第8条第2款 | 持续资格读法要求许可与覆盖本次作业的有效合同。许可是否仍有效须另核。 | `continuingAuthority_status` |
+| 第10条第2款 | 已报看首次合规备案日，未报看观察日。期限内未报仍未履行，但尚未逾期。第30日尚未逾期，第31日才报或仍未报均逾期，缺证待核。 | `terminationOverdue_status` |
+| 第24条第（二）项 | 仅看终止备案逾期，区分责令改正并处罚款的事由和拟罚金额。逾期补报时，若按有效合同读法判断甲继续作业，两条罚款幅度唯一交点为10000000分，不推出并罚。 | `terminationSanction_status`、`terminationFineIntersection` |
+| 第25条 | 曾经签订读法不触发，有效合同读法触发。两者明确给出上述相反结果，当且仅当继续作业、许可仍在且确无替代合同。替代合同待核时，后一读法对甲保留待定。 | `terminationSplit_iff`、`termination_disagreement` |
+| 第25条 | 两读法均待复核。拟罚越界不消除停止事由，没收另须有违法所得。 | `continuedLiability_status`、`terminationReading_iff` |
+
+复现时在仓库根目录运行 `lake env lean CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean`。末节的 `continuedLiability.expected` 依次接收读法（false 曾经签订，true 现有合同）、作业与许可及替代合同事实、违法所得状态、金额（分）。第8条四款、第10条三款及第24、25条各一款沿用原投影，第24条保留引句和五项。模型只处理原合同确已终止的情形，日数由外部依法核定。处罚法定原则对解释范围的限制、补报后尚须改正的内容、一般减免和救济均留待另核。

@@ -1,0 +1,15 @@
+# Joinder of an omitted necessary co-plaintiff and waiver of substantive rights
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.JointPartyJoinder`; namespace `CnLaw.Semantics.CivilProcedure.JointPartyJoinder`.
+
+Articles 73 and 74 of the [Supreme People's Court interpretation of the Civil Procedure Law](https://www.court.gov.cn/zixun/xiangqing/353651.html) each have one paragraph. Originally issued as Fa Shi [2015] No. 5, effective February 4, 2015, the modeled text is the second amendment, [effective April 10, 2022](https://www.court.gov.cn/zixun/xiangqing/353731.html). Temporal application, later partial changes and special rules require case-specific review. The source uses the existing pending identity `cpl-spc-2022`; it is not national statute coverage.
+
+The [model](../../../../CnLaw/Semantics/Procedural/CivilProcedure/JointPartyJoinder.lean) considers one candidate party. Its outputs distinguish notice on the court's own initiative and permission to apply when a necessary party is absent; review of an application, dismissal for unsubstantiated grounds and written notice for substantiated grounds; notice to other parties when joinder occurs; permission not to join a plaintiff who expressly waives substantive rights; and mandatory joinder and continuation despite nonparticipation when the plaintiff refuses to participate and does not waive those rights. Permission is not a duty to omit joinder. The first two outputs are scoped to an absent necessary party. Review requires an application and does not assume its merits. Continuation means that this nonparticipation is not itself an obstacle, not that judgment actually occurs or other obstacles are absent.
+
+Facts are assessed externally as established, negated or undetermined. Express waiver and non-waiver are separate inputs; neither is inferred from uncertainty in the other. Potentially inconsistent inputs require external evidentiary review. `components` fixes the order and three-valued formula of every output; `established_components` and `negated_components` state each positive and negative condition. `boundaries` checks notice without an application, unresolved grounds and waiver, permission after waiver and joinder despite refusal. Negation concerns only the modeled route. Article 70 on inheritance proceedings and concrete effects require separate review; acknowledgment of procedural acts under article 55 of the Civil Procedure Law is not equated with waiver of substantive rights. This is a formal interpretation, not a case decision or completed legal review.
+
+| Articles | What is checked | Theorems |
+|---|---|---|
+| 73–74 | Nine three-valued outputs and their positive and negative conditions | `components`, `established_components`, `negated_components` |
+| 73–74 | Boundaries for no application, unresolved facts, waiver and refusal | `boundaries` |
+| 73–74 | The model’s primary and supporting sources, article numbers, edition and text | `source_identity`, `source_boundaries`, `quotation74`, `adjacent_sources` |

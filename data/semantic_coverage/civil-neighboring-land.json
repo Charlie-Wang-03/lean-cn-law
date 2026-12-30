@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "289",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art289_local_custom_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "289",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art289_local_custom_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_water_access_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_water_access_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_natural_flow_sharing_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_natural_flow_sharing_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_natural_flow_direction_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art290_natural_flow_direction_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "291",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art291_necessary_passage_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "291",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art291_necessary_passage_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "292",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art292_works_access_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "292",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art292_works_access_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art293_building_restrictions_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art293_building_restrictions_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art294_harmful_discharge_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art294_harmful_discharge_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "295",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art295_neighbor_safety_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "295",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art295_neighbor_safety_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "296",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art296_avoid_harm_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "296",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.NeighboringLandDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NeighboringLandDuties.art296_avoid_harm_negated_iff"
+  }
+]

@@ -9,6 +9,12 @@
     "law_id": "cn_05_060",
     "article": "14",
     "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.construction_status"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
     "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.other_farm_iff"
   },
   {
@@ -40,6 +46,18 @@
     "article": "51",
     "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
     "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.merger_difference"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.both_required_status"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.merger_conduct_status"
   },
   {
     "law_id": "cn_05_060",

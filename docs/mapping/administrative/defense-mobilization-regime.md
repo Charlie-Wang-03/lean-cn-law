@@ -16,7 +16,7 @@
 | 65(1.1)–(1.3) | 个人和家庭生活必需、机构保障特定对象生活必需、法律或行政法规另定免予，按完整项核实。任一成立即阻却征收、征用。其余条件满足而一项未明时仍未定。 | `exemption_blocks`, `unresolved_exemption` |
 | 64(2) | 所列单位确有使用需要时，联查实体条件、提出需求和县级以上人民政府依法统一组织。主体不符或需要未核定时不评价该途径。 | `procedure_iff`, `outside_procedure` |
 | 64(2) | 实际征收或征用后，县级以上人民政府须登记并出具凭证。仅有登记不够。 | `records_iff`, `no_assumed_compliance` |
-| 67(1) | 征用物用毕应及时组织返还，改造过的先恢复原使用功能。被征用物毁损、灭失，或征收、征用造成直接经济损失，触发公平合理补偿。恢复功能后仍可能有直接损失。 | `restoration_pending`, `compensation_iff`, `restored_with_loss` |
+| 67(1) | 征用物用毕应及时组织返还，改造过的先恢复原使用功能。被征用物毁损、灭失，或征收、征用造成直接经济损失，触发公平合理补偿。恢复功能后仍可能有直接损失。 | `restoration_pending`, `compensation_iff`, `restored_with_loss`, `compensation_status` |
 | 73(1) | 只查统领句的国家决定、需要与实施动员区域。具体措施是否属于各项另核。 | `special_iff` |
 | 74 | 全国或部分省级行政区由国务院、中央军事委员会决定并组织实施。省级行政区内部分地区仍由两机关决定，由所在省级政府和同级军事机关组织实施。地域未明时仅保留决定机关核查结果。 | `allocation_iff`, `unknown_area`, `different_organizers` |
 

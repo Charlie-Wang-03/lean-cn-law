@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.grounds_status"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.projected74_eq"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.failed_decode"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.projected75_eq"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.agency_route_eq"
+  }
+]

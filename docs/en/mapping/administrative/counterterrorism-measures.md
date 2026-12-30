@@ -1,6 +1,6 @@
 ## Designation review, passenger transport duties and limits on measures
 
-The [Counterterrorism Law of the People's Republic of China](https://gzca.miit.gov.cn/zwgk/wlxxaq/zcfg/art/2022/art_a44502d34da84e4c8a635f90b096a062.html) (`cn_04_060`) took effect on 2016-01-01. The [amendment](https://renda.bjtzh.gov.cn/renda/zlk/flfg/2026052215393447568/index.shtml) took effect on 2018-04-27. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) records that edition. The excerpts match the fixed mirror. Module `CnLaw.Semantics.Administrative.Counterterrorism.Measures`.
+The [Counterterrorism Law of the People's Republic of China](https://gzca.miit.gov.cn/zwgk/wlxxaq/zcfg/art/2022/art_a44502d34da84e4c8a635f90b096a062.html) (`cn_04_060`) took effect on 2016-01-01. The [amendment](https://renda.bjtzh.gov.cn/renda/zlk/flfg/2026052215393447568/index.shtml) took effect on 2018-04-27. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) records that edition. The excerpts match the fixed mirror. Module `CnLaw.Semantics.Administrative.Counterterrorism.Measures`, namespace `CnLaw.Semantics.Counterterrorism.Measures`.
 
 | Provision | Test and effect | Proof |
 | --- | --- | --- |
@@ -13,6 +13,17 @@ The [Counterterrorism Law of the People's Republic of China](https://gzca.miit.g
 | 53(3) | The inclusive cap admits 0, 2 and 3 whole months. An extra 1 day after 3 months or a term of 4 months exceeds it. Unknown duration stays unresolved. | `within_limit`, `over_limit`, `missing_duration` |
 | 53(3), 54 | Release is required promptly once continuation is unnecessary, and also on expiry without a case being opened for investigation. At 3 months the cap can be met while release is due. | `release_iff`, `at_cap_release`, `early_release` |
 | 61(2) | Items 3 through 5 require a decision or approval at provincial level or above. Item 6 requires a decision at or above the level of a city divided into districts. Provincial approval alone cannot replace it. Time, geographic scope and public notice are checked separately. | `split_authority`, `provincial_decision`, `unknown_group`, `publicity_iff` |
+
+| Article | Three-valued result | Theorem |
+| --- | --- | --- |
+| Art. 12 | Check designation and publication only within confirmed scope | `announcement_status` |
+| Art. 15 | Separate entitlement and filing, preserving uncertainty for conflicting records | `petition_status` |
+| Art. 15 | Finality requires a competent body and a known review outcome | `finality_status` |
+| Art. 21 | Separate identity checks from refusal of service for unclear identity or refusal of checks | `passenger_status` |
+| Art. 34 | Entry determines screening once manager and key target are confirmed | `station_status` |
+| Art. 35 | Covered operators need security staff, equipment and facilities | `operator_status` |
+| Art. 53 | Check approval, risk and selection for a confirmed investigation | `order_status` |
+| Art. 53, 54 | Release follows lack of need or expiry without filing | `release_status` |
 
 The model treats eligibility, filing and finality separately. A filing recorded despite confirmed absence of an objection leaves the petition assessment unresolved. A missing outcome leaves finality unresolved. See the [asset freeze model](counterterrorism.md) for Article 15(2).
 

@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_report"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_revocation"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_report"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_fine"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_report"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_confiscation"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_each_act"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_report"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_crime"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.different_caps"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_unused_crime"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_unused_conditions"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_unused_crime"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_unused_serious"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.assess_full"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.missing_serious"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.missing_crime"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.supplied_conditions"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_assess_equiv"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_assess_equiv"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_assess_equiv"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_assess_equiv"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.fraud_source"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.mismatch_source"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.misuse_source"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.RegistrationPenalties",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.RegistrationPenalties.forgery_source"
+  }
+]

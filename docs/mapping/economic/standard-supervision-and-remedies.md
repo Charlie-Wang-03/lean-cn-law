@@ -1,0 +1,17 @@
+## 标准化法监督管理、举报投诉与责任衔接
+
+模块 `CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies`，命名空间 `CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies`。
+
+[《中华人民共和国标准化法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html)（`cn_05_007`）于 2017-11-04 修订，依第45条自 2018-01-01 施行；本模块核对固定语料 `corpus/national/cn_05_007/articles` 的第032、033、034、035、040条，不重复第24、27、42条已有模型。
+
+| 条文 | 判断与边界 | 证明 |
+| --- | --- | --- |
+| 第32条 | 分别输出标准制定的指导监督与标准实施的监督检查。条文主体为县级以上人民政府标准化行政主管部门、有关行政主管部门（无“地方”限定，含国务院有关行政主管部门），并以“依据法定职责”为前提；乡级及以下不在本条范围。县级部门属第32条但不属第34、40条“设区的市级以上”地方主体。 | `formulationGuidance_iff`、`implementationInspection_iff`、`inArt32Scope_iff_level`、`art32_county_scope_not_art34_subject`、`art32_stateCouncil_in_scope`、`source_provisions_exact` |
+| 第33条 | 国务院有关行政主管部门之间在标准制定、实施过程中的争议先由国务院标准化行政主管部门组织协商；协商不成才进入国务院标准化协调机制。尚未协商不等于协商不成；协商未决保持待核，协商成功排除协调机制。否定端与待核端均有充要刻画。 | `consultationTrigger_iff`、`coordinationMechanismTrigger_iff`、`coordinationMechanismTrigger_negated_iff`、`coordinationMechanismTrigger_undetermined_iff`、`unconsulted_not_failed`、`pending_coordination_undetermined`、`settled_no_coordination` |
+| 第34条 | 主体同时保留国务院有关行政主管部门与设区的市级以上地方人民政府标准化行政主管部门，不把地方层级限制套用于国务院部门。编号、复审、备案三类违反事实各自独立三态；任一成立即触发要求说明情况并限期改正。要求说明情况与限期改正均须查明，才认定第34条程序完整启动。 | `art34Duty_iff`、`regulatedByArt34Or40_iff_structural`、`violationOf_iff`、`art34Procedure_iff`、`art34_single_violation_triggers`、`art34_unknown_stays_undetermined`、`art34_stateCouncil_department_in_scope` |
+| 第40条 | 与第34条同主体范围。未编号触发撤销相关标准编号；未备案触发公告废止未备案标准；两者与未复审分别判断，责任人员处分按第一款、第二款分列。所有后续责任以第34条已要求说明情况并限期改正、且未按要求改正为前提；要求、期限、是否改正任一待核或不成立时均不认定责任成立；已按要求改正排除对应义务的后续责任。改正事实按义务关联：编号义务、备案义务、复审义务各有独立第34条程序事实；同案部分改正时按对应义务分流（编号已改正而备案未改，则排除撤号、保留公告废止与相应处分），不得以同一改正事实互相套用。仅未复审且未改正不得推出撤号或公告废止；未备案不触发撤号，未编号不触发公告废止。`correctedAsRequired = .negated` 表示“未改正”，恰满足改正失败条件，并非“改正事实被否定就不追责”。不混入第42条社会团体、企业编号义务。 | `correctionFailure_iff`、`revocationOfNumber_iff`、`repealUnfiledStandard_iff`、`sanctionForNumberingOrFiling_iff`、`sanctionForNumberingOrFiling_negated_iff`、`sanctionForReview_iff`、`review_only_no_revocation`、`review_only_sanction_for_own_standard`、`unnumbered_unfiled_distinguish`、`partial_correction_distinguishes_paths`、`unknown_prerequisite_no_liability`、`no_liability_without_procedure`、`corrected_no_liability`、`undetermined_procedure_not_established`、`undetermined_correction_not_established`、`sanctionForNumberingOrFiling_unknown_not_negated`、`art40_subject_boundary` |
+| 第35条第一、二款 | 按原文分别建模六项内容：任何单位或者个人举报、投诉的资格（不附加利害关系或实名条件）、受理渠道公开（电话、信箱、电子邮件地址任选其一）、安排人员受理、实名举报人或者投诉人的结果告知、为举报人保密、依据国家有关规定对举报人给予奖励（奖励条件由外部依国家规定核定，不推定当然获奖）。告知、保密、奖励的主体措辞分别为实名举报人或投诉人、举报人、举报人。 | `reportRight_iff`、`reportRight_independent_of_identity`、`channelDisclosureCompliance_iff`、`channel_any_one_suffices`、`personnelAcceptanceCompliance_iff`、`resultNotificationDuty_eq`、`resultNotificationDuty_negated_iff`、`resultNotificationBreach_iff`、`reporterConfidentialityDuty_eq`、`reporterConfidentialityDuty_negated_iff`、`reporterConfidentialityBreach_iff`、`reporterRewardDuty_iff`、`reporterRewardBreach_iff`、`six_items_separate` |
+
+所有待核事实保持三态：行为是否违反本法、三类违反事实、要求说明情况与限期改正、是否按要求改正、是否实名、是否公告渠道、是否安排人员、是否告知、是否保密、国家规定奖励条件等。证明均不依赖 `sorry`、自定义公理或绕过内核的方式。
+
+在仓库根目录运行 `python3 -B scripts/normverify_scaffold.py inspect --law-id cn_05_007 --articles 32 33 34 35 40` 查看抽取记录；运行 `lake env lean CnLaw/Semantics/Economic/MarketDuties/StandardSupervisionAndRemedies.lean` 核验全部定理。

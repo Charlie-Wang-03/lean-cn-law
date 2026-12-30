@@ -1,0 +1,8 @@
+{
+  "law": "cn_02_010",
+  "edition": "1984-11-14",
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_010/source.json",
+    "file": "cn_02_010.md"
+  }
+}

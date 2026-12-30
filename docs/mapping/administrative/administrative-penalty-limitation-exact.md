@@ -1,0 +1,19 @@
+## 行政处罚法第 36 条追责期限的精确公历与三态事实入口
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact`，命名空间 `CnLaw.Semantics.AdministrativePenaltyLimitationExact`。
+
+《中华人民共和国行政处罚法》（`cn_04_026`，2021-01-22 修订，2021-07-15 施行）第 36 条第 1 款规定：违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年；法律另有规定的除外。第 2 款规定：前款期限从违法行为发生之日起计算；违法行为有连续或者继续状态的，从行为终了之日起计算。第 85 条仅把“二日”“三日”“五日”“七日”界定为工作日，不能直接套用于第 36 条的二年/五年追责期限。
+
+本模块不改动旧模块 `CnLaw.Semantics.AdministrativePenaltyLimitation` 的公开签名，新增无固定日数默认值的精确入口。`evaluateAdminPenaltyLimitationExact` 按公历二年/五年计算届满日，固定 `.noRollover`；将五年档领域要件拆为“生命健康安全”“金融安全”两项独立事实，再与“危害后果”作强 Kleene 合取；法律另有规定、非法日期、日期缺失、时序倒置、特别档事实未核实均与确定结论分开。第 36 条未明文规定是否排除起算日，本入口要求调用方显式选择 `StartRule.includeStartDay` 或 `StartRule.excludeStartDay`，不默认套用《民法典》第 201 条；两条候选解释的边界分歧以 `Interpretation.Candidate` 和 `DisagreeOn` 并列登记。
+
+| 依据 | 输入与计算 | 可核验的定理 |
+| --- | --- | --- |
+| 第 36 条第 1、2 款 | `limitationDeadline` 将二年/五年档交给 `TimePeriod.computePeriodEnd`，固定 `.noRollover`；`specialFiveYearCondition` 把“生命健康安全或金融安全”与“有危害后果”按强 Kleene 逻辑合取；`adjudicateFromAnchor` 先检查二年和五年上限，发现日落入二年内或越过五年上限时不依赖特别档事实，落在二年与五年之间时才依据特别档三态决定。 | `limitationDeadline_twoYears_include`、`limitationDeadline_twoYears_exclude`、`limitationDeadline_fiveYears_include`、`limitationDeadline_fiveYears_exclude`、`specialFiveYearCondition_eq_established_iff`、`specialFiveYearCondition_eq_negated_iff`、`adjudicate_twoYear_within`、`adjudicate_fiveYear_timeBarred`、`adjudicate_between_tiers` |
+| 第 36 条第 1 款 | 法律另有规定成立时本条期间不适用；其成立与否未核实时保持未知；任一已提供日期非法时返回非法日期；普通违法行为缺失发生日或发现日、连续/继续状态缺失终了日、未核实行为状态分别返回对应原因，不冒判不再处罚。发现日早于发生日，或发生日与终了日均已提供而终了日早于发生日，均属时序倒置；普通、连续/继续与状态待核三分支对终了日倒置口径一致，不进入期限比较。 | `evaluate_otherLaw_established`、`evaluate_otherLaw_undetermined`、`evaluate_invalid_date`、`evaluate_ordinary_missing_occurrence`、`evaluate_ordinary_missing_discovery`、`evaluate_ordinary_chronology_violation`、`evaluate_ordinary_end_inversion`、`evaluate_undetermined_end_inversion`、`evaluate_continuous_missing_end` |
+| 第 36 条第 2 款 | 连续/继续状态已有终了日时，发现日在终了日或之前直接判在期限内；发现日晚于终了日时改以终了日为锚点进入二年/五年判定；发生日不详但已有终了日时，发现日不晚于终了日直接判在期限内，晚于终了日仍以已知终了日为锚点归约，不直接判在期限内；终了日缺失但发现时仍在继续时判在期限内，否则保持缺失终了日。 | `evaluate_continuous_discovery_during_conduct`、`evaluate_continuous_uses_end_anchor`、`evaluate_continuous_missing_occurrence_uses_end_anchor`、`evaluate_continuous_missing_occurrence_within`、`art36_continuous_missing_occurrence_timeBarred`、`art36_continuous_missing_occurrence_within`、`evaluate_continuous_ongoing_within` |
+| 第 36 条二年档边界 | `2024-01-31` 发生：计入起算日口径在 `2026-01-30` 届满，排除起算日口径在 `2026-01-31` 届满；`2023-03-11` 至 `2025-03-11` 跨闰日，固定 730 日与计入起算日口径均在 `2025-03-10` 届满，排除起算日口径在 `2025-03-11` 届满。闰日发生 `2020-02-29` 的两年届满日为 `2022-02-28`。 | `art36_two_year_include_boundary`、`art36_two_year_exclude_boundary`、`art36_two_year_leap_span_divergence`、`art36_leap_day_boundaries` |
+| 第 36 条五年档全部适用条件 | 领域两项任一成立且危害后果成立即适用五年；领域均否定或危害后果否定回到二年；领域待核而危害后果成立时，落在二年与五年之间保持未知，仍在二年内或越过五年上限时分别直接判及时或不再处罚。 | `art36_five_year_conditions` |
+| 第 36 条第 2 款、发现日与缺失事实 | 连续行为从终了日 `2021-01-01` 起算，`2022-12-31` 发现及时，`2023-01-01` 不再处罚；行为进行中发现及时；终了日早于发生日属时序倒置；缺失事实、非法日期、法律另有规定、未核实状态等三态组合均逐项验证；旧接口同日发现返回 `none` 的兼容行为与新精确入口返回在期限内形成对照。 | `art36_continuous_boundaries`、`art36_missing_facts_and_other_law`、`legacy_same_day_none_but_exact_timely` |
+| 起算日解释分歧 | 第 36 条未明文排除起算日，民事期间首日不计入规则能否类推存在学理分歧。两条候选解释均为 `.unverified` 且不属于现行可接受规则集（`isCurrent = false`），在 `2024-01-31` 发生、`2026-01-31` 发现时对是否及时给出相反结论。 | `art36_start_day_disagreeOn`、`art36_excluded_candidate_unverified`、`art36_excluded_candidate_not_current`、`art36_included_candidate_unverified`、`art36_included_candidate_not_current` |
+
+旧模块 `CnLaw.Semantics.AdministrativePenaltyLimitation` 保留原有第 29、36、37 条及固定 730/1825 日兼容接口；需要精确公历与三态事实判定时，应使用本模块。本分片不新增或修改法条原文，也不把第 85 条工作日清单套用于第 36 条追责期限。

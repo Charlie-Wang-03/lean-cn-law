@@ -275,6 +275,14 @@ theorem publication_iff (m : FactStatus) (s p : Disclosure → FactStatus) :
         (funds.foldr FactStatus.or negated).and x.nonperformance)
      else (undetermined, undetermined)⟩
 
+/-- 负有共享义务时分别核对两类资金共同使用和任一使用下的未履行后果。 -/
+theorem sharing_triggers_status (x : Purchase) :
+    triggers.expected x =
+      if x.obligated ≠ established then (undetermined, undetermined)
+      else (((x.used .fiscal).and (x.used .stateCapital)).and x.nonperformance,
+            ((x.used .fiscal).or (x.used .stateCapital)).and x.nonperformance) := by
+  simp [triggers, sources, FactStatus.all, and_established, or_negated, ite_not]
+
 @[legal_model] def readings : LegalModel (Interpretation.Candidate Purchase ×
     Interpretation.Candidate Purchase) :=
   ⟨{ source := triggers.reading.source

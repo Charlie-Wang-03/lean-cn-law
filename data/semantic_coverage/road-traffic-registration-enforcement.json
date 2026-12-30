@@ -1,0 +1,260 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.temporary_permit_trigger"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.temporary_permit_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registration_review_window"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registration_review_unknown"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registration_exemption_iff"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registration_inspection_required"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.motor_plate_compliance"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.periodic_vehicle_scope"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.inspection_station_trigger"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.exempt_new_car_later_inspection"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.retirement_road_use"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registered_vehicle_still_barred"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_treasury_shortfall"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_treasury_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_treasury_cent"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_supervision_duty"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_complaint_remit"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.traffic_release_route"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.insurance_cure_split"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.passage_elements"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.passage_fine_and_custody"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.traffic_collection_objection"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.decision_without_collection"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.appearance_limit_and_excuse"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.appearance_clock_missing"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.custody_authority_separate"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.road_entry_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.registration_file_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.safety_admission_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.plate_use_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.inspection_practice_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleRegistration.scrap_process_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.fine_accounting_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.oversight_channels_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.public_oversight_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.EnforcementOversight.violation_response_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.insurance_disposition_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.offence_sanctions_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.payment_procedure_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.unpaid_before_deadline"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.licence_procedure_results"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.untransferred_before_deadline"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure",
+    "theorem": "CnLaw.Semantics.Administrative.RoadTraffic.SanctionProcedure.detention_decision_results"
+  }
+]

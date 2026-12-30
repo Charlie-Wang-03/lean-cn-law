@@ -1,0 +1,866 @@
+[
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_establishment_approval_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_establishment_approval_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_establishment_approval_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_establishment_approval_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_establishment_approval_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_application_documents_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_application_documents_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_application_documents_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_application_documents_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art25_application_documents_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_thirty_day_decision_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_thirty_day_decision_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_thirty_day_decision_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_thirty_day_decision_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_thirty_day_decision_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_filing_and_reexamination_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_filing_and_reexamination_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_filing_and_reexamination_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art26_filing_and_reexamination_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art27_branch_approval_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art27_branch_approval_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art27_branch_approval_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art27_branch_approval_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art27_branch_approval_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_tax_payment_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_tax_payment_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_tax_payment_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_tax_payment_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_tax_payment_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_risk_fund_and_insurance_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_risk_fund_and_insurance_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_risk_fund_and_insurance_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_risk_fund_and_insurance_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art28_risk_fund_and_insurance_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art29_no_regional_limit_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art29_no_regional_limit_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art29_no_regional_limit_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art29_no_regional_limit_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art29_no_regional_limit_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art30_no_interference_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art30_no_interference_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art30_no_interference_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art30_no_interference_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art30_no_interference_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art31_referral_to_firms_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art31_referral_to_firms_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art31_referral_to_firms_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art31_referral_to_firms_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art31_referral_to_firms_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art32_firm_prohibitions_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art32_firm_prohibitions_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art32_firm_prohibitions_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art32_firm_prohibitions_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art32_firm_prohibitions_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art33_join_institute_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art33_join_institute_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art33_join_institute_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art33_join_institute_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art33_join_institute_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art34_charter_formulation_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art34_charter_formulation_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art34_charter_formulation_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art35_standards_approval_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art35_standards_approval_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art35_standards_approval_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art35_standards_approval_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art35_standards_approval_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art36_institute_support_duties_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art36_institute_support_duties_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art36_institute_support_duties_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art36_institute_support_duties_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art37_annual_inspection_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art37_annual_inspection_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art37_annual_inspection_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art37_annual_inspection_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art37_annual_inspection_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art38_legal_person_status_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art38_legal_person_status_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art38_legal_person_status_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art38_legal_person_status_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art38_legal_person_status_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_firm_penalty_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_firm_penalty_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_firm_penalty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_firm_penalty_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_cpa_penalty_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_cpa_penalty_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_cpa_penalty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_cpa_penalty_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_criminal_liability_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_criminal_liability_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_criminal_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art39_criminal_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art40_unapproved_practice_penalty_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art40_unapproved_practice_penalty_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art40_unapproved_practice_penalty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art40_unapproved_practice_penalty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art40_unapproved_practice_penalty_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_or_litigation_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_or_litigation_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_or_litigation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_or_litigation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_or_litigation_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_decision_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_decision_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_decision_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_decision_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_reconsideration_decision_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_post_decision_litigation_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_post_decision_litigation_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_post_decision_litigation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_post_decision_litigation_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_compulsory_enforcement_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_compulsory_enforcement_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_compulsory_enforcement_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art41_compulsory_enforcement_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art42_compensation_liability_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art42_compensation_liability_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art42_compensation_liability_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art42_compensation_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art42_compensation_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art43_registered_auditor_practice_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art43_registered_auditor_practice_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art43_registered_auditor_practice_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art43_registered_auditor_practice_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreigners_reciprocity_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreigners_reciprocity_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreigners_reciprocity_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreigners_reciprocity_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreigners_reciprocity_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreign_firm_temporary_business_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreign_firm_temporary_business_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreign_firm_temporary_business_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreign_firm_temporary_business_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art44_foreign_firm_temporary_business_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art45_implementation_regulations_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art45_implementation_regulations_established_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art45_implementation_regulations_negated_iff"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art45_implementation_regulations_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art45_implementation_regulations_provision_article"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art46_effect_and_repeal_states"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art46_effect_and_repeal_components_distinct"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art46_effect_and_repeal_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure",
+    "theorem": "CnLaw.Semantics.Economic.MarketDuties.CpaFirmsLiabilityAndProcedure.art46_effect_and_repeal_provision_article"
+  }
+]

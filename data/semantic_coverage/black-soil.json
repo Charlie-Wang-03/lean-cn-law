@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_07_021",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.black_soil_ban_status"
+  },
+  {
+    "law_id": "cn_07_021",
     "article": "32",
     "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
     "theorem": "CnLaw.Semantics.BlackSoil.digging_iff"
@@ -76,6 +82,12 @@
     "article": "37",
     "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
     "theorem": "CnLaw.Semantics.BlackSoil.special_pending"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.black_soil_access_status"
   },
   {
     "law_id": "cn_07_021",

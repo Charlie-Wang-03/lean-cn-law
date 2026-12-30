@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.planning_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.works_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.materials_independent"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.works_measure"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.operation_routes"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.separate_shipments"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.goods_measure"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.line_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.gap_witness"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.clear_inventory"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.unresolved_inventory"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.digital_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.development_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.priority_and_support"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.priority_does_not_supply_support"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.promotion_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolResources",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolResources.resources_sources"
+  }
+]

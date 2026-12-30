@@ -99,6 +99,16 @@ theorem unclassified_iff (f m o d : FactStatus) :
      externalFacts := ["机构场所、所得来源和实际联系。"] },
    fun x => x.domestic.and (x.office.not.or (x.office.and x.connected.not))⟩
 
+/-- 境内所得按无机构或有机构但无实际联系判断第三款路径，机构待核时不推定无机构。 -/
+theorem sourceIncome_status (x : Income) :
+    sourceIncome.expected x =
+      match x.office with
+      | .negated => x.domestic
+      | .established => x.domestic.and x.connected.not
+      | .undetermined => x.domestic.and .undetermined := by
+  simp only [sourceIncome]
+  cases x.office <;> cases x.domestic <;> cases x.connected <;> rfl
+
 /-- 两项输出依次为第3条所得范围、第3款路径。无机构却称其取得或有联系时拒判。 -/
 @[legal_model] def scope : LegalModel (Income → FactStatus × FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_05_040", "2018-12-29"⟩ 3 "1" "居民企业应当就其来源于中国境内、境外的所得缴纳企业所得税。"
@@ -119,6 +129,23 @@ theorem unclassified_iff (f m o d : FactStatus) :
          let s := sourceIncome.expected x
          ((x.office.and (officeIncome.expected x)).or s, s)⟩
 
+/-- 先排查机构事实冲突，再按居民身份和全部境内来源分别确定征税范围与第三款所得。 -/
+theorem scope_status (x : Income) :
+    scope.expected x =
+      if x.office = .negated ∧
+          (x.acquiredByOffice = .established ∨ x.connected = .established) then
+        (.undetermined, .undetermined)
+      else match resident.expected x.formed x.managed with
+        | .established => (.established, .negated)
+        | .negated =>
+          if x.office = .established ∨ x.domestic = .established ∨ x.otherDomestic = .established then
+            let source := sourceIncome.expected x
+            ((x.office.and (officeIncome.expected x)).or source, source)
+          else (.undetermined, .undetermined)
+        | .undetermined => (.undetermined, .undetermined) := by
+  simp only [scope, classify, FactStatus.or_eq_established_iff]
+  cases resident.expected x.formed x.managed <;> (repeat' split) <;> grind [FactStatus.or]
+
 @[legal_model] def withholding : LegalModel (Income → FactStatus → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_05_040", "2018-12-29"⟩ 37 "1"
         "对非居民企业取得本法第三条第三款规定的所得应缴纳的所得税，实行源泉扣缴，以支付人为扣缴义务人。"
@@ -131,6 +158,14 @@ theorem unclassified_iff (f m o d : FactStatus) :
      | .established => due
      | .negated => .negated
      | .undetermined => .undetermined⟩
+
+/-- 第三款所得明确排除时不扣缴，路径未明时待核，确认后再看有无应缴税款。 -/
+theorem withholding_status (x : Income) (due : FactStatus) :
+    withholding.expected x due =
+      if (scope.expected x).2 = .established then due
+      else if (scope.expected x).2 = .negated then .negated else .undetermined := by
+  simp only [withholding]
+  cases (scope.expected x).2 <;> rfl
 
 -- 第37条只转引第3条第3款。防止改动条号后，计算不变却误引相邻条文。
 example :
@@ -221,6 +256,16 @@ example : deduction.expected 1 0 1 = (0, 12) := by decide
      externalFacts := ["第9条资格、距发生年度的纳税年度数。"] },
    fun eligible age =>
      (eligible.not, eligible.and (.ofBool (decide (0 < age ∧ age ≤ 3))))⟩
+
+/-- 分别核捐赠禁扣与结转资格，仅以后第一至第三年可能进入结转期。 -/
+theorem donationWindow_status (eligible : FactStatus) (age : Nat) :
+    donationWindow.expected eligible age =
+      (eligible.not, if 1 ≤ age ∧ age < 4 then eligible else .negated) := by
+  by_cases h : 1 ≤ age ∧ age < 4
+  · have h' : 0 < age ∧ age ≤ 3 := by omega
+    simp [donationWindow, h, h', FactStatus.ofBool, FactStatus.and_established]
+  · have h' : ¬ (0 < age ∧ age ≤ 3) := by omega
+    simp only [donationWindow, h, h', decide_false, ite_false, FactStatus.ofBool, FactStatus.and_negated]
 
 theorem outside_donation (age : Nat) :
     donationWindow.expected .negated age = (.established, .negated) ∧

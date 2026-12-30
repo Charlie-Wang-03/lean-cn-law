@@ -1,0 +1,12 @@
+{
+  "law": "cn_04_048",
+  "edition": "2006-04-29",
+  "models": [
+    "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "CnLaw.Semantics.Administrative.Passport.Issuance"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_04_048/source.json",
+    "file": "articles"
+  }
+}

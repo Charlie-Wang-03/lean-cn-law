@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.sole_estate"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.shared_estate"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.not_beneficiary"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.event_not_proved"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.segregation_exact"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.trustee_estate"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.private_debt"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.cross_debt"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.same_settlor"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.AssetSeparation",
+    "theorem": "CnLaw.Semantics.Trust.AssetSeparation.unknown_identity"
+  }
+]

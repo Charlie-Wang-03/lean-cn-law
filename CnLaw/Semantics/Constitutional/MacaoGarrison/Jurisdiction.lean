@@ -1,10 +1,11 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 《中华人民共和国澳门特别行政区驻军法》第五章：澳门驻军人员的司法管辖（第 20–27 条）
 
 - **正式法名**：中华人民共和国澳门特别行政区驻军法（全国目录 `cn_02_034`）
-- **版本与施行日期**：1999 年 6 月 28 日第九届全国人民代表大会常务委员会第十次会议通过，同日公布，自 `1999-12-20` 起施行（此后未修正）
+- **版本与施行日期**：权威版别 `1999-06-28`（1999 年 6 月 28 日第九届全国人民代表大会常务委员会第十次会议通过，同日公布），自 `1999-12-20` 起施行（此后未修正）
 - **已建模条款**：第 20 条（第 1–3 款）、第 21 条、第 22 条、第 23 条、第 24 条、第 25 条、第 26 条、第 27 条
 - **阅读导航**：
   1. 第 20 条：刑事管辖划分、双方协商一致移交管辖、同案非驻军被告人的分离审判；
@@ -28,15 +29,15 @@ open CnLaw
 /-! ## 第 20 条：刑事管辖划分、协商移交与同案非驻军被告人 -/
 
 @[legal_source] def sourceArt20p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 20, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 20, "1"⟩
   quotation := "澳门驻军人员犯罪的案件由军事司法机关管辖；但是，澳门驻军人员非执行职务的行为，侵犯澳门居民、澳门驻军以外的其他人的人身权、财产权以及其他违反澳门特别行政区法律构成犯罪的案件，由澳门特别行政区司法机关管辖。"
 
 @[legal_source] def sourceArt20p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 20, "2"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 20, "2"⟩
   quotation := "军事司法机关和澳门特别行政区司法机关对各自管辖的澳门驻军人员犯罪的案件，如果认为由对方管辖更为适宜，经双方协商一致后，可以移交对方管辖。"
 
 @[legal_source] def sourceArt20p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 20, "3"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 20, "3"⟩
   quotation := "军事司法机关管辖的澳门驻军人员犯罪的案件中，涉及的被告人中的澳门居民、澳门驻军以外的其他人，由澳门特别行政区法院审判。"
 
 /-- 第 20 条区分的两类涉案被告人身份：澳门驻军人员，以及同案中的澳门居民或澳门驻军以外的其他人。 -/
@@ -75,7 +76,7 @@ open CnLaw
    criminalActors⟩
 
 @[legal_model] def criminalActorsMapping : LegalModel.EnumerationMapping criminalActorsBinding :=
-  { entries := [("澳门驻军人员", [.garrisonMember]), ("澳门居民、澳门驻军以外的其他人", [.macaoResidentOrOther])]
+  { entries := [("澳门驻军人员犯罪", [.garrisonMember]), ("澳门居民、澳门驻军以外的其他人", [.macaoResidentOrOther])]
     termsPresent := by decide
     distinctTerms := by decide
     distinctValues := by decide
@@ -182,7 +183,7 @@ example : criminalFinalForum ⟨.macaoResidentOrOther, true, true, true⟩ = .ma
 /-! ## 第 21 条：依法拘捕后的羁押移交与后续管辖衔接 -/
 
 @[legal_source] def sourceArt21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 21, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 21, "1"⟩
   quotation := "澳门特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是澳门驻军人员的，应当移交澳门驻军羁押。被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。"
 
 /-- 第 21 条拘捕后羁押去向：查明为澳门驻军人员时必须移交澳门驻军羁押；非驻军人员不适用本条移交规则。 -/
@@ -277,7 +278,7 @@ example :
 /-! ## 第 22 条：剥夺或限制人身自由刑罚与保安处分的执行地点 -/
 
 @[legal_source] def sourceArt22p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 22, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 22, "1"⟩
   quotation := "澳门驻军人员被澳门特别行政区法院判处剥夺或者限制人身自由的刑罚或者保安处分的，依照澳门特别行政区的法律规定送交执行；但是，澳门特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外。"
 
 /-- 第 22 条刑罚或保安处分执行地点的两类法定路径：依澳门特区法律默认送交执行，或依双方另行协商确定地点执行。 -/
@@ -349,7 +350,7 @@ example : sentenceExecutionLocation ⟨true, false, true⟩ = some .macaoLawDefa
 /-! ## 第 23 条：民事侵权案件的管辖分化与损害赔偿准据法 -/
 
 @[legal_source] def sourceArt23p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 23, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 23, "1"⟩
   quotation := "澳门驻军人员违反澳门特别行政区的法律，侵害澳门居民、澳门驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。澳门驻军人员非执行职务的行为引起的民事侵权案件，由澳门特别行政区法院管辖；执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用澳门特别行政区法律。"
 
 /-- 第 23 条明列的两类民事侵权诉讼管辖法院：澳门特别行政区法院与中华人民共和国最高人民法院。 -/
@@ -452,7 +453,7 @@ example : civilTortForum ⟨true, true⟩ = some .supremePeoplesCourt ∧
 /-! ## 第 24 条：驻军机关或单位合同纠纷的仲裁优先与法院管辖约定 -/
 
 @[legal_source] def sourceArt24p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 24, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 24, "1"⟩
   quotation := "澳门驻军的机关或者单位在澳门特别行政区与澳门居民、澳门驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向澳门特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。"
 
 /-- 第 24 条合同纠纷进入对抗救济后的三类法定路径：仲裁机构、另有约定的法院、澳门特别行政区法院。 -/
@@ -539,7 +540,7 @@ example : contractDisputeRoute ⟨true, false, false, true, false⟩ = some .mac
 /-! ## 第 25 条：澳门驻军证明文件的证据效力与反证推翻 -/
 
 @[legal_source] def sourceArt25p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 25, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 25, "1"⟩
   quotation := "在澳门特别行政区法院的诉讼活动中，澳门驻军对澳门驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外。"
 
 /-- 第 25 条证明文件在澳门特区法院诉讼活动中的证据效力状态。 -/
@@ -608,7 +609,7 @@ example : garrisonCertificateEffect ⟨true, false⟩ = .validEvidence ∧
 /-! ## 第 26 条：国防等国家行为不受澳门特别行政区法院管辖 -/
 
 @[legal_source] def sourceArt26p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 26, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 26, "1"⟩
   quotation := "澳门驻军的国防等国家行为不受澳门特别行政区法院管辖。"
 
 /-- 第 26 条管辖豁免判定结果。 -/
@@ -664,7 +665,7 @@ example : actOfStateImmunity true = .exemptFromMacaoCourts ∧
 /-! ## 第 27 条：财产执行判决的必须履行义务与禁止强制执行豁免 -/
 
 @[legal_source] def sourceArt27p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_034", "1999-12-20", 27, "1"⟩
+  provision := ⟨.registered "cn_02_034", "1999-06-28", 27, "1"⟩
   quotation := "澳门特别行政区法院作出的判决、裁定涉及澳门驻军的机关或者单位的财产执行的，澳门驻军的机关或者单位必须履行；但是，澳门特别行政区法院不得对澳门驻军的武器装备、物资和其他财产实施强制执行。"
 
 /-- 第 27 条前句：澳门驻军机关或单位对涉及财产执行的法院裁判的履行义务。 -/
@@ -755,5 +756,359 @@ theorem art27_duty_without_compulsory_execution (involvesGarrisonUnitProperty : 
 -- 回归：涉及驻军机关/单位财产执行时，必须履行与禁止强制执行同时成立。
 example : evaluatePropertyJudgment true = ⟨.mustPerform, .prohibited⟩ ∧
     evaluatePropertyJudgment false = ⟨.notCoveredByArt27, .notCoveredByArt27⟩ := by decide
+
+/-! ## 逐条机器核验投影（第 20–27 条） -/
+
+/-- 第 20–27 条逐款/逐句机器核验规范条款索引。 -/
+@[legal_model, legal_non_action] inductive JurisdictionNormClause where
+  | art20p1CriminalJurisdiction
+  | art20p2MutualTransfer
+  | art20p3NonGarrisonTrial
+  | art21p1CustodyHandover
+  | art21p1JurisdictionLink
+  | art22p1SentenceExecution
+  | art23p1TortMediation
+  | art23p1TortLitigation
+  | art23p1OffDutyTortForum
+  | art23p1OnDutyTortForum
+  | art24p1ContractMediation
+  | art24p1ContractArbitration
+  | art24p1ContractLitigation
+  | art25p1CertificateEffect
+  | art26p1ActOfStateImmunity
+  | art27p1PropertyPerformDuty
+  | art27p1NoCompulsoryExecution
+  deriving DecidableEq, Repr
+
+-- 第 20 条第 1–3 款（第 2 款上游抽取遗漏“对各自管辖的澳门驻军人员犯罪的案件”范围限定，仅保留逐字映射；第 1、3 款均设真实投影）
+@[legal_model] def art20p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt20p1.literalModel
+    "第 20 条第 1 款划分澳门驻军人员犯罪案件在军事司法机关与澳门特区司法机关之间的刑事管辖。"
+    "仅核对第 20 条第 1 款。"
+    [.art20p1CriminalJurisdiction]
+
+@[legal_model] def art20p1NormMapping : LegalModel.EnumerationMapping art20p1NormModel :=
+  art20p1NormModel.mapSingleExplicit
+    "澳门驻军人员犯罪的案件由军事司法机关管辖；但是，澳门驻军人员非执行职务的行为，侵犯澳门居民、澳门驻军以外的其他人的人身权、财产权以及其他违反澳门特别行政区法律构成犯罪的案件，由澳门特别行政区司法机关管辖"
+    [.art20p1CriminalJurisdiction]
+
+@[norm_projection] def art20p1NormProjection : LegalModel.EnumerationProjection art20p1NormModel :=
+  art20p1NormMapping.statement .procedure "军事司法机关"
+    (decode := art20p1NormMapping.decodeExact
+      "管辖澳门驻军人员犯罪的案件"
+      "澳门驻军人员犯罪的案件由军事司法机关管辖；但是，澳门驻军人员非执行职务的行为，侵犯澳门居民、澳门驻军以外的其他人的人身权、财产权以及其他违反澳门特别行政区法律构成犯罪的案件，由澳门特别行政区司法机关管辖")
+    (prerequisites := ["澳门驻军人员犯罪"])
+    (exceptions := ["澳门驻军人员非执行职务的行为，侵犯澳门居民、澳门驻军以外的其他人的人身权、财产权以及其他违反澳门特别行政区法律构成犯罪的案件，由澳门特别行政区司法机关管辖"])
+
+@[legal_model] def art20p2NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt20p2.literalModel
+    "第 20 条第 2 款规定双方司法机关对各自管辖的澳门驻军人员犯罪案件经协商一致后可移交对方管辖。"
+    "仅保留逐字原文映射，不针对上游遗漏案件范围限定词的结构化抽取伪造投影。"
+    [.art20p2MutualTransfer]
+
+@[legal_model] def art20p2NormMapping : LegalModel.EnumerationMapping art20p2NormModel :=
+  art20p2NormModel.mapSingleExplicit
+    "军事司法机关和澳门特别行政区司法机关对各自管辖的澳门驻军人员犯罪的案件，如果认为由对方管辖更为适宜，经双方协商一致后，可以移交对方管辖"
+    [.art20p2MutualTransfer]
+
+@[legal_model] def art20p3NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt20p3.literalModel
+    "第 20 条第 3 款规定军事司法机关管辖案件中同案澳门居民及其他非驻军被告人由澳门特区法院审判。"
+    "仅核对第 20 条第 3 款。"
+    [.art20p3NonGarrisonTrial]
+
+@[legal_model] def art20p3NormMapping : LegalModel.EnumerationMapping art20p3NormModel :=
+  art20p3NormModel.mapSingleExplicit
+    "军事司法机关管辖的澳门驻军人员犯罪的案件中，涉及的被告人中的澳门居民、澳门驻军以外的其他人，由澳门特别行政区法院审判"
+    [.art20p3NonGarrisonTrial]
+
+@[norm_projection] def art20p3NormProjection : LegalModel.EnumerationProjection art20p3NormModel :=
+  art20p3NormMapping.statement .procedure "澳门特别行政区法院"
+    (decode := art20p3NormMapping.decodeExact
+      "审判军事司法机关管辖的澳门驻军人员犯罪案件中涉及的被告人中的澳门居民、澳门驻军以外的其他人"
+      "军事司法机关管辖的澳门驻军人员犯罪的案件中，涉及的被告人中的澳门居民、澳门驻军以外的其他人，由澳门特别行政区法院审判")
+    (prerequisites := ["军事司法机关管辖的澳门驻军人员犯罪的案件", "被告人中有澳门居民、澳门驻军以外的其他人"])
+
+-- 第 21 条两句
+@[legal_model] def art21p1CustodyModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 21) "1"
+    "澳门特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是澳门驻军人员的，应当移交澳门驻军羁押。").literalModel
+    "第 21 条前句规定依法拘捕并查明为澳门驻军人员的，应当移交澳门驻军羁押。"
+    "仅核对第 21 条第 1 款前句。"
+    [.art21p1CustodyHandover]
+
+@[legal_model] def art21p1CustodyMapping : LegalModel.EnumerationMapping art21p1CustodyModel :=
+  art21p1CustodyModel.mapSingleExplicit
+    "澳门特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是澳门驻军人员的，应当移交澳门驻军羁押"
+    [.art21p1CustodyHandover]
+
+@[norm_projection] def art21p1CustodyProjection :
+    LegalModel.EnumerationProjection art21p1CustodyModel :=
+  art21p1CustodyMapping.statement .duty "澳门特别行政区执法人员"
+    (decode := art21p1CustodyMapping.decodeExact
+      "移交澳门驻军羁押"
+      "澳门特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是澳门驻军人员的，应当移交澳门驻军羁押")
+    (prerequisites := ["依法拘捕的涉嫌犯罪的人员查明是澳门驻军人员"])
+
+@[legal_model] def art21p1LinkModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 21) "1"
+    "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。").literalModel
+    "第 21 条后句规定被羁押人员所涉案件依照第 20 条确定管辖。"
+    "仅核对第 21 条第 1 款后句。"
+    [.art21p1JurisdictionLink]
+
+@[legal_model] def art21p1LinkMapping : LegalModel.EnumerationMapping art21p1LinkModel :=
+  art21p1LinkModel.mapSingleExplicit
+    "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖"
+    [.art21p1JurisdictionLink]
+
+@[norm_projection] def art21p1LinkProjection : LegalModel.EnumerationProjection art21p1LinkModel :=
+  art21p1LinkMapping.statement .procedure "有关机关"
+    (decode := art21p1LinkMapping.decodeExact
+      "依照本法第二十条的规定确定管辖"
+      "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖")
+    (prerequisites := ["被羁押的人员所涉及的案件"])
+
+-- 第 22 条
+@[legal_model] def art22p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt22p1.literalModel
+    "第 22 条规定剥夺或限制人身自由刑罚或保安处分的执行地点及双方另行协商例外。"
+    "仅核对第 22 条第 1 款。"
+    [.art22p1SentenceExecution]
+
+@[legal_model] def art22p1NormMapping : LegalModel.EnumerationMapping art22p1NormModel :=
+  art22p1NormModel.mapSingleExplicit
+    "澳门驻军人员被澳门特别行政区法院判处剥夺或者限制人身自由的刑罚或者保安处分的，依照澳门特别行政区的法律规定送交执行；但是，澳门特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外"
+    [.art22p1SentenceExecution]
+
+@[norm_projection] def art22p1NormProjection : LegalModel.EnumerationProjection art22p1NormModel :=
+  art22p1NormMapping.statement .procedure "澳门特别行政区有关执法机关"
+    (decode := art22p1NormMapping.decodeExact
+      "依照澳门特别行政区的法律规定送交执行"
+      "澳门驻军人员被澳门特别行政区法院判处剥夺或者限制人身自由的刑罚或者保安处分的，依照澳门特别行政区的法律规定送交执行；但是，澳门特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外")
+    (prerequisites := ["澳门驻军人员被澳门特别行政区法院判处剥夺或者限制人身自由的刑罚或者保安处分"])
+    (exceptions := ["澳门特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外"])
+
+-- 第 23 条四句
+@[legal_model] def art23p1MediationModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 23) "1"
+    "澳门驻军人员违反澳门特别行政区的法律，侵害澳门居民、澳门驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；").literalModel
+    "第 23 条第 1 分句规定民事侵权纠纷当事人可通过协商、调解解决。"
+    "仅核对第 23 条第 1 款第 1 分句。"
+    [.art23p1TortMediation]
+
+@[legal_model] def art23p1MediationMapping : LegalModel.EnumerationMapping art23p1MediationModel :=
+  art23p1MediationModel.mapSingleExplicit
+    "澳门驻军人员违反澳门特别行政区的法律，侵害澳门居民、澳门驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决"
+    [.art23p1TortMediation]
+
+@[norm_projection] def art23p1MediationProjection :
+    LegalModel.EnumerationProjection art23p1MediationModel :=
+  art23p1MediationMapping.statement .right "当事人"
+    (decode := art23p1MediationMapping.decodeExact
+      "通过协商、调解解决民事侵权纠纷"
+      "澳门驻军人员违反澳门特别行政区的法律，侵害澳门居民、澳门驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决")
+    (prerequisites := ["澳门驻军人员违反澳门特别行政区的法律，侵害澳门居民、澳门驻军以外的其他人的民事权利"])
+
+@[legal_model] def art23p1LitigationModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 23) "1"
+    "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。").literalModel
+    "第 23 条第 2 分句规定不愿协商、调解或协商、调解不成时被侵权人可向法院起诉。"
+    "仅核对第 23 条第 1 款第 2 分句。"
+    [.art23p1TortLitigation]
+
+@[legal_model] def art23p1LitigationMapping : LegalModel.EnumerationMapping art23p1LitigationModel :=
+  art23p1LitigationModel.mapSingleExplicit
+    "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼"
+    [.art23p1TortLitigation]
+
+@[norm_projection] def art23p1LitigationProjection :
+    LegalModel.EnumerationProjection art23p1LitigationModel :=
+  art23p1LitigationMapping.statement .right "被侵权人"
+    (decode := art23p1LitigationMapping.decodeExact
+      "向法院提起诉讼"
+      "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼")
+    (prerequisites := ["不愿通过协商、调解解决或者协商、调解不成"])
+
+@[legal_model] def art23p1OffDutyModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 23) "1"
+    "澳门驻军人员非执行职务的行为引起的民事侵权案件，由澳门特别行政区法院管辖；").literalModel
+    "第 23 条第 3 分句规定非执行职务民事侵权案件由澳门特区法院管辖。"
+    "仅核对第 23 条第 1 款第 3 分句。"
+    [.art23p1OffDutyTortForum]
+
+@[legal_model] def art23p1OffDutyMapping : LegalModel.EnumerationMapping art23p1OffDutyModel :=
+  art23p1OffDutyModel.mapSingleExplicit
+    "澳门驻军人员非执行职务的行为引起的民事侵权案件，由澳门特别行政区法院管辖"
+    [.art23p1OffDutyTortForum]
+
+@[norm_projection] def art23p1OffDutyProjection :
+    LegalModel.EnumerationProjection art23p1OffDutyModel :=
+  art23p1OffDutyMapping.statement .procedure "澳门特别行政区法院"
+    (decode := art23p1OffDutyMapping.decodeExact
+      "管辖澳门驻军人员非执行职务的行为引起的民事侵权案件"
+      "澳门驻军人员非执行职务的行为引起的民事侵权案件，由澳门特别行政区法院管辖")
+    (prerequisites := ["非执行职务的行为引起的民事侵权案件"])
+
+@[legal_model] def art23p1OnDutyModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 23) "1"
+    "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用澳门特别行政区法律。").literalModel
+    "第 23 条第 4 分句规定执行职务民事侵权由最高人民法院管辖，损害赔偿适用澳门特区法律。"
+    "仅核对第 23 条第 1 款第 4 分句。"
+    [.art23p1OnDutyTortForum]
+
+@[legal_model] def art23p1OnDutyMapping : LegalModel.EnumerationMapping art23p1OnDutyModel :=
+  art23p1OnDutyModel.mapSingleExplicit
+    "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用澳门特别行政区法律"
+    [.art23p1OnDutyTortForum]
+
+@[norm_projection] def art23p1OnDutyProjection :
+    LegalModel.EnumerationProjection art23p1OnDutyModel :=
+  art23p1OnDutyMapping.statement .procedure "中华人民共和国最高人民法院"
+    (decode := art23p1OnDutyMapping.decodeExact
+      "管辖执行职务的行为引起的民事侵权案件，侵权行为的损害赔偿适用澳门特别行政区法律"
+      "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用澳门特别行政区法律")
+    (prerequisites := ["执行职务的行为引起的民事侵权案件"])
+
+-- 第 24 条三句
+@[legal_model] def art24p1MediationModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 24) "1"
+    "澳门驻军的机关或者单位在澳门特别行政区与澳门居民、澳门驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。").literalModel
+    "第 24 条第 1 句规定合同纠纷当事人可通过协商、调解解决。"
+    "仅核对第 24 条第 1 款第 1 句。"
+    [.art24p1ContractMediation]
+
+@[legal_model] def art24p1MediationMapping : LegalModel.EnumerationMapping art24p1MediationModel :=
+  art24p1MediationModel.mapSingleExplicit
+    "澳门驻军的机关或者单位在澳门特别行政区与澳门居民、澳门驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决"
+    [.art24p1ContractMediation]
+
+@[norm_projection] def art24p1MediationProjection :
+    LegalModel.EnumerationProjection art24p1MediationModel :=
+  art24p1MediationMapping.statement .right "当事人"
+    (decode := art24p1MediationMapping.decodeExact
+      "通过协商、调解解决合同纠纷"
+      "澳门驻军的机关或者单位在澳门特别行政区与澳门居民、澳门驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决")
+    (prerequisites := ["澳门驻军的机关或者单位在澳门特别行政区与澳门居民、澳门驻军以外的其他人发生合同纠纷"])
+
+@[legal_model] def art24p1ArbitrationModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 24) "1"
+    "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。").literalModel
+    "第 24 条第 2 句规定协商调解不成时依合同仲裁条款或事后书面仲裁协议申请仲裁。"
+    "仅核对第 24 条第 1 款第 2 句。"
+    [.art24p1ContractArbitration]
+
+@[legal_model] def art24p1ArbitrationMapping :
+    LegalModel.EnumerationMapping art24p1ArbitrationModel :=
+  art24p1ArbitrationModel.mapSingleExplicit
+    "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁"
+    [.art24p1ContractArbitration]
+
+@[norm_projection] def art24p1ArbitrationProjection :
+    LegalModel.EnumerationProjection art24p1ArbitrationModel :=
+  art24p1ArbitrationMapping.statement .right "当事人"
+    (decode := art24p1ArbitrationMapping.decodeExact
+      "依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁"
+      "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁")
+    (prerequisites := ["不愿通过协商、调解解决或者协商、调解不成"])
+
+@[legal_model] def art24p1LitigationModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 24) "1"
+    "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向澳门特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。").literalModel
+    "第 24 条第 3 句规定无仲裁条款及事后书面仲裁协议时向澳门特区法院起诉，另有约定除外。"
+    "仅核对第 24 条第 1 款第 3 句。"
+    [.art24p1ContractLitigation]
+
+@[legal_model] def art24p1LitigationMapping : LegalModel.EnumerationMapping art24p1LitigationModel :=
+  art24p1LitigationModel.mapSingleExplicit
+    "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向澳门特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外"
+    [.art24p1ContractLitigation]
+
+@[norm_projection] def art24p1LitigationProjection :
+    LegalModel.EnumerationProjection art24p1LitigationModel :=
+  art24p1LitigationMapping.statement .right "当事人"
+    (decode := art24p1LitigationMapping.decodeExact
+      "向澳门特别行政区法院提起诉讼"
+      "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向澳门特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外")
+    (prerequisites := ["没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议"])
+    (exceptions := ["当事人对提起诉讼的法院另有约定的除外"])
+
+-- 第 25 条
+@[legal_model] def art25p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt25p1.literalModel
+    "第 25 条规定澳门驻军就人员身份、执行职务行为等事实发出的证明文件在澳门法院诉讼中为有效证据，相反证据成立除外。"
+    "仅核对第 25 条第 1 款。"
+    [.art25p1CertificateEffect]
+
+@[legal_model] def art25p1NormMapping : LegalModel.EnumerationMapping art25p1NormModel :=
+  art25p1NormModel.mapSingleExplicit
+    "在澳门特别行政区法院的诉讼活动中，澳门驻军对澳门驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外"
+    [.art25p1CertificateEffect]
+
+@[norm_projection] def art25p1NormProjection : LegalModel.EnumerationProjection art25p1NormModel :=
+  art25p1NormMapping.statement .effect "澳门驻军"
+    (decode := art25p1NormMapping.decodeExact
+      "对澳门驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据"
+      "在澳门特别行政区法院的诉讼活动中，澳门驻军对澳门驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外")
+    (prerequisites := ["在澳门特别行政区法院的诉讼活动中"])
+    (exceptions := ["相反证据成立的除外"])
+
+-- 第 26 条
+@[legal_model] def art26p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  sourceArt26p1.literalModel
+    "第 26 条规定澳门驻军的国防等国家行为不受澳门特区法院管辖。"
+    "仅核对第 26 条第 1 款。"
+    [.art26p1ActOfStateImmunity]
+
+@[legal_model] def art26p1NormMapping : LegalModel.EnumerationMapping art26p1NormModel :=
+  art26p1NormModel.mapSingleExplicit
+    "澳门驻军的国防等国家行为不受澳门特别行政区法院管辖"
+    [.art26p1ActOfStateImmunity]
+
+@[norm_projection] def art26p1NormProjection : LegalModel.EnumerationProjection art26p1NormModel :=
+  art26p1NormMapping.statement .exemption "澳门驻军"
+    (decode := art26p1NormMapping.decodeExact
+      "国防等国家行为不受澳门特别行政区法院管辖"
+      "澳门驻军的国防等国家行为不受澳门特别行政区法院管辖")
+
+-- 第 27 条两句
+@[legal_model] def art27p1DutyModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 27) "1"
+    "澳门特别行政区法院作出的判决、裁定涉及澳门驻军的机关或者单位的财产执行的，澳门驻军的机关或者单位必须履行").literalModel
+    "第 27 条前句规定涉及澳门驻军机关或单位财产执行的法院裁判，该机关或单位必须履行。"
+    "仅核对第 27 条第 1 款前句。"
+    [.art27p1PropertyPerformDuty]
+
+@[legal_model] def art27p1DutyMapping : LegalModel.EnumerationMapping art27p1DutyModel :=
+  art27p1DutyModel.mapSingleExplicit
+    "澳门特别行政区法院作出的判决、裁定涉及澳门驻军的机关或者单位的财产执行的，澳门驻军的机关或者单位必须履行"
+    [.art27p1PropertyPerformDuty]
+
+@[norm_projection] def art27p1DutyProjection : LegalModel.EnumerationProjection art27p1DutyModel :=
+  art27p1DutyMapping.statement .duty "澳门驻军的机关或者单位"
+    (decode := art27p1DutyMapping.decodeExact
+      "必须履行澳门特别行政区法院作出的涉及财产执行的判决、裁定"
+      "澳门特别行政区法院作出的判决、裁定涉及澳门驻军的机关或者单位的财产执行的，澳门驻军的机关或者单位必须履行")
+    (prerequisites := ["澳门特别行政区法院作出的判决、裁定涉及澳门驻军的机关或者单位的财产执行"])
+
+@[legal_model] def art27p1ProhibitionModel : LegalModel (List JurisdictionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_034", "1999-06-28"⟩ (.ordinary 27) "1"
+    "但是，澳门特别行政区法院不得对澳门驻军的武器装备、物资和其他财产实施强制执行。").literalModel
+    "第 27 条但书禁止澳门特区法院对澳门驻军的武器装备、物资和其他财产实施强制执行。"
+    "仅核对第 27 条第 1 款但书。"
+    [.art27p1NoCompulsoryExecution]
+
+@[legal_model] def art27p1ProhibitionMapping :
+    LegalModel.EnumerationMapping art27p1ProhibitionModel :=
+  art27p1ProhibitionModel.mapSingleExplicit
+    "但是，澳门特别行政区法院不得对澳门驻军的武器装备、物资和其他财产实施强制执行"
+    [.art27p1NoCompulsoryExecution]
+
+@[norm_projection] def art27p1ProhibitionProjection :
+    LegalModel.EnumerationProjection art27p1ProhibitionModel :=
+  art27p1ProhibitionMapping.statement .prohibition "澳门特别行政区法院"
+    (decode := art27p1ProhibitionMapping.decodeExact
+      "不得对澳门驻军的武器装备、物资和其他财产实施强制执行"
+      "但是，澳门特别行政区法院不得对澳门驻军的武器装备、物资和其他财产实施强制执行")
 
 end CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction

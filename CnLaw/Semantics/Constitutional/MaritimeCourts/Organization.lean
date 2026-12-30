@@ -419,6 +419,13 @@ theorem territorialDivisionCompetence_iff (actor : Organ) :
     , .ofBool (appealableInstruments.contains instrument)
     , sameLocality ]
 
+/-- 判决和裁定上诉均须由所在地高级法院管辖，法院及审级相符时保留所在地核验结果。 -/
+theorem appellateJurisdiction_status (court : Organ) (inst : TrialInstance)
+    (instrument : AppealableInstrument) (locality : FactStatus) :
+    appellateJurisdiction court inst instrument locality =
+      if court = .localHighPeoplesCourt ∧ inst = .appeal then locality else .negated := by
+  cases court <;> cases inst <;> cases instrument <;> cases locality <;> decide
+
 @[legal_model] def appellateJurisdictionBinding :=
   LegalModel.mk appealableInstrumentBinding.reading appellateJurisdiction
 

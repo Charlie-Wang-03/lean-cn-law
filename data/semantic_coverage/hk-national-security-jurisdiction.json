@@ -112,5 +112,47 @@
     "article": "66",
     "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
     "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.effective_day_is_20200630"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.temporalScope_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.extraterritorialApplicable_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.lawApplicable_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.art55Activated_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.eligibleForDesignation_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.nonJuryPanelRequired_status"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.ceCertificateRequiredAndBinding_status"
   }
 ]

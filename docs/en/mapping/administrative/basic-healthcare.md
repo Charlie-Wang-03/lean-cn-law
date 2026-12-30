@@ -7,7 +7,7 @@
 | Provision | Scenario | Theorems |
 | --- | --- | --- |
 | Art. 39(4) | Leasing or contracting out a clinical department suffices for any healthcare institution. The distribution rule requires a nonprofit institution, an investor or sponsor as recipient of the same payment, and a direct or disguised distribution of proceeds. | `department_iff`, `distribution_iff` |
-| Art. 40(3) | When a government-founded institution jointly invests with another organization to establish a healthcare institution, test the new entity’s independent legal personality. Separately test cooperation with private capital to establish a for-profit healthcare institution. | `cooperation_iff` |
+| Art. 40(3) | When a government-founded institution jointly invests with another organization to establish a healthcare institution, test the new entity’s independent legal personality. Separately test cooperation with private capital to establish a for-profit healthcare institution. | `cooperation_iff`, `cooperation_ban_status` |
 | Art. 100(i)–(iii) | One established ground suffices. All three must be negated to exclude this route. Changing only the second Art. 40(3) fact leaves the trigger unchanged. With an independent new entity and no department transaction or distribution, for-profit cooperation can breach the prohibition without meeting any of the three grounds. | `trigger_iff`, `excluded_iff`, `cooperation_invariant` |
 | Art. 100 fine | No amount is returned unless applicability is established and unlawful gains are known. The inclusive range is two to ten times the greater of actual gains and CNY 10000. The lower bound is positive and both bounds are nondecreasing. | `withheld_iff`, `floor_band`, `proportional_band`, `ordered_bands` |
 

@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.repayment_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.revocation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.confiscation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.admissions_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.missing_action_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.fee_record_matters"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.refund_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.fine_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.wrong_base_changes_result"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.consequences_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.suspension_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.violations_independent"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.personnel_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.personnel_negated"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolAdmissions.responsibility_sources"
+  }
+]

@@ -1,0 +1,20 @@
+## Criminal Law Art. 120-1: assisting terrorist activities
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 120-1: funding terrorist organizations or individuals carrying out terrorist activities, or funding terrorist training; recruiting or transporting personnel for terrorist organizations, terrorist activities or terrorist training; Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime` · namespace `CnLaw.Semantics.CriminalAssistingTerrorism`. Distinct from `TerrorismAdvocacyAndPossessionCrimes` (Arts. 120-3, 120-5, 120-6) and `ExtremismDisruptingLawCrime` (Art. 120-4); no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 120-1 (elements, three alternative acts) | Funds terrorist organizations or individuals carrying out terrorist activities ∨ funds terrorist training ∨ recruits or transports personnel → elements established; all three failing defeats it. | `art120_1_assisting_terrorism_elements_iff`, `art120_1_assisting_terrorism_elements_negated_iff`, `art120_1_assisting_terrorism_elements_edges` |
+| Article 120-1 (two penalty tiers) | Elements established without serious circumstances → up to five years, criminal detention, public surveillance or deprivation of political rights; with serious circumstances → five years or more; the tiers are mutually exclusive. | `art120_1_penalty_tiers_iff`, `art120_1_penalty_tiers_negated_iff`, `art120_1_penalty_tiers_exclusive`, `art120_1_penalty_tiers_edges` |
+| Basic-tier fixed-term bounds | Up to five years is 6 to 60 months (Article 45 six-month floor; Article 99 inclusive). | `art120_1_basic_fixed_term_bounds_iff`, `art120_1_basic_fixed_term_bounds_negated_iff`, `art120_1_basic_fixed_term_bounds_edges` |
+| Aggravated-tier fixed-term bounds | Five years or more is 60 to 180 months (Article 45 fifteen-year cap; Article 99 inclusive). | `art120_1_aggravated_fixed_term_bounds_iff`, `art120_1_aggravated_fixed_term_bounds_negated_iff`, `art120_1_aggravated_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “funding”, “terrorist organization”, “individual carrying out terrorist activities”, “terrorist training”, “recruiting or transporting personnel” and “serious circumstances”; the unit offence in paragraph 3 (unit fine and punishment of directly responsible persons under paragraph 1); concurrence with Art. 120 or Art. 120-2; additional punishments and criminal detention or public surveillance; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The three alternative acts in Article 120-1(1) (funding organizations or individuals, funding training, recruiting or transporting personnel) are disjunctive; paragraph 2 is punished under paragraph 1 and therefore enters the same elements and the two tiers; the two tiers are separated by “serious circumstances” and are mutually exclusive. Fixed-term months follow Articles 45 and 99 (6–60 / 60–180). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AssistingTerrorismCrime.lean --check-downstream` (24 candidates: 23 valid, 1 invalid; killed 23/23, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第120条之一.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-assisting-terrorism.json`](../../../../data/semantic_coverage/criminal-assisting-terrorism.json).

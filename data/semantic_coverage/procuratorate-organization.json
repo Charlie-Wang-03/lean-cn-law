@@ -31,6 +31,12 @@
   },
   {
     "law_id": "cn_02_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.supervision_status"
+  },
+  {
+    "law_id": "cn_02_004",
     "article": "24",
     "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
     "theorem": "CnLaw.Semantics.Procuratorate.Organization.correction_limits"
@@ -46,6 +52,18 @@
     "article": "24",
     "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
     "theorem": "CnLaw.Semantics.Procuratorate.Organization.outside_hierarchy"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.power_status"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.form_status"
   },
   {
     "law_id": "cn_02_004",
@@ -91,9 +109,21 @@
   },
   {
     "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.staffing_status"
+  },
+  {
+    "law_id": "cn_02_004",
     "article": "33",
     "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
     "theorem": "CnLaw.Semantics.Procuratorate.Organization.opinion_without_vote"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.deliberation_status"
   },
   {
     "law_id": "cn_02_004",

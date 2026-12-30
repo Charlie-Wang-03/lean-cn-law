@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art35_self_collect_bar_expected"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art35_self_collect_bar_established_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art35_self_collect_bar_negated_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_deferral_expected_eq"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_deferral_allowed_established_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_deferral_allowed_negated_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_supplement_expected_eq"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_supplement_allowed_established_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_supplement_allowed_negated_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art36_pending_permission_keeps_grounds_established"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art37_expected_eq"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art37_burden_remains_established_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art37_burden_remains_negated_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art37_invalid_evidence_keeps_burden"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceBurdenRules",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.EvidenceBurdenRules.art37_unknown_evidence_keeps_burden_and_evidence_pending"
+  }
+]

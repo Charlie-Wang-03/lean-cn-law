@@ -20,6 +20,18 @@
   {
     "law_id": "cn_05_045",
     "article": "35",
+    "module": "CnLaw.Semantics.Economic.Tourism.ContractPerformance",
+    "theorem": "CnLaw.Semantics.Tourism.ContractPerformance.lowPrice_status"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.Tourism.ContractPerformance",
+    "theorem": "CnLaw.Semantics.Tourism.ContractPerformance.requestGround_status"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "35",
     "module": "CnLaw.Semantics.Economic.Tourism.PackageTourContract",
     "theorem": "CnLaw.Semantics.PackageTourContract.arrangement_exception_iff"
   },
@@ -116,6 +128,12 @@
   {
     "law_id": "cn_05_045",
     "article": "70",
+    "module": "CnLaw.Semantics.Economic.Tourism.ContractPerformance",
+    "theorem": "CnLaw.Semantics.Tourism.ContractPerformance.selfActivity_status"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "70",
     "module": "CnLaw.Semantics.Economic.Tourism.PackageTourContract",
     "theorem": "CnLaw.Semantics.PackageTourContract.ordinary_ground_iff"
   },
@@ -142,5 +160,11 @@
     "article": "71",
     "module": "CnLaw.Semantics.Economic.Tourism.ContractPerformance",
     "theorem": "CnLaw.Semantics.Tourism.ContractPerformance.injury_routes"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Tourism.ContractPerformance",
+    "theorem": "CnLaw.Semantics.Tourism.ContractPerformance.breach_status"
   }
 ]

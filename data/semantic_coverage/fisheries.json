@@ -39,6 +39,12 @@
     "law_id": "cn_07_004",
     "article": "45",
     "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.undersized_status"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
     "theorem": "CnLaw.Semantics.Fisheries.mesh_boundary"
   },
   {

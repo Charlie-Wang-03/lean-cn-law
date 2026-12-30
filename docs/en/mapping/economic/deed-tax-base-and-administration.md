@@ -1,0 +1,29 @@
+## Deed Tax Law of the People's Republic of China: tax base, computation, statutory exemptions, and tax administration
+
+Module `CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration`, namespace `CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration`
+
+[Tax base & administration model](../../../../CnLaw/Semantics/Economic/Taxation/DeedTaxBaseAndAdministration.lean) · [Authoritative corpus manifest](../../../../corpus/national/cn_05_058/source.json)
+
+This topic completes whole-statute formalization and article-by-article statutory text-to-rule verification (NormVerify) for all 16 articles of the Deed Tax Law of the People's Republic of China (adopted 11 August 2020, effective 1 September 2021, `cn_05_058`). All existing public theorems in `DeedTaxScopeAndRelief`, `DeedTaxRegistration`, `DeedTaxRegistrationEvidence`, and legacy `DeedTaxRateBand` remain backward-compatible while source edition tags in the migrated modules are aligned to the authoritative adoption edition `2020-08-11`. Every new theorem uses three-valued Kleene logic (`FactStatus`) or exact integer arithmetic with zero placeholders (`0 sorry`) and depends only on `{propext, Classical.choice, Quot.sound}`.
+
+### 1. New provisions and verification boundaries
+
+| Provision | Rule focus and verification boundary | Key theorems |
+|---|---|---|
+| Art. 3(1) | Exact basis-point integer range (`300` for 3% through `500` for 5%, inclusive) validating the statutory deed tax rate band | `art3p1_rate_band_iff` |
+| Art. 4(1) | Three statutory tax bases: transaction price for grant/sale (sum of monetary, in-kind, and other economic consideration), symmetric price difference for exchanges (zero for equal-value exchanges), and market-assessed price for gifts and unpriced transfers (returning `none` until assessed) | `art4_tax_base_spec` |
+| Art. 4(2) | Statutory precondition for tax authority assessment under the Tax Collection Administration Law when declared transaction price or exchange difference is obviously low without just cause | `art4_low_declaration_assessment_iff` |
+| Art. 5 | Zero-rounding exact integer computation (`1/10000` fen) of tax base multiplied by applicable rate, proving statutory lower and upper bounds across the 3%–5% band | `art5_tax_payable_spec` |
+| Art. 6(1) | Strong Kleene disjunction across all six statutory deed-tax exemption grounds, faithfully preserving item (3) for both units and individuals | `art6p1_statutory_exemption_iff` |
+| Art. 13 | Separates paragraph 1 duties (tax authority information-sharing mechanism and timely information assistance from natural resources, housing, civil affairs, and public security departments) from paragraph 2 personal-information confidentiality duty and prohibition against disclosure or illegal provision | `art13_info_sharing_and_confidentiality_spec` |
+| Art. 14 | Territorial tax collection administration by the tax authority where the land or house is located under this Law and the Tax Collection Administration Law | `art14_collection_jurisdiction_iff` |
+| Art. 15 | Cross-reference legal liability trigger for taxpayers, tax authorities, and their staff violating this Law under the Tax Collection Administration Law and relevant laws and regulations | `art15_cross_ref_liability_iff` |
+| Art. 16 | Exact calendar-date boundary (`TimePeriod.Ymd`) for commencement on 1 September 2021 (inclusive) and simultaneous repeal of the 7 July 1997 Interim Regulations, returning undetermined on invalid calendar dates | `art16_commencement_and_repeal_iff`, `art16_invalid_date_undetermined` |
+
+### 2. Article-by-article verification (NormVerify) and upstream extraction notes
+
+- **Whole-statute alignment**: All 16 articles are registered in `scripts/norm_verify_registrations/cn_05_058.json` against the 24 items / 29 norm records in `CnLawNational.N.Economic.S058`. Source edition tags in `DeedTaxScopeAndRelief` and `DeedTaxRegistration` were aligned from the effective date (`2021-09-01`) to the authoritative adoption edition (`2020-08-11`).
+- **Article 2 (honest `partial` — quote truncation and actor-verb mismatch)**: Upstream `i_1[0]` stops at the colon and omits printed items (1)–(3), so only the lead is projected while all three items retain verbatim mappings. Upstream `i_3[0]` assigns `.duty` `"征收契税"` ("levy deed tax") to an invented actor `"转移土地、房屋权属的单位和个人"` (conflating tax-levying authority with transferees under Art. 1), so `i_3[0]` is left unprojected with full verbatim mapping.
+- **Article 4 (honest `partial` — quote truncation and omitted statutory reference)**: Upstream `i_7[0]` stops at the colon, so only the lead is projected while items (1)–(3) retain verbatim mappings. Upstream `i_8[0]` omits `"依照《中华人民共和国税收征收管理法》的规定"` from structured fields, so the projection is narrowed to the extracted assessment clause and the omitted statutory reference remains visible in an unprojected verbatim mapping.
+- **Article 6 (honest `partial` — mid-phrase truncation, actor narrowing, and omitted filing duty)**: Upstream `i_10[0]` hits the legacy 220-character truncation cap mid-phrase in item (6) (dropping `"国际组织驻华代表机构承受土地、房屋权属。"`) and improperly narrows item (3) to `"单位"` (excluding individuals), so it is kept unprojected with full verbatim mapping. Upstream `i_11[0]` omits `"报全国人民代表大会常务委员会备案"` from structured fields, so its projection is narrowed to the State Council relief power while the mandatory NPC Standing Committee filing duty remains visible in an unprojected verbatim mapping.
+- **Articles 7(1) and 9**: Upstream `i_12[0]` joins printed lines in Art. 7(1); the model preserves official newlines and passes Lean regression via `joinPrintedLines := true`. In Art. 9 (`i_15[0]`), `"为"` in `"为纳税人签订..."` is the definitional copula ("is") with the taxpayer as active contracting party, so the definition record is faithful and verified.

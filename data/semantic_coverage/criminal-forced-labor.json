@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_forced_labor_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_advising_forced_labor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ForcedLaborCrime",
+    "theorem": "CnLaw.Semantics.CriminalForcedLabor.art244_unit_crime_iff"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "law": "cn_02_028",
+  "edition": "1996-03-01",
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_028/source.json",
+    "file": "articles"
+  },
+  "imports": [
+    "CnLaw.Semantics.Constitutional.MartialLaw.GeneralAndImplementation",
+    "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "CnLaw.Semantics.Constitutional.MartialLaw.Measures",
+    "CnLaw.Semantics.Constitutional.MartialLaw.EnforcementAndSupplementary",
+    "CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview"
+  ]
+}

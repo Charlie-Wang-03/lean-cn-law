@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "302",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RemainsDesecrationCrime",
+    "theorem": "CnLaw.Semantics.CriminalRemainsDesecration.art302_remains_desecration_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "302",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RemainsDesecrationCrime",
+    "theorem": "CnLaw.Semantics.CriminalRemainsDesecration.art302_fixed_term_bounds_iff"
+  }
+]

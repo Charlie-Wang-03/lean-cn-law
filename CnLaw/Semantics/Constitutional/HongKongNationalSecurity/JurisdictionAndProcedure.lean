@@ -56,6 +56,17 @@ open CnLaw CnLaw.Organization
       else if d == effectiveDay then onEffectiveDayAtOrAfter2300
       else .established
 
+/-- 行为日期不明则待核，施行日按时点证据判断，日前为否、日后为是。 -/
+theorem temporalScope_status (day : Option Nat) (after2300 : FactStatus) :
+    temporalScope day after2300 =
+      day.elim .undetermined (fun d =>
+        if d = 20200630 then after2300 else FactStatus.ofBool (decide (20200630 < d))) := by
+  cases day with
+  | none => rfl
+  | some d =>
+    simp [temporalScope, effectiveDay, Option.elim]
+    split <;> split <;> simp_all [FactStatus.ofBool] <;> split <;> simp_all <;> omega
+
 @[legal_source] def sourceArt39 : LawSource.SourceText where
   provision := ⟨.registered "cn_02_047", "2020-06-30", 39, "1"⟩
   quotation := "本法施行以后的行为，适用本法定罪处刑。"
@@ -150,6 +161,15 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
   | some .nonHkPermanentResident => f.targetedAtHK
   | some .nonHkEntity => .undetermined
 
+/-- 境外连接按主体区分，非永久居民另核是否针对香港，身份不明和非港实体留待核实。 -/
+theorem extraterritorialApplicable_status (f : ScopeFacts) :
+    extraterritorialApplicable f =
+      if f.actor = some .hkPermanentResident ∨ f.actor = some .hkEntity then .established
+      else if f.actor = some .nonHkPermanentResident then f.targetedAtHK else .undetermined := by
+  cases h : f.actor with
+  | none => simp [extraterritorialApplicable, h]
+  | some actor => cases actor <;> simp [extraterritorialApplicable, h]
+
 @[legal_model] def extraterritorialApplicableModel : LegalModel (ScopeFacts → FactStatus) :=
   ⟨{ source := sourceArt37
      methods := [.literal, .systematic]
@@ -196,6 +216,14 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
 @[legal_model] def lawApplicable (f : ScopeFacts) : FactStatus :=
   (temporalScope f.actDay f.onEffectiveDayAtOrAfter2300).and
     ((territorialApplicable f).or (extraterritorialApplicable f))
+
+/-- 时间条件与空间连接须同时满足，行为、结果、注册船机或境外适用任一项可提供连接。 -/
+theorem lawApplicable_status (f : ScopeFacts) :
+    lawApplicable f =
+      FactStatus.all [temporalScope f.actDay f.onEffectiveDayAtOrAfter2300,
+        FactStatus.any [(f.actInHK.or f.resultInHK).or f.onHkRegisteredVesselOrAircraft,
+          extraterritorialApplicable f]] := by
+  simp [lawApplicable, territorialApplicable, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
 
 @[legal_model] def lawApplicableModel : LegalModel (ScopeFacts → FactStatus) :=
   ⟨{ source := sourceArt36p1
@@ -308,6 +336,14 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
   let substantive := (j.foreignInterferenceDifficulty.or j.unableToEnforceEffectively).or j.majorImminentThreat
   let proposed := j.proposedByHksarGov.or j.proposedByOsns
   FactStatus.all [substantive, proposed, j.approvedByCentralGov]
+
+/-- 公署管辖须有三项事由之一、两个提请主体之一提出及中央批准。 -/
+theorem art55Activated_status (j : JurisdictionFacts) :
+    art55Activated j =
+      ((j.foreignInterferenceDifficulty.or j.unableToEnforceEffectively).or
+        j.majorImminentThreat).and
+          ((j.proposedByHksarGov.or j.proposedByOsns).and j.approvedByCentralGov) := by
+  simp [art55Activated, FactStatus.all, FactStatus.and_established]
 
 @[legal_model] def art55ActivatedModel : LegalModel (JurisdictionFacts → FactStatus) :=
   ⟨{ source := sourceArt55
@@ -606,6 +642,13 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
 @[legal_model] def eligibleForDesignation (isStatutoryJudge hasEndangeringWordsOrActs : FactStatus) : FactStatus :=
   isStatutoryJudge.and hasEndangeringWordsOrActs.not
 
+/-- 法官须在法定范围内且无危害国家安全言行才符合指定条件。 -/
+theorem eligibleForDesignation_status (judge conduct : FactStatus) :
+    eligibleForDesignation judge conduct =
+      if judge = .negated ∨ conduct = .established then .negated
+      else if judge = .established ∧ conduct = .negated then .established else .undetermined := by
+  cases judge <;> cases conduct <;> decide
+
 /-- 第 44 条第 2 款任期内资格终止触发判定。 -/
 @[legal_model] def designationTerminated (hasEndangeringWordsOrActsDuringTerm : FactStatus) : FactStatus :=
   hasEndangeringWordsOrActsDuringTerm
@@ -663,6 +706,13 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
 @[legal_model] def nonJuryPanelRequired (inHighCourtCFI sjCertificateIssued : FactStatus) : FactStatus :=
   inHighCourtCFI.and sjCertificateIssued
 
+/-- 原讼法庭程序和律政司长证书共同触发无陪审团三人庭要求。 -/
+theorem nonJuryPanelRequired_status (court certificate : FactStatus) :
+    nonJuryPanelRequired court certificate =
+      if court = .negated ∨ certificate = .negated then .negated
+      else if court = .established ∧ certificate = .established then .established else .undetermined := by
+  cases court <;> cases certificate <;> decide
+
 /-- 第 46 条第 1 款触发时返回法定 3 名法官；未触发或事实未决时返回 `none`（交由第 45 条香港本地法律确定审判组织）。 -/
 @[legal_model] def requiredNonJuryJudgeCount (inHighCourtCFI sjCertificateIssued : FactStatus) : Option Nat :=
   match nonJuryPanelRequired inHighCourtCFI sjCertificateIssued with
@@ -710,6 +760,13 @@ attribute [legal_auxiliary "第37、38条未明列在香港特区以外成立的
 /-- 第 47 条行政长官证明书取得义务及对法院约束力判定。 -/
 @[legal_model] def ceCertificateRequiredAndBinding (inHksarCourt art47QuestionArises : FactStatus) : FactStatus :=
   inHksarCourt.and art47QuestionArises
+
+/-- 特区法院遇法定认定问题才须取得有约束力的行政长官证明书。 -/
+theorem ceCertificateRequiredAndBinding_status (court question : FactStatus) :
+    ceCertificateRequiredAndBinding court question =
+      if court = .negated ∨ question = .negated then .negated
+      else if court = .established ∧ question = .established then .established else .undetermined := by
+  cases court <;> cases question <;> decide
 
 @[legal_model] def ceCertificateModel : LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := sourceArt47

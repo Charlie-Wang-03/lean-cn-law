@@ -112,5 +112,11 @@
     "article": "23",
     "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
     "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.separate_steps"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.recordPending_status"
   }
 ]

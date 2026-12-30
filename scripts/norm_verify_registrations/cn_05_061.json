@@ -1,0 +1,20 @@
+{
+  "law": "cn_05_061",
+  "edition": "2021-06-10",
+  "models": [
+    "CnLaw.Semantics.Economic.DataSecurity.DevelopmentAndSecurity",
+    "CnLaw.Semantics.Economic.DataSecurity.FinalProvisions",
+    "CnLaw.Semantics.Economic.DataSecurity.GeneralProvisions",
+    "CnLaw.Semantics.Economic.DataSecurity.GovernmentData",
+    "CnLaw.Semantics.Economic.DataSecurity.LiabilityAndSupervision",
+    "CnLaw.Semantics.Economic.DataSecurity.NormProjection",
+    "CnLaw.Semantics.Economic.DataSecurity.ObligationExtensions",
+    "CnLaw.Semantics.Economic.DataSecurity.ProtectionAndReporting",
+    "CnLaw.Semantics.Economic.DataSecurity.SecurityRegimes",
+    "CnLaw.Semantics.Economic.DataSecurity.TieredLiability"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_061/source.json",
+    "file": "articles"
+  }
+}

@@ -18,7 +18,18 @@ Module `CnLaw.Semantics.Constitutional.PeopleAssessors.Panel`, namespace `CnLaw.
 | 19 | Where assessors are needed, primary courts draw randomly from the assessor roster. Intermediate and high courts draw randomly from primary court rosters within their jurisdiction. Compliance remains open unless the relevant court and participation context are confirmed. | `draw_scope`, `draw_outside` |
 | 21, 23 para. 1 | Given a correctly composed three-member panel, one vote each and two positions, both fact and law require at least 2 votes. On law, 2 assessors can carry a position opposed by 1 judge. Support exceeding either group's size leaves the count unresolved. | `vote_iff`, `malformed_vote` |
 | 23 | An assessor's differing opinion still needs recording if absent from the minutes. Major disagreement permits an assessor or judge on the panel to ask the panel to refer the case to the court president for a decision on submission to the adjudication committee. Authority remains open if neither role is established or both are asserted. | `record_iff`, `separate_steps` |
+| 23(1) | An assessor’s dissent remains to be recorded if it has not been entered. | `recordPending_status` |
 
 The [Supreme People's Court interpretation](https://www.court.gov.cn/fabu/xiangqing/154792.html) (Fa Shi [2019] 5, effective 2019-05-01) separately addresses timing, alternates and specialist rosters in Article 3 and excluded cases and prior mediation in Articles 5 and 6. Articles 9 and 13 address treating inseparable issues as fact and recording opinions on law in seven-member panels. This module reuses existing voting roles. The Article 22 majority proof remains registered only in `CnLaw.Semantics.Constitutional.PublicOffice.Deliberation`.
 
 [Joint reply (II)](https://www.court.gov.cn/zixun/xiangqing/488991.html) (Fa [2025] 247), question ten, addresses incidental civil public interest claims in first-instance criminal proceedings before primary courts. Classify the proceedings as criminal. The incidental claim alone does not trigger Article 16 item 2. Whether three members suffice requires separate review. For remands and retrials in question eleven, determine the applicable procedure first. These materials guide inputs and are not separately formalized. Social impact and classification under item 4 require case-specific judgment. No legislative defect is claimed.
+
+### Provision-to-Rule Verification (NormVerify) Status
+
+All 7 articles covered by this module (Arts. 14–16, 19, and 21–23, including the migrated Art. 22 wrapper `seven_panel_fact_vs_law`) are registered in `scripts/norm_verify_registrations/cn_02_044.json` (projecting all 10 corresponding records in `CnLawNational.N.Constitutional.S044`):
+
+- **Complete verification** (4 articles): Arts. 19, 21, 22, and 23 pass full verbatim text mapping and typed projection verification.
+- **Honestly reported as partial** (3 articles due to upstream extraction ceilings):
+  - **Art. 14**: Upstream quote truncates `"人民陪审员和法官组成合议庭审判案件，由法官担任审判长"` (and drops the presiding-judge requirement from structured fields); kept as unprojected verbatim text mappings.
+  - **Art. 15**: Para. 1 upstream quote truncates items (1)–(3), and para. 2 omits `"审判前款规定的案件"` from structured fields; the para. 2 projection is narrowed while the omitted phrase and items (1)–(3) stay unprojected.
+  - **Art. 16**: Upstream quote truncates items (1)–(4); the lead-in is projected while all four items stay as unprojected verbatim text mappings.

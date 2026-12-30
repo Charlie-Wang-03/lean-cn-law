@@ -31,6 +31,18 @@
   },
   {
     "law_id": "cn_04_061",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.reserveDisposalApproved_status"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.reserveDisposalSubstantiveMet_status"
+  },
+  {
+    "law_id": "cn_04_061",
     "article": "55",
     "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.art55_fine_band_positive_gain_iff"

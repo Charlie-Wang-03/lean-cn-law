@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "308_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonPublicCaseInfoLeak.art308_1_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "308_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonPublicCaseInfoLeak.art308_1_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "308_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonPublicCaseInfoLeak.art308_2_state_secret_cross_reference_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "308_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonPublicCaseInfoLeak.art308_3_public_disclosure_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "308_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonPublicCaseInformationLeakCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonPublicCaseInfoLeak.art308_4_unit_crime_rule_iff"
+  }
+]

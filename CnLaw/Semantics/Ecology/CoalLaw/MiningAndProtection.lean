@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.Allocation
 
@@ -78,6 +79,16 @@ open CnLaw CnLaw.Organization CnLaw.Allocation
   let stage1 := miningCoal.and (belowPrescribedRate initialActual prescribed)
   let stage2 := stage1.and (deadlineExpired.and (belowPrescribedRate afterDeadlineActual prescribed))
   ⟨stage1, stage2⟩
+
+/-- 开采且初查未达标才责令改正，停产还要求期限届满且仍未达标。 -/
+theorem recovery_sanction_status (m : FactStatus) (p a : Option ExactRat) (d : FactStatus)
+    (b : Option ExactRat) :
+    evalRecoverySanction m p a d b =
+      ⟨.all [m, belowPrescribedRate a p],
+       .all [m, belowPrescribedRate a p, d, belowPrescribedRate b p]⟩ := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp [evalRecoverySanction, FactStatus.all, FactStatus.and_established, assoc]
 
 @[legal_model] def recoveryRateModel :
     LegalModel (FactStatus → Option ExactRat → Option ExactRat → FactStatus → Option ExactRat → RecoverySanction) :=
@@ -222,10 +233,32 @@ attribute [legal_auxiliary "第 24 条第 2 款‘等’字开放列举中未明
 @[legal_model] def art24p1Violated (f : MiningOperationFacts) : FactStatus :=
   f.crossBoundary.or f.crossSeam
 
+/-- 越界、越层任一成立即违反第一款，两者均否才排除。 -/
+theorem art24p1_status (f : MiningOperationFacts) :
+    art24p1Violated f =
+      if f.crossBoundary = .established ∨ f.crossSeam = .established then .established
+      else if f.crossBoundary = .negated ∧ f.crossSeam = .negated then .negated
+      else .undetermined := by
+  unfold art24p1Violated
+  cases f.crossBoundary <;> cases f.crossSeam <;> rfl
+
 /-- 第 24 条第 2 款禁止擅自开采保安煤柱或采用可能危及相邻煤矿生产安全的危险方法。
 方法列举开放，分类缺失不额外阻断认定。采用行为或可能危险任一已否定即排除方法分支。 -/
 @[legal_model] def art24p2Violated (f : MiningOperationFacts) : FactStatus :=
   f.unauthorizedPillar.or (f.usedDangerousMethod.and f.mayEndangerAdjacent)
+
+/-- 擅采保安煤柱独立受禁，危险方法还须可能危及邻矿。 -/
+theorem art24p2_status (f : MiningOperationFacts) :
+    art24p2Violated f =
+      if f.unauthorizedPillar = .established ∨
+          (f.usedDangerousMethod = .established ∧ f.mayEndangerAdjacent = .established)
+        then .established
+      else if f.unauthorizedPillar = .negated ∧
+          (f.usedDangerousMethod = .negated ∨ f.mayEndangerAdjacent = .negated)
+        then .negated else .undetermined := by
+  unfold art24p2Violated
+  cases f.unauthorizedPillar <;> cases f.usedDangerousMethod <;>
+    cases f.mayEndangerAdjacent <;> rfl
 
 /-- 第 58 条区分读法：方法分支独立核定“危及”，不从“可能危及”推定。 -/
 @[legal_model] def art58Trigger (f : MiningOperationFacts) : FactStatus :=
@@ -234,6 +267,15 @@ attribute [legal_auxiliary "第 24 条第 2 款‘等’字开放列举中未明
 /-- 第 24 条整体禁止性规范（第 1 款或第 2 款任一成立即触及）。 -/
 @[legal_model] def art24Prohibited (f : MiningOperationFacts) : FactStatus :=
   (art24p1Violated f).or (art24p2Violated f)
+
+/-- 两款禁令均排除才判否，任一成立即触及禁令。 -/
+theorem art24_status (f : MiningOperationFacts) :
+    art24Prohibited f =
+      if art24p1Violated f = .established ∨ art24p2Violated f = .established then .established
+      else if art24p1Violated f = .negated ∧ art24p2Violated f = .negated then .negated
+      else .undetermined := by
+  unfold art24Prohibited
+  cases art24p1Violated f <;> cases art24p2Violated f <;> rfl
 
 @[legal_model] def art24Model : LegalModel (MiningOperationFacts → FactStatus) :=
   ⟨{ source := art24p1
@@ -263,6 +305,14 @@ attribute [legal_auxiliary "第 24 条第 2 款‘等’字开放列举中未明
     (constitutesCrime causedLoss : FactStatus) : Art58Liability :=
   let trigger := art58Trigger f
   ⟨trigger, trigger, trigger.and constitutesCrime, trigger.and causedLoss⟩
+
+/-- 停止作业与没收共用行为条件，刑责和赔偿分别另查犯罪与损失。 -/
+theorem art58_liability_status (f : MiningOperationFacts) (crime loss : FactStatus) :
+    evalArt58Liability f crime loss =
+      let act := f.unauthorizedPillar.or (f.usedDangerousMethod.and f.endangersAdjacent)
+      ⟨act, act, crime.and act, loss.and act⟩ := by
+  have comm (x y : FactStatus) : x.and y = y.and x := by cases x <;> cases y <;> rfl
+  simp [evalArt58Liability, art58Trigger, comm]
 
 @[legal_model] def art58LiabilityModel :
     LegalModel (MiningOperationFacts → FactStatus → FactStatus → Art58Liability) :=
@@ -434,6 +484,18 @@ example :
   let anyActivity := ((f.planting.or f.breeding).or f.soilExtraction).or f.buildingOrStructure
   (f.withinValidTerm.and f.coalMineConsent.not).and anyActivity
 
+/-- 用地权有效期内未经同意，四类活动任一成立即触及禁令。 -/
+theorem art50_status (f : MineLandFacts) :
+    art50Prohibited f =
+      FactStatus.all [f.withinValidTerm, f.coalMineConsent.not,
+        .any [f.planting, f.breeding, f.soilExtraction, f.buildingOrStructure]] := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  have either (x y z : FactStatus) : (x.or y).or z = x.or (y.or z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp [art50Prohibited, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated,
+    assoc, either]
+
 @[legal_model] def art50Model : LegalModel (MineLandFacts → FactStatus) :=
   ⟨{ source := art50
      methods := [.literal]
@@ -452,6 +514,15 @@ example :
     (f : MineLandFacts) (refusedDemolition : FactStatus) : Art60Demolition :=
   let stage1 := (f.withinValidTerm.and f.coalMineConsent.not).and f.buildingOrStructure
   ⟨stage1, stage1.and refusedDemolition⟩
+
+/-- 有效期内未经同意修建才动员拆除，责令拆除另须拒拆。 -/
+theorem art60_status (f : MineLandFacts) (refused : FactStatus) :
+    evalArt60Demolition f refused =
+      ⟨.all [f.withinValidTerm, f.coalMineConsent.not, f.buildingOrStructure],
+       .all [f.withinValidTerm, f.coalMineConsent.not, f.buildingOrStructure, refused]⟩ := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp [evalArt60Demolition, FactStatus.all, FactStatus.and_established, assoc]
 
 @[legal_model] def art60Model : LegalModel (MineLandFacts → FactStatus → Art60Demolition) :=
   ⟨{ source := art60
@@ -608,6 +679,16 @@ example :
   let overdue := v.and overdueUncorrected
   ⟨v, overdue, overdue, v.and causedLoss⟩
 
+/-- 擅占专用设施须改正，清除和可并处罚款取决于逾期，赔偿另看损失。 -/
+theorem art61_status (k : DedicatedFacility) (mine use consent late loss : FactStatus) :
+    evalArt61Liability k mine use consent late loss =
+      let act := FactStatus.all [mine, use, consent.not]
+      let delayed := FactStatus.all [mine, use, consent.not, late]
+      ⟨act, delayed, delayed, .all [mine, use, consent.not, loss]⟩ := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp [evalArt61Liability, art51Violation, FactStatus.all, FactStatus.and_established, assoc]
+
 @[legal_model] def art61LiabilityModel :
     LegalModel (DedicatedFacility → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → Art61Liability) :=
   ⟨{ source := art61
@@ -692,5 +773,163 @@ example :
       ⟨.established, .established, .established, .negated⟩ ∧
     (evalArt61Liability .waterPipeline .established .established .negated .undetermined .established).fineEligible =
       .undetermined := by decide
+
+/-! ## 五、NormVerify 逐条核验投影（第 22、24、50、51、57、58、60、61 条） -/
+
+/-- 第22条回采率义务、确定权与复采鼓励。 -/
+@[legal_model, legal_non_action] inductive Art22RecoveryRule where
+  | complyMiningRulesAndRate
+  | determineRecoveryRate
+  | encourageSecondaryMining
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1Scope : LegalModel (List Art22RecoveryRule) :=
+  (art22p1.atPosition 22 "1" art22p1.quotation).literalModel
+    "开采煤炭资源须符合规程、遵守合理开采顺序并达到规定回采率。" "对应第22条第1款。" [.complyMiningRulesAndRate]
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Scope :=
+  art22p1Scope.mapSingleExplicit "开采煤炭资源必须符合煤矿开采规程，遵守合理的开采顺序，达到规定的煤炭资源回采率" [.complyMiningRulesAndRate]
+@[norm_projection] def art22p1Projection : LegalModel.EnumerationProjection art22p1Scope :=
+  art22p1Mapping.statement .duty "开采煤炭资源者"
+    (decode := art22p1Mapping.decodeWrapped "开采煤炭资源")
+
+@[legal_model] def art22p2Scope : LegalModel (List Art22RecoveryRule) :=
+  (art22p2.atPosition 22 "2" art22p2.quotation).literalModel
+    "煤炭资源回采率由国务院煤炭管理部门确定。" "对应第22条第2款。" [.determineRecoveryRate]
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Scope :=
+  art22p2Scope.mapSingleExplicit "煤炭资源回采率由国务院煤炭管理部门根据不同的资源和开采条件确定" [.determineRecoveryRate]
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Scope :=
+  art22p2Mapping.statement .authority "国务院煤炭管理部门"
+    (decode := art22p2Mapping.decodeExact "根据不同的资源和开采条件确定煤炭资源回采率" "煤炭资源回采率由国务院煤炭管理部门根据不同的资源和开采条件确定")
+
+@[legal_model] def art22p3Scope : LegalModel (List Art22RecoveryRule) :=
+  (art22p1.atPosition 22 "3" "国家鼓励煤矿企业进行复采或者开采边角残煤和极薄煤。").literalModel
+    "国家鼓励煤矿企业复采或开采边角残煤和极薄煤。" "对应第22条第3款。" [.encourageSecondaryMining]
+@[legal_model] def art22p3Mapping : LegalModel.EnumerationMapping art22p3Scope :=
+  art22p3Scope.mapSingleExplicit "国家鼓励煤矿企业进行复采或者开采边角残煤和极薄煤" [.encourageSecondaryMining]
+@[norm_projection] def art22p3Projection : LegalModel.EnumerationProjection art22p3Scope :=
+  art22p3Mapping.statement .purpose "国家"
+    (decode := art22p3Mapping.decodeWrapped "国家")
+
+/-- 第24条批准范围开采、禁止越界越层、禁止擅采保安煤柱及危险方法。 -/
+@[legal_model, legal_non_action] inductive Art24MiningSafetyRule where
+  | mineWithinApprovedScope
+  | noCrossBoundaryOrSeam
+  | noPillarOrDangerousMethod
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24p1DutyScope : LegalModel (List Art24MiningSafetyRule) :=
+  art24Model.withExpected [.mineWithinApprovedScope]
+@[legal_model] def art24p1DutyMapping : LegalModel.EnumerationMapping art24p1DutyScope :=
+  art24p1DutyScope.mapSingleExplicit "煤炭生产应当依法在批准的开采范围内进行，不得超越批准的开采范围越界、越层开采" [.mineWithinApprovedScope]
+@[norm_projection] def art24p1DutyProjection : LegalModel.EnumerationProjection art24p1DutyScope :=
+  art24p1DutyMapping.statement .duty "煤炭生产单位"
+    (decode := art24p1DutyMapping.decodeExact "依法在批准的开采范围内进行" "煤炭生产应当依法在批准的开采范围内进行，不得超越批准的开采范围越界、越层开采")
+
+@[legal_model] def art24p1BanScope : LegalModel (List Art24MiningSafetyRule) :=
+  (art24p1.atPosition 24 "1" "不得超越批准的开采范围越界、越层开采。").literalModel
+    "不得超越批准开采范围越界越层开采。" "对应第24条第1款后段。" [.noCrossBoundaryOrSeam]
+@[legal_model] def art24p1BanMapping : LegalModel.EnumerationMapping art24p1BanScope :=
+  art24p1BanScope.mapSingleExplicit "不得超越批准的开采范围越界、越层开采" [.noCrossBoundaryOrSeam]
+@[norm_projection] def art24p1BanProjection : LegalModel.EnumerationProjection art24p1BanScope :=
+  art24p1BanMapping.statement .prohibition "煤炭生产单位"
+
+@[legal_model] def art24p2Scope : LegalModel (List Art24MiningSafetyRule) :=
+  (art24p2.atPosition 24 "2" art24p2.quotation).literalModel
+    "采矿作业不得擅自开采保安煤柱或采用可能危及相邻煤矿安全的危险方法。" "对应第24条第2款。" [.noPillarOrDangerousMethod]
+@[legal_model] def art24p2Mapping : LegalModel.EnumerationMapping art24p2Scope :=
+  art24p2Scope.mapSingleExplicit "采矿作业不得擅自开采保安煤柱，不得采用可能危及相邻煤矿生产安全的决水、爆破、贯通巷道等危险方法" [.noPillarOrDangerousMethod]
+@[norm_projection] def art24p2Projection : LegalModel.EnumerationProjection art24p2Scope :=
+  art24p2Mapping.statement .prohibition "采矿作业者"
+    (decode := art24p2Mapping.decodeWrapped "采矿作业")
+
+/-- 第50条禁止未经同意在煤矿土地使用权有效期内种植养殖取土建房。 -/
+@[legal_model, legal_non_action] inductive Art50MineLandBan where
+  | noUnauthorizedLandActivities
+  deriving DecidableEq, Repr
+
+@[legal_model] def art50Scope : LegalModel (List Art50MineLandBan) :=
+  art50Model.withExpected [.noUnauthorizedLandActivities]
+@[legal_model] def art50Mapping : LegalModel.EnumerationMapping art50Scope :=
+  art50Scope.mapSingle "未经煤矿企业同意，任何单位或者个人不得在煤矿企业依法取得土地使用权的有效期间内在该土地上种植、养殖、取土或者修建建筑物、构筑物"
+@[norm_projection] def art50Projection : LegalModel.EnumerationProjection art50Scope :=
+  art50Mapping.statement .prohibition "任何单位或者个人"
+    (decode := art50Mapping.decodeWrapped "未经煤矿企业同意，任何单位或者个人")
+    (prerequisites := ["未经煤矿企业同意", "在煤矿企业依法取得土地使用权的有效期间内"])
+
+/-- 第51条禁止未经同意占用煤矿六类专用设施。 -/
+@[legal_model, legal_non_action] inductive Art51FacilityBan where
+  | noUnauthorizedFacilityOccupation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51Scope : LegalModel (List Art51FacilityBan) :=
+  art51Model.withExpected [.noUnauthorizedFacilityOccupation]
+@[legal_model] def art51Mapping : LegalModel.EnumerationMapping art51Scope :=
+  art51Scope.mapSingle "未经煤矿企业同意，任何单位或者个人不得占用煤矿企业的铁路专用线、专用道路、专用航道、专用码头、电力专用线、专用供水管路"
+@[norm_projection] def art51Projection : LegalModel.EnumerationProjection art51Scope :=
+  art51Mapping.statement .prohibition "任何单位或者个人"
+    (decode := art51Mapping.decodeWrapped "未经煤矿企业同意，任何单位或者个人")
+    (prerequisites := ["未经煤矿企业同意"])
+
+/-- 第57条未达规定回采率两阶段行政处罚。 -/
+@[legal_model, legal_non_action] inductive Art57RecoveryPenalty where
+  | correctOrStopProduction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57Scope : LegalModel (List Art57RecoveryPenalty) :=
+  recoveryRateModel.withExpected [.correctOrStopProduction]
+@[legal_model] def art57Mapping : LegalModel.EnumerationMapping art57Scope :=
+  art57Scope.mapSingle "违反本法第二十二条的规定，开采煤炭资源未达到国务院煤炭管理部门规定的煤炭资源回采率的，由煤炭管理部门责令限期改正；逾期仍达不到规定的回采率的，责令停止生产"
+@[norm_projection] def art57Projection : LegalModel.EnumerationProjection art57Scope :=
+  art57Mapping.statement .penalty "煤炭管理部门"
+    (decode := art57Mapping.decodeWrapped "违反本法第二十二条的规定，开采煤炭资源未达到国务院煤炭管理部门规定的煤炭资源回采率的，由煤炭管理部门")
+    (prerequisites := ["违反本法第二十二条的规定，开采煤炭资源未达到国务院煤炭管理部门规定的煤炭资源回采率的"])
+    (proceduralTiming := some "限期；逾期")
+
+/-- 第58条擅采保安煤柱或采用危险方法采矿综合法律责任。 -/
+@[legal_model, legal_non_action] inductive Art58DangerPenalty where
+  | stopFineCriminalAndCivil
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58Scope : LegalModel (List Art58DangerPenalty) :=
+  art58LiabilityModel.withExpected [.stopFineCriminalAndCivil]
+@[legal_model] def art58Mapping : LegalModel.EnumerationMapping art58Scope :=
+  art58Scope.mapSingle "违反本法第二十四条的规定，擅自开采保安煤柱或者采用危及相邻煤矿生产安全的危险方法进行采矿作业的，由劳动行政主管部门会同煤炭管理部门责令停止作业；由煤炭管理部门没收违法所得，并处违法所得一倍以上五倍以下的罚款；构成犯罪的，由司法机关依法追究刑事责任；造成损失的，依法承担赔偿责任"
+@[norm_projection] def art58Projection : LegalModel.EnumerationProjection art58Scope :=
+  art58Mapping.statement .penalty "劳动行政主管部门会同煤炭管理部门；煤炭管理部门；司法机关"
+    (decode := art58Mapping.decodeExact
+      "责令停止作业；没收违法所得，并处违法所得一倍以上五倍以下的罚款；构成犯罪的，依法追究刑事责任；造成损失的，依法承担赔偿责任"
+      "违反本法第二十四条的规定，擅自开采保安煤柱或者采用危及相邻煤矿生产安全的危险方法进行采矿作业的，由劳动行政主管部门会同煤炭管理部门责令停止作业；由煤炭管理部门没收违法所得，并处违法所得一倍以上五倍以下的罚款；构成犯罪的，由司法机关依法追究刑事责任；造成损失的，依法承担赔偿责任")
+    (prerequisites := ["违反本法第二十四条的规定，擅自开采保安煤柱或者采用危及相邻煤矿生产安全的危险方法进行采矿作业的"])
+    (quantityConstraint := some "违法所得一倍以上五倍以下的罚款")
+
+/-- 第60条擅建建筑物构筑物动员拆除与责令拆除。 -/
+@[legal_model, legal_non_action] inductive Art60DemolitionPenalty where
+  | mobilizeOrOrderDemolition
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60Scope : LegalModel (List Art60DemolitionPenalty) :=
+  art60Model.withExpected [.mobilizeOrOrderDemolition]
+@[legal_model] def art60Mapping : LegalModel.EnumerationMapping art60Scope :=
+  art60Scope.mapSingle "违反本法第五十条的规定，未经煤矿企业同意，在煤矿企业依法取得土地使用权的有效期间内在该土地上修建建筑物、构筑物的，由当地人民政府动员拆除；拒不拆除的，责令拆除"
+@[norm_projection] def art60Projection : LegalModel.EnumerationProjection art60Scope :=
+  art60Mapping.statement .penalty "当地人民政府"
+    (decode := art60Mapping.decodeWrapped "违反本法第五十条的规定，未经煤矿企业同意，在煤矿企业依法取得土地使用权的有效期间内在该土地上修建建筑物、构筑物的，由当地人民政府")
+    (prerequisites := ["违反本法第五十条的规定，未经煤矿企业同意，在煤矿企业依法取得土地使用权的有效期间内在该土地上修建建筑物、构筑物的"])
+
+/-- 第61条擅占专用设施责改、强制清除、罚款及民事赔偿。 -/
+@[legal_model, legal_non_action] inductive Art61FacilityPenalty where
+  | correctRemoveFineAndCompensate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art61Scope : LegalModel (List Art61FacilityPenalty) :=
+  art61LiabilityModel.withExpected [.correctRemoveFineAndCompensate]
+@[legal_model] def art61Mapping : LegalModel.EnumerationMapping art61Scope :=
+  art61Scope.mapSingle "违反本法第五十一条的规定，未经煤矿企业同意，占用煤矿企业的铁路专用线、专用道路、专用航道、专用码头、电力专用线、专用供水管路的，由县级以上地方人民政府责令限期改正；逾期不改正的，强制清除，可以并处五万元以下的罚款；造成损失的，依法承担赔偿责任"
+@[norm_projection] def art61Projection : LegalModel.EnumerationProjection art61Scope :=
+  art61Mapping.statement .penalty "违反本法第五十一条规定的单位或个人"
+    (decode := art61Mapping.decodeWrapped "违反本法第五十一条的规定，未经煤矿企业同意，占用煤矿企业的铁路专用线、专用道路、专用航道、专用码头、电力专用线、专用供水管路的，")
+    (prerequisites := ["未经煤矿企业同意，占用煤矿企业的铁路专用线、专用道路、专用航道、专用码头、电力专用线、专用供水管路"])
+    (proceduralTiming := some "逾期不改正时强制清除")
+    (quantityConstraint := some "五万元以下的罚款")
 
 end CnLaw.Semantics.CoalLaw

@@ -120,6 +120,13 @@ attribute [legal_auxiliary "主体类别尚未核定的输入状态"] Applicant.
     | .unknown => .undetermined
   listed.and (capable.and prohibited.not)
 
+/-- 担保人须属列举主体、有担保能力且无法定禁止，任一条件明确不符即排除。 -/
+theorem eligible_status (a : Applicant) (c p : FactStatus) :
+    eligible a c p =
+      if a = .outside ∨ c = .negated ∨ p = .established then .negated
+      else if a ≠ .unknown ∧ c = .established ∧ p = .negated then .established else .undetermined := by
+  cases a <;> cases c <;> cases p <;> rfl
+
 @[legal_source] def art67 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_010", "2021-04-29", 67, "1"⟩
   quotation := "具有履行海关事务担保能力的法人、其他组织或者公民，可以成为担保人。法律规定不得为担保人的除外。"

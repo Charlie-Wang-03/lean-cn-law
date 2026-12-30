@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_069",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.heavier_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_certificate_link"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.valuation_split"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.fake_fine_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.poor_fine_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_fine_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.detention_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.unknown_value"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.missing_income"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.independent_crime"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.severity_scope"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.heavier_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_results"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.personal_result"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_fine_absolute_minimum"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.DrugLiability",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.DrugLiability.unit_unknown_at_minimum"
+  }
+]

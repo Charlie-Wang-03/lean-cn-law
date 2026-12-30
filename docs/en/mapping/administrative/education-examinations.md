@@ -16,4 +16,8 @@ Each five-item list drives the three-valued disjunction through `candidateActMap
 | Art. 80 detention | Serious conduct by an individual is tested independently even without gains. 5 and 15 days qualify, 4 and 16 fail. An organization's conduct is not automatically imputed to its officers. | `detention_iff` |
 | Art. 77 paras. 2–4 (backfill) | [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `CnLaw.Findings.NationalAudit.Administrative`, codes the absence of an express suspension in para. 4 as 0 and compares it with 1–3 years for a colluding identity lender and 2–5 for an impersonator. The second theorem checks only a hypothetical amendment's lower bound. | `education_art77_organizer_lighter_than_lender`, `education_art77_patched_organizer_at_least_lender` |
 
+| Article | Three-valued result | Theorem |
+| --- | --- | --- |
+| Art. 80 | Unknown gain cannot override an excluded disruption or make a zero fine valid | `monetary_status` |
+
 Existing Art. 77 lead `61ef340a68b7` remains under review. Suspension alone cannot rank overall liability. Art. 9 of the [2012 examination irregularities measures under Ministry of Education Order 33](https://www.moe.gov.cn/jyb_xxgk/xxgk/zhengce/guizhang/202112/t20211206_585123.html) was checked for context. How invalidation of results and the scope of suspension interact with Art. 79 requires legal review. The model leaves out regulatory conditions, public security referrals, criminal liability, staff discipline, individual mitigation and combined enforcement. No new defect is asserted.

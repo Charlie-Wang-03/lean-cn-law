@@ -39,6 +39,12 @@
     "law_id": "cn_05_042",
     "article": "48",
     "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.appointment_status"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
     "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.omitted_report"
   },
   {

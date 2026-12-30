@@ -1,6 +1,6 @@
 ## 认定复核、客运职责与措施权限
 
-[《中华人民共和国反恐怖主义法》](https://gzca.miit.gov.cn/zwgk/wlxxaq/zcfg/art/2022/art_a44502d34da84e4c8a635f90b096a062.html)（`cn_04_060`）自 2016-01-01 施行。[修正决定](https://renda.bjtzh.gov.cn/renda/zlk/flfg/2026052215393447568/index.shtml)自 2018-04-27 施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14)列明该修正版。所引片段与固定镜像一致。模块 `CnLaw.Semantics.Administrative.Counterterrorism.Measures`。
+[《中华人民共和国反恐怖主义法》](https://gzca.miit.gov.cn/zwgk/wlxxaq/zcfg/art/2022/art_a44502d34da84e4c8a635f90b096a062.html)（`cn_04_060`）自 2016-01-01 施行。[修正决定](https://renda.bjtzh.gov.cn/renda/zlk/flfg/2026052215393447568/index.shtml)自 2018-04-27 施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14)列明该修正版。所引片段与固定镜像一致。模块 `CnLaw.Semantics.Administrative.Counterterrorism.Measures`，命名空间 `CnLaw.Semantics.Counterterrorism.Measures`。
 
 | 条款 | 核验条件与效果 | 证明 |
 | --- | --- | --- |
@@ -13,6 +13,17 @@
 | 53(3) | 不得超过包括本数。0、2、3 个整月均未超限，3 个月再多 1 日或满 4 个月超限。期限未核则待定。 | `within_limit`、`over_limit`、`missing_duration` |
 | 53(3), 54 | 无需继续即应及时解除。期限届满未立案侦查也应解除。因此恰满 3 个月既可符合上限，又可触发解除义务。 | `release_iff`、`at_cap_release`、`early_release` |
 | 61(2) | 第 3 至 5 项须省级以上决定或批准，第 6 项须设区的市级以上决定。仅有省级批准不能代替后一决定。另查时间、空间范围明确并向社会公布。 | `split_authority`、`provincial_decision`、`unknown_group`、`publicity_iff` |
+
+| 条款 | 三态判断 | 定理 |
+| --- | --- | --- |
+| 第12条 | 仅在范围明确时核对认定与公告是否均成立 | `announcement_status` |
+| 第15条 | 分别核对申请权与申请行为，主体未确认或不服与申请记录矛盾时两项待核 | `petition_status` |
+| 第15条 | 有权机关作出维持或撤销决定才确认终局性，其余待核 | `finality_status` |
+| 第21条 | 范围内须查验身份，身份不明或拒查时禁止服务，范围未确认时两项待核 | `passenger_status` |
+| 第34条 | 管理主体和重点目标均确认后按进入事实判断安检义务 | `station_status` |
+| 第35条 | 确认营运单位适用后须同时配备安保人员、设备和设施 | `operator_status` |
+| 第53条 | 调查已确认时同时核对县级以上批准、危险程度和措施选择 | `order_status` |
+| 第53、54条 | 无需继续或期满未立案任一成立即应解除，两条路径均排除才否定 | `release_status` |
 
 申请资格、实际申请和决定最终性分别核定。记录同时显示并无不服却已申请时，申请判断待核。未核实决定内容时，最终性待核。第 15 条第 2 款解冻见[资产冻结专题](counterterrorism.md)。
 

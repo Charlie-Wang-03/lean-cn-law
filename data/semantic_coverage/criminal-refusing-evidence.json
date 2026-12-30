@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "311",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalRefusingEvidence.art311_refusing_evidence_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "311",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalRefusingEvidence.art311_fixed_term_bounds_iff"
+  }
+]

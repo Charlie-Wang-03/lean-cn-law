@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art121_hijacking_aircraft_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art121_hijacking_aircraft_aggravating_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art121_hijacking_aircraft_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art121_hijacking_aircraft_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "122",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art122_hijacking_vessel_vehicle_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "122",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art122_hijacking_vessel_vehicle_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "122",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art122_hijacking_vessel_vehicle_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "122",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art122_hijacking_vessel_vehicle_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.HijackingTransportCrimes",
+    "theorem": "CnLaw.Semantics.CriminalHijackingTransport.art121_hijacking_aircraft_death_tier_after_art49_iff"
+  }
+]

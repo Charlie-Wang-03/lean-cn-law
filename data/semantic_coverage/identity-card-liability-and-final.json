@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_042",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art16_sanction_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art17_sanction_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art16_art17_fine_boundary"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art17_card_seizure_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art18_forge_alter_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.art18_criminal_activity_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.police_misconduct_liability_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.police_justified_delay_excluded"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.card_fee_rule_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.replacement_excluded_from_fee_relief"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.treasury_remittance_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.military_special_rule_iff"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.transitional_card_validity_spec"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal",
+    "theorem": "CnLaw.Semantics.Administrative.IdentityCard.LiabilityAndFinal.new_gen_cutoff_iff"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.taxAdministrationLawful_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.taxAdministrationLawful_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.implementingRegulationAuthorized_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.implementingRegulationAuthorized_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.art13_commencement_and_repeal_boundary"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration.art13_concrete_2012_01_01_boundaries"
+  }
+]

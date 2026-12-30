@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_04_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal.withinThree_status"
+  },
+  {
+    "law_id": "cn_04_014",
     "article": "31",
     "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal",
     "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal.homeBan_iff"

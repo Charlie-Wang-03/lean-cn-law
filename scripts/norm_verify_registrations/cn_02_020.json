@@ -1,0 +1,13 @@
+{
+  "law": "cn_02_020",
+  "edition": "1990-12-28",
+  "models": [
+    "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "CnLaw.Semantics.Constitutional.TreatyProcedure.ConclusionApprovalAndFiling",
+    "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_020/source.json",
+    "file": "articles"
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_09_004",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.settlement_exact"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.settlementChoicesMap_decode_pinned"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.settlementWithdrawalGapMapping_decode_pinned"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.renewal_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.renewal_pending"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.mediation_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.mediation_outcome"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.formalities_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.receipt_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.one_signature"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.Settlement",
+    "theorem": "CnLaw.Semantics.Arbitration.Settlement.prior_repudiation"
+  }
+]

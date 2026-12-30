@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.missing_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.any_omission_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.registration_still_needed"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.management_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.head_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.appointment_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.participation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.dated_route_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.unresolved_route"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.acquisition_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.registration_day"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.civil_scope_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.state_asset_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.industry_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Education.SchoolStatus",
+    "theorem": "CnLaw.Semantics.Administrative.Education.SchoolStatus.school_sources"
+  }
+]

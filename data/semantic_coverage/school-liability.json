@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_04_040",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Liability",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Liability.separate_referrals"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Liability",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Liability.school_routes"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Liability",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Liability.agency_routes"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.Liability",
+    "theorem": "CnLaw.Semantics.PrivateEducation.Liability.positive_fine"
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_07_017",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.legislativePurpose_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.isDeepSeabedArea_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.statuteApplies_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.domestic_or_foreign_jurisdiction_excluded"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.principlesComplied_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.legitimateRightsProtected_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.art2_vs_art3_activity_scope_gap"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.statePlanningAndPolicy_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.oceanAuthoritySupervision_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.otherDepartmentsManagement_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.intlCooperationSupported_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.pollutionPrevention_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.biodiversityProtection_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.sciTechAndTalentSupport_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.enterpriseRdSupport_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.publicPlatformSupport_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.popularScienceEncouraged_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.supervisionDuty_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.qualifiesAsExploration_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.qualifiesAsDevelopment_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.qualifiesAsResourceSurvey_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.non_commercial_survey_not_development"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.developmentTaxRule_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.art28_non_development_out_of_scope"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.art29_commencement_boundary"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.DeepSeabed.GeneralAndResearch.art29_exact_dates"
+  }
+]

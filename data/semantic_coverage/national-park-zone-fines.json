@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_07_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.adjacent_tiers_meet"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.tiers_monotone"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.in_scope_cap_below_construction_cap"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.bands_overlap_at_two_hundred_thousand"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.core_not_lighter"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.out_of_scope_strictly_heavier"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ZoneFines",
+    "theorem": "CnLaw.Semantics.NationalParkZoneFines.tenfold_gap"
+  }
+]

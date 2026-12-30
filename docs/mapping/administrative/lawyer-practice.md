@@ -11,14 +11,14 @@
 | 8 | 普通条件须全部具备。考试制度实施前的两类凭证同效，律所实习满1年含本数。 | `ordinary_iff` |
 | 9.3 | 受理至审查限20日，省级收到报送材料至审核决定限10日，均含末日。21日和9日相加虽为30日，首段仍超期。 | `separate_limits`, `no_pooling` |
 | 9.3 | 受理部门须向省、自治区或直辖市人民政府司法行政部门报送审查意见和全部申请材料。报送不证明已收到。 | `forwarding_iff` |
-| 10 | 无或限制民事行为能力、开除公职、吊销律师或公证员执业证书各自足以拒发。逐罪排除过失，不能抵消其他受刑罚的非过失犯罪。 | `negligence_only`, `independent_bars` |
+| 10 | 无或限制民事行为能力、开除公职、吊销律师或公证员执业证书各自足以拒发。逐罪排除过失，不能抵消其他受刑罚的非过失犯罪。 | `negligence_only`, `independent_bars`, `refusal_status` |
 | 11 | 本科以上、紧缺领域专业工作满15年、专职申请和国务院司法行政部门考核合格均须具备。高级职称或同等水平两条路径均另查专业法律知识。 | `specialist_iff` |
-| 12 | 已准予执业后，不正当取证或准予时不合条件均触发省级部门撤销决定、注销证书两项义务。只办一项不算完成。 | `both_steps` |
-| 14 | 公务员不得兼任执业律师。律师在各级人大常委会任职为组成人员期间，诉讼代理和辩护均受限。 | `distinct_restrictions` |
-| 38 | 自行调查须有律师执业证、律所证明且与承办事务有关。受委托且案情需要时，可向检法机关申请收集、调取证据，申请通知证人出庭只列法院。 | `inquiry_requirements`, `witness_route` |
-| 40.2 | 法庭代理或辩护意见须排除危害国家安全、恶意诽谤他人、严重扰乱法庭秩序三类言论才确认本款保护。 | `protected_iff` |
-| 41.2 | 执业知悉且委托人或其他人不愿泄露时，须属准备或正在实施犯罪，并危害国家安全、公共安全或严重危害他人人身安全，才适用例外。纯财产损失不单独触发。 | `property_alone`, `danger_and_stage`, `confidentiality_subject` |
-| 51.1.4 | 律师从法院或检察院离任后担任诉讼代理人或辩护人，二年期末日仍在限内。对照是否另要求曾任法官、检察官。律师身份或离任后这一顺序未确认时未决。 | `last_day`, `role_difference`, `missing_period`, `outside_subject`, `departure_required` |
+| 12 | 已准予执业后，不正当取证或准予时不合条件均触发省级部门撤销决定、注销证书两项义务。只办一项不算完成。 | `both_steps`、`revocation_status` |
+| 14 | 公务员不得兼任执业律师。律师在各级人大常委会任职为组成人员期间，诉讼代理和辩护均受限。 | `distinct_restrictions`、`committee_status` |
+| 38 | 自行调查须有律师执业证、律所证明且与承办事务有关。受委托且案情需要时，可向检法机关申请收集、调取证据，申请通知证人出庭只列法院。 | `inquiry_requirements`, `witness_route`, `requestEvidence_status` |
+| 40.2 | 法庭代理或辩护意见须排除危害国家安全、恶意诽谤他人、严重扰乱法庭秩序三类言论才确认本款保护。 | `protected_iff`、`immunity_status` |
+| 41.2 | 执业知悉且委托人或其他人不愿泄露时，须属准备或正在实施犯罪，并危害国家安全、公共安全或严重危害他人人身安全，才适用例外。纯财产损失不单独触发。 | `property_alone`, `danger_and_stage`, `confidentiality_subject`, `confidentiality_status` |
+| 51.1.4 | 律师从法院或检察院离任后担任诉讼代理人或辩护人，二年期末日仍在限内。对照是否另要求曾任法官、检察官。律师身份或离任后这一顺序未确认时未决。 | `last_day`, `role_difference`, `missing_period`, `outside_subject`, `departure_required`, `postService_status` |
 
 **建模前提与反例**
 

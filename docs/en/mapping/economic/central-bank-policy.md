@@ -6,7 +6,7 @@ Module `CnLaw.Semantics.Economic.CentralBank.PolicyAndInspection` · namespace `
 
 | Provision | Test and limits | Proofs |
 | --- | --- | --- |
-| 5(1)–(2) | Annual money supply, interest rates, exchange rates and other important matters designated by the State Council require prior approval. Other monetary policy decisions must be implemented immediately and require filing. If only designation remains uncertain, the filing route remains unresolved. | `approval_iff`, `immediate_iff`, `residual_filing` |
+| 5(1)–(2) | Annual money supply, interest rates, exchange rates and other important matters designated by the State Council require prior approval. Other monetary policy decisions must be implemented immediately and require filing. If only designation remains uncertain, the filing route remains unresolved. | `approval_iff`, `immediate_iff`, `residual_filing`, `immediate_status` |
 | 18(1)–(2) | Check unified printing and issuance by the central bank separately. For a new issue, any confirmed omission of the issue date, denomination, pattern, style or specifications establishes incomplete disclosure. | `unified_iff`, `missing_detail` |
 | 20 | Printing or selling token vouchers triggers the prohibition if the actor intends them to replace renminbi in market circulation. Proven conduct with unresolved purpose leaves the result open. | `substitution_iff` |
 | 26 | Need supports opening an account for a covered institution. The overdraft prohibition applies to its account regardless of need. | `account_limits` |

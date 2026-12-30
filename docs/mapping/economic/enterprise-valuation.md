@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 5、47 | 第5条的四类国家出资企业中，只有国有资本参股公司未列入第47条。即使清算，也不能只据这一条要求参股公司评估。 | `scope_difference`、`participation_limit` |
 | 47 | 国有独资企业、国有独资公司、国有资本控股公司有合并、分立、改制、转让重大财产、以非货币财产对外投资、清算任一情形，或另有规定要求评估，即触发本条。仅有转让事实，重大性未定且无其他依据时，结果待定。 | `triggers_iff`、`transfer_boundary`、`unknown_kind` |
-| 48 | 须实际委托依法设立且符合条件的评估机构。事项须报经履行出资人职责的机构决定时，还须向该机构报告委托情况。合格委托不能弥补漏报。 | `proper_appointment`、`omitted_report`、`independent_report`、`unknown_client` |
+| 48 | 须实际委托依法设立且符合条件的评估机构。事项须报经履行出资人职责的机构决定时，还须向该机构报告委托情况。合格委托不能弥补漏报。 | `proper_appointment`、`appointment_status`、`omitted_report`、`independent_report`、`unknown_client` |
 | 47、48 | 控股公司清算触发评估。是否还须报告委托情况，取决于决定权限。权限未核定时，报告义务待定。 | `liquidation_and_report` |
 | 49 | 逐一核对上述三类企业及其董事、监事、高级管理人员。如实提供情况和资料与串通作价分开判断，即使资料属实也可能串通。 | `collusion_iff`、`distinct_breaches`、`unknown_employer` |
 | 50 | 受托机构及其工作人员均须守法、遵守行政法规及执业准则，独立、客观、公正地评估。第二句单列机构对自己出具的报告负责，无须先证明执业违规。 | `practice_breach`、`report_responsibility` |

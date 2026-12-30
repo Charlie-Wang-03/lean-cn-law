@@ -9,6 +9,12 @@
     "law_id": "cn_07_008",
     "article": "20",
     "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.huntingBars_status"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
     "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.period_exception"
   },
   {
@@ -16,6 +22,12 @@
     "article": "21",
     "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
     "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.application_split"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.specialApplication_status"
   },
   {
     "law_id": "cn_07_008",
@@ -49,9 +61,21 @@
   },
   {
     "law_id": "cn_07_008",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.originProof_status"
+  },
+  {
+    "law_id": "cn_07_008",
     "article": "29",
     "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
     "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.verified_output"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.directMark_status"
   },
   {
     "law_id": "cn_07_008",
@@ -64,6 +88,12 @@
     "article": "29",
     "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
     "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.purchase_invariant"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.nationalTrade_status"
   },
   {
     "law_id": "cn_07_008",
@@ -88,6 +118,12 @@
     "article": "31",
     "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
     "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.captive_land"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.WildlifeProtection.Permits",
+    "theorem": "CnLaw.Semantics.WildlifeProtection.Permits.foodBans_status"
   },
   {
     "law_id": "cn_07_008",

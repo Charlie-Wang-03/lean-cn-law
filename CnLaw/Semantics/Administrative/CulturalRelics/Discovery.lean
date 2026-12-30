@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Administrative.FixedFines.Administrative
@@ -21,11 +22,11 @@ private def anyStatus {α : Type} (items : List α) (status : α → FactStatus)
 /-! ## 第46条 -/
 
 @[legal_source] def discoveryText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", 46, "1"⟩
+  provision := ⟨.registered "cn_04_004", "2024-11-08", 46, "1"⟩
   quotation := "在建设工程、农业生产等活动中，任何单位或者个人发现文物或者疑似文物的，应当保护现场，立即报告当地文物行政部门；文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见。文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助；发现重要文物的，应当立即上报国务院文物行政部门，国务院文物行政部门应当在接到报告后十五日内提出处理意见。"
 
 @[legal_source] def ownershipText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", 46, "2"⟩
+  provision := ⟨.registered "cn_04_004", "2024-11-08", 46, "2"⟩
   quotation := "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿。"
 
 /-- 文物、疑似文物任一类别均可触发保护和报告义务。 -/
@@ -54,6 +55,12 @@ private def anyStatus {α : Type} (items : List α) (status : α → FactStatus)
     | .relic => relic
     | .suspected => suspected
   (inActivity.and reportable, inActivity.and relic)
+
+/-- 活动中发现疑似文物即须保护现场并报告，国家所有和禁止行为另看文物属性。 -/
+theorem discovery_status (a r s : FactStatus) :
+    discovery a r s =
+      ((a.and r).or (a.and s), a.and r) := by
+  cases a <;> cases r <;> cases s <;> rfl
 
 @[legal_model] def discoveryBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -96,7 +103,7 @@ example :
 /-! ## 第76条 -/
 
 @[legal_source] def sortingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", 76, "1"⟩
+  provision := ⟨.registered "cn_04_004", "2024-11-08", 76, "1"⟩
   quotation := "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。移交拣选文物，应当给予合理补偿。"
 
 /-- 四类单位中任一身份即可满足共同拣选的单位身份条件。 -/
@@ -128,6 +135,15 @@ example :
     | .paperMill => paperMill
     | .recycler => recycler
   listed.and mixed
+
+/-- 四类单位任一身份与文物混入情况共同决定拣选义务。 -/
+theorem jointSorting_status (b s p r m : FactStatus) :
+    jointSorting b s p r m =
+      if m = .negated then .negated
+      else if m = .established then FactStatus.any [b, s, p, r]
+      else (FactStatus.any [b, s, p, r]).and .undetermined := by
+  change (FactStatus.any [b, s, p, r]).and m = _
+  cases m <;> simp [FactStatus.and_established, FactStatus.and_negated]
 
 @[legal_model] def sortingBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -179,8 +195,8 @@ example :
 /-! ## 第91条 -/
 
 @[legal_source] def sanctionText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", 91, "1"⟩
-  quotation := "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：（一）发现文物隐匿不报或者拒不上交；（二）未按照规定移交拣选文物。"
+  provision := ⟨.registered "cn_04_004", "2024-11-08", 91, "1"⟩
+  quotation := "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：\n（一）发现文物隐匿不报或者拒不上交；\n（二）未按照规定移交拣选文物。"
 
 /-- 第一项的隐匿不报与拒不上交为两个选择分支，第二项独立成立。 -/
 @[legal_model, legal_action] inductive Violation where
@@ -220,6 +236,13 @@ example :
     | .transferBreach => transferBreach
   (act, act.and serious)
 
+/-- 隐匿不报或拒交须以发现文物为前提，违规移交可独立触发追缴和警告，罚款另需情节严重。 -/
+theorem consequences_status (r h f b s : FactStatus) :
+    consequences r h f b s =
+      let breach := (r.and (h.or f)).or b
+      (breach, breach.and s) := by
+  cases r <;> cases h <;> cases f <;> cases b <;> rfl
+
 @[legal_model] def consequencesBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
   ⟨{ source := sanctionText, methods := [.literal, .systematic]
@@ -254,6 +277,14 @@ example :
   let duty := (disposition historic needed retained .undetermined).2.1
   consequences .negated .negated .negated (duty.and noncompliance) serious
 
+/-- 历史货币、研究必需和人民银行留用任一不成立即须移交，违规后再按情节判断罚款。 -/
+theorem sortingConsequences_status (h n p b s : FactStatus) :
+    sortingConsequences h n p b s =
+      let breach := (h.not.or (n.not.or p.not)).and b
+      (breach, breach.and s) := by
+  simp only [sortingConsequences, disposition, consequences_status]
+  cases h <;> cases n <;> cases p <;> cases b <;> rfl
+
 @[legal_model] def sortingConsequencesBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
   ⟨{ source := sanctionText, methods := [.literal, .systematic]
@@ -283,5 +314,212 @@ theorem fine_bridge (r h f b s unit : Bool) (fen : Nat) :
   rw [RelicTransfer.admissible_iff]
   cases r <;> cases h <;> cases f <;> cases b <;> cases s <;> simp [consequences, anyStatus, violations,
     FactStatus.ofBool, FactStatus.and, FactStatus.or]
+
+/-! ## 逐条原文—规则机器核验投影（第 46、76、91 条） -/
+
+/-- 本模块《文物保护法》发现、拣选与追缴各规范分句类别。 -/
+@[legal_model, legal_non_action] inductive RelicDiscoveryNormClause where
+  | art46p1ProtectAndReport
+  | art46p1DepartmentResponseDeadlines
+  | art46p1SceneProtectionAndAssist
+  | art46p1ImportantRelicReportUp
+  | art46p1StateCouncilOpinionDeadline
+  | art46p2StateOwnershipNoHoarding
+  | art76JointSortingDuty
+  | art76TransferOrPbcRetention
+  | art76ReasonableCompensation
+  | art91RecoveryWarningAndFineIntro
+  deriving DecidableEq, Repr
+
+/-- 第 91 条两项违法行为列举。 -/
+@[legal_model, legal_non_action] inductive Art91ViolationItem where
+  | concealOrRefuseSurrender
+  | failureToTransferSorted
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p1ReportClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (discoveryText.atPosition (.ordinary 46) "1"
+    "在建设工程、农业生产等活动中，任何单位或者个人发现文物或者疑似文物的，应当保护现场，立即报告当地文物行政部门").literalModel
+    "发现文物或者疑似文物的，应当保护现场并立即报告当地文物行政部门。"
+    "仅核对第 46 条第 1 款第一分句的现场保护与立即报告义务。"
+    [.art46p1ProtectAndReport]
+
+@[legal_model] def art46p1ReportMapping : LegalModel.EnumerationMapping art46p1ReportClause :=
+  art46p1ReportClause.mapSingleExplicit
+    "在建设工程、农业生产等活动中，任何单位或者个人发现文物或者疑似文物的，应当保护现场，立即报告当地文物行政部门"
+    [.art46p1ProtectAndReport]
+
+@[norm_projection] def art46p1ReportProjection : LegalModel.EnumerationProjection art46p1ReportClause :=
+  art46p1ReportMapping.statement .duty "任何单位或者个人"
+    (decode := art46p1ReportMapping.decodeExact
+      "保护现场，立即报告当地文物行政部门"
+      "在建设工程、农业生产等活动中，任何单位或者个人发现文物或者疑似文物的，应当保护现场，立即报告当地文物行政部门")
+    (prerequisites := ["在建设工程、农业生产等活动中发现文物或者疑似文物的"])
+
+@[legal_model] def art46p1DeadlineClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (discoveryText.atPosition (.ordinary 46) "1"
+    "文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见。").literalModel
+    "文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见。"
+    "仅核对第 46 条第 1 款第二分句的接报赶赴与七日处理意见程序。"
+    [.art46p1DepartmentResponseDeadlines]
+
+@[legal_model] def art46p1DeadlineMapping : LegalModel.EnumerationMapping art46p1DeadlineClause :=
+  art46p1DeadlineClause.mapSingleExplicit "文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见" [.art46p1DepartmentResponseDeadlines]
+
+@[norm_projection] def art46p1DeadlineProjection : LegalModel.EnumerationProjection art46p1DeadlineClause :=
+  art46p1DeadlineMapping.statement .procedure "文物行政部门"
+    (decode := art46p1DeadlineMapping.decodeExact
+      "在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见"
+      "文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见")
+    (proceduralTiming := some "接到报告后二十四小时内赶赴现场，七日内提出处理意见")
+
+@[legal_model] def art46p1AssistClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (discoveryText.atPosition (.ordinary 46) "1"
+    "文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助").literalModel
+    "文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助。"
+    "仅核对第 46 条第 1 款第三分句的保护现场与协助义务。"
+    [.art46p1SceneProtectionAndAssist]
+
+@[legal_model] def art46p1AssistMapping : LegalModel.EnumerationMapping art46p1AssistClause :=
+  art46p1AssistClause.mapSingleExplicit "文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助" [.art46p1SceneProtectionAndAssist]
+
+@[norm_projection] def art46p1AssistProjection : LegalModel.EnumerationProjection art46p1AssistClause :=
+  art46p1AssistMapping.statement .duty "文物行政部门"
+    (decode := art46p1AssistMapping.decodeExact
+      "采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助"
+      "文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助")
+
+@[legal_model] def art46p1ImportantClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (discoveryText.atPosition (.ordinary 46) "1"
+    "发现重要文物的，应当立即上报国务院文物行政部门").literalModel
+    "发现重要文物的，应当立即上报国务院文物行政部门。"
+    "仅核对第 46 条第 1 款第四分句的重要文物立即上报程序。"
+    [.art46p1ImportantRelicReportUp]
+
+@[legal_model] def art46p1ImportantMapping : LegalModel.EnumerationMapping art46p1ImportantClause :=
+  art46p1ImportantClause.mapSingleExplicit "发现重要文物的，应当立即上报国务院文物行政部门" [.art46p1ImportantRelicReportUp]
+
+@[norm_projection] def art46p1ImportantProjection : LegalModel.EnumerationProjection art46p1ImportantClause :=
+  art46p1ImportantMapping.statement .procedure "文物行政部门"
+    (decode := art46p1ImportantMapping.decodeExact
+      "发现重要文物的，应当立即上报国务院文物行政部门"
+      "发现重要文物的，应当立即上报国务院文物行政部门")
+    (prerequisites := ["发现重要文物的"])
+
+@[legal_model] def art46p1CentralClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (discoveryText.atPosition (.ordinary 46) "1"
+    "国务院文物行政部门应当在接到报告后十五日内提出处理意见。").literalModel
+    "国务院文物行政部门应当在接到报告后十五日内提出处理意见。"
+    "仅核对第 46 条第 1 款第五分句的十五日处理意见程序。"
+    [.art46p1StateCouncilOpinionDeadline]
+
+@[legal_model] def art46p1CentralMapping : LegalModel.EnumerationMapping art46p1CentralClause :=
+  art46p1CentralClause.mapSingleExplicit "国务院文物行政部门应当在接到报告后十五日内提出处理意见" [.art46p1StateCouncilOpinionDeadline]
+
+@[norm_projection] def art46p1CentralProjection : LegalModel.EnumerationProjection art46p1CentralClause :=
+  art46p1CentralMapping.statement .procedure "国务院文物行政部门"
+    (decode := art46p1CentralMapping.decodeExact
+      "在接到报告后十五日内提出处理意见"
+      "国务院文物行政部门应当在接到报告后十五日内提出处理意见")
+    (proceduralTiming := some "接到报告后十五日内")
+
+@[legal_model] def art46p2Clause : LegalModel (List RelicDiscoveryNormClause) :=
+  ownershipText.literalModel
+    "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿。"
+    "仅核对第 46 条第 2 款的国有归属与禁止哄抢私分藏匿规范。"
+    [.art46p2StateOwnershipNoHoarding]
+
+@[legal_model] def art46p2Mapping : LegalModel.EnumerationMapping art46p2Clause :=
+  art46p2Clause.mapSingleExplicit "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿" [.art46p2StateOwnershipNoHoarding]
+
+@[norm_projection] def art46p2Projection : LegalModel.EnumerationProjection art46p2Clause :=
+  art46p2Mapping.statement .prohibition "任何单位或者个人"
+    (decode := art46p2Mapping.decodeExact
+      "不得哄抢、私分、藏匿依照前款规定发现的文物"
+      "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿")
+    (prerequisites := ["依照前款规定发现的文物属于国家所有"])
+
+@[legal_model] def art76JointClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (sortingText.atPosition (.ordinary 76) "1"
+    "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。").literalModel
+    "银行、冶炼厂、造纸厂以及废旧物资回收单位应当与当地文物行政部门共同负责拣选掺杂文物。"
+    "仅核对第 76 条第 1 款第一句的共同拣选义务。"
+    [.art76JointSortingDuty]
+
+@[legal_model] def art76JointMapping : LegalModel.EnumerationMapping art76JointClause :=
+  art76JointClause.mapSingleExplicit
+    "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物"
+    [.art76JointSortingDuty]
+
+@[norm_projection] def art76JointProjection : LegalModel.EnumerationProjection art76JointClause :=
+  art76JointMapping.statement .duty "银行、冶炼厂、造纸厂以及废旧物资回收单位"
+    (decode := art76JointMapping.decodeExact
+      "应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物"
+      "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物")
+
+@[legal_model] def art76TransferClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (sortingText.atPosition (.ordinary 76) "1"
+    "拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。").literalModel
+    "拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。"
+    "仅核对第 76 条第 1 款第二句的拣选文物移交义务与央行留用例外。"
+    [.art76TransferOrPbcRetention]
+
+@[legal_model] def art76TransferMapping : LegalModel.EnumerationMapping art76TransferClause :=
+  art76TransferClause.mapSingleExplicit
+    "拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门"
+    [.art76TransferOrPbcRetention]
+
+@[norm_projection] def art76TransferProjection : LegalModel.EnumerationProjection art76TransferClause :=
+  art76TransferMapping.statement .duty "银行、冶炼厂、造纸厂以及废旧物资回收单位"
+    (decode := art76TransferMapping.decodeExact
+      "应当将拣选文物移交当地文物行政部门"
+      "拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门")
+    (exceptions := ["供银行研究所必需的历史货币可以由中国人民银行留用"])
+
+@[legal_model] def art76CompClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (sortingText.atPosition (.ordinary 76) "1" "移交拣选文物，应当给予合理补偿。").literalModel
+    "移交拣选文物，应当给予合理补偿。"
+    "仅核对第 76 条第 1 款第三句的合理补偿义务。"
+    [.art76ReasonableCompensation]
+
+@[legal_model] def art76CompMapping : LegalModel.EnumerationMapping art76CompClause :=
+  art76CompClause.mapSingleExplicit "移交拣选文物，应当给予合理补偿" [.art76ReasonableCompensation]
+
+@[norm_projection] def art76CompProjection : LegalModel.EnumerationProjection art76CompClause :=
+  art76CompMapping.statement .duty "移交拣选文物的单位"
+    (decode := art76CompMapping.decodeExact "应当给予合理补偿" "移交拣选文物，应当给予合理补偿")
+    (prerequisites := ["移交拣选文物"])
+
+@[legal_model] def art91IntroClause : LegalModel (List RelicDiscoveryNormClause) :=
+  (sanctionText.atPosition (.ordinary 91) "1"
+    "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：").literalModel
+    "有法定两项行为之一的，追缴文物、给予警告；情节严重的，对单位或个人并处法定幅度罚款。"
+    "仅核对第 91 条第 1 款的罚则统领句。"
+    [.art91RecoveryWarningAndFineIntro]
+
+@[legal_model] def art91IntroMapping : LegalModel.EnumerationMapping art91IntroClause :=
+  art91IntroClause.mapSingleExplicit
+    "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款："
+    [.art91RecoveryWarningAndFineIntro]
+
+@[norm_projection] def art91IntroProjection : LegalModel.EnumerationProjection art91IntroClause :=
+  art91IntroMapping.statement .penalty "县级以上人民政府文物行政部门会同公安机关、海上执法机关"
+    (decode := art91IntroMapping.decodeExact
+      "对有下列行为之一的，追缴文物、给予警告；情节严重的并处罚款"
+      "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：")
+    (prerequisites := ["有本条所列行为之一"])
+    (quantityConstraint := some "情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款")
+
+@[legal_model] def art91Items : LegalModel (List Art91ViolationItem) :=
+  (sanctionText.atPosition (.ordinary 91) "1"
+    "（一）发现文物隐匿不报或者拒不上交；\n（二）未按照规定移交拣选文物。").literalModel
+    "第 91 条列举的两项违法情形。"
+    "逐项覆盖第 91 条第 1 款两项列举原文。"
+    [.concealOrRefuseSurrender, .failureToTransferSorted]
+
+@[legal_model] def art91ItemsMapping : LegalModel.EnumerationMapping art91Items :=
+  art91Items.mapAtoms
+    [("发现文物隐匿不报或者拒不上交", .concealOrRefuseSurrender),
+     ("未按照规定移交拣选文物", .failureToTransferSorted)]
 
 end CnLaw.Semantics.CulturalRelics.Discovery

@@ -202,6 +202,14 @@ theorem nomination_threshold (l : Tier) (n k : Nat) (w : FactStatus)
     | none | some (0,_) => .undetermined
     | some (s+1,c) => if c ≤ s+1 then .established else .negated⟩
 
+/-- 主席团或代表联合提名不得超过应选名额，恰好相等合规，名额为零或资料缺失时待核。 -/
+theorem withinSeats_status (x : Option (Nat × Nat)) :
+    withinSeats.expected x =
+      match x with
+      | none => .undetermined
+      | some (s, c) => if s = 0 then .undetermined else if s < c then .negated else .established := by
+  rcases x with _ | ⟨_ | s, c⟩ <;> simp [withinSeats] <;> grind
+
 example : nomination.expected (some .prefectural) (some (300,19)) .established = .negated ∧
     nomination.expected (some .prefectural) (some (300,20)) .undetermined = .undetermined ∧
     nomination.expected (some .prefectural) (some (300,21)) .established = .established := by
@@ -229,6 +237,11 @@ theorem nomination_limit (s c : Nat) :
      scopeNote := "只核这一终止事由。时间输入以撤回请求发生时为准。" },
    fun listed beforeVote request consent => ((listed.and beforeVote).and request).and consent⟩
 
+/-- 地方人大议案已列议程、尚未交付表决、提案人要求撤回和主席团同意缺一不可。 -/
+theorem withdrawal_status (l b r c : FactStatus) :
+    withdrawal.expected l b r c = FactStatus.all [l, b, r, c] := by
+  cases l <;> cases b <;> cases r <;> cases c <;> rfl
+
 theorem termination_iff (l b r c : FactStatus) :
     withdrawal.expected l b r c = .established ↔
       l = .established ∧ b = .established ∧ r = .established ∧ c = .established := by
@@ -243,6 +256,16 @@ theorem termination_iff (l b r c : FactStatus) :
      externalFacts := ["会议期间及受质询机关资格已核实。书面、写明对象、写明问题和内容分别核定。"] },
    fun counts written named complete =>
      minimumCount 10 ((written.and named).and complete) counts⟩
+
+/-- 地方人大会议期间质询须十人以上联名、书面并写明对象和问题内容，人数缺失或矛盾时待核。 -/
+theorem interpellation_status (x : Option (Nat × Nat)) (w n c : FactStatus) :
+    interpellation.expected x w n c =
+      match x with
+      | none => .undetermined
+      | some (total, k) =>
+        if total = 0 ∨ total < k then .undetermined
+        else if k < 10 then .negated else (w.and n).and c := by
+  rcases x with _ | ⟨t, k⟩ <;> simp [interpellation, minimumCount] <;> grind
 
 theorem filings (l : Tier) (n k : Nat) (hn : 0 < n) (hk : k ≤ n)
     (power w target detail : FactStatus) :

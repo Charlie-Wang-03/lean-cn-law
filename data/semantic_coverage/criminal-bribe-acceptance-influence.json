@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.benefitForOthers_established_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.subordinateGift_deemedPromise_fen_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_solicitation_vs_receipt_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_personalKickback_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.cumulativeBribeAmount_preRequest_threshold_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.unitNamedReceipt_routes_to_art385_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.specificRelatedPerson_intent_and_postDisposal_nonExclusion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.passiveBribery_concurrentMalfeasance_cumulative_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.equityExpectedReturn_valuation_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.luxuryPriceAppraisal_exemption_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.bribeItemRecognizedAmountFen_universal_characterization"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "385",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.instructedPurchase_overrides_appraisal_and_escalates_tier"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "386",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_386_tier_characterization_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "386",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.solicitation_heavierPunishment_and_repeated_reducedThresholds"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "386",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.passiveBribery_amount_monotonic"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "386",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.passiveBribery_all_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "386",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.passiveBribery_death_and_lifetimeImprisonment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.interOfficial_subordination_vs_mediation_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art388_mediatedBribery_convicted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art388_nonRelaying_invariance"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art388_1_influenceBribery_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art388_1_fen_boundaries_and_formerOfficial_channel_guard"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "388_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence.art385_vs_art388_1_threshold_alignment_and_penalty_divergence"
+  }
+]

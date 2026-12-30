@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "260_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_unit_crime_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfPersonsUnderCare.art260_1_heavier_provision_rule_iff"
+  }
+]

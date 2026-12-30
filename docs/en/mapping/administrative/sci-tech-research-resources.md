@@ -16,6 +16,10 @@ Quoted passages agree across the ministry website and the pinned mirror. For an 
 | 102.2 | The manager checks statutory or administrative confidentiality requirements per matter. Ordinarily it publishes sharing rules and usage information and arranges access under the rules. Joint publication is assessed only when both items follow the ordinary route. Confidential matters follow the applicable provisions. | `sharing_paths`, `publication_iff` |
 | 111.1 | Both readings require a duty holder who failed to fulfil the sharing duty after purchase in breach of the law. If the actor is outside that scope or unverified, both results remain open. Only the conditions for an order to correct are tested. | `funding_split`, `single_source_pending`, `performance_controls`, `uncertain_subject` |
 
+| Article | Three-valued result | Theorem |
+| --- | --- | --- |
+| Art. 111 | Check nonperformance under joint and alternative funding tests | `sharing_triggers_status` |
+
 Article 86 uses relative growth. When spending rises from 100 to 102 fen and recurrent revenue from 1000 to 1010 fen, spending has the smaller increase in amount but the higher rate. A zero base or unverified comparability leaves the result open. This test does not assess overall investment growth.
 
 **Question for legal review**　Does “and” in Article 111 require both sources or list alternative sources? For an established sharing breach involving fiscal funds alone, the first reading fails and the second succeeds. Neither hypothesis has been adopted. The [State Council opinion](https://www.most.gov.cn/szyw/yw/201501/t20150126_117930.html) calls for stronger duplication checks. [Article 2 of the ministry’s evaluation rules](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2026/202601/t20260116_195736.html) defines the scope of evaluation. These do not settle the scope of liability here. Duplication alone does not establish a violation in this model, and confidentiality does not imply a blanket exemption from sharing.

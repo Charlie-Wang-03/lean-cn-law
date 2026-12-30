@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.learner_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.women_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.equality_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.degree_and_outcome"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.recipient_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.aid_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.independent_support"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.disability_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.disability_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.unresolved_convenience"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.minor_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.minor_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.family_role"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Education.AccessAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.Education.AccessAndSupport.support_sources"
+  }
+]

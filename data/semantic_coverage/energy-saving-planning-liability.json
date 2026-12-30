@@ -1,0 +1,266 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_status"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_both"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_comparison"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties",
+    "theorem": "CnLaw.Semantics.EnergySaving.ProductAndUnitDuties.energy_program_unimplemented"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_industry_named"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_industry_open"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_policy_procedure"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_policy_joint_required"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_ban"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.UnitPlanning",
+    "theorem": "CnLaw.Semantics.EnergySaving.UnitPlanning.energy_generator_oil"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_referral_ground"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_market_measures"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_multiple_limits"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_positive_fine"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_multiple_edges"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_use_objects"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_use_exclusion"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_proposal_conditions"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_proposal_agreement"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_deadline_difference"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_expired_agreement"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.MarketUseAndQuotaLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.MarketUseAndQuotaLiability.energy_order_evidence"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_label_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_label_grounds"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_default_routes"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_grounds"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_correction_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_meter_supply_intersection"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.staff_energy_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.staff_energy_grounds"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_correction_bands"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_order"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.grid_energy_loss"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_warning"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_purchase_personnel"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_remedies_scope"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_key_conduct"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_key_correction"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_refusal_required"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EnergySaving.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.EnergySaving.CorrectionAndLiability.energy_delay_vs_refusal"
+  }
+]

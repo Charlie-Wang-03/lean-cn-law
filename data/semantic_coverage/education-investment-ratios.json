@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.framework_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.sponsor_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.support_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.share_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.rescale_prior"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.national_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.unknown_revenue"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.spending_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.different_directions"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.fund_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.priority_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.fund_not_project_dependent"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationInvestment",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationInvestment.investment_sources"
+  }
+]

@@ -758,6 +758,20 @@ open CnLaw.Organization (FactStatus)
     | .undetermined => .undetermined
   (conduct.and activity).and f.constitutesCrime
 
+/-- 行为、活动和犯罪构成均须符合，煽动或资助还须核对象行为，任一排除即不适用本条。 -/
+theorem art62_status (f : Art62Facts) :
+    evalArt62CriminalLiability f =
+      let finding := fun {α : Type} (x : Art62Finding α) => match x with
+        | .listed _ => FactStatus.established
+        | .other => .negated
+        | .undetermined => .undetermined
+      let mode := match f.mode with
+        | .listed (.inr (_, target)) => finding target
+        | x => finding x
+      .all [mode, finding f.activity, f.constitutesCrime] := by
+  rcases f with ⟨(⟨_ | ⟨_, _ | _ | _⟩⟩ | _ | _), activity, crime⟩ <;>
+    cases activity <;> cases crime <;> rfl
+
 @[legal_model] def art62Model : LegalModel (Art62Facts → FactStatus) :=
   ⟨{ source := art62p1Source
      methods := [.literal, .systematic]

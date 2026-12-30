@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_1_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_1_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_1_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_1_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_2_controller_instigation_rule_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime",
+    "theorem": "CnLaw.Semantics.CriminalListedCompanyFiduciaryDuty.art169_3_unit_crime_rule_iff"
+  }
+]

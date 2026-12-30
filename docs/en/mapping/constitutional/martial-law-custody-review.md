@@ -1,0 +1,21 @@
+## Does a curfew violation alone justify immediate detention?
+
+Module `CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview`, namespace `CnLaw.Semantics.Constitutional.MartialLaw.CustodyReview`.
+
+The [Martial Law of the People’s Republic of China](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3512088.html) (`cn_02_028`) was [adopted, promulgated and effective on 1 March 1996](https://www.cznd.gov.cn/html/cznd/2008/KCDLKPAB_0902/7334.html). The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) records adoption in 1996. The pinned edition is `1996-03-01`.
+
+Suppose officers acting under the applicable rules have held a curfew violator and one second remains before curfew ends. If all Article 24 grounds are excluded, that article supplies no authority for immediate detention. If resistance to curfew remains unresolved and all other grounds are excluded, the answer remains open. Authority to detain cannot establish that detention actually occurred.
+
+| Provision | Rule and limits | Theorems |
+| --- | --- | --- |
+| Article 23 | Compare integer seconds on one timeline after the incident. The grounds for a hold and for detention can coexist before curfew ends. Check the implementing rules separately. At the instant curfew ends the hold loses its basis, while an independent detention ground can survive. | `martial_concurrent_iff`, `concurrent_other_states`, `expiry_separates` |
+| Article 24, opening and items 1–4 | Personnel must be on martial law duty and act under the implementing authority’s rules. The first ground covers a person who is committing the specified crime or is under major suspicion. The others cover obstruction of or resistance to duty, resistance to traffic controls or curfew, and other resistance to the order. One established ground suffices even when others remain open. | `statutory_items`, `martial_detention_iff`, `detention_excluded_iff`, `detention_pending_iff` |
+| Article 27(1) | Officers must promptly register and question persons detained under this Law and release them immediately upon finding continued detention unnecessary. Release must not be delayed to complete registration or questioning. A curfew hold alone triggers neither duty under this paragraph. | `detention_duties`, `hold_alone`, `release_and_registration` |
+| Article 27(2) | During martial law the exception to the relevant Criminal Procedure Law rules on procedure and time limits covers detention and arrest only. Arrest still requires approval or a decision by the people’s procuratorate. Either suffices for this proviso. | `exception_by_kind`, `arrest_proviso`, `procedure_for_all` |
+| Article 27(1)–(2) | Include every plausible classification of one actual measure. Resolve each output separately only on unanimous affirmation or denial by a nonempty list. An empty list, disagreement or an unresolved candidate leaves that output open. | `procedural_review_components`, `single_measure`, `candidates_established_iff`, `candidates_negated_iff`, `candidates_pending_iff`, `mixed_review` |
+
+Article 23 retains `Measures.art23Projection`, including personal searches and inspection of carried items. Article 24 and Article 27 retain `art24IntroProjection`, `art24Item1Projection` through `art24Item4Projection`, `art27p1Projection` and `art27p2Projection` in `EnforcementAndSupplementary`. See `martial_curfew_inspection_iff` for the separate check of actual holding and other search conditions.
+
+Apply each rule within its statutory context. Resistance, major suspicion and the need for continued detention require separate findings. Use `none` for an unknown end time. Review detention and a later arrest separately. A negative result concerns only the specific statutory basis queried. Other remedies, procedures and concrete deadlines remain outside the model.
+
+`basisTerms` groups seven alternatives under the four full item texts. In `measureTerms`, each of the three evidence states for detention concerns its basis under this Law. Paragraph 2 tests the type of measure and the martial law period separately from that finding. Use `outside` only when all three measures have been ruled out. An incomplete record calls for retaining the possible classifications. Article 31 operations outside martial law are beyond this review.

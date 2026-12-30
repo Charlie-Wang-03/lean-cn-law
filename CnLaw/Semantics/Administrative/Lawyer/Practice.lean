@@ -166,6 +166,12 @@ theorem forwarding_iff (u : Constitution.LocalOrgans.Unit) (c o m : FactStatus) 
      incapacity.or ((FactStatus.all negligent).not.or
        (dismissed.or (lawyerRevoked.or notaryRevoked)))⟩
 
+/-- 申请人有任一拒发事由即不发证，刑罚记录全属过失犯罪才排除该项。 -/
+theorem refusal_status (capacity : FactStatus) (negligent : List FactStatus) (dismissed lawyer notary : FactStatus) :
+    refusal.expected capacity negligent dismissed lawyer notary =
+      FactStatus.any [capacity, (FactStatus.all negligent).not, dismissed, lawyer, notary] := by
+  simp [refusal, FactStatus.any, FactStatus.or_negated]
+
 @[legal_model, legal_non_action] inductive RefusalGround where
   | capacity | criminalPenalty | discipline
   deriving DecidableEq, Repr
@@ -250,6 +256,13 @@ example : [some 14, some 15, some 16, none].map (fun y => special.expected
      let duty := improper.or unqualified
      (duty, duty.and (revoked.and cancelled))⟩
 
+/-- 不正当取证或违规准入触发省级司法行政部门纠正义务，撤销与注销均完成才算履行。 -/
+theorem revocation_status (improper unqualified revoked cancelled : FactStatus) :
+    revocation.expected improper unqualified revoked cancelled =
+      let duty := FactStatus.any [improper, unqualified]
+      (duty, FactStatus.all [duty, revoked, cancelled]) := by
+  simp [revocation, FactStatus.any, FactStatus.all, FactStatus.or_negated, FactStatus.and_established]
+
 @[legal_model, legal_non_action] inductive RevocationGround where
   | improperMeans | ineligible
   deriving DecidableEq, Repr
@@ -286,6 +299,13 @@ theorem both_steps (i u r c : FactStatus) :
      externalFacts := ["业务时在任、诉讼代理、辩护。"] },
    fun serving agency defense => serving.and (agency.or defense)⟩
 
+/-- 律师在人大常委会任职期间从事诉讼代理或辩护任一业务即触及禁止。 -/
+theorem committee_status (serving agency defense : FactStatus) :
+    committee.expected serving agency defense =
+      if serving = .negated ∨ (agency = .negated ∧ defense = .negated) then .negated
+      else if serving = .established ∧ (agency = .established ∨ defense = .established) then .established else .undetermined := by
+  cases serving <;> cases agency <;> cases defense <;> decide
+
 theorem distinct_restrictions (s c t a d : FactStatus) :
     (concurrent.expected s c = .established ↔ s = .established ∧ c = .established) ∧
     (committee.expected t a d = .established ↔
@@ -320,6 +340,16 @@ open CnLaw.Semantics.OrganizationAuthority
      let basis := instructed.and needed
      (basis.and (.ofBool (evidenceBodies.expected.contains target)),
       basis.and (.ofBool (decide (target = peopleCourtType))))⟩
+
+/-- 受委托且案情需要时可向检法申请取证，申请通知证人出庭只向法院提出。 -/
+theorem requestEvidence_status (instructed needed : FactStatus) (target : OrgType) :
+    requestEvidence.expected instructed needed target =
+      let basis := instructed.and needed
+      (if target = peopleProcuratorateType ∨ target = peopleCourtType then basis else .negated,
+       if target = peopleCourtType then basis else .negated) := by
+  by_cases hp : target = peopleProcuratorateType <;>
+    by_cases hc : target = peopleCourtType <;>
+    simp [requestEvidence, evidenceBodies, hp, hc, show peopleProcuratorateType ≠ peopleCourtType by decide, FactStatus.ofBool, FactStatus.and_established, FactStatus.and_negated]
 
 @[legal_model] def ownInquiry : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_04_027", "2026-09-01"⟩ 38 "2"
@@ -373,6 +403,15 @@ theorem witness_route (i n : FactStatus) :
          (FactStatus.all (speechExceptionScope.expected.map fun e => (exception e).not))
      | _ => .undetermined⟩
 
+/-- 律师在法庭发表代理或辩护意见须排除三种法定例外才受保护。 -/
+theorem immunity_status (lawyer court agency defense : FactStatus) (f : SpeechException → FactStatus) :
+    immunity.expected lawyer court agency defense f =
+      if lawyer = .established then
+        (court.and (agency.or defense)).and
+          (FactStatus.all [(f .security).not, (f .defamation).not, (f .disruption).not])
+      else .undetermined := by
+  cases lawyer <;> rfl
+
 theorem protected_iff (l c a d : FactStatus) (f : SpeechException → FactStatus) :
     immunity.expected l c a d f = .established ↔
       l = .established ∧ c = .established ∧ (a = .established ∨ d = .established) ∧
@@ -418,6 +457,17 @@ example : immunity.expected .established .established .negated .established
        let danger := (FactStatus.all (dangerScope.expected.map fun e => (harm e).not)).not
        (learned.and unwilling).and ((preparing.or ongoing).and danger).not
      | _ => .undetermined⟩
+
+/-- 律师对执业中知悉且他人不愿泄露的信息负保密义务，例外须同时具备法定犯罪阶段和危险类型。 -/
+theorem confidentiality_status (lawyer learned unwilling preparing ongoing : FactStatus) (harm : Danger → FactStatus) :
+    confidentiality.expected lawyer learned unwilling preparing ongoing harm =
+      let safe := FactStatus.all [(harm .national).not, (harm .publicSafety).not, (harm .personal).not]
+      if lawyer = .established then
+        (learned.and unwilling).and ((preparing.or ongoing).not.or safe)
+      else .undetermined := by
+  have dm (x y : FactStatus) : (x.and y.not).not = x.not.or y := by
+    cases x <;> cases y <;> decide
+  cases lawyer <;> simp [confidentiality, dangerScope, dm]
 
 /-- 仅有财产损失且三类危害均排除，犯罪阶段不改变保密结果。 -/
 theorem property_alone (p o : FactStatus) :
@@ -499,6 +549,21 @@ theorem confidentiality_subject (l a b p o : FactStatus) (f : Danger → FactSta
        let business := within.and (a.litigationAgent.or a.defender)
        if restrictRole = .office then business.and a.formerJudgeOrProsecutor else business
      | _, _ => .undetermined⟩
+
+/-- 律师离任后两年内的诉讼代理或辩护按离任和特定原职两种口径分别判断。 -/
+theorem postService_status (scope : SubjectScope) (a : Departure) :
+    postService.expected scope a =
+      if a.lawyer = .established ∧ a.afterDeparture = .established then
+        let period := match a.offset with
+          | none => FactStatus.undetermined
+          | some d => .ofBool (decide (d ≤ 0))
+        let work := period.and (FactStatus.any [a.litigationAgent, a.defender])
+        match scope with
+        | .departure => work
+        | .office => work.and a.formerJudgeOrProsecutor
+      else .undetermined := by
+  obtain ⟨l, d, role, time, agent, defense⟩ := a
+  cases l <;> cases d <;> cases scope <;> simp [postService, FactStatus.any, FactStatus.or_negated]
 
 /-- 以核定末日为零，前日、当日和次日均在量化范围内。 -/
 theorem last_day (r : SubjectScope) (d : Int) :

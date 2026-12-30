@@ -43,7 +43,7 @@ COLLECTOR_FILES = (
     "scripts/norm_batch.py", "scripts/norm_sources.py", "scripts/build_skeleton.py",
     "scripts/dated_references.py", "scripts/parsers.py", "scripts/citation_index.py",
     "scripts/civil_sources.py", "scripts/civil_structure.py",
-    "scripts/corpus_checksums.py", "scripts/court_sources.py",
+    "scripts/corpus_checksums.py", "scripts/corpus_manifest.py", "scripts/court_sources.py",
     "scripts/pension_payment_schedule.py",
 )
 PROTOCOL_FILES = (

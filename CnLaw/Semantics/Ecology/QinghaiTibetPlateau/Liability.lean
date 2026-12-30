@@ -120,6 +120,12 @@ theorem outside_province_negated (d : FactStatus) :
     (deadlineExpired demolishedInTime restoredInTime : FactStatus) : FactStatus :=
   deadlineExpired.and (demolishedInTime.not.or restoredInTime.not)
 
+/-- 违法占用等情形下，期限届满且拆除和恢复未全部按时完成时触发强制执行。 -/
+theorem art55EnforcementTriggered_status (d x r : FactStatus) :
+    art55EnforcementTriggered d x r =
+      d.and (x.and r).not := by
+  cases d <;> cases x <;> cases r <;> decide
+
 @[legal_model] def art55FineModel : LegalModel (Nat → Bool) :=
   ⟨{ source := srcArt55
      methods := [.literal, .systematic]
@@ -379,6 +385,14 @@ theorem art58_unit_min_strictly_above_individual_max (s1 s2 : Bool) (fInd fUnit 
 @[legal_model] def art54AggravatedTriggered
     (inPlateau violatesLaw groundOccurred : FactStatus) : FactStatus :=
   FactStatus.all [inPlateau, violatesLaw, groundOccurred]
+
+/-- 高原地域、违法性和列举行为均成立才从重，任一明确排除即为否。 -/
+theorem art54AggravatedTriggered_status (p v g : FactStatus) :
+    art54AggravatedTriggered p v g =
+      if p = .negated ∨ v = .negated ∨ g = .negated then .negated
+      else if p = .established ∧ v = .established ∧ g = .established then .established
+      else .undetermined := by
+  cases p <;> cases v <;> cases g <;> decide
 
 @[legal_model] def art54AggravatedModel :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=

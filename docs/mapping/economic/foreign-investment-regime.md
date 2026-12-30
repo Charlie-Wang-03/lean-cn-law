@@ -7,8 +7,8 @@
 | 4(2), 4(4) | 清单外核准入待遇是否不低于本国一方。待遇低于底线与存在可选择的更优惠条约依据可以同时成立。清单内或分类不明时，这项清单外比较未决。 | `treatment_and_choice`、`list_limits` |
 | 36(1–2) | 禁止领域直接适用恢复原状要求。限制领域不符合条件须先责令限期改正，逾期不改正才转入前款。没收另须有违法所得。主体或分类未核定时三项均未决。 | `escalation_iff`、`correction_first`、`enforcement_evidence` |
 | 20(1–2) | 征收原则上禁止。对已经发生的征收或征用，分查特殊情况、公共利益需要和法律依据，以及法定程序和补偿的及时、公平、合理。及时、公平、合理的补偿也无法补正程序欠缺。 | `taking_requirements`、`defective_procedure` |
-| 25(1–2) | 地方政府或有关部门对外国投资者或外商投资企业依法作出的承诺、依法订立的合同应履行。因国家利益、社会公共利益需要而改变时，核法定权限和程序。因改变造成的损失应依法补偿，程序有瑕疵仍核损失。 | `change_conditions`、`loss_independent` |
-| 26(2–3) | 企业或其投资者认为行政行为侵害合法权益即可申请协调。固定各自法定条件后，是否申请协调不改变复议和诉讼两项判断。 | `filing_neutral`、`suit_without_review` |
+| 25(1–2) | 地方政府或有关部门对外国投资者或外商投资企业依法作出的承诺、依法订立的合同应履行。因国家利益、社会公共利益需要而改变时，核法定权限和程序。因改变造成的损失应依法补偿，程序有瑕疵仍核损失。 | `change_conditions`、`loss_independent`、`performance_status`、`change_status` |
+| 26(2–3) | 企业或其投资者认为行政行为侵害合法权益即可申请协调。固定各自法定条件后，是否申请协调不改变复议和诉讼两项判断。 | `filing_neutral`、`suit_without_review`、`coordination_status`、`remedies_status` |
 | 34(2) | 即使信息确有必要，部门共享可得时再要求报送仍违反禁令。共享可得性未核实时，不能认定已满足必要且无法共享取得两项条件。 | `repeat_bar`、`necessity_insufficient` |
 | 35(1–2) | 潜在影响即可触发安全审查。只有确有依法作出的安全审查决定才确认终局性，其余未决。 | `review_and_finality`、`potential_alone` |
 | 42(2) | 逐一核对合资、外资、合作企业的旧法依据和设立日。须在2020-01-01前设立。旧法依据未核定、设立日缺失、无效或与旧法身份抵触时未决。 | `prior_formation`、`formation_unknown` |

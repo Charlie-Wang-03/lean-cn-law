@@ -39,6 +39,20 @@ def atLeast : Option Ordering → FactStatus
    fun scope formation change capital shares =>
      inScope scope (formation.or (change.and ((atLeast capital).or (atLeast shares))))⟩
 
+/-- 设立申请独立触发股东审查，变更时须资本或股份比例至少一项达标。 -/
+theorem shareholderReview_status (scope formation change : FactStatus) (capital shares : Option Ordering) :
+    shareholderReview.expected scope formation change capital shares =
+      let reached : Option Ordering → FactStatus := fun r =>
+        if r = none then .undetermined else if r = some .lt then .negated else .established
+      if scope = .established then
+        FactStatus.any [formation, FactStatus.all [change, FactStatus.any [reached capital, reached shares]]]
+      else .undetermined := by
+  have reached (r : Option Ordering) : atLeast r =
+      if r = none then .undetermined else if r = some .lt then .negated else .established := by
+    rcases r with _ | _ | _ | _ <;> rfl
+  cases scope <;> simp [shareholderReview, inScope, reached, FactStatus.any, FactStatus.all,
+    FactStatus.and_established, FactStatus.or_negated]
+
 theorem shareholder_threshold (c s : Option Ordering) :
     shareholderReview.expected .established .established .negated c s = .established ∧
     (shareholderReview.expected .established .negated .established c s = .established ↔
@@ -142,6 +156,30 @@ def withinLimit (n : Nat) : Option Nat → FactStatus
        | .director | .executive => 30
      (inScope scope (withinLimit limit elapsed), inScope scope (written.and (approved.or reasons)))⟩
 
+/-- 按事项核对决定期限，书面决定获批或载明拒批理由才符合手续要求。 -/
+theorem decision_status (scope : FactStatus) (matter : Matter) (elapsed : Option Nat)
+    (written approved reasons : FactStatus) :
+    decision.expected scope matter elapsed written approved reasons =
+      let limit := match matter with
+        | .formation => 6
+        | .director | .executive => 30
+        | _ => 3
+      let timely := match elapsed with
+        | none => FactStatus.undetermined
+        | some n => if limit < n then .negated else .established
+      if scope = .established then
+        (timely, FactStatus.all [written, FactStatus.any [approved, reasons]])
+      else (.undetermined, .undetermined) := by
+  have timely (limit : Nat) : withinLimit limit elapsed = match elapsed with
+      | none => .undetermined
+      | some n => if limit < n then .negated else .established := by
+    cases elapsed with
+    | none => rfl
+    | some n => by_cases h : limit < n <;>
+        simp [withinLimit, FactStatus.ofBool, h, Nat.not_le.mpr, Nat.le_of_not_lt]
+  cases scope <;> cases matter <;> simp [decision, inScope, timely, FactStatus.all, FactStatus.any,
+    FactStatus.and_established, FactStatus.or_negated]
+
 theorem decision_limits (m : Matter) (n : Nat) (w a r : FactStatus) :
     ((decision.expected .established m (some n) w a r).1 = .established ↔
       (m ∈ formationCases.expected ∧ n < 7) ∨ (m ∈ businessCases.expected ∧ n < 4) ∨
@@ -160,6 +198,16 @@ theorem written_refusal (m : Matter) (n : Option Nat) (w r : FactStatus) :
 def combine (both : Bool) (a b : FactStatus) : FactStatus :=
   if both then a.and b else a.or b
 
+/-- 累积读法下任一否定即排除，择一读法下任一肯定即满足，其余依未决事实判断。 -/
+@[legal_auxiliary "按外部选择组合两个三值的完整取值，具体并列语义由各条绑定"]
+theorem combine_status (both : Bool) (a b : FactStatus) :
+    combine both a b =
+      if both then
+        if a = .negated ∨ b = .negated then .negated else if a = .established then b else .undetermined
+      else if a = .established ∨ b = .established then .established
+      else if a = .negated then b else .undetermined := by
+  cases both <;> cases a <;> cases b <;> rfl
+
 /-- 第一个输出为责令限期改正义务，第二个为采取第一款措施的共同权限条件。 -/
 @[legal_model] def correction :
     LegalModel (Bool → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
@@ -175,6 +223,16 @@ def combine (both : Bool) (a b : FactStatus) : FactStatus :=
      | .negated, .established => (.undetermined, .undetermined)
      | _, _ => (inScope scope breach,
          inScope scope (breach.and (approval.and (overdue.or (combine both danger harm)))))⟩
+
+/-- 违规触发责令改正，另取批准及逾期或风险条件判断措施权限，否认违规却报逾期时两项待核。 -/
+theorem correction_status (both : Bool) (scope breach overdue danger harm approval : FactStatus) :
+    correction.expected both scope breach overdue danger harm approval =
+      if scope = .established ∧ ¬ (breach = .negated ∧ overdue = .established) then
+        (breach, FactStatus.all [breach, approval, FactStatus.any [overdue, combine both danger harm]])
+      else (.undetermined, .undetermined) := by
+  cases scope <;> cases breach <;> cases overdue <;>
+    simp [correction, inScope, FactStatus.all, FactStatus.any, FactStatus.or_negated,
+      FactStatus.and_established]
 
 theorem overdue_or_urgent (b : Bool) (x y z : FactStatus) :
     correction.expected b .established .established .established x y z = (.established, z) ∧
@@ -231,6 +289,13 @@ theorem release_after_acceptance (r i f c : FactStatus) (n : Nat) :
      externalFacts := ["主体和记录一致性、已发生危机、存在发生风险、严重影响。"] },
    fun scope actual possible impact => inScope scope ((actual.or possible).and impact)⟩
 
+/-- 已发生或可能发生信用危机且严重影响客户权益才具备接管或重组条件。 -/
+theorem takeover_status (scope actual possible impact : FactStatus) :
+    takeover.expected scope actual possible impact =
+      if scope = .established then FactStatus.all [impact, FactStatus.any [actual, possible]]
+      else .undetermined := by
+  cases scope <;> cases actual <;> cases possible <;> cases impact <;> rfl
+
 theorem prospective_crisis (a p i : FactStatus) :
     takeover.expected .established a p i = .established ↔
       (a = .established ∨ p = .established) ∧ i = .established := by
@@ -249,6 +314,16 @@ theorem prospective_crisis (a p i : FactStatus) :
    fun both scope illegal poor other disorder harm =>
      inScope scope (((illegal.or poor).or other).and (combine both disorder harm))⟩
 
+/-- 撤销须有相应经营情形，并按两种读法分别核对不撤销的后果。 -/
+theorem revocation_status (both : Bool) (scope illegal poor other disorder harm : FactStatus) :
+    revocation.expected both scope illegal poor other disorder harm =
+      if scope = .established then
+        FactStatus.all [FactStatus.any [illegal, poor, other], combine both disorder harm]
+      else .undetermined := by
+  cases scope <;> cases illegal <;> cases poor <;> cases other <;>
+    simp [revocation, inScope, FactStatus.any, FactStatus.all, FactStatus.and_established,
+      FactStatus.or]
+
 theorem open_revocation (b : Bool) (other : FactStatus) :
     revocation.expected b .established .negated .negated other .established .established = other ∧
     revocation.expected true .established .negated .established other .established .negated = .negated ∧
@@ -266,6 +341,13 @@ theorem open_revocation (b : Bool) (other : FactStatus) :
      scopeNote := "限国务院银行业监督管理机构对该机构董事、高管和其他工作人员。"
      externalFacts := ["主体对象及记录一致性、实际被接管、重组、被撤销。"] },
    fun scope t r w => inScope scope ((t.or r).or w)⟩
+
+/-- 接管、重组、撤销任一成立即可要求相关工作人员履职，三项全否才排除。 -/
+theorem service_status (scope takeoverDone reorganized revoked : FactStatus) :
+    service.expected scope takeoverDone reorganized revoked =
+      if scope = .established then FactStatus.any [takeoverDone, reorganized, revoked]
+      else .undetermined := by
+  cases scope <;> cases takeoverDone <;> cases reorganized <;> cases revoked <;> rfl
 
 /-- 分别输出通知出境管理机关和向司法机关申请财产限制的权限。 -/
 @[legal_model] def restraints :
@@ -311,6 +393,16 @@ theorem service_without_restraints (t r a l : FactStatus) :
      (inScope (scope.and target) (central.or provincial),
       inScope (scope.and target) ((transfer.or conceal).and approval))⟩
 
+/-- 主体和账户范围均确认后，查询核两级批准之一，申请司法冻结另核转移或隐匿嫌疑及批准。 -/
+theorem accounts_status (scope target central provincial transfer conceal approval : FactStatus) :
+    accounts.expected scope target central provincial transfer conceal approval =
+      if scope = .established ∧ target = .established then
+        (FactStatus.any [central, provincial], FactStatus.all [FactStatus.any [transfer, conceal], approval])
+      else (.undetermined, .undetermined) := by
+  cases scope <;> cases target <;>
+    simp [accounts, inScope, FactStatus.any, FactStatus.all, FactStatus.or_negated,
+      FactStatus.and_established] <;> constructor <;> rfl
+
 theorem account_scope (t : FactStatus) (h : t ≠ .established) (c p x y a : FactStatus) :
     accounts.expected .established t c p x y a = (.undetermined, .undetermined) := by
   cases t <;> first | contradiction | rfl
@@ -341,6 +433,19 @@ theorem provincial_query (x y a : FactStatus) :
    fun scope checking approved level risk =>
      let base := checking.and (approved.and (atLeast level))
      (inScope scope base, inScope scope (base.and risk))⟩
+
+/-- 依法检查并经相应层级负责人批准才可调查，先行登记保存还须资料存在风险。 -/
+theorem investigation_status (scope checking approved : FactStatus) (level : Option Ordering) (risk : FactStatus) :
+    investigation.expected scope checking approved level risk =
+      let reached : Option Ordering → FactStatus := fun r =>
+        if r = none then .undetermined else if r = some .lt then .negated else .established
+      let authority := FactStatus.all [checking, approved, reached level]
+      if scope = .established then (authority, FactStatus.all [authority, risk])
+      else (.undetermined, .undetermined) := by
+  have reached (r : Option Ordering) : atLeast r =
+      if r = none then .undetermined else if r = some .lt then .negated else .established := by
+    rcases r with _ | _ | _ | _ <;> rfl
+  cases scope <;> simp [investigation, inScope, reached, FactStatus.all, FactStatus.and_established]
 
 theorem city_boundary (risk : FactStatus) :
     let check := fun level => investigation.expected .established .established .established level risk

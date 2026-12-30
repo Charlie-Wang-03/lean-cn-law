@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
 import CnLaw.Semantics.Shared.ActionVocabulary
@@ -7,8 +8,8 @@ import CnLaw.Semantics.Shared.ActionVocabulary
 # 中华人民共和国国防教育法：全民国防教育日、国防教育基地与法律责任
 
 - 正式法名：《中华人民共和国国防教育法》（`cn_04_038`）
-- 版本与施行日：2024年9月13日第十四届全国人民代表大会常务委员会第十一次会议修订通过，自2024年9月21日起施行（edition: `"2024-09-21"`）
-- 已建模条款：第12条、第27条第2款（结合第42条）、第31条第1款与第4款、第36条、第37条（配合第30条）、第38条、第39条、第41条
+- 版本与施行日：2024年9月13日第十四届全国人民代表大会常务委员会第十一次会议修订通过，自2024年9月21日起施行（edition: `"2024-09-13"`）
+- 已建模条款：第12条、第27条（第1款与第2款，结合第42条）、第31条（第1款至第4款）、第36条、第37条（配合第30条）、第38条、第39条、第41条
 
 ## 阅读导航
 1. 第12条：全民国防教育日的公历计算与唯一性（每年九月第三个星期六）。
@@ -30,11 +31,11 @@ open CnLaw CnLaw.LawSource CnLaw.Organization CnLaw.TimePeriod
 /-! ## 第12条：全民国防教育日 -/
 
 @[legal_source] def source2024Art12 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 12, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 12, "1"⟩
   quotation := "每年九月的第三个星期六为全民国防教育日。"
 
 @[legal_source] def source2024Art42 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 42, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 42, "1"⟩
   quotation := "本法自2024年9月21日起施行。"
 
 /-- 将星期几映射为 0（周一）至 6（周日），用于由九月一日星期数计算第三个星期六。 -/
@@ -206,11 +207,11 @@ theorem isDefenseEducationDay_iff (d : Ymd) (hv : d.valid = true) :
 /-! ## 第27条第2款：国防教育基地免费开放义务 -/
 
 @[legal_source] def source2024Art27p2 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 27, "2"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 27, "2"⟩
   quotation := "国防教育基地应当对军队人员、退役军人和学生免费开放，在全民国防教育日向社会免费开放。"
 
 @[legal_source] def source2024Art27p1 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 27, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 27, "1"⟩
   quotation := "英雄烈士纪念设施、革命旧址和其他具有国防教育功能的博物馆、纪念馆、科技馆、文化馆、青少年宫等场所，应当为公民接受国防教育提供便利，对有组织的国防教育活动实行免费或者优惠。"
 
 /-- 第27条第2款区分的四类参观主体：军队人员、退役军人、学生及一般社会公众。 -/
@@ -257,6 +258,24 @@ theorem isDefenseEducationDay_iff (d : Ymd) (hv : d.valid = true) :
         match visitor with
         | .militaryPersonnel | .veteran | .student => .established
         | .generalPublic => if isDay then .established else .negated
+
+/-- 施行后有效日期内基地对军队人员、退役军人和学生均须免费，本款对社会的免费义务限全民国防教育日，基地身份未明则待核。 -/
+theorem baseFreeAdmissionRequired_status (b : FactStatus) (v : VisitorCategory) (d : Ymd) :
+    baseFreeAdmissionRequired b v d =
+      if d.lt ⟨2024, 9, 21⟩ then .undetermined
+      else match isDefenseEducationDay d with
+        | none => .undetermined
+        | some day =>
+          if b = .established then
+            if v = .generalPublic then FactStatus.ofBool day else .established
+          else b := by
+  unfold baseFreeAdmissionRequired
+  split
+  · rfl
+  generalize isDefenseEducationDay d = day
+  cases day with
+  | none => rfl
+  | some flag => cases flag <;> cases v <;> cases b <;> rfl
 
 @[legal_model] def baseFreeAdmissionBinding :
     LegalModel (FactStatus → VisitorCategory → Ymd → FactStatus) :=
@@ -313,15 +332,16 @@ theorem baseFreeAdmission_invalid_date (base : FactStatus) (v : VisitorCategory)
 /-! ## 第31条第1款、第4款：国防教育基地的命名条件、权限与撤销命名 -/
 
 @[legal_source] def source2024Art31p1 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 31, "1"⟩
-  quotation := "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地："
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1"⟩
+  quotation :=
+    "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地：\n（一）有明确的国防教育主题内容；\n（二）有健全的管理机构和规章制度；\n（三）有相应的国防教育设施；\n（四）有必要的经费保障；\n（五）有显著的社会教育效果。"
 
 @[legal_source] def source2024Art31p4 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 31, "4"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "4"⟩
   quotation := "被命名的国防教育基地不再具备本条第一款规定条件的，由命名机关撤销命名。"
 
 @[legal_source] def source2024Art5p2 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 5, "2"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 5, "2"⟩
   quotation := "县级以上地方全民国防教育主管部门负责本行政区域内国防教育工作的指导、监督和统筹协调；其他有关部门在规定的职责范围内开展国防教育工作。驻地军事机关协同地方全民国防教育主管部门开展国防教育。"
 
 /-- 行政层级分类（限定于本法第31条第1款权限层级判断）。 -/
@@ -343,7 +363,8 @@ attribute [legal_auxiliary "用于表达县级层级以对照第5条第2款与�
   [.prefectureCity, .provincial, .central]
 
 @[legal_model] def namingAuthorityLevelsBinding : LegalModel (List AdminLevel) :=
-  ⟨{ source := source2024Art31p1
+  ⟨{ source := ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1"⟩,
+       "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地："⟩
      methods := [.literal, .systematic]
      conclusion := "设区的市级以上包含设区的市级、省级和中央级，不包含县级及以下。"
      scopeNote := "仅限第31条第1款国防教育基地命名权限层级；第5条第2款的县级主管职责另行适用。"
@@ -399,6 +420,14 @@ def factAnd (a b : FactStatus) : FactStatus :=
     | .undetermined => .undetermined
   factAnd isCurrentlyNamed (factAnd lostCondition actingIsNamingOrgan)
 
+/-- 已命名基地丧失条件时由命名机关撤销，资格待核且其余要件成立时撤销义务也待核。 -/
+theorem mustRevokeDefenseBase_status (b : FactStatus) (q : BaseQualification) (a : FactStatus) :
+    mustRevokeDefenseBase b q a =
+      (b.and a).and (baseConditionsMet q).not := by
+  unfold mustRevokeDefenseBase
+  generalize baseConditionsMet q = x
+  cases b <;> cases a <;> cases x <;> rfl
+
 @[legal_model] def canNameDefenseBaseBinding :
     LegalModel (BaseQualification → AdminLevel → FactStatus → FactStatus) :=
   ⟨{ source := source2024Art31p1
@@ -406,11 +435,11 @@ def factAnd (a b : FactStatus) : FactStatus :=
      conclusion := "具备第31条第1款全部五项条件，且由设区的市级以上全民国防教育主管部门会同同级军事机关实施，方具备法定命名资格与权限。"
      scopeNote := "法条采用“可以”表述，具备条件不推出必须命名；任一条件缺失、层级低于设区的市级或未会同同级军事机关均不具备命名权限。"
      supporting := [
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-1"⟩, "（一）有明确的国防教育主题内容；"⟩, .relatedProvision, "第一项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-2"⟩, "（二）有健全的管理机构和规章制度；"⟩, .relatedProvision, "第二项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-3"⟩, "（三）有相应的国防教育设施；"⟩, .relatedProvision, "第三项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-4"⟩, "（四）有必要的经费保障；"⟩, .relatedProvision, "第四项条件。"⟩,
-       ⟨⟨⟨.registered "cn_04_038", "2024-09-21", 31, "1-5"⟩, "（五）有显著的社会教育效果。"⟩, .relatedProvision, "第五项条件。"⟩]
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.1"⟩, "（一）有明确的国防教育主题内容；"⟩, .relatedProvision, "第一项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.2"⟩, "（二）有健全的管理机构和规章制度；"⟩, .relatedProvision, "第二项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.3"⟩, "（三）有相应的国防教育设施；"⟩, .relatedProvision, "第三项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.4"⟩, "（四）有必要的经费保障；"⟩, .relatedProvision, "第四项条件。"⟩,
+       ⟨⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.5"⟩, "（五）有显著的社会教育效果。"⟩, .relatedProvision, "第五项条件。"⟩]
      externalFacts := ["五项实质条件的评估结论。", "同级军事机关是否实际会同命名。"] },
    canNameDefenseBase⟩
 
@@ -464,27 +493,27 @@ theorem mustRevokeDefenseBase_iff (named : FactStatus) (q : BaseQualification) (
 /-! ## 第五章 法律责任（第36—39条、第41条） -/
 
 @[legal_source] def source2024Art30 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 30, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 30, "1"⟩
   quotation := "国防教育经费和企业事业组织、社会组织、个人资助国防教育的财产，必须用于国防教育事业，任何单位或者个人不得侵占、挪用、克扣。"
 
 @[legal_source] def source2024Art36 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 36, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 36, "1"⟩
   quotation := "国家机关、人民团体、企业事业组织以及社会组织和其他组织违反本法规定，拒不开展国防教育活动的，由有关部门或者上级机关给予批评教育，并责令限期改正；拒不改正，造成恶劣影响的，对负有责任的领导人员和直接责任人员依法给予处分。"
 
 @[legal_source] def source2024Art37 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 37, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 37, "1"⟩
   quotation := "违反本法规定，侵占、挪用、克扣国防教育经费或者企业事业组织、社会组织、个人资助的国防教育财产的，由有关主管部门责令限期归还；对负有责任的领导人员和直接责任人员依法给予处分。不适用处分的人员，由有关主管部门依法予以处理。"
 
 @[legal_source] def source2024Art38 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 38, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 38, "1"⟩
   quotation := "侵占、破坏国防教育基地设施，损毁展品、器材的，由有关主管部门给予批评教育，并责令限期改正；有关责任人应当依法承担相应的民事责任；构成违反治安管理行为的，依法给予治安管理处罚。"
 
 @[legal_source] def source2024Art39 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 39, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 39, "1"⟩
   quotation := "寻衅滋事，扰乱国防教育工作和活动秩序的，或者盗用国防教育名义骗取钱财的，由有关主管部门给予批评教育，并予以制止；造成人身、财产或者其他损害的，应当依法承担相应的民事责任；构成违反治安管理行为的，依法给予治安管理处罚。"
 
 @[legal_source] def source2024Art41 : SourceText where
-  provision := ⟨.registered "cn_04_038", "2024-09-21", 41, "1"⟩
+  provision := ⟨.registered "cn_04_038", "2024-09-13", .ordinary 41, "1"⟩
   quotation := "违反本法规定，构成犯罪的，依法追究刑事责任。"
 
 /-- 责任人员是否属于依法适用处分（行政处分/政务处分等）的范围。 -/
@@ -838,6 +867,472 @@ theorem art39_measures_iff (act harm ps : Bool) :
 theorem art41_criminal_iff (v c : Bool) :
     .criminalLiability ∈ art41CriminalLiability v c ↔ v = true ∧ c = true := by
   cases v <;> cases c <;> simp [art41CriminalLiability]
+
+/-! ## 第27条第1款与第31条第2、3款补充三值规则模型 -/
+
+/-- 第27条第1款输出：向公民接受国防教育提供便利义务与对有组织国防教育活动免费或优惠义务。 -/
+@[legal_model] structure Art27p1VenueDutyResult where
+  citizenConvenienceDuty : FactStatus
+  organizedActivityFreeOrDiscountedDuty : FactStatus
+  deriving DecidableEq, Repr
+
+/-- 依第27条第1款判定具有国防教育功能的各类公共场所对公民及有组织活动的法定开放义务。 -/
+@[legal_model] def art27p1EvaluateVenueDuty
+    (isDefenseEduPublicVenue
+     isCitizenReceivingDefenseEdu
+     isOrganizedDefenseEduActivity : FactStatus) : Art27p1VenueDutyResult :=
+  { citizenConvenienceDuty := factAnd isDefenseEduPublicVenue isCitizenReceivingDefenseEdu
+    organizedActivityFreeOrDiscountedDuty := factAnd isDefenseEduPublicVenue isOrganizedDefenseEduActivity }
+
+@[legal_model] def art27p1VenueDutyModel :
+    LegalModel (FactStatus → FactStatus → FactStatus → Art27p1VenueDutyResult) :=
+  LegalModel.literal source2024Art27p1
+    "英雄烈士纪念设施、革命旧址和其他具有国防教育功能的博物馆、纪念馆、科技馆、文化馆、青少年宫等场所，对公民接受国防教育负有提供便利义务，对有组织的国防教育活动负有实行免费或者优惠义务。"
+    "免费与优惠的具体幅度和程序由场所管理单位依配套规范确定；无组织个人参观仅触发提供便利义务，不当然触发本款免费或优惠义务。"
+    art27p1EvaluateVenueDuty
+
+/-- 第27条第1款全称三态刻画：区分提供便利与有组织活动免费或优惠双轨要件。 -/
+theorem art27p1_venue_duty_iff (v c o : FactStatus) :
+    ((art27p1EvaluateVenueDuty v c o).citizenConvenienceDuty = .established ↔
+      v = .established ∧ c = .established) ∧
+    ((art27p1EvaluateVenueDuty v c o).citizenConvenienceDuty = .negated ↔
+      v = .negated ∨ c = .negated) ∧
+    ((art27p1EvaluateVenueDuty v c o).organizedActivityFreeOrDiscountedDuty = .established ↔
+      v = .established ∧ o = .established) ∧
+    ((art27p1EvaluateVenueDuty v c o).organizedActivityFreeOrDiscountedDuty = .negated ↔
+      v = .negated ∨ o = .negated) := by
+  cases v <;> cases c <;> cases o <;> simp [art27p1EvaluateVenueDuty, factAnd]
+
+/-- 第31条第2、3款输出：国防教育基地自身建设完善义务与各级主管部门会同有关部门规划建设管理保障义务。 -/
+@[legal_model] structure Art31p2p3BaseMaintenanceResult where
+  baseSelfImprovementDuty : FactStatus
+  authorityPlanManageAndSafeguardDuty : FactStatus
+  deriving DecidableEq, Repr
+
+/-- 依第31条第2、3款分别判定国防教育基地自身建设完善义务与各级全民国防教育主管部门会同有关部门的规划管理保障义务。 -/
+@[legal_model] def art31p2p3EvaluateBaseMaintenance
+    (isDefenseEduBase
+     isDefenseEduCompetentAuthority : FactStatus) : Art31p2p3BaseMaintenanceResult :=
+  { baseSelfImprovementDuty := isDefenseEduBase
+    authorityPlanManageAndSafeguardDuty := isDefenseEduCompetentAuthority }
+
+@[legal_model] def art31p2p3BaseMaintenanceModel :
+    LegalModel (FactStatus → FactStatus → Art31p2p3BaseMaintenanceResult) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "2"⟩,
+     "国防教育基地应当加强建设，不断完善，充分发挥国防教育功能。"⟩
+    "国防教育基地负有加强建设、不断完善并充分发挥国防教育功能的义务；各级全民国防教育主管部门负有会同有关部门加强规划、建设和管理并提供必要保障的义务。"
+    "区别于第31条第1款设区的市级以上命名权限，第31条第3款日常规划、建设、管理与保障涵盖各级全民国防教育主管部门。"
+    (methods := [.literal, .systematic])
+    (supporting := [
+      .related ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "3"⟩,
+        "各级全民国防教育主管部门会同有关部门加强对国防教育基地的规划、建设和管理，并为其发挥作用提供必要的保障。"⟩
+        "第31条第3款确立各级全民国防教育主管部门会同有关部门对国防教育基地的规划、建设、管理与保障职责。"])
+    art31p2p3EvaluateBaseMaintenance
+
+/-- 第31条第2、3款全称双输出三态刻画。 -/
+theorem art31p2p3_base_maintenance_iff (b a : FactStatus) :
+    ((art31p2p3EvaluateBaseMaintenance b a).baseSelfImprovementDuty = .established ↔ b = .established) ∧
+    ((art31p2p3EvaluateBaseMaintenance b a).baseSelfImprovementDuty = .negated ↔ b = .negated) ∧
+    ((art31p2p3EvaluateBaseMaintenance b a).authorityPlanManageAndSafeguardDuty = .established ↔ a = .established) ∧
+    ((art31p2p3EvaluateBaseMaintenance b a).authorityPlanManageAndSafeguardDuty = .negated ↔ a = .negated) := by
+  simp [art31p2p3EvaluateBaseMaintenance]
+
+/-! ## NormVerify 类型化规范投影（第12、27、31、36—39、41条） -/
+
+/-- 本模块所涉条款（第12、27、31、36—39、41条）各规范句及第31条第1款五项法定条件项枚举。 -/
+@[legal_model, legal_non_action] inductive BasesLiabilityNormClause where
+  | art12Day
+  | art27p1VenueDuty
+  | art27p2BaseFreeOpen
+  | art31p1BaseNamingStem
+  | art31p1Item1Theme
+  | art31p1Item2Management
+  | art31p1Item3Facilities
+  | art31p1Item4Funding
+  | art31p1Item5SocialEffect
+  | art31p2BaseSelfImprove
+  | art31p3BasePlanManage
+  | art31p4BaseRevoke
+  | art36RefuseLiability
+  | art37OrderReturn
+  | art37DisciplinarySanction
+  | art37StatutoryHandling
+  | art38CriticizeRectify
+  | art38CivilLiability
+  | art38PublicSecurity
+  | art39CriticizeStop
+  | art39CivilLiability
+  | art39PublicSecurity
+  | art41CriminalLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art12
+    "第12条确立每年九月的第三个星期六为全民国防教育日。"
+    "对应 `CnLawNational.N.Administrative.S038.i_16[0]`。"
+    [.art12Day]
+
+@[legal_model] def art12NormMap : LegalModel.EnumerationMapping art12NormScope :=
+  art12NormScope.mapSingleExplicit "每年九月的第三个星期六为全民国防教育日" [.art12Day]
+
+@[norm_projection] def art12NormProj : LegalModel.EnumerationProjection art12NormScope :=
+  art12NormMap.statement .procedure "国家"
+    (proceduralTiming := some "每年九月的第三个星期六")
+
+@[legal_model] def art27p1NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art27p1
+    "第27条第1款确立相关公共场所为公民接受国防教育提供便利及对有组织活动实行免费或优惠义务。"
+    "对应 `CnLawNational.N.Administrative.S038.i_50[0]`。"
+    [.art27p1VenueDuty]
+
+@[legal_model] def art27p1NormMap : LegalModel.EnumerationMapping art27p1NormScope :=
+  art27p1NormScope.mapSingleExplicit
+    "英雄烈士纪念设施、革命旧址和其他具有国防教育功能的博物馆、纪念馆、科技馆、文化馆、青少年宫等场所，应当为公民接受国防教育提供便利，对有组织的国防教育活动实行免费或者优惠"
+    [.art27p1VenueDuty]
+
+@[norm_projection] def art27p1NormProj : LegalModel.EnumerationProjection art27p1NormScope :=
+  art27p1NormMap.statement .duty
+    "英雄烈士纪念设施、革命旧址和其他具有国防教育功能的博物馆、纪念馆、科技馆、文化馆、青少年宫等场所"
+    (decode := art27p1NormMap.decodeWrapped
+      "英雄烈士纪念设施、革命旧址和其他具有国防教育功能的博物馆、纪念馆、科技馆、文化馆、青少年宫等场所，应当")
+
+@[legal_model] def art27p2NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art27p2
+    "第27条第2款确立国防教育基地免费开放义务。"
+    "对应 `CnLawNational.N.Administrative.S038.i_51[0]`。"
+    [.art27p2BaseFreeOpen]
+
+@[legal_model] def art27p2NormMap : LegalModel.EnumerationMapping art27p2NormScope :=
+  art27p2NormScope.mapSingleExplicit
+    "国防教育基地应当对军队人员、退役军人和学生免费开放，在全民国防教育日向社会免费开放"
+    [.art27p2BaseFreeOpen]
+
+@[norm_projection] def art27p2NormProj : LegalModel.EnumerationProjection art27p2NormScope :=
+  art27p2NormMap.statement .duty "国防教育基地"
+    (decode := art27p2NormMap.decodeWrapped "国防教育基地应当")
+    (proceduralTiming := some "全民国防教育日")
+
+@[legal_model] def art31p1StemNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1"⟩,
+     "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地："⟩
+    "第31条第1款主干确立设区的市级以上全民国防教育主管部门会同同级军事机关命名国防教育基地的权限。"
+    "对应 `CnLawNational.N.Administrative.S038.i_60[0]`；上游抽取记录 `i_60[0].quote` 仅收款首而未收录第（一）至（五）项原文，五项条件原文由下方独立逐字映射如实登记。"
+    [.art31p1BaseNamingStem]
+
+@[legal_model] def art31p1StemNormMap : LegalModel.EnumerationMapping art31p1StemNormScope :=
+  art31p1StemNormScope.mapSingleExplicit
+    "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地"
+    [.art31p1BaseNamingStem]
+
+@[norm_projection] def art31p1StemNormProj : LegalModel.EnumerationProjection art31p1StemNormScope :=
+  art31p1StemNormMap.statement .permission "设区的市级以上全民国防教育主管部门"
+    (prerequisites := ["具备下列条件：有明确的国防教育主题内容；有健全的管理机构和规章制度；有相应的国防教育设施；有必要的经费保障；有显著的社会教育效果"])
+    (decode := art31p1StemNormMap.decodeExact
+      "会同同级军事机关命名具备条件的场所为国防教育基地"
+      "具备下列条件的场所，可以由设区的市级以上全民国防教育主管部门会同同级军事机关命名为国防教育基地")
+
+@[legal_model] def art31p1ItemsFullScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art31p1
+    "第31条第1款第（一）至（五）项命名条件整款逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification` 五项实质条件一一对应，覆盖第31条第1款完整原文中的五项条件分句。"
+    [.art31p1Item1Theme, .art31p1Item2Management, .art31p1Item3Facilities,
+     .art31p1Item4Funding, .art31p1Item5SocialEffect]
+
+@[legal_model] def art31p1ItemsFullMap : LegalModel.EnumerationMapping art31p1ItemsFullScope :=
+  art31p1ItemsFullScope.mapAtoms
+    [("（一）有明确的国防教育主题内容", .art31p1Item1Theme),
+     ("（二）有健全的管理机构和规章制度", .art31p1Item2Management),
+     ("（三）有相应的国防教育设施", .art31p1Item3Facilities),
+     ("（四）有必要的经费保障", .art31p1Item4Funding),
+     ("（五）有显著的社会教育效果", .art31p1Item5SocialEffect)]
+
+@[legal_model] def art31p1Item1Scope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.1"⟩, "（一）有明确的国防教育主题内容；"⟩
+    "第31条第1款第（一）项命名条件逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification.clearTheme` 对应。"
+    [.art31p1Item1Theme]
+
+@[legal_model] def art31p1Item1Map : LegalModel.EnumerationMapping art31p1Item1Scope :=
+  art31p1Item1Scope.mapSingleExplicit "（一）有明确的国防教育主题内容；" [.art31p1Item1Theme]
+
+@[legal_model] def art31p1Item2Scope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.2"⟩, "（二）有健全的管理机构和规章制度；"⟩
+    "第31条第1款第（二）项命名条件逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification.soundManagement` 对应。"
+    [.art31p1Item2Management]
+
+@[legal_model] def art31p1Item2Map : LegalModel.EnumerationMapping art31p1Item2Scope :=
+  art31p1Item2Scope.mapSingleExplicit "（二）有健全的管理机构和规章制度；" [.art31p1Item2Management]
+
+@[legal_model] def art31p1Item3Scope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.3"⟩, "（三）有相应的国防教育设施；"⟩
+    "第31条第1款第（三）项命名条件逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification.adequateFacilities` 对应。"
+    [.art31p1Item3Facilities]
+
+@[legal_model] def art31p1Item3Map : LegalModel.EnumerationMapping art31p1Item3Scope :=
+  art31p1Item3Scope.mapSingleExplicit "（三）有相应的国防教育设施；" [.art31p1Item3Facilities]
+
+@[legal_model] def art31p1Item4Scope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.4"⟩, "（四）有必要的经费保障；"⟩
+    "第31条第1款第（四）项命名条件逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification.necessaryFunding` 对应。"
+    [.art31p1Item4Funding]
+
+@[legal_model] def art31p1Item4Map : LegalModel.EnumerationMapping art31p1Item4Scope :=
+  art31p1Item4Scope.mapSingleExplicit "（四）有必要的经费保障；" [.art31p1Item4Funding]
+
+@[legal_model] def art31p1Item5Scope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "1.5"⟩, "（五）有显著的社会教育效果。"⟩
+    "第31条第1款第（五）项命名条件逐字映射（上游 `S038.i_60[0].quote` 截断子项，不附加 `@[norm_projection]`）。"
+    "与 `BaseQualification.significantSocialEffect` 对应。"
+    [.art31p1Item5SocialEffect]
+
+@[legal_model] def art31p1Item5Map : LegalModel.EnumerationMapping art31p1Item5Scope :=
+  art31p1Item5Scope.mapSingleExplicit "（五）有显著的社会教育效果。" [.art31p1Item5SocialEffect]
+
+@[legal_model] def art31p2NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "2"⟩,
+     "国防教育基地应当加强建设，不断完善，充分发挥国防教育功能。"⟩
+    "第31条第2款确立国防教育基地加强建设、不断完善、充分发挥功能的义务。"
+    "对应 `CnLawNational.N.Administrative.S038.i_61[0]`。"
+    [.art31p2BaseSelfImprove]
+
+@[legal_model] def art31p2NormMap : LegalModel.EnumerationMapping art31p2NormScope :=
+  art31p2NormScope.mapSingleExplicit "国防教育基地应当加强建设，不断完善，充分发挥国防教育功能" [.art31p2BaseSelfImprove]
+
+@[norm_projection] def art31p2NormProj : LegalModel.EnumerationProjection art31p2NormScope :=
+  art31p2NormMap.statement .duty "国防教育基地"
+    (decode := art31p2NormMap.decodeWrapped "国防教育基地应当")
+
+@[legal_model] def art31p3NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 31, "3"⟩,
+     "各级全民国防教育主管部门会同有关部门加强对国防教育基地的规划、建设和管理，并为其发挥作用提供必要的保障。"⟩
+    "第31条第3款确立各级全民国防教育主管部门会同有关部门规划、建设、管理及保障国防教育基地的职责。"
+    "对应 `CnLawNational.N.Administrative.S038.i_62[0]`。"
+    [.art31p3BasePlanManage]
+
+@[legal_model] def art31p3NormMap : LegalModel.EnumerationMapping art31p3NormScope :=
+  art31p3NormScope.mapSingleExplicit
+    "各级全民国防教育主管部门会同有关部门加强对国防教育基地的规划、建设和管理，并为其发挥作用提供必要的保障"
+    [.art31p3BasePlanManage]
+
+@[norm_projection] def art31p3NormProj : LegalModel.EnumerationProjection art31p3NormScope :=
+  art31p3NormMap.statement .duty "各级全民国防教育主管部门"
+    (decode := art31p3NormMap.decodeWrapped "各级全民国防教育主管部门")
+
+@[legal_model] def art31p4NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art31p4
+    "第31条第4款确立国防教育基地不再具备规定条件时由命名机关撤销命名的法律后果。"
+    "对应 `CnLawNational.N.Administrative.S038.i_63[0]`。"
+    [.art31p4BaseRevoke]
+
+@[legal_model] def art31p4NormMap : LegalModel.EnumerationMapping art31p4NormScope :=
+  art31p4NormScope.mapSingleExplicit
+    "被命名的国防教育基地不再具备本条第一款规定条件的，由命名机关撤销命名"
+    [.art31p4BaseRevoke]
+
+@[norm_projection] def art31p4NormProj : LegalModel.EnumerationProjection art31p4NormScope :=
+  art31p4NormMap.statement .effect "命名机关"
+    (prerequisites := ["被命名的国防教育基地不再具备本条第一款规定条件"])
+    (decode := art31p4NormMap.decodeExact
+      "撤销不再具备第一款规定条件的国防教育基地的命名"
+      "被命名的国防教育基地不再具备本条第一款规定条件的，由命名机关撤销命名")
+
+@[legal_model] def art36NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art36
+    "第36条确立拒不开展国防教育活动的两阶梯行政与处分责任。"
+    "对应 `CnLawNational.N.Administrative.S038.i_71[0]`。"
+    [.art36RefuseLiability]
+
+@[legal_model] def art36NormMap : LegalModel.EnumerationMapping art36NormScope :=
+  art36NormScope.mapSingleExplicit
+    "国家机关、人民团体、企业事业组织以及社会组织和其他组织违反本法规定，拒不开展国防教育活动的，由有关部门或者上级机关给予批评教育，并责令限期改正；拒不改正，造成恶劣影响的，对负有责任的领导人员和直接责任人员依法给予处分"
+    [.art36RefuseLiability]
+
+@[norm_projection] def art36NormProj : LegalModel.EnumerationProjection art36NormScope :=
+  art36NormMap.statement .penalty "国家机关、人民团体、企业事业组织以及社会组织和其他组织"
+    (prerequisites := ["违反本法规定，拒不开展国防教育活动"])
+    (decode := art36NormMap.decodeWrapped
+      "国家机关、人民团体、企业事业组织以及社会组织和其他组织违反本法规定，拒不开展国防教育活动的，")
+
+@[legal_model] def art37OrderReturnNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 37, "1"⟩,
+     "违反本法规定，侵占、挪用、克扣国防教育经费或者企业事业组织、社会组织、个人资助的国防教育财产的，由有关主管部门责令限期归还；"⟩
+    "第37条第1句确立侵占、挪用、克扣经费或资助财产时的责令限期归还责任。"
+    "对应 `CnLawNational.N.Administrative.S038.i_72[0]`。"
+    [.art37OrderReturn]
+
+@[legal_model] def art37OrderReturnNormMap : LegalModel.EnumerationMapping art37OrderReturnNormScope :=
+  art37OrderReturnNormScope.mapSingleExplicit
+    "违反本法规定，侵占、挪用、克扣国防教育经费或者企业事业组织、社会组织、个人资助的国防教育财产的，由有关主管部门责令限期归还"
+    [.art37OrderReturn]
+
+@[norm_projection] def art37OrderReturnNormProj : LegalModel.EnumerationProjection art37OrderReturnNormScope :=
+  art37OrderReturnNormMap.statement .penalty "有关主管部门"
+    (prerequisites := ["违反本法规定", "侵占、挪用、克扣国防教育经费或者企业事业组织、社会组织、个人资助的国防教育财产"])
+    (proceduralTiming := some "限期")
+    (decode := art37OrderReturnNormMap.decodeExact
+      "责令限期归还侵占、挪用、克扣的国防教育经费或资助的国防教育财产"
+      "违反本法规定，侵占、挪用、克扣国防教育经费或者企业事业组织、社会组织、个人资助的国防教育财产的，由有关主管部门责令限期归还")
+
+@[legal_model] def art37SanctionNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 37, "1"⟩,
+     "对负有责任的领导人员和直接责任人员依法给予处分。"⟩
+    "第37条第2句确立对适用处分的负有责任的领导人员和直接责任人员依法给予处分（上游 `S038.i_72[1]` 误将前句“有关主管部门”延伸为处分主体，而处分管辖依《公职人员政务处分法》归任免机关、单位或监察机关，故不附加 `@[norm_projection]`）。"
+    "仅保留逐字词项映射，避免背书上游处分主体错配。"
+    [.art37DisciplinarySanction]
+
+@[legal_model] def art37SanctionNormMap : LegalModel.EnumerationMapping art37SanctionNormScope :=
+  art37SanctionNormScope.mapSingleExplicit
+    "对负有责任的领导人员和直接责任人员依法给予处分"
+    [.art37DisciplinarySanction]
+
+@[legal_model] def art37HandlingNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 37, "1"⟩,
+     "不适用处分的人员，由有关主管部门依法予以处理。"⟩
+    "第37条第3句确立对不适用处分的人员由有关主管部门依法予以处理的兜底规则。"
+    "对应 `CnLawNational.N.Administrative.S038.i_72[2]`。"
+    [.art37StatutoryHandling]
+
+@[legal_model] def art37HandlingNormMap : LegalModel.EnumerationMapping art37HandlingNormScope :=
+  art37HandlingNormScope.mapSingleExplicit
+    "不适用处分的人员，由有关主管部门依法予以处理"
+    [.art37StatutoryHandling]
+
+@[norm_projection] def art37HandlingNormProj : LegalModel.EnumerationProjection art37HandlingNormScope :=
+  art37HandlingNormMap.statement .penalty "有关主管部门"
+    (prerequisites := ["违反本法规定", "侵占、挪用、克扣国防教育经费或者资助的国防教育财产", "不适用处分的人员"])
+    (decode := art37HandlingNormMap.decodeExact
+      "对不适用处分的人员依法予以处理"
+      "不适用处分的人员，由有关主管部门依法予以处理")
+
+@[legal_model] def art38CriticizeNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 38, "1"⟩,
+     "侵占、破坏国防教育基地设施，损毁展品、器材的，由有关主管部门给予批评教育，并责令限期改正；"⟩
+    "第38条第1句确立侵占破坏基地设施或损毁展品器材的批评教育与责令限期改正责任。"
+    "对应 `CnLawNational.N.Administrative.S038.i_73[0]`。"
+    [.art38CriticizeRectify]
+
+@[legal_model] def art38CriticizeNormMap : LegalModel.EnumerationMapping art38CriticizeNormScope :=
+  art38CriticizeNormScope.mapSingleExplicit
+    "侵占、破坏国防教育基地设施，损毁展品、器材的，由有关主管部门给予批评教育，并责令限期改正"
+    [.art38CriticizeRectify]
+
+@[norm_projection] def art38CriticizeNormProj : LegalModel.EnumerationProjection art38CriticizeNormScope :=
+  art38CriticizeNormMap.statement .penalty "有关主管部门"
+    (prerequisites := ["侵占、破坏国防教育基地设施，损毁展品、器材"])
+    (proceduralTiming := some "限期")
+    (decode := art38CriticizeNormMap.decodeWrapped
+      "侵占、破坏国防教育基地设施，损毁展品、器材的，由有关主管部门")
+
+@[legal_model] def art38CivilNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 38, "1"⟩,
+     "有关责任人应当依法承担相应的民事责任；"⟩
+    "第38条第2句确立有关责任人依法承担相应民事责任的义务。"
+    "对应 `CnLawNational.N.Administrative.S038.i_73[1]`。"
+    [.art38CivilLiability]
+
+@[legal_model] def art38CivilNormMap : LegalModel.EnumerationMapping art38CivilNormScope :=
+  art38CivilNormScope.mapSingleExplicit
+    "有关责任人应当依法承担相应的民事责任"
+    [.art38CivilLiability]
+
+@[norm_projection] def art38CivilNormProj : LegalModel.EnumerationProjection art38CivilNormScope :=
+  art38CivilNormMap.statement .duty "有关责任人"
+    (prerequisites := ["侵占、破坏国防教育基地设施，损毁展品、器材"])
+    (decode := art38CivilNormMap.decodeWrapped "有关责任人应当")
+
+@[legal_model] def art38PublicSecNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 38, "1"⟩,
+     "构成违反治安管理行为的，依法给予治安管理处罚。"⟩
+    "第38条第3句确立构成违反治安管理行为时的治安管理处罚责任（上游 `S038.i_73[2]` 误将首句“有关主管部门”跨分号延续为治安管理处罚主体，而依《治安管理处罚法》治安管理处罚权专属于公安机关，故不附加 `@[norm_projection]`）。"
+    "仅保留逐字词项映射，避免背书上游执法主体错配。"
+    [.art38PublicSecurity]
+
+@[legal_model] def art38PublicSecNormMap : LegalModel.EnumerationMapping art38PublicSecNormScope :=
+  art38PublicSecNormScope.mapSingleExplicit
+    "构成违反治安管理行为的，依法给予治安管理处罚"
+    [.art38PublicSecurity]
+
+@[legal_model] def art39CriticizeNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 39, "1"⟩,
+     "寻衅滋事，扰乱国防教育工作和活动秩序的，或者盗用国防教育名义骗取钱财的，由有关主管部门给予批评教育，并予以制止；"⟩
+    "第39条第1句确立寻衅滋事扰乱秩序或盗用名义骗取钱财的批评教育与予以制止责任。"
+    "对应 `CnLawNational.N.Administrative.S038.i_74[0]`。"
+    [.art39CriticizeStop]
+
+@[legal_model] def art39CriticizeNormMap : LegalModel.EnumerationMapping art39CriticizeNormScope :=
+  art39CriticizeNormScope.mapSingleExplicit
+    "寻衅滋事，扰乱国防教育工作和活动秩序的，或者盗用国防教育名义骗取钱财的，由有关主管部门给予批评教育，并予以制止"
+    [.art39CriticizeStop]
+
+@[norm_projection] def art39CriticizeNormProj : LegalModel.EnumerationProjection art39CriticizeNormScope :=
+  art39CriticizeNormMap.statement .penalty "有关主管部门"
+    (prerequisites := ["寻衅滋事，扰乱国防教育工作和活动秩序，或者盗用国防教育名义骗取钱财"])
+    (decode := art39CriticizeNormMap.decodeWrapped
+      "寻衅滋事，扰乱国防教育工作和活动秩序的，或者盗用国防教育名义骗取钱财的，由有关主管部门")
+
+@[legal_model] def art39CivilNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 39, "1"⟩,
+     "造成人身、财产或者其他损害的，应当依法承担相应的民事责任；"⟩
+    "第39条第2句确立以造成损害为前提的民事责任。"
+    "对应 `CnLawNational.N.Administrative.S038.i_74[1]`。"
+    [.art39CivilLiability]
+
+@[legal_model] def art39CivilNormMap : LegalModel.EnumerationMapping art39CivilNormScope :=
+  art39CivilNormScope.mapSingleExplicit
+    "造成人身、财产或者其他损害的，应当依法承担相应的民事责任"
+    [.art39CivilLiability]
+
+@[norm_projection] def art39CivilNormProj : LegalModel.EnumerationProjection art39CivilNormScope :=
+  art39CivilNormMap.statement .duty "有关责任人"
+    (prerequisites := ["寻衅滋事，扰乱国防教育工作和活动秩序，或者盗用国防教育名义骗取钱财", "造成人身、财产或者其他损害"])
+    (decode := art39CivilNormMap.decodeWrapped "造成人身、财产或者其他损害的，应当")
+
+@[legal_model] def art39PublicSecNormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_038", "2024-09-13", .ordinary 39, "1"⟩,
+     "构成违反治安管理行为的，依法给予治安管理处罚。"⟩
+    "第39条第3句确立构成违反治安管理行为时的治安管理处罚责任（上游 `S038.i_74[2]` 误将首句“有关主管部门”跨分号延续为治安管理处罚主体，而依《治安管理处罚法》治安管理处罚权专属于公安机关，故不附加 `@[norm_projection]`）。"
+    "仅保留逐字词项映射，避免背书上游执法主体错配。"
+    [.art39PublicSecurity]
+
+@[legal_model] def art39PublicSecNormMap : LegalModel.EnumerationMapping art39PublicSecNormScope :=
+  art39PublicSecNormScope.mapSingleExplicit
+    "构成违反治安管理行为的，依法给予治安管理处罚"
+    [.art39PublicSecurity]
+
+@[legal_model] def art41NormScope : LegalModel (List BasesLiabilityNormClause) :=
+  LegalModel.literal source2024Art41
+    "第41条确立违反本法规定构成犯罪时的刑事责任兜底条款。"
+    "对应 `CnLawNational.N.Administrative.S038.i_76[0]`。"
+    [.art41CriminalLiability]
+
+@[legal_model] def art41NormMap : LegalModel.EnumerationMapping art41NormScope :=
+  art41NormScope.mapSingleExplicit "违反本法规定，构成犯罪的，依法追究刑事责任" [.art41CriminalLiability]
+
+@[norm_projection] def art41NormProj : LegalModel.EnumerationProjection art41NormScope :=
+  art41NormMap.statement .penalty "违反本法规定构成犯罪的个人或单位"
+    (prerequisites := ["违反本法规定", "构成犯罪"])
+    (decode := art41NormMap.decodeWrapped "违反本法规定，构成犯罪的，")
 
 /-! ## 匿名回归样例（临界值、正例与反例） -/
 

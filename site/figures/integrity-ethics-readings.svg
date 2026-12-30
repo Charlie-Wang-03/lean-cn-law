@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="title desc" font-family="'Noto Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif" text-anchor="middle" fill="#181830">
+  <title id="title">“和”的两种读法</title>
+  <desc id="desc">左圆代表违背科研诚信，右圆代表违背科技伦理。红点仅违背诚信，在左图蓝色交集外、右图蓝色并集内。</desc>
+  <rect width="720" height="356" fill="#fff"/>
+  <defs>
+    <clipPath id="integrity">
+      <circle cx="-59" cy="0" r="99"/>
+    </clipPath>
+    <g id="sets">
+      <g fill="none" stroke="#1854C0" stroke-width="2">
+        <circle cx="-59" cy="0" r="99"/>
+        <circle cx="59" cy="0" r="99"/>
+      </g>
+      <g font-size="24" font-weight="600">
+        <text x="-91" y="7">诚信</text>
+        <text x="91" y="7">伦理</text>
+      </g>
+      <circle cx="-91" cy="41" r="9" fill="#B92844" stroke="white" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M360 28V328" stroke="#D1DDEF" stroke-width="1.5"/>
+  <g transform="translate(180 174)">
+    <text y="-126" font-size="26" font-weight="600">同时违反</text>
+    <circle cx="59" cy="0" r="99" clip-path="url(#integrity)" fill="#A2C4F6"/>
+    <use href="#sets"/>
+    <text y="143" font-size="23">红点在交集外</text>
+  </g>
+  <g transform="translate(540 174)">
+    <text y="-126" font-size="26" font-weight="600">任一违反</text>
+    <g fill="#A2C4F6">
+      <circle cx="-59" cy="0" r="99"/>
+      <circle cx="59" cy="0" r="99"/>
+    </g>
+    <use href="#sets"/>
+    <text y="143" font-size="23">红点在并集内</text>
+  </g>
+</svg>

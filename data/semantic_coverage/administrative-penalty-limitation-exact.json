@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.specialFiveYearCondition_eq_established_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.adjudicate_between_tiers"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.art36_two_year_leap_span_divergence"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.art36_five_year_conditions"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.art36_continuous_boundaries"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.art36_missing_facts_and_other_law"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.art36_start_day_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLimitationExact.evaluate_continuous_uses_end_anchor"
+  }
+]

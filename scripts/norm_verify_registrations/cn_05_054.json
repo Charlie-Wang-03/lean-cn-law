@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_054",
+  "edition": "2018-12-29",
+  "models": [
+    "CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling",
+    "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxRateReliefAndAdmin"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_054/source.json",
+    "file": "articles"
+  }
+}

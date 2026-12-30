@@ -9,6 +9,12 @@
     "law_id": "cn_05_026",
     "article": "44",
     "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.works_consent_status"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
     "theorem": "CnLaw.Semantics.HighwayProtection.wrong_builder"
   },
   {
@@ -16,6 +22,12 @@
     "article": "45",
     "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
     "theorem": "CnLaw.Semantics.HighwayProtection.facilities_safety"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.facility_check_status"
   },
   {
     "law_id": "cn_05_026",
@@ -45,7 +57,19 @@
     "law_id": "cn_05_026",
     "article": "47",
     "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.prohibition_status"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
     "theorem": "CnLaw.Semantics.HighwayProtection.joint_approval"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.river_checks_status"
   },
   {
     "law_id": "cn_05_026",
@@ -93,7 +117,19 @@
     "law_id": "cn_05_026",
     "article": "50",
     "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.load_safeguards_status"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
     "theorem": "CnLaw.Semantics.HighwayProtection.dimensions_only"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.routes_status"
   },
   {
     "law_id": "cn_05_026",
@@ -103,9 +139,21 @@
   },
   {
     "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.carriage_status"
+  },
+  {
+    "law_id": "cn_05_026",
     "article": "56",
     "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
     "theorem": "CnLaw.Semantics.HighwayProtection.construction_ban"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.zone_check_status"
   },
   {
     "law_id": "cn_05_026",

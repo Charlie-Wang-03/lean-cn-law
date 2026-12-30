@@ -1,0 +1,20 @@
+{
+  "id": "social_assistance_law",
+  "local_file": "corpus/social_assistance_law.md",
+  "lawrefbook_path": "",
+  "china_law_path": "法律/社会救助法",
+  "source_url": "http://www.npc.gov.cn/c2/c30834/202604/t20260430_454303.html",
+  "title_zh": "中华人民共和国社会救助法",
+  "title_en": "Social Assistance Law of the People's Republic of China",
+  "norm_level": "nationalLaw",
+  "enacted_date": "2026-04-30",
+  "amended_date": "2026-04-30",
+  "effective_date": "2026-07-01",
+  "expected_start_article": 1,
+  "parent_law_id": null,
+  "sha256": "2656c53082f4be2b3abecf9b760cf24a9e1fd1601d5165e549ffad23f4edd005",
+  "bytes": 23435,
+  "lines": 263,
+  "department": "Social",
+  "document_number": "中华人民共和国主席令第七十五号"
+}

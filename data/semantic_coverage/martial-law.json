@@ -49,6 +49,24 @@
   },
   {
     "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.countyRequisitionAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.urgentCommanderRequisitionAllowed_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.localGovAssistDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
     "article": "31",
     "module": "CnLaw.Findings.NationalAudit.Constitutional",
     "theorem": "CnLaw.Findings.NationalAudit.Constitutional.martialLaw_art31_non_martial_detention_lacks_art27_safeguard"

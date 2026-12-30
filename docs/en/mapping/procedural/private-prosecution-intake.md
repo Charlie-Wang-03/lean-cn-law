@@ -1,0 +1,12 @@
+# Review and remedies in private criminal prosecutions (partial draft)
+
+Module `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`, namespace `CnLaw.Semantics.Procedural.CriminalProcedure.PrivateProsecutionIntake`. The source is the Supreme People's Court's Interpretation on the Application of the Criminal Procedure Law, Interpretation No. 1 of 2021, effective 1 March 2021. The existing `spc-criminal-procedure-2021` identifier is pending registration and does not represent national-statute coverage.
+
+- `intake` models the nine grounds for persuasion to withdraw and refusal to accept when the complainant does not withdraw, characterized by `intake_grounds_spec` and `intake_refusal_spec`.
+- `postFiling` models the alternative between persuasion and dismissal after filing, and renewed prosecution with sufficient new evidence; see `post_filing_spec` and `renewed_spec`. Whether the earlier withdrawal or dismissal falls within Article 321 requires external determination.
+- `policeLink`, characterized by `police_spec`, represents the trigger for the alternative of advising a police report or transferring the case, without selecting a particular action.
+- `appeal` represents the opportunity to appeal and distinct directions after an appellate court finds an error; see `appeal_allowed_spec`, `appeal_refusal_spec`, and `appeal_dismissal_spec`. The original ruling must also be revoked.
+
+Facts are externally determined; undetermined is not false. This draft does not model Articles 316, 317, Article 320(1), or the 15-day review period, and gives whole-domain three-state output equations in `intake_all_statuses`, `postFiling_all_statuses`, `policeLink_all_statuses`, and `appeal_all_statuses`; these equations are not independent truth tables or proofs of legal correctness. It does not decide the order of police referral and persuasion to withdraw. Independent legal and version review remains necessary before submission.
+
+The `*_source_location` and `appeal_supporting_location` theorems fix the pending identifier, full title, adoption date, article and paragraph paths. They establish location consistency, not a pinned corpus or current legal validity. Each appellate correction output represents a trigger for the combined obligation to revoke and issue the corresponding direction; it does not establish that either action occurred or that simultaneity was observed.

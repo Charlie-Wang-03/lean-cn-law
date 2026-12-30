@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_063",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art2_taxable_instrument_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art4_schedule_governs_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art5_tax_base_exact_rules"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art15_obligation_same_day_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art16_calendar_deadlines_and_interest_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art17_payment_compliant_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art18_administered_lawfully_iff"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art19_liability_uniform_across_all_three_actors"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration.art20_commencement_and_simultaneous_repeal_iff"
+  }
+]

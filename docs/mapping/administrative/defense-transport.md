@@ -2,14 +2,16 @@
 
 [《中华人民共和国国防交通法》](http://www.npc.gov.cn/npc/c2/c12435/c12488/201905/t20190521_270150.html)（全国目录 `cn_04_061`，2016 年 9 月 3 日第十二届全国人民代表大会常务委员会第二十二次会议通过、主席令第五十号公布，自 2017 年 1 月 1 日起施行，未作修正；经对照中国人大网公布文本与仓库固定镜像 `lexifina/china-law@8cfb75cf`，所引条文无异文）。[ReservesAndLiability.lean](../../../CnLaw/Semantics/Administrative/DefenseTransport/ReservesAndLiability.lean) 对该法八条核心可执行规则进行首次形式化建模与全称证明，见[条文登记](../../../data/semantic_coverage/defense-transport.json)。
 
+模块 `CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability`，命名空间 `CnLaw.Semantics.Administrative.DefenseTransport`。
+
 | 依据 | 核验内容 | 代表定理 |
 |---|---|---|
 | 第 23 条第 2 款 | 国防交通工程设施改变用途或报废须由管理单位逐级上报，并经国家国防交通主管机构或其授权的国防交通主管机构批准；其他无权机关批准直接为否定 | `facility_disposal_authorized_iff`、`facility_disposal_other_agency_negated` |
 | 第 39 条 | 公民和组织完成国防运输任务发生的费用，由使用单位按不低于市场价格（`marketPriceCents ≤ paidCents`，以分精确计量）支付；恰好等于市场价合规，少付 1 分即不合规 | `transport_fee_compliant_iff`、`transport_fee_exact_market_compliant`、`transport_fee_below_market_noncompliant` |
 | 第 45 条第 2 款 | 占用作为国防交通控制范围的土地须同时取得县级以上国土资源、城乡规划与国防交通三部门批准；三项合取缺一不可，未知事实保持 `.undetermined` | `control_zone_occupation_authorized_iff`、`control_zone_any_negated_bars_occupation` |
 | 第 53 条 | 中央储备由国家国防交通主管机构批准调用，地方储备由省级人民政府国防交通主管机构批准调用，不得跨级互代且省级以下无权批准；储存管理单位不得拒绝或者拖延执行调用指令 | `reserve_mobilization_tier_matched_iff`、`reserve_mobilization_cross_tier_and_lower_barred` |
-| 第 54 条 | 储备物资改变用途或报废须同时具备三类法定事由之一且丧失储备价值；程序上须经同层级国防交通主管机构技术鉴定并审核，再报同层级财政部门审批，收益上缴本级国库 | `reserve_disposal_substantive_iff`、`reserve_disposal_approved_iff`、`reserve_disposal_cross_tier_finance_rejected` |
-| 第 55 条 | 七类违法行为由县级以上交通主管部门或国防交通主管机构责令限期改正、对直接责任人员依法给予处分；有违法所得（`> 0`）时没收并处 1 倍至 5 倍罚款（闭区间）；造成财产损失的承担赔偿责任 | `art55_authority_competent_iff`、`art55_fine_band_positive_gain_iff`、`art55_positive_gain_boundary_cliff`、`art55_property_damage_compensation_iff` |
+| 第 54 条 | 储备物资改变用途或报废须同时具备三类法定事由之一且丧失储备价值；程序上须经同层级国防交通主管机构技术鉴定并审核，再报同层级财政部门审批，收益上缴本级国库 | `reserve_disposal_substantive_iff`、`reserve_disposal_approved_iff`、`reserve_disposal_cross_tier_finance_rejected`、`reserveDisposalSubstantiveMet_status`、`reserveDisposalApproved_status` |
+| 第 55 条 | 七类违法行为由县级以上交通主管部门或国防交通主管机构责令限期改正、对直接责任人员依法给予处分；有违法所得（`> 0`）时没收并处 1 倍至 5 倍罚款（闭区间）；造成财产损失的承担赔偿责任 | `art55_authority_competent_iff`、`art55_fine_band_positive_gain_iff`、`art55_positive_gain_boundary_cliff`、`art55_zero_illegal_gain_no_fine`、`art55_property_damage_compensation_iff` |
 | 第 58 条第 2 款 | 政府或军队为国防目的运用军民交通运输资源运送人员、装备或物资。符合上述定义时，军队仅运用自身资源运输的，按中央军委有关规定执行。排除该例外后适用本法国防运输规则。 | `defense_transport_regime_law_iff`、`defense_transport_regime_cmc_carveout`、`defense_transport_regime_outside_iff`、`defense_transport_regime_undetermined_iff` |
 | 第 59 条 | 与国防交通密切相关的信息设施、设备和专业保障队伍适用本法；国家对信息动员另有规定的，从其规定 | `info_facility_law_applies_iff`、`info_facility_special_rule_prevails` |
 

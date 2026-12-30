@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_05_064",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision",
+    "theorem": "CnLaw.Semantics.AutomatedDecision.met_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.AutomatedDecision",
+    "theorem": "CnLaw.Semantics.AutomatedDecision.rights_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.Deletion",
+    "theorem": "CnLaw.Semantics.PersonalInfoDeletion.proactive_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.Deletion",
+    "theorem": "CnLaw.Semantics.PersonalInfoDeletion.stop_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PiplIncident",
+    "theorem": "CnLaw.Semantics.PiplIncident.trigger_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PiplIncident",
+    "theorem": "CnLaw.Semantics.PiplIncident.individual_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PiplIncident",
+    "theorem": "CnLaw.Semantics.PiplIncident.omission_iff"
+  }
+]

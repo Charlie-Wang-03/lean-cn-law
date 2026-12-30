@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art102_entity_test_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art102_entity_test_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art102_listed_example_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art102_listed_example_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art103_registration_omitted_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art103_registration_omitted_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art103_approval_route_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art103_approval_route_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art104_default_liability_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art104_default_liability_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art104_statutory_referral_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art104_statutory_referral_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art105_representative_number_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art105_representative_number_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art106_dissolution_ground_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art106_dissolution_ground_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art107_liquidation_duty_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art107_liquidation_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art108_reference_scope_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.UnincorporatedOrganizations",
+    "theorem": "CnLaw.Semantics.CivilCommercial.UnincorporatedOrganizations.art108_reference_scope_negated_iff"
+  }
+]

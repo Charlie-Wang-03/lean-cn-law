@@ -11,12 +11,12 @@
 | 条款 | 条件与边界 | 证明 |
 | --- | --- | --- |
 | 6.1 | 一般每 2 个月一次。另查加开是否必要、临时召集是否有特殊需要。偏离周期本身不判违法。 | `ordinary_interval` |
-| 7.1–2 | 以全体为分母，出席须严格过半。现场恰半、视频再有 1 人时，特殊情况与委员长会议决定均确认才认定人数达标。依据不足时保留未决。即使计入全部视频仍不足则未达标。总数为 0 或超员也未决。 | `attendance_invalid`, `video_decisive`, `attendance_insufficient`, `attendance_cutoff` |
+| 7.1–2 | 以全体为分母，出席须严格过半。现场恰半、视频再有 1 人时，特殊情况与委员长会议决定均确认才认定人数达标。依据不足时保留未决。即使计入全部视频仍不足则未达标。总数为 0 或超员也未决。 | `attendance_invalid`, `video_decisive`, `attendance_insufficient`, `attendance_cutoff`、`videoPermission_status` |
 | 9 | 已通知的前提下，按至少提前 7 个自然日理解，含第 7 日。提前 6 日仅实际临时召集可用例外。单纯加开不足以适用例外，召集方式不明时未决。 | `notice_cutoff`, `extra_short_notice` |
-| 18.1–3 | 议案须在常委会职权范围内。委员长会议可直接提请审议。第 2 款所列机关可走直接决定列入路径，先交专门委员会时须待审议并提出报告。组成人员联名 9 人不足，10 人即达标。委员长会议决定不列入时须向会议报告或向提案人说明。 | `referral_sequence`, `proposal_routes`, `rejection_duty` |
-| 39 | 会议期间向常委会书面提出，联名至少 10 人。国务院各部门在质询对象中，未列入第 18 条第 2 款。中央军事委员会和全国人大各专门委员会则相反。名单外不判断其他依据。 | `interpellation_conditions`, `distinct_roles` |
+| 18.1–3 | 议案须在常委会职权范围内。委员长会议可直接提请审议。第 2 款所列机关可走直接决定列入路径，先交专门委员会时须待审议并提出报告。组成人员联名 9 人不足，10 人即达标。委员长会议决定不列入时须向会议报告或向提案人说明。 | `referral_sequence`, `proposal_routes`, `rejection_duty`、`institutionalMotion_status` |
+| 39 | 会议期间向常委会书面提出，联名至少 10 人。国务院各部门在质询对象中，未列入第 18 条第 2 款。中央军事委员会和全国人大各专门委员会则相反。名单外不判断其他依据。 | `interpellation_conditions`, `distinct_roles`、`interpellation_status` |
 | 44.1 | 全体、联组和分组同一问题第 2 次均为 10 分钟，分组首次为 15 分钟。含 600、900 秒，多 1 秒即超过普通上限。未匹配轮次的上限未决。事先请求且主持人同意才可延长，另查具体获准时长。 | `speech_cutoffs`, `extension_conditions`, `unlisted_speech` |
-| 46 | 有修正案须先表决。无修正案却记录已先表决修正案，履行状态未决。 | `amendment_pending` |
+| 46 | 有修正案须先表决。无修正案却记录已先表决修正案，履行状态未决。 | `amendment_pending`、`priority_status` |
 | 47 | 任免案、撤职案均可逐人表决。合并另看具体情况，情况未明不影响逐人方式。 | `ballot_options` |
 | 48.1–2 | 通常无记名按表决器。系统使用中故障或该成员视频出席，任一确定即采用举手或其他方式。两项均否才回到通常方式，其余未决。 | `method_routes` |
 

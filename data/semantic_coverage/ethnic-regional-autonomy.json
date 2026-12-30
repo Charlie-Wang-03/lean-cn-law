@@ -106,5 +106,77 @@
     "article": "19",
     "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
     "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.filing_lists_differ"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.initial_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.boundary_change_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.accountability_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.standing_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.members_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.regional_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.lower_status"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.FiscalMeasures",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.FiscalMeasures.spending_review"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.FiscalMeasures",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.FiscalMeasures.tax_review"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.FiscalMeasures",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.FiscalMeasures.tax_known"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.FiscalMeasures",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.FiscalMeasures.reservation_pending"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.FiscalMeasures",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.FiscalMeasures.national_reservation"
   }
 ]

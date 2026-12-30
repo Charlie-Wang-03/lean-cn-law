@@ -106,5 +106,23 @@
     "article": "body",
     "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
     "theorem": "CnLaw.Semantics.Constitutional.DirectElection.ordered_by_votes_desc_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.item9ProxyConditions_status"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.item9ConditionsWithArt42Cap_status"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.relocatedVoteAllowed_status"
   }
 ]

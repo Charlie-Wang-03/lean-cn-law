@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -70,7 +71,7 @@ attribute [legal_auxiliary "容纳两款明列签署人以外的身份"] Signer.
   FactStatus.all [completed, byMinistry, .ofBool (listed p b a)]
 
 @[legal_source] def art7 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_020", "1990-12-28", 7, "4"⟩
+  provision := ⟨.registered "cn_02_020", "1990-12-28", .ordinary 7, "4"⟩
   quotation := "双边条约和重要协定经批准后，由外交部办理与缔约另一方互换批准书的手续；多边条约和重要协定经批准后，由外交部办理向条约、协定的保存国或者国际组织交存批准书的手续。批准书由中华人民共和国主席签署，外交部长副署。"
 
 @[legal_model] def ratificationRules :=
@@ -83,14 +84,14 @@ attribute [legal_auxiliary "容纳两款明列签署人以外的身份"] Signer.
     (signature .ratification, listed .ratification, handling .ratification)
 
 @[legal_source] def art8 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_020", "1990-12-28", 8, "2"⟩
-  quotation := "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存该核准书的手续。核准书由国务院总理签署，也可以由外交部长签署。"
+  provision := ⟨.registered "cn_02_020", "1990-12-28", .ordinary 8, "2"⟩
+  quotation := "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存核准书的手续。核准书由国务院总理签署，也可以由外交部长签署。"
 
 @[legal_model] def approvalRules :=
   LegalModel.mk
     { source := art8, methods := [.literal]
       conclusion := "双边的或者连接互换与相互通知，未延伸至多边交存。也可以使外交部长成为可单独签署核准书的人选。"
-      scopeNote := "仅第八条核准后的明列手续及核准书签署，不推断具体协定允许任意选用方式。"
+      scopeNote := "仅第八条核准后的明列手续及核准书签署，不推断具体协定允许任意选用方式。引文采用仓内固定全国语料文本“交存核准书”（外交部网页版作“交存该核准书”，不影响核准书交存规则）。"
       assumptions := ["相互通知指以外交照会相互通知业已核准，区别于单方发出。"]
       externalFacts := ["协定或其他具有条约性质的文件的双多边属性、核准状态、办理机关、通知内容、交存对象和签署人。"] }
     (signature .approval, listed .approval, handling .approval)
@@ -129,7 +130,7 @@ Procedure 标识适用程序，不表示作出批准或核准决定的行为。
   entries :=
     [("与缔约另一方互换核准书或者以外交照会方式相互通知业已核准",
         [(.approval, .bilateral, .exchange), (.approval, .bilateral, .mutualApprovalNotes)]),
-     ("向有关保存国或者国际组织交存该核准书",
+     ("向有关保存国或者国际组织交存核准书",
         [(.approval, .multilateral, .depositState), (.approval, .multilateral, .depositOrganization)])]
   termsPresent := by decide
   distinctTerms := by decide
@@ -239,5 +240,53 @@ example :
     signature .ratification .president .negated = .negated ∧
     signature .ratification .president .established = .established := by
   decide
+
+/-! ## 逐条机器核验投影（第7条第4款、第8条第2款） -/
+
+/-- 第7条第4款与第8条第2款规范条款项标记。 -/
+@[legal_model, legal_non_action] inductive InstrumentsNormClause where
+  | art7p4RatificationExchangeDepositAndSignature
+  | art8p2ApprovalExchangeNotesDepositAndSignature
+  deriving DecidableEq, Repr
+
+@[legal_model] def art7p4ClauseModel : LegalModel (List InstrumentsNormClause) :=
+  art7.literalModel
+    "双边条约和重要协定经批准后由外交部办理互换批准书，多边向保存国或国际组织交存批准书；批准书由主席签署、外交部长副署。"
+    "仅核对第7条第4款原文与结构化规范记录，具体手续与签署判定见 ratificationRules。"
+    [.art7p4RatificationExchangeDepositAndSignature]
+
+@[legal_model] def art7p4ClauseMapping : LegalModel.EnumerationMapping art7p4ClauseModel :=
+  art7p4ClauseModel.mapSingleExplicit
+    "双边条约和重要协定经批准后，由外交部办理与缔约另一方互换批准书的手续；多边条约和重要协定经批准后，由外交部办理向条约、协定的保存国或者国际组织交存批准书的手续。批准书由中华人民共和国主席签署，外交部长副署"
+    [.art7p4RatificationExchangeDepositAndSignature]
+
+@[norm_projection] def art7p4ClauseProjection :
+    LegalModel.EnumerationProjection art7p4ClauseModel :=
+  art7p4ClauseMapping.statement .procedure "外交部、中华人民共和国主席、外交部长"
+    (decode := art7p4ClauseMapping.decodeExact
+      "双边条约和重要协定经批准后互换批准书；多边条约和重要协定经批准后交存批准书；批准书由主席签署，外交部长副署"
+      "双边条约和重要协定经批准后，由外交部办理与缔约另一方互换批准书的手续；多边条约和重要协定经批准后，由外交部办理向条约、协定的保存国或者国际组织交存批准书的手续。批准书由中华人民共和国主席签署，外交部长副署")
+    (prerequisites := ["双边条约和重要协定经批准后", "多边条约和重要协定经批准后"])
+    (wrongActors := ["国务院"])
+
+@[legal_model] def art8p2ClauseModel : LegalModel (List InstrumentsNormClause) :=
+  art8.literalModel
+    "协定和其他具有条约性质的文件经核准后，双边由外交部互换核准书或以外交照会相互通知，多边向保存国或国际组织交存核准书；核准书由国务院总理或外交部长签署。"
+    "仅核对第8条第2款原文与结构化规范记录，具体手续与签署判定见 approvalRules。"
+    [.art8p2ApprovalExchangeNotesDepositAndSignature]
+
+@[legal_model] def art8p2ClauseMapping : LegalModel.EnumerationMapping art8p2ClauseModel :=
+  art8p2ClauseModel.mapSingleExplicit
+    "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存核准书的手续。核准书由国务院总理签署，也可以由外交部长签署"
+    [.art8p2ApprovalExchangeNotesDepositAndSignature]
+
+@[norm_projection] def art8p2ClauseProjection :
+    LegalModel.EnumerationProjection art8p2ClauseModel :=
+  art8p2ClauseMapping.statement .procedure "外交部、国务院总理、外交部长"
+    (decode := art8p2ClauseMapping.decodeExact
+      "协定和其他具有条约性质的文件经核准后，双边互换核准书或以外交照会相互通知；多边交存核准书；核准书由国务院总理签署，也可以由外交部长签署"
+      "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存核准书的手续。核准书由国务院总理签署，也可以由外交部长签署")
+    (prerequisites := ["协定和其他具有条约性质的文件经核准后"])
+    (wrongActors := ["中华人民共和国主席"])
 
 end CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments

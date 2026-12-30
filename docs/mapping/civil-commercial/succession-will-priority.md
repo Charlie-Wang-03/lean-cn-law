@@ -6,11 +6,18 @@
 
 [《中华人民共和国民法典》](https://www.court.gov.cn/zixun/xiangqing/233181.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）第 1142 条第 3 款为主，第 1134 条仅提供自书遗嘱的日期记载要求。[逐项比较模型](../../../CnLaw/Semantics/CivilCommercial/Succession/WillPriority.lean)与[同日遗嘱复核意见](https://github.com/lean-cn-law/lean-cn-law/issues/2263#issuecomment-7757024888)对应。
 
+模块 `CnLaw.Semantics.CivilCommercial.Succession.WillPriority`，命名空间 `CnLaw.Semantics.WillPriority`。
+
 | 核验问题 | 判断范围 | 公开定理 |
 | --- | --- | --- |
 | 何时需要比较 | 候选处分与至少一项仍可参与比较的处分抵触。受益人不同不能替代抵触认定。 | `applies_iff`、`no_rival`、`irrelevant_item` |
 | 先后能否确定 | 同日可补充已查明的顺序。顺序未知与确属同时分列。已核实的异日日期与其他顺序认定不一致时退回待核。 | `pair_order`、`same_date_evidence`、`later_date_check`、`earlier_date` |
 | 三份以上如何处理 | 逐项核对所有可能抵触的处分。另一项已撤回则排除，撤回待核且可能在后则保留争议。输入顺序不影响结果。 | `strictly_last_iff`、`third_will`、`permutation`、`strict_priority_asymmetric` |
+| 如何直接查明候选严格在后 | 候选可参与比较，至少有一项可参与比较的抵触处分早于候选。其余每项也须已被排除、互不抵触或早于候选。 | `strictly_last_inputs_iff` |
+| 为什么无需比较 | 候选处分已被排除，或每一项其他处分均已被排除或与候选互不抵触。 | `applies_negated_iff` |
+| 何时能否定严格在后 | 无需比较，或至少一项可参与比较的抵触处分已证实与候选同时或晚于候选。仅凭先后不明无法得出否定结论。 | `strictly_last_negated_iff` |
+| 日期能否决定抵触范围 | 日期核查保留另一项能否参与比较及是否抵触两项认定。两项都可参与、候选日期较晚且未提供其他顺序认定时，若抵触待核，是否需要比较及候选能否优先都待核。若确认互不抵触，两问均为否。 | `dated_rival_fields`、`later_date_scope` |
+| 日期与其他证据矛盾时怎么办 | 两项仍可参与比较且确有抵触。日期显示候选较早，其他认定却指向候选较晚或两项同时。仍需比较，但先后待核。 | `earlier_date_disputed` |
 
 `priority` 每次只问一项处分能否据本款严格在后而优先。调用方须列全同一争议部分的其他处分并核定效力、撤回、变更与抵触范围。顺序以候选相对另一项为准，跨次比较须一致。`datedRival` 仅接收已经核实的实际设立日期。日期待核时直接使用全案查明的顺序，仍不明则留空。
 

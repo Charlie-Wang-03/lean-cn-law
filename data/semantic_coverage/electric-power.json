@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_05_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.misbilling_status"
+  },
+  {
+    "law_id": "cn_05_025",
     "article": "43",
     "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
     "theorem": "CnLaw.Semantics.ElectricPower.Billing.pricing_iff"

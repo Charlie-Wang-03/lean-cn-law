@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_03_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.guarantee_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.guarantee_pending"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.demand_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.payment_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.request_missing"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.joint_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.joint_none_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.duplicate_identity"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.recourse_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.GuaranteeLiability",
+    "theorem": "CnLaw.Semantics.Bills.GuaranteeLiability.not_paid"
+  }
+]

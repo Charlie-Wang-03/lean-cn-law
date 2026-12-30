@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.review_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.discipline_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.discipline_gap_iff"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.missing_and_uncertain"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.sole_sanction"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.grade_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.appointment_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.criminal_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.omission_iff"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.split_but_outstanding"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.correlated_alternatives"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.concurrent_tracks"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.fulfilled_without_crime"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.model_provisions"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.discipline_binding_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.removal_binding_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.crime_binding_status"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.binding_sources"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Discipline.removal_binding_assessment_complete"
+  }
+]

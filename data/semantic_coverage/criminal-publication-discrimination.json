@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "250",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrime",
+    "theorem": "CnLaw.Semantics.CriminalPublicationDiscrimination.art250_publication_discrimination_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "250",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrime",
+    "theorem": "CnLaw.Semantics.CriminalPublicationDiscrimination.art250_fixed_term_bounds_iff"
+  }
+]

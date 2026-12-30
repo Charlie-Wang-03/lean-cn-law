@@ -13,9 +13,9 @@
 | 33(2) | 低收入公民在 79 周岁未达高龄津贴制度鼓励对象的年龄线，80、81 达到。国家鼓励地方建制，不能据此判给津贴。 | `age_edges`、`before_eighty` |
 | 53(2) | 外埠老年人常住本行政区域即应获同等优待。60 至 79 周岁也可满足本款和护理补贴各自条件。具体项目仍查地方办法。 | `equal_iff`、`before_eighty` |
 | 43(1)–(3) | 公益性查依法相应登记，经营性查市场监管部门登记。登记后即可服务，向县级以上人民政府民政部门备案另查。性质未定时两项均未定。 | `filing_separate`、`registration_before_filing` |
-| 48(1) | 养老机构与接受服务者本人或其代理人签约，须明确双方权利和义务。两种签约都否定却称该协议已明确权利或义务，结果未定。 | `agreement_iff`、`inconsistent_document` |
-| 46 | 变更或终止任一发生，机构须依规办理手续。对已收住的老年人，机构须妥善安置，有关部门须协助。收住待核不影响手续义务。 | `placement_iff`、`either_event` |
-| 48(2), 79 | 机构或其工作人员侵害其他权益也可违反禁令。未按约服务独立构成责任事由。另核是否构成犯罪。主体不符或不明仍列行为条件，适用与刑责转致均未定。 | `outside_actor`、`breach_suffices`、`single_injury`、`other_interest` |
+| 48(1) | 养老机构与接受服务者本人或其代理人签约，须明确双方权利和义务。两种签约都否定却称该协议已明确权利或义务，结果未定。 | `agreement_iff`、`inconsistent_document`、`service_agreement_status` |
+| 46 | 变更或终止任一发生，机构须依规办理手续。对已收住的老年人，机构须妥善安置，有关部门须协助。收住待核不影响手续义务。 | `placement_iff`、`either_event`、`transition_status` |
+| 48(2), 79 | 机构或其工作人员侵害其他权益也可违反禁令。未按约服务独立构成责任事由。另核是否构成犯罪。主体不符或不明仍列行为条件，适用与刑责转致均未定。 | `outside_actor`、`breach_suffices`、`single_injury`、`other_interest`、`infringement_status`、`responsibility_status` |
 
 ### 适用边界与待法学复核问题
 

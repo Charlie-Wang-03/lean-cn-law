@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting",
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.same_day_waiver_after_registration"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting",
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.gap_boundary_witness"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting",
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.report_and_registration_cross_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting",
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.officer_later_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.DischargeReporting",
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.waiver_before_registration"
+  }
+]

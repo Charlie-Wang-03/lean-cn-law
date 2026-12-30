@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_02_025",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.adminAward_status"
+  },
+  {
+    "law_id": "cn_02_025",
     "article": "14",
     "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
     "theorem": "CnLaw.Semantics.StateCompensationProcedure.separate_months"
@@ -25,9 +31,21 @@
   },
   {
     "law_id": "cn_02_025",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.afterExpiry_status"
+  },
+  {
+    "law_id": "cn_02_025",
     "article": "23",
     "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
     "theorem": "CnLaw.Semantics.StateCompensationProcedure.notice_edges"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.criminalAward_status"
   },
   {
     "law_id": "cn_02_025",
@@ -64,6 +82,12 @@
     "article": "25",
     "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
     "theorem": "CnLaw.Semantics.StateCompensationProcedure.review_receipt"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.afterReview_status"
   },
   {
     "law_id": "cn_02_025",

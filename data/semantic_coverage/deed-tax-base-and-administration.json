@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_05_058",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art4_tax_base_spec"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art4_low_declaration_assessment_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art5_tax_payable_spec"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art13_info_sharing_and_confidentiality_spec"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art14_collection_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art15_cross_ref_liability_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art16_commencement_and_repeal_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration.art16_invalid_date_undetermined"
+  }
+]

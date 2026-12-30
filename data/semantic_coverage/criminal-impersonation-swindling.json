@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime",
+    "theorem": "CnLaw.Semantics.CriminalImpersonationSwindling.art279_impersonation_swindling_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime",
+    "theorem": "CnLaw.Semantics.CriminalImpersonationSwindling.art279_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime",
+    "theorem": "CnLaw.Semantics.CriminalImpersonationSwindling.art279_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime",
+    "theorem": "CnLaw.Semantics.CriminalImpersonationSwindling.art279_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ImpersonationSwindlingCrime",
+    "theorem": "CnLaw.Semantics.CriminalImpersonationSwindling.art279_police_impersonation_aggravation_iff"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_044",
+  "edition": "2019-04-23",
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_044/source.json",
+    "file": "articles"
+  },
+  "imports": [
+    "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling",
+    "CnLaw.Semantics.Economic.VehicleVesselTax.RatesAndAdministration"
+  ]
+}

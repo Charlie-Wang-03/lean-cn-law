@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_02_032",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_construction_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_unauthorized_third_party_facility_negated"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_jurisdiction_non_exhaustive"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_establish_safety_zone_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_take_measures_in_zone_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art8_safety_zone_stage_separation"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art10_environment_authority_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art12_bio_enforcement_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art12_violation_response_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art12_shelf_beyond_eez_contrast"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art13_residual_right_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art13_expressly_provided_excluded"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art14_effective_historic_right_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art14_curtailment_barred_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art14_historic_right_invariance"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art15_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art15_other_body_excluded"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art16_commencement_boundary"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.GovernanceAndEnforcement.art16_enacted_1998_06_26_boundaries"
+  }
+]

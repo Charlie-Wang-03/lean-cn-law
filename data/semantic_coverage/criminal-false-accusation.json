@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_false_accusation_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_state_functionary_from_heavy_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "243",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FalseAccusationCrime",
+    "theorem": "CnLaw.Semantics.CriminalFalseAccusation.art243_exclusion_applies_iff"
+  }
+]

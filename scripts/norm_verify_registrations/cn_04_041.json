@@ -1,0 +1,12 @@
+{
+  "law": "cn_04_041",
+  "edition": "2003-02-28",
+  "models": [
+    "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_04_041/source.json",
+    "file": "articles"
+  }
+}

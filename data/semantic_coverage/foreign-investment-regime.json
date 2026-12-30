@@ -37,6 +37,18 @@
   },
   {
     "law_id": "cn_05_055",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.performance_status"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.change_status"
+  },
+  {
+    "law_id": "cn_05_055",
     "article": "26",
     "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
     "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.filing_neutral"
@@ -46,6 +58,18 @@
     "article": "26",
     "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
     "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.suit_without_review"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.coordination_status"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.remedies_status"
   },
   {
     "law_id": "cn_05_055",

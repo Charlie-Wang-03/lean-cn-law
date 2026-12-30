@@ -1,0 +1,4 @@
+[
+  {"law_id": "cn_08_001", "article": "296", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime", "theorem": "CnLaw.Semantics.CriminalAssemblyProcessionDemonstration.art296_assembly_procession_elements_iff"},
+  {"law_id": "cn_08_001", "article": "296", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime", "theorem": "CnLaw.Semantics.CriminalAssemblyProcessionDemonstration.art296_fixed_term_bounds_iff"}
+]

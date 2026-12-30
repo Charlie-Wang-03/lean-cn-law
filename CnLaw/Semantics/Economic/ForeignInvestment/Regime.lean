@@ -162,6 +162,14 @@ example (t : Taking) (h : t.covered ≠ .established) :
      externalFacts := ["双方主体资格、该项承诺或合同的合法成立。政策承诺按实施条例第二十七条核定。"] },
    fun parties lawful => if parties = .established then lawful else .undetermined⟩
 
+/-- 双方身份确认后按承诺或合同的合法性判断履行义务。 -/
+theorem performance_status (parties lawful : FactStatus) :
+    performance.expected parties lawful =
+      match parties with
+      | .established => lawful
+      | _ => .undetermined := by
+  cases parties <;> rfl
+
 /-- 已发生改变。依次输出法定事由、权限与程序是否齐备，以及本款所列事由下的
 损失补偿义务。权限或程序瑕疵不消去损失检查。 -/
 @[legal_model] def change :
@@ -178,6 +186,14 @@ example (t : Taking) (h : t.covered ≠ .established) :
      if performance.expected parties lawful = .established then
        (need, authority.and procedure, if need = .established then loss else .undetermined)
      else (.undetermined, .undetermined, .undetermined)⟩
+
+/-- 身份和合法性齐备才核变更需要及权限程序，补偿另须确认需要后再看损失。 -/
+theorem change_status (parties lawful need authority procedure loss : FactStatus) :
+    change.expected parties lawful need authority procedure loss =
+      if parties = .established ∧ lawful = .established then
+        (need, authority.and procedure, if need = .established then loss else .undetermined)
+      else (.undetermined, .undetermined, .undetermined) := by
+  cases parties <;> cases lawful <;> rfl
 
 theorem change_conditions (p l n a r d : FactStatus) :
     (change.expected p l n a r d).1 = .established ∧
@@ -208,6 +224,14 @@ example (a r d : FactStatus) :
      externalFacts := ["外商投资企业或其投资者身份、是否提出本款所指侵权主张。"] },
    fun claimant alleges => if claimant = .established then alleges else .undetermined⟩
 
+/-- 申请主体确认后按是否主张行政侵权判断协调申请资格。 -/
+theorem coordination_status (claimant alleges : FactStatus) :
+    coordination.expected claimant alleges =
+      match claimant with
+      | .established => alleges
+      | _ => .undetermined := by
+  cases claimant <;> rfl
+
 /-- 第26条第3款。第一项核申请协调后是否仍有至少一条法定救济途径，后两项分别核复议和诉讼。
 两个救济输入各自包括期限、复议前置、终局性等适用条件。 -/
 @[legal_model] def remedies :
@@ -224,6 +248,16 @@ example (a r d : FactStatus) :
      if coordination.expected claimant alleges = .established then
        (filed.and (review.or suit), review, suit)
      else (.undetermined, .undetermined, .undetermined)⟩
+
+/-- 主体与侵权主张确认后分别核协调与其他救济并用、复议及诉讼，后两项不以申请协调为前提。 -/
+theorem remedies_status (claimant alleges filed review suit : FactStatus) :
+    remedies.expected claimant alleges filed review suit =
+      if claimant = .established ∧ alleges = .established then
+        ((filed.and review).or (filed.and suit), review, suit)
+      else (.undetermined, .undetermined, .undetermined) := by
+  have distribute : filed.and (review.or suit) = (filed.and review).or (filed.and suit) := by
+    cases filed <;> cases review <;> cases suit <;> rfl
+  cases claimant <;> cases alleges <;> simp [remedies, coordination, distribute]
 
 theorem filing_neutral (c h f g r s : FactStatus) :
     (remedies.expected c h f r s).2 = (remedies.expected c h g r s).2 := by

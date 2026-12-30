@@ -6,7 +6,7 @@
 
 | 条款 | 核验问题 | 定理 |
 |---|---|---|
-| 第2条第1、2款 | 九种专卖品中仅卷烟、雪茄烟、烟丝、复烤烟叶为明列制品。 | `product_iff` |
+| 第2条第1、2款 | 九种专卖品全集与四类明列烟草制品映射一致，仅卷烟、雪茄烟、烟丝、复烤烟叶为明列制品（第1款上游抽取省略“本法所称”另作无投影映射，全法接入见 `scripts/norm_verify_registrations/cn_05_010.json`）。 | `product_iff`、`art2_goods_complete`、`art2p2_products_match_pred` |
 | 第22条 | 邮寄、异地携带各取本行为限量。烟叶或制品严格超限才违反本条。 | `excess_iff`、`breach22_iff` |
 | 第23条 | 个人入境携带仅就制品判断，另取入境限量。 | `breach23_iff` |
 | 第29条第3款 | 转引第1款须异地携带、超限且数量较大。已超限时，后者未核定则转引未定。 | `refer29_iff`、`carry_large_decides` |

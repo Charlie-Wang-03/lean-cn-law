@@ -1,0 +1,13 @@
+# Names and fictional characters in trademark authorization disputes
+
+Module `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`, namespace `CnLaw.Semantics.CivilCommercial.TrademarkLaw.PriorNameAndCharacter`.
+
+Model: `CnLaw/Semantics/CivilCommercial/TrademarkLaw/PriorNameAndCharacter.lean`.
+
+The source is the Supreme People's Court's Provisions on Several Issues Concerning the Trial of Administrative Cases Involving Trademark Authorization and Confirmation, Interpretation No. 2 of 2017, effective 1 March 2017, as amended by Interpretation No. 19 of 2020, effective 1 January 2021: [official amended text](https://www.court.gov.cn/xinshidai/xiangqing/282641.html) and [original publication](https://www.court.gov.cn/fabu/xiangqing/34732.html). The interpretation uses the existing pending key `trademark-authorization-administrative-2020`, not a registered national statute identifier or an assertion of full provision coverage.
+
+Article 20(1) addresses public identification and perceived permission or connection; 20(2) addresses a specific name's reputation, stable correspondence and public identification. Article 22(1) refers the character-image copyright claim to the distinct questions in article 19(1); 22(2) addresses names of works or characters during copyright protection. `combined` returns the name path, specific-name qualification, three separately scoped review facts, and work-name path in that order. Public impressions do not establish actual authorization. The natural person and the copyright holder are separate inputs. The character outputs are claim-gated facts, not adjudications. An undetermined fact is not automatically false, and failure of a modeled path does not exclude other protection. The two levels of reputation remain distinct.
+
+The [September 2026 consultation draft](https://www.court.gov.cn/hudong/xiangqing/511791.html) is not enacted text. The effect of later instruments and transitional rules following the 2027 Trademark Law requires separate official verification and legal review. Article 18 timing, registration and invalidity are outside this model.
+
+An established `aliasRule` output only qualifies the specific name as an object of name-right protection; it does not by itself establish a claim that the particular trademark damages that right. The [Court’s publication briefing](https://www.court.gov.cn/zixun/xiangqing/34702.html) explains that damage must also be assessed under article 20(1). `alias_qualification_not_damage` shows that, with qualification established, the damage path can be negated, undetermined, or established. The inputs do not encode identity of the person; any linkage of facts must be verified externally.

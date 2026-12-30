@@ -1,0 +1,5 @@
+[
+  {"law_id": "cn_08_001", "article": "337", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime", "theorem": "CnLaw.Semantics.CriminalAnimalPlantEpidemic.art337_animal_plant_epidemic_elements_iff"},
+  {"law_id": "cn_08_001", "article": "337", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime", "theorem": "CnLaw.Semantics.CriminalAnimalPlantEpidemic.art337_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "337", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime", "theorem": "CnLaw.Semantics.CriminalAnimalPlantEpidemic.art337_unit_crime_iff"}
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_006",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.issue_established_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.concurrent_assessments"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.issue_negated_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.option_union"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.both_local_matters_iff"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.original_destination_criteria"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.separate_local_matters"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.choice_and_transfer"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.intake_equivalence"
+  },
+  {
+    "law_id": "cn_04_006",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MilitaryService.CadetDestinations",
+    "theorem": "CnLaw.Semantics.MilitaryService.CadetDestinations.combined_models_expected"
+  }
+]

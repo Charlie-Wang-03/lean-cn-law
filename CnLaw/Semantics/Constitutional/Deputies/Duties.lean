@@ -25,6 +25,11 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.Shared.ActionVocabulary
      externalFacts := ["议程状态、撤回时点、请求主体与主席团意见。"] },
    fun listed before requested consent => (listed.and before).and (requested.and consent)⟩
 
+/-- 已列议程的议案在交付表决前须由提案代表要求撤回并获主席团同意才终止审议。 -/
+theorem endDeliberation_status (l b r c : FactStatus) :
+    endDeliberation.expected l b r c = FactStatus.all [l, b, r, c] := by
+  cases l <;> cases b <;> cases r <;> cases c <;> rfl
+
 theorem withdrawal_iff (l b r c : FactStatus) :
     endDeliberation.expected l b r c = .established ↔
       (l = .established ∧ b = .established) ∧ (r = .established ∧ c = .established) := by
@@ -122,6 +127,19 @@ theorem answer_unknown (c : Option (Nat × Nat)) :
      | .established, some a => meeting.and (.ofBool (protectedActs.expected.contains a))
      | _, _ => .undetermined⟩
 
+/-- 代表身份确认后仅会议发言和表决受本条保护，行为缺失则待核。 -/
+theorem immunity_status (d m : FactStatus) (a : Option Action) :
+    immunity.expected d m a =
+      if d = .established then
+        match a with
+        | none => .undetermined
+        | some x => if x = .speak ∨ x = .vote then m else .negated
+      else .undetermined := by
+  cases d <;> cases a <;> simp [immunity, protectedActs]
+  rename_i x
+  by_cases h : x = .speak <;> by_cases k : x = .vote <;>
+    simp [h, k, FactStatus.ofBool, FactStatus.and_established, FactStatus.and_negated]
+
 theorem meeting_protection (m : FactStatus) :
     immunity.expected .established m (some .speak) = m ∧
     immunity.expected .established m (some .vote) = m ∧
@@ -207,6 +225,23 @@ theorem meeting_protection (m : FactStatus) :
        ((due.and p.immediate).and p.recognizedTownshipChannel, due)
      | _, _ => (.undetermined, .undetermined)⟩
 
+/-- 县级以上代表按措施和会期核许可，乡级三种措施都触发报告，履行另查是否立即向乡级人大报告。 -/
+theorem safeguards_status (p : Procedure) (x : Option Exposure) :
+    safeguards.expected p x =
+      match x, p.countyPlus with
+      | some .otherRestraint, .established => (p.presidium.or p.standing, .negated)
+      | some _, .established =>
+        ((match p.inSession with
+          | .established => p.presidium
+          | .negated => p.standing
+          | .undetermined => .undetermined), .negated)
+      | some _, .negated => (p.immediate.and p.recognizedTownshipChannel, .established)
+      | _, _ => (.undetermined, .undetermined) := by
+  rcases p with ⟨level, s, a, b, i, r⟩
+  cases level <;> rcases x with _ | (_ | _ | _) <;>
+    simp [safeguards, proceedings, restraints, townshipCases, FactStatus.ofBool]
+  all_goals cases i <;> rfl
+
 theorem permission_switch (p : Procedure) (e : Exposure) (h : e ≠ .otherRestraint) :
     (safeguards.expected {p with countyPlus := .established, inSession := .established}
       (some e)).1 = p.presidium ∧
@@ -244,6 +279,11 @@ theorem incomplete_procedure (p : Procedure) (e : Option Exposure) :
    fun detained immediate presidium standing =>
      (detained, detained.and (immediate.and (presidium.or standing)))⟩
 
+/-- 县级以上代表因现行犯被拘留即触发报告，履行还须立即向主席团或常委会报告。 -/
+theorem caughtInAct_status (d i p s : FactStatus) :
+    caughtInAct.expected d i p s = (d, FactStatus.all [d, i, p.or s]) := by
+  simp [caughtInAct, FactStatus.all, FactStatus.and_established]
+
 example (p s : FactStatus) :
     caughtInAct.expected .established .negated p s = (.established, .negated) := by rfl
 
@@ -261,6 +301,12 @@ theorem immediate_report (d i p s : FactStatus) :
      scopeNote := "只判本条时间保障，不排除其他依据。"
      externalFacts := ["本级闭会、实际参加符合组织安排条件的活动。"] },
    fun recess participation => recess.and participation⟩
+
+/-- 单位保障代表履职时间须同时满足闭会和参加统一安排活动两项条件。 -/
+theorem timeOff_status (r p : FactStatus) :
+    timeOff.expected r p =
+      if r = .negated ∨ p = .negated then .negated else if r = .established ∧ p = .established then .established else .undetermined := by
+  cases r <;> cases p <;> rfl
 
 /-- 已核实有所在单位的代表。第二个事实指单位实际按正常出勤对待并保障工资和其他待遇。 -/
 @[legal_model] def pay : LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -280,6 +326,12 @@ theorem immediate_report (d i p s : FactStatus) :
      scopeNote := "不计算金额，不以是否有单位推定工资收入。"
      externalFacts := ["依法履职、是否有固定工资收入。"] },
    fun lawful fixedWage => lawful.and fixedWage.not⟩
+
+/-- 代表依法履职且无固定工资才符合本级财政补贴条件，任一条件明确不符即排除。 -/
+theorem subsidy_status (l w : FactStatus) :
+    subsidy.expected l w =
+      if l = .negated ∨ w = .established then .negated else if l = .established ∧ w = .negated then .established else .undetermined := by
+  cases l <;> cases w <;> rfl
 
 example (l : FactStatus) : pay.expected l .negated = (l, l) := by cases l <;> rfl
 
@@ -305,6 +357,12 @@ theorem subsidy_condition (l f : FactStatus) :
      scopeNote := "不从申请推定批准。"
      externalFacts := ["因特殊原因不能出席、已按规定请假。"] },
    fun unable filed => (unable, unable.and filed.not)⟩
+
+/-- 因特殊原因不能出席触发请假义务，是否漏请另看申请记录。 -/
+theorem leaveRequest_status (u f : FactStatus) :
+    leaveRequest.expected u f =
+      (u, if u = .negated ∨ f = .established then .negated else if u = .established ∧ f = .negated then .established else .undetermined) := by
+  cases u <;> cases f <;> rfl
 
 theorem leave_omission (u f : FactStatus) :
     (leaveRequest.expected u f).2 = .established ↔ u = .established ∧ f = .negated := by

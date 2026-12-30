@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_056",
+  "edition": "2019-08-26",
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_056/source.json",
+    "file": "articles"
+  },
+  "imports": [
+    "CnLaw.Semantics.Economic.ResourceTax.TaxScopeAndRates",
+    "CnLaw.Semantics.Economic.ResourceTax.ReliefConditions",
+    "CnLaw.Semantics.Economic.ResourceTax.CollectionAndPilot"
+  ]
+}

@@ -8,13 +8,13 @@
 
 | 条文 | 核验问题与边界 | 证明 |
 | --- | --- | --- |
-| 38 | 因年龄不受刑罚的刑法规定行为独立成项。另一分支须严重危害社会，且符合九项之一，包括开放的第九项。逐项事实由外部认定。 | `incomplete_age`, `age_conflict`, `age_edges`, `independent_grounds` |
+| 38 | 因年龄不受刑罚的刑法规定行为独立成项。另一分支须严重危害社会，且符合九项之一，包括开放的第九项。逐项事实由外部认定。 | `incomplete_age`, `age_conflict`, `age_edges`, `independent_grounds`, `age_ground_status` |
 | 41 | 公安机关可按具体情况采取措施。逐项核定所选措施的完整条件，其他措施仍须适当。机关身份不符或未核实则未定。 | `open_measure`, `wrong_actor` |
-| 43 | 父母或其他监护人、所在学校分别核验。按申请方自身无力管教或管教无效理解，不能拼接一方的困难与另一方的申请。向教育行政部门申请，由该部门决定。 | `no_cross_application`, `school_alone` |
-| 44 | 严重危害行为且情节恶劣或造成严重后果、多次实施严重危害行为、拒不接受或配合第41条措施、法律或行政法规规定的其他情形，四者择一。仅有拒不配合时，措施依据未核实会使结果未定。 | `refusal_depends_on_measure`, `missing_police` |
-| 45.1 | 第43至45条各查决定前委员会评估同意。第44、45条均由教育行政部门会同公安机关决定，不以申请为前提。第45条另查因年龄不罚。联读刑法时单列必要性。 | `necessity_separate`, `consent_required` |
-| 46.1 | 专门学校每学期适时提请评估。适合转回时，委员会应向原决定机关书面建议，建议不能代替决定。申请路径查原教育行政部门，会同路径还查原公安机关。 | `original_differs`, `wrong_return_body`, `recommendation_insufficient` |
-| 46.2 | 以原机关转回决定独立判断接收，通常原校不得拒收，特殊情况不宜回原校则由教育行政部门安排转学。机关不符时两项未定。 | `special_transfer`, `correctional_dispute` |
+| 43 | 父母或其他监护人、所在学校分别核验。按申请方自身无力管教或管教无效理解，不能拼接一方的困难与另一方的申请。向教育行政部门申请，由该部门决定。 | `no_cross_application`, `school_alone`, `by_application_status` |
+| 44 | 严重危害行为且情节恶劣或造成严重后果、多次实施严重危害行为、拒不接受或配合第41条措施、法律或行政法规规定的其他情形，四者择一。仅有拒不配合时，措施依据未核实会使结果未定。 | `refusal_depends_on_measure`, `missing_police`, `ground_status_cases` |
+| 45.1 | 第43至45条各查决定前委员会评估同意。第44、45条均由教育行政部门会同公安机关决定，不以申请为前提。第45条另查因年龄不罚。联读刑法时单列必要性。 | `necessity_separate`, `consent_required`, `correction_status` |
+| 46.1 | 专门学校每学期适时提请评估。适合转回时，委员会应向原决定机关书面建议，建议不能代替决定。申请路径查原教育行政部门，会同路径还查原公安机关。 | `original_differs`, `wrong_return_body`, `recommendation_insufficient`, `procedure_status` |
+| 46.2 | 以原机关转回决定独立判断接收，通常原校不得拒收，特殊情况不宜回原校则由教育行政部门安排转学。机关不符时两项未定。 | `special_transfer`, `correctional_dispute`, `reception_status` |
 | 49 | 未成年人、其父母或其他监护人对第四章规定的行政决定不服，可依法申请行政复议或提起行政诉讼。仅有评估或建议不推定行政决定。 | `decision_required`, `chapter_limit` |
 
 ### 年龄与决定权限

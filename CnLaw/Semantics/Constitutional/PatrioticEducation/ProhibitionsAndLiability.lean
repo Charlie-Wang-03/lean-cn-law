@@ -1,11 +1,12 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
 /-!
 # 中华人民共和国爱国主义教育法（2023年10月24日通过，2024年1月1日起施行）
 
-全国目录编号 `cn_02_053`，依施行日 `2024-01-01` 标识版别；官方发布文本见中国人大网
+全国目录编号 `cn_02_053`，权威版别日 `2023-10-24`，自 2024 年 1 月 1 日起施行；官方发布文本见中国人大网
 `http://www.npc.gov.cn/npc/c2/c30834/202310/t20231024_432535.html`。
 
 ## 已建模条款与阅读导航
@@ -23,13 +24,9 @@ import CnLaw.Semantics.Shared.ActionVocabulary
 
 namespace CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability
 
-open CnLaw CnLaw.Organization CnLaw.DatedReference
+open CnLaw CnLaw.Organization CnLaw.TemporalValidity
 
 /-! ## 第40条：施行日期与时间边界 -/
-
-@[legal_source] def art40Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 40, "1"⟩
-  quotation := "本法自2024年1月1日起施行。"
 
 /-- 本法第40条规定的施行日（YYYYMMDD 格式：20240101）。 -/
 @[legal_model] def effectiveDay : Day := 20240101
@@ -39,7 +36,8 @@ open CnLaw CnLaw.Organization CnLaw.DatedReference
   decide (effectiveDay ≤ day)
 
 @[legal_model] def effectiveDateModel : LegalModel (Day → Bool) :=
-  ⟨{ source := art40Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 40) "1"
+       "本法自2024年1月1日起施行。"
      methods := [.literal]
      conclusion := "本法自2024年1月1日（含当日）起施行，早于该日尚未施行。"
      scopeNote := "仅刻画本法施行起算日；不判断具体案件中的溯及力或跨法衔接。"
@@ -57,14 +55,6 @@ example : inForceOn 20240101 = true := by decide
 
 /-! ## 第30条：重大活动与公开宣誓仪式的国旗国歌要求 -/
 
-@[legal_source] def art30p1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 30, "1"⟩
-  quotation := "组织举办重大庆祝、纪念活动和大型文化体育活动、展览会，应当依法举行庄严、隆重的升挂国旗、奏唱国歌仪式。"
-
-@[legal_source] def art30p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 30, "2"⟩
-  quotation := "依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式时，应当在宣誓场所悬挂国旗、奏唱国歌，誓词应当体现爱国主义精神。"
-
 /-- 第30条第一款明列的四类活动。是否达到“重大”“大型”须外部认定。 -/
 @[legal_model, legal_non_action] inductive MajorEventKind where
   | majorCelebration
@@ -78,7 +68,8 @@ example : inForceOn 20240101 = true := by decide
   [.majorCelebration, .memorialActivity, .largeCulturalSportsEvent, .exhibition]
 
 @[legal_model] def listedMajorEventsModel : LegalModel (List MajorEventKind) :=
-  ⟨{ source := art30p1Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 30) "1"
+       "组织举办重大庆祝、纪念活动和大型文化体育活动、展览会，应当依法举行庄严、隆重的升挂国旗、奏唱国歌仪式。"
      methods := [.literal]
      conclusion := "第一款明列重大庆祝、纪念活动、大型文化体育活动和展览会四类活动。"
      scopeNote := "仅表达第一款明列活动类别，不替代“重大”“大型”的实务认定标准。"
@@ -110,7 +101,8 @@ example : inForceOn 20240101 = true := by decide
   [.constitutionalOath, .militaryServiceOath, .reservistServiceOath]
 
 @[legal_model] def listedOathCeremoniesModel : LegalModel (List OathCeremonyKind) :=
-  ⟨{ source := art30p2Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 30) "2"
+       "依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式时，应当在宣誓场所悬挂国旗、奏唱国歌，誓词应当体现爱国主义精神。"
      methods := [.literal]
      conclusion := "第二款明列宪法宣誓、军人服役宣誓与预备役人员服役宣誓，并以“等仪式”保留开放性。"
      scopeNote := "仅表达第二款明列宣誓类型，不否定其他依法公开举行的宣誓仪式。"
@@ -140,7 +132,7 @@ example : inForceOn 20240101 = true := by decide
   [.hoistOrDisplayFlag, .playAndSingAnthem]
 
 @[legal_model] def majorEventRequirementsModel : LegalModel (List CeremonyRequirement) :=
-  ⟨{ source := art30p1Source
+  ⟨{ source := listedMajorEventsModel.reading.source
      methods := [.literal]
      conclusion := "组织举办第一款所列活动时，应当依法举行升挂国旗、奏唱国歌仪式。"
      scopeNote := "仅第一款明列的两项仪式要求，具体仪程仍须遵守国旗法、国歌法。"
@@ -163,7 +155,7 @@ example : inForceOn 20240101 = true := by decide
   [.hoistOrDisplayFlag, .playAndSingAnthem, .patrioticOathText]
 
 @[legal_model] def oathCeremonyRequirementsModel : LegalModel (List CeremonyRequirement) :=
-  ⟨{ source := art30p2Source
+  ⟨{ source := listedOathCeremoniesModel.reading.source
      methods := [.literal]
      conclusion := "依法公开举行第二款所列宣誓仪式时，应当在宣誓场所悬挂国旗、奏唱国歌，且誓词应当体现爱国主义精神。"
      scopeNote := "仅第二款明列的三项要求；公开举行是触发前提。"
@@ -185,9 +177,9 @@ example : inForceOn 20240101 = true := by decide
 /-- 第30条仪式要求的共享动作词汇适配。 -/
 @[legal_model] def ceremonyRequirementActionAdapter :
     LegalModel (CeremonyRequirement → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  ⟨{ source := art30p2Source
+  ⟨{ source := listedOathCeremoniesModel.reading.source
      methods := [.literal]
-     supporting := [⟨art30p1Source, .relatedProvision, "第一款亦包含升挂国旗、奏唱国歌两项仪式要求。"⟩]
+     supporting := [⟨listedMajorEventsModel.reading.source, .relatedProvision, "第一款亦包含升挂国旗、奏唱国歌两项仪式要求。"⟩]
      conclusion := "升挂/悬挂国旗与奏唱国歌对应实施仪式行为，誓词体现爱国主义精神对应遵守法定内容要求。"
      scopeNote := "仅记录抽象动作词义成分，不替代具体仪式规范或法律后果。" },
    fun
@@ -204,7 +196,7 @@ example : inForceOn 20240101 = true := by decide
 
 @[legal_model] def majorEventRuleModel :
     LegalModel (FactStatus → CeremonyRequirement → FactStatus) :=
-  ⟨{ source := art30p1Source
+  ⟨{ source := listedMajorEventsModel.reading.source
      methods := [.literal]
      conclusion := "符合第一款活动范围时，触发升挂国旗与奏唱国歌要求；第一款不涉及誓词要求。"
      scopeNote := "仅判断第30条第一款触发状态，不排除其他法律的仪式规定。"
@@ -218,7 +210,7 @@ example : inForceOn 20240101 = true := by decide
 
 @[legal_model] def oathCeremonyRuleModel :
     LegalModel (FactStatus → FactStatus → CeremonyRequirement → FactStatus) :=
-  ⟨{ source := art30p2Source
+  ⟨{ source := listedOathCeremoniesModel.reading.source
      methods := [.literal]
      conclusion := "第二款三项要求均以宣誓仪式落入适用范围且“依法公开举行”为共同前提。"
      scopeNote := "非公开宣誓仪式不触发本款，但不据此否定其他军事或宪法宣誓规范的要求。"
@@ -247,30 +239,6 @@ example : oathCeremonyRequirementDue .established .undetermined .playAndSingAnth
 
 /-! ## 第37条：禁止行为清单与兜底条款的法源层级边界 -/
 
-@[legal_source] def art37LeadSource : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1"⟩
-  quotation := "任何公民和组织都应当弘扬爱国主义精神，自觉维护国家安全、荣誉和利益，不得有下列行为："
-
-@[legal_source] def art37Item1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1.1"⟩
-  quotation := "（一）侮辱国旗、国歌、国徽或者其他有损国旗、国歌、国徽尊严的行为；"
-
-@[legal_source] def art37Item2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1.2"⟩
-  quotation := "（二）歪曲、丑化、亵渎、否定英雄烈士事迹和精神；"
-
-@[legal_source] def art37Item3Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1.3"⟩
-  quotation := "（三）宣扬、美化、否认侵略战争、侵略行为和屠杀惨案；"
-
-@[legal_source] def art37Item4Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1.4"⟩
-  quotation := "（四）侵占、破坏、污损爱国主义教育设施；"
-
-@[legal_source] def art37Item5Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 37, "1.5"⟩
-  quotation := "（五）法律、行政法规禁止的其他行为。"
-
 /-- 第37条明列的五类禁止行为。适用主体为“任何公民和组织”。 -/
 @[legal_model, legal_non_action] inductive ProhibitedCategory where
   | nationalSymbolsDignity
@@ -286,14 +254,20 @@ example : oathCeremonyRequirementDue .established .undetermined .playAndSingAnth
    .patrioticEducationFacilities, .otherLawOrAdminRegProhibition]
 
 @[legal_model] def listedProhibitedCategoriesModel : LegalModel (List ProhibitedCategory) :=
-  ⟨{ source := art37LeadSource
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1"
+       "任何公民和组织都应当弘扬爱国主义精神，自觉维护国家安全、荣誉和利益，不得有下列行为："
      methods := [.literal]
      supporting := [
-       ⟨art37Item1Source, .relatedProvision, "第37条第（一）项：国家象征和标志尊严。"⟩,
-       ⟨art37Item2Source, .relatedProvision, "第37条第（二）项：英雄烈士事迹和精神。"⟩,
-       ⟨art37Item3Source, .relatedProvision, "第37条第（三）项：侵略战争、侵略行为和屠杀惨案。"⟩,
-       ⟨art37Item4Source, .relatedProvision, "第37条第（四）项：爱国主义教育设施。"⟩,
-       ⟨art37Item5Source, .relatedProvision, "第37条第（五）项：法律、行政法规禁止的其他行为。"⟩
+       ⟨LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.1"
+         "（一）侮辱国旗、国歌、国徽或者其他有损国旗、国歌、国徽尊严的行为；", .relatedProvision, "第37条第（一）项：国家象征和标志尊严。"⟩,
+       ⟨LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.2"
+         "（二）歪曲、丑化、亵渎、否定英雄烈士事迹和精神；", .relatedProvision, "第37条第（二）项：英雄烈士事迹和精神。"⟩,
+       ⟨LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.3"
+         "（三）宣扬、美化、否认侵略战争、侵略行为和屠杀惨案；", .relatedProvision, "第37条第（三）项：侵略战争、侵略行为和屠杀惨案。"⟩,
+       ⟨LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.4"
+         "（四）侵占、破坏、污损爱国主义教育设施；", .relatedProvision, "第37条第（四）项：爱国主义教育设施。"⟩,
+       ⟨LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.5"
+         "（五）法律、行政法规禁止的其他行为。", .relatedProvision, "第37条第（五）项：法律、行政法规禁止的其他行为。"⟩
      ]
      conclusion := "任何公民和组织均不得实施第37条第（一）至（五）项所列任一行为。"
      scopeNote := "仅表达五类禁止行为的分类结构，各具体行为的实体认定须结合个案事实及相关单行法。"
@@ -331,7 +305,8 @@ attribute [legal_auxiliary "位阶尚未核定的输入状态，不是明列规�
   [.statute, .adminRegulation]
 
 @[legal_model] def item5AllowedTiersModel : LegalModel (List ProhibitionNormTier) :=
-  ⟨{ source := art37Item5Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.5"
+       "（五）法律、行政法规禁止的其他行为。"
      methods := [.literal]
      conclusion := "第37条第（五）项将兜底禁止依据限定为“法律、行政法规”，不包含更低位阶规范。"
      scopeNote := "不落入第37条第（五）项不等于该行为不受部门规章或地方性法规本身调整。"
@@ -378,15 +353,9 @@ attribute [legal_auxiliary "位阶尚未核定的输入状态，不是明列规�
         (c.facilityViolation.or (violatesArt37Item5 c.otherProhibitedAct c.otherNormTier))))
 
 @[legal_model] def art37ViolationModel : LegalModel (ConductFacts → FactStatus) :=
-  ⟨{ source := art37LeadSource
+  ⟨{ source := listedProhibitedCategoriesModel.reading.source
      methods := [.literal, .systematic]
-     supporting := [
-       ⟨art37Item1Source, .relatedProvision, "第（一）项构成要素。"⟩,
-       ⟨art37Item2Source, .relatedProvision, "第（二）项构成要素。"⟩,
-       ⟨art37Item3Source, .relatedProvision, "第（三）项构成要素。"⟩,
-       ⟨art37Item4Source, .relatedProvision, "第（四）项构成要素。"⟩,
-       ⟨art37Item5Source, .relatedProvision, "第（五）项兜底构成要素及法律、行政法规层级限定。"⟩
-     ]
+     supporting := listedProhibitedCategoriesModel.reading.supporting
      conclusion := "五项禁止行为为并列析取关系，任一项成立即违反第37条；第（五）项须以法律或行政法规为禁止依据。"
      scopeNote := "仅判断是否违反第37条，不直接决定第38条具体处置或他法责任。"
      assumptions := ["各项事实状态均针对同一行为主体与同一待评行为。"]
@@ -445,10 +414,6 @@ example : violatesArt37 { nationalSymbolsViolation := .undetermined } = .undeter
 
 /-! ## 第38条：执法部门、分级处置与转致处罚解释分歧 -/
 
-@[legal_source] def art38Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 38, "1"⟩
-  quotation := "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门应当按照法定职责，对违反本法第三十七条规定的行为及时予以制止，造成不良社会影响的，应当责令及时消除影响，并依照有关法律、行政法规的规定予以处罚。构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。"
-
 /-- 第38条明列的八类执法部门；条文含“等部门”，且均须“按照法定职责”履职。 -/
 @[legal_model, legal_non_action] inductive EnforcementDepartment where
   | education
@@ -467,7 +432,8 @@ example : violatesArt37 { nationalSymbolsViolation := .undetermined } = .undeter
    .radioTelevision, .film, .cyberspace, .culturalRelics]
 
 @[legal_model] def listedEnforcementDepartmentsModel : LegalModel (List EnforcementDepartment) :=
-  ⟨{ source := art38Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+       "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门应当按照法定职责，对违反本法第三十七条规定的行为及时予以制止，造成不良社会影响的，应当责令及时消除影响，并依照有关法律、行政法规的规定予以处罚。构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。"
      methods := [.literal]
      conclusion := "第38条明列教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物八类部门，并以“等部门”保留其他法定职权部门。"
      scopeNote := "列入名单不等于跨领域越权执法，须同时满足“按照法定职责”。"
@@ -506,7 +472,7 @@ example : violatesArt37 { nationalSymbolsViolation := .undetermined } = .undeter
    .publicSecurityPenalty, .criminalLiability]
 
 @[legal_model] def listedEnforcementMeasuresModel : LegalModel (List EnforcementMeasure) :=
-  ⟨{ source := art38Source
+  ⟨{ source := listedEnforcementDepartmentsModel.reading.source
      methods := [.literal]
      conclusion := "第38条依次规定及时制止、责令及时消除影响、依有关法律和行政法规处罚、治安管理处罚与刑事责任五项措施或衔接轨道。"
      scopeNote := "本条自身未设定具体罚款或拘留幅度，行政处罚、治安管理处罚与刑事责任均须转致外部法律、行政法规。"
@@ -530,7 +496,7 @@ example : violatesArt37 { nationalSymbolsViolation := .undetermined } = .undeter
 /-- 第38条处置措施的共享动作词汇适配。 -/
 @[legal_model] def enforcementMeasureActionAdapter :
     LegalModel (EnforcementMeasure → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  ⟨{ source := art38Source
+  ⟨{ source := listedEnforcementDepartmentsModel.reading.source
      methods := [.literal]
      conclusion := "五项措施在抽象动作层面均属于依法采取制止、处置或追责措施，具体职权与程序由本条及转致法律确定。"
      scopeNote := "仅记录抽象动作词义，不赋予任何机关超出法定职责的权限。" },
@@ -581,9 +547,9 @@ inductive PenaltyReferralReading where
 
 @[legal_model] def art38EnforcementModel :
     LegalModel (PenaltyReferralReading → EnforcementCase → EnforcementMeasure → FactStatus) :=
-  ⟨{ source := art38Source
+  ⟨{ source := listedEnforcementDepartmentsModel.reading.source
      methods := [.literal, .systematic]
-     supporting := [⟨art37LeadSource, .relatedProvision, "第38条以违反第37条规定为前置条件。"⟩]
+     supporting := [⟨listedProhibitedCategoriesModel.reading.source, .relatedProvision, "第38条以违反第37条规定为前置条件。"⟩]
      conclusion := "及时制止不以造成不良社会影响为前提；责令消除影响须造成不良社会影响；转致行政处罚须存在有关法律或行政法规依据，且其是否以造成不良社会影响为前提存在两种待法学复核的解释口径；治安管理处罚与刑事责任按各自法定构成衔接。"
      scopeNote := "不替代外部单行法、治安管理处罚法或刑法的实体构成与处罚裁量。"
      assumptions := ["各项事实状态均针对同一违法行为及同一执法机关职权范围。"]
@@ -611,7 +577,7 @@ inductive PenaltyReferralReading where
 
 @[legal_model] def art38PenaltyCandidateModel :
     LegalModel (PenaltyReferralReading → Interpretation.Candidate EnforcementCase) :=
-  ⟨{ source := art38Source
+  ⟨{ source := listedEnforcementDepartmentsModel.reading.source
      methods := [.literal, .systematic]
      conclusion := "并列记录第38条第一款转致处罚句法作用域的两种候选解释，均标为 unverified 待法学复核。"
      scopeNote := "候选登记不代表有权解释结论。" },
@@ -721,10 +687,6 @@ example :
 
 /-! ## 第39条：负有职责部门与单位不履职的处分责任边界 -/
 
-@[legal_source] def art39Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_053", "2024-01-01", 39, "1"⟩
-  quotation := "负有爱国主义教育职责的部门、单位不依法履行爱国主义教育职责的，对负有责任的领导人员和直接责任人员，依法给予处分。"
-
 /-- 第39条处分对象的人员角色分类。 -/
 @[legal_model, legal_non_action] inductive PersonnelRole where
   | responsibleLeader
@@ -740,7 +702,8 @@ attribute [legal_auxiliary "用于区分既非负有责任的领导人员亦非�
   [.responsibleLeader, .directlyResponsible]
 
 @[legal_model] def art39TargetRolesModel : LegalModel (List PersonnelRole) :=
-  ⟨{ source := art39Source
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 39) "1"
+       "负有爱国主义教育职责的部门、单位不依法履行爱国主义教育职责的，对负有责任的领导人员和直接责任人员，依法给予处分。"
      methods := [.literal]
      conclusion := "第39条明列两类处分对象：负有责任的领导人员和直接责任人员。"
      scopeNote := "仅表达法定处分对象角色范围，不替代公职人员政务处分法等具体处分种类认定。"
@@ -767,7 +730,7 @@ attribute [legal_auxiliary "用于区分既非负有责任的领导人员亦非�
 
 @[legal_model] def art39DisciplineModel :
     LegalModel (FactStatus → FactStatus → PersonnelRole → FactStatus) :=
-  ⟨{ source := art39Source
+  ⟨{ source := art39TargetRolesModel.reading.source
      methods := [.literal, .systematic]
      conclusion := "仅当负有爱国主义教育职责的部门、单位不依法履职时，对负有责任的领导人员和直接责任人员依法给予处分。"
      scopeNote := "不适用于无本法法定职责的普通公民或仅受“鼓励和支持”的主体，也不及于一般非责任人员。"
@@ -810,5 +773,346 @@ example : art39DisciplineDue .established .established .directlyResponsible = .e
 example : art39DisciplineDue .established .established .otherStaff = .negated := by decide
 example : art39DisciplineDue .negated .established .responsibleLeader = .negated := by decide
 example : art39DisciplineDue .established .undetermined .responsibleLeader = .undetermined := by decide
+
+/-! ## 逐条机器核验投影（第30、37至40条）
+
+本节按权威版别 `2023-10-24` 补充第30、37、38、39、40条的原文逐字词项映射与 `@[norm_projection]` 结构化对照投影。
+- 第37条：第（一）项上游抽取引文将“不得有下列行为：”与“（一）……”跨换行拼接，本节以显式 `joinPrintedLines := true` 核对第（一）项禁止内容，同时单独作“不得有下列行为”原文忠实映射；其余四项与正面义务句逐条作精确结构化投影核验。
+- 第38条：上游抽取遗漏“应当按照法定职责”结构字段，将该短语及开放尾词“等部门”作原文忠实映射而不伪造投影；第1款转致处罚句“并依照有关法律、行政法规的规定予以处罚。”因存在未决双候选解释分歧（`art38PenaltyCandidate`），遵循反隐藏冲突铁律仅保留原文忠实映射而不预设单一前置条件口径；其余四项记录（及时制止、责令消除影响、治安管理处罚、刑事责任）逐条作结构化投影核验。
+-/
+
+/-- 第30、37至40条 NormVerify 逐条结构化法源要素枚举（限定于《爱国主义教育法》仪式、禁止与责任条款）。 -/
+@[legal_model, legal_non_action] inductive ProhibitionsLiabilityNormClause where
+  | art30p1MajorEventCeremony
+  | art30p2PublicOathCeremony
+  | art37p1GeneralDuty
+  | art37p1ProhibitIntro
+  | art37p1Item1
+  | art37p1Item2
+  | art37p1Item3
+  | art37p1Item4
+  | art37p1Item5
+  | art38p1StopActors
+  | art38p1StopTimely
+  | art38p1StatutoryDutyBasis
+  | art38p1OrderEliminateImpact
+  | art38p1ReferPenalty
+  | art38p1PublicSecurityPenalty
+  | art38p1CriminalLiability
+  | art39p1UnitDiscipline
+  | art40p1EffectiveDate
+  deriving DecidableEq, Repr
+
+/-! ### 第30条投影 -/
+
+@[legal_model] def art30p1NormModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  listedMajorEventsModel.reading.source.literalModel
+    "第30条第1款规定组织举办四类重大活动应当依法举行升挂国旗、奏唱国歌仪式。"
+    "仅核对第30条第1款完整陈述及活动前提。"
+    [.art30p1MajorEventCeremony]
+
+@[legal_model] def art30p1NormMapping : LegalModel.EnumerationMapping art30p1NormModel :=
+  art30p1NormModel.mapSingleExplicit
+    "组织举办重大庆祝、纪念活动和大型文化体育活动、展览会，应当依法举行庄严、隆重的升挂国旗、奏唱国歌仪式"
+    [.art30p1MajorEventCeremony]
+
+@[norm_projection] def art30p1NormProjection :
+    LegalModel.EnumerationProjection art30p1NormModel :=
+  art30p1NormMapping.statement .duty
+    "组织举办重大庆祝、纪念活动和大型文化体育活动、展览会的单位"
+    (decode := art30p1NormMapping.decodeWrapped
+      "组织举办重大庆祝、纪念活动和大型文化体育活动、展览会，应当" "")
+    (prerequisites := ["组织举办重大庆祝、纪念活动和大型文化体育活动、展览会"])
+
+@[legal_model] def art30p2NormModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  listedOathCeremoniesModel.reading.source.literalModel
+    "第30条第2款规定依法公开举行宣誓仪式时应当悬挂国旗、奏唱国歌且誓词体现爱国主义精神。"
+    "仅核对第30条第2款完整陈述及公开举行前提。"
+    [.art30p2PublicOathCeremony]
+
+@[legal_model] def art30p2NormMapping : LegalModel.EnumerationMapping art30p2NormModel :=
+  art30p2NormModel.mapSingleExplicit
+    "依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式时，应当在宣誓场所悬挂国旗、奏唱国歌，誓词应当体现爱国主义精神"
+    [.art30p2PublicOathCeremony]
+
+@[norm_projection] def art30p2NormProjection :
+    LegalModel.EnumerationProjection art30p2NormModel :=
+  art30p2NormMapping.statement .duty
+    "依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式的单位"
+    (decode := art30p2NormMapping.decodeWrapped
+      "依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式时，应当" "")
+    (prerequisites := ["依法公开举行宪法宣誓、军人和预备役人员服役宣誓等仪式"])
+
+/-! ### 第37条投影（正面义务 + 五项禁止行为及引导语忠实映射） -/
+
+@[legal_model] def art37p1DutyModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1"
+    "任何公民和组织都应当弘扬爱国主义精神，自觉维护国家安全、荣誉和利益").literalModel
+    "第37条前段规定任何公民和组织弘扬爱国主义精神、自觉维护国家安全荣誉和利益的正面义务。"
+    "仅核对第37条第1款前段。"
+    [.art37p1GeneralDuty]
+
+@[legal_model] def art37p1DutyMapping : LegalModel.EnumerationMapping art37p1DutyModel :=
+  art37p1DutyModel.mapSingleExplicit
+    "任何公民和组织都应当弘扬爱国主义精神，自觉维护国家安全、荣誉和利益"
+    [.art37p1GeneralDuty]
+
+@[norm_projection] def art37p1DutyProjection :
+    LegalModel.EnumerationProjection art37p1DutyModel :=
+  art37p1DutyMapping.statement .duty "任何公民和组织"
+    (decode := art37p1DutyMapping.decodeWrapped "任何公民和组织都应当" "")
+
+@[legal_model] def art37p1ProhibitIntroModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1"
+    "不得有下列行为：").literalModel
+    "第37条禁止列举引导语“不得有下列行为：”。"
+    "上游抽取未将该引导语收入结构化字段，仅保留原文忠实映射。"
+    [.art37p1ProhibitIntro]
+
+@[legal_model] def art37p1ProhibitIntroMapping :
+    LegalModel.EnumerationMapping art37p1ProhibitIntroModel :=
+  art37p1ProhibitIntroModel.mapSingleExplicit "不得有下列行为" [.art37p1ProhibitIntro]
+
+@[legal_model] def art37p1Item1Model : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1"
+    "不得有下列行为：\n（一）侮辱国旗、国歌、国徽或者其他有损国旗、国歌、国徽尊严的行为；").literalModel
+    "第37条第（一）项禁止侮辱国旗、国歌、国徽或者其他有损尊严的行为。"
+    "以显式 `joinPrintedLines := true` 核对上游跨换行拼接引文中的第（一）项实质内容。"
+    [.art37p1Item1]
+
+@[legal_model] def art37p1Item1Mapping : LegalModel.EnumerationMapping art37p1Item1Model :=
+  art37p1Item1Model.mapSingleExplicit
+    "（一）侮辱国旗、国歌、国徽或者其他有损国旗、国歌、国徽尊严的行为"
+    [.art37p1Item1]
+
+@[norm_projection] def art37p1Item1Projection :
+    LegalModel.EnumerationProjection art37p1Item1Model :=
+  art37p1Item1Mapping.statement .prohibition "任何公民和组织"
+    (decode := art37p1Item1Mapping.decodeWrapped "（一）" "")
+    (joinPrintedLines := true)
+
+@[legal_model] def art37p1Item2Model : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.2"
+    "（二）歪曲、丑化、亵渎、否定英雄烈士事迹和精神；").literalModel
+    "第37条第（二）项禁止歪曲、丑化、亵渎、否定英雄烈士事迹和精神。"
+    "仅核对第37条第（二）项。"
+    [.art37p1Item2]
+
+@[legal_model] def art37p1Item2Mapping : LegalModel.EnumerationMapping art37p1Item2Model :=
+  art37p1Item2Model.mapSingleExplicit
+    "（二）歪曲、丑化、亵渎、否定英雄烈士事迹和精神"
+    [.art37p1Item2]
+
+@[norm_projection] def art37p1Item2Projection :
+    LegalModel.EnumerationProjection art37p1Item2Model :=
+  art37p1Item2Mapping.statement .prohibition "任何公民和组织"
+    (decode := art37p1Item2Mapping.decodeWrapped "（二）" "")
+
+@[legal_model] def art37p1Item3Model : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.3"
+    "（三）宣扬、美化、否认侵略战争、侵略行为和屠杀惨案；").literalModel
+    "第37条第（三）项禁止宣扬、美化、否认侵略战争、侵略行为和屠杀惨案。"
+    "仅核对第37条第（三）项。"
+    [.art37p1Item3]
+
+@[legal_model] def art37p1Item3Mapping : LegalModel.EnumerationMapping art37p1Item3Model :=
+  art37p1Item3Model.mapSingleExplicit
+    "（三）宣扬、美化、否认侵略战争、侵略行为和屠杀惨案"
+    [.art37p1Item3]
+
+@[norm_projection] def art37p1Item3Projection :
+    LegalModel.EnumerationProjection art37p1Item3Model :=
+  art37p1Item3Mapping.statement .prohibition "任何公民和组织"
+    (decode := art37p1Item3Mapping.decodeWrapped "（三）" "")
+
+@[legal_model] def art37p1Item4Model : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.4"
+    "（四）侵占、破坏、污损爱国主义教育设施；").literalModel
+    "第37条第（四）项禁止侵占、破坏、污损爱国主义教育设施。"
+    "仅核对第37条第（四）项。"
+    [.art37p1Item4]
+
+@[legal_model] def art37p1Item4Mapping : LegalModel.EnumerationMapping art37p1Item4Model :=
+  art37p1Item4Model.mapSingleExplicit
+    "（四）侵占、破坏、污损爱国主义教育设施"
+    [.art37p1Item4]
+
+@[norm_projection] def art37p1Item4Projection :
+    LegalModel.EnumerationProjection art37p1Item4Model :=
+  art37p1Item4Mapping.statement .prohibition "任何公民和组织"
+    (decode := art37p1Item4Mapping.decodeWrapped "（四）" "")
+
+@[legal_model] def art37p1Item5Model : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 37) "1.5"
+    "（五）法律、行政法规禁止的其他行为。").literalModel
+    "第37条第（五）项禁止法律、行政法规禁止的其他行为。"
+    "仅核对第37条第（五）项。"
+    [.art37p1Item5]
+
+@[legal_model] def art37p1Item5Mapping : LegalModel.EnumerationMapping art37p1Item5Model :=
+  art37p1Item5Model.mapSingleExplicit
+    "（五）法律、行政法规禁止的其他行为"
+    [.art37p1Item5]
+
+@[norm_projection] def art37p1Item5Projection :
+    LegalModel.EnumerationProjection art37p1Item5Model :=
+  art37p1Item5Mapping.statement .prohibition "任何公民和组织"
+    (decode := art37p1Item5Mapping.decodeWrapped "（五）" "")
+
+/-! ### 第38条投影（四项无争议轨道结构化核验 + 漏抽“应当按照法定职责”及双读法转致句忠实映射） -/
+
+@[legal_model] def art38p1StopModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+    "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门应当按照法定职责，对违反本法第三十七条规定的行为及时予以制止").literalModel
+    "第38条第1句结构化抽取覆盖的及时制止义务。"
+    "不含上游结构字段遗漏的“应当按照法定职责”，该短语与“等部门”由 `art38p1OmittedClausesMapping` 单独忠实映射。"
+    [.art38p1StopTimely]
+
+@[legal_model] def art38p1StopMapping : LegalModel.EnumerationMapping art38p1StopModel :=
+  art38p1StopModel.mapSingleExplicit
+    "对违反本法第三十七条规定的行为及时予以制止"
+    [.art38p1StopTimely]
+
+@[norm_projection] def art38p1StopProjection :
+    LegalModel.EnumerationProjection art38p1StopModel :=
+  art38p1StopMapping.statement .duty
+    "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门"
+    (decode := art38p1StopMapping.decode)
+    (prerequisites := ["违反本法第三十七条规定的行为"])
+
+@[legal_model] def art38p1StopActorModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  art38p1StopModel.reading.source.literalModel
+    "第38条第1句执法主体范围（教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门）。"
+    "以 `.subject` 投影核对及时制止义务的执法部门主体范围，与既有八类部门逐项枚举协同覆盖完整主体短语。"
+    [.art38p1StopActors]
+
+@[legal_model] def art38p1StopActorMapping : LegalModel.EnumerationMapping art38p1StopActorModel :=
+  art38p1StopActorModel.mapSingleExplicit
+    "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门"
+    [.art38p1StopActors]
+
+@[norm_projection] def art38p1StopActorProjection :
+    LegalModel.EnumerationProjection art38p1StopActorModel :=
+  art38p1StopActorMapping.subject .duty
+    "对违反本法第三十七条规定的行为及时予以制止"
+    (decode := art38p1StopActorMapping.decode)
+    (prerequisites := ["违反本法第三十七条规定的行为"])
+
+@[legal_model] def art38p1OmittedClausesModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  art38p1StopModel.reading.source.literalModel
+    "第38条第1句上游结构字段漏抽的“应当按照法定职责”。"
+    "仅保留原文忠实映射，不伪造上游未抽取的“应当按照法定职责”结构投影。"
+    [.art38p1StatutoryDutyBasis]
+
+@[legal_model] def art38p1OmittedClausesMapping :
+    LegalModel.EnumerationMapping art38p1OmittedClausesModel :=
+  art38p1OmittedClausesModel.mapSingleExplicit
+    "应当按照法定职责"
+    [.art38p1StatutoryDutyBasis]
+
+@[legal_model] def art38p1EliminateModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+    "造成不良社会影响的，应当责令及时消除影响").literalModel
+    "第38条规定造成不良社会影响的应当责令及时消除影响。"
+    "仅核对第38条责令及时消除影响分句。"
+    [.art38p1OrderEliminateImpact]
+
+@[legal_model] def art38p1EliminateMapping : LegalModel.EnumerationMapping art38p1EliminateModel :=
+  art38p1EliminateModel.mapSingleExplicit
+    "造成不良社会影响的，应当责令及时消除影响"
+    [.art38p1OrderEliminateImpact]
+
+@[norm_projection] def art38p1EliminateProjection :
+    LegalModel.EnumerationProjection art38p1EliminateModel :=
+  art38p1EliminateMapping.statement .duty
+    "教育、文化和旅游、退役军人事务、新闻出版、广播电视、电影、网信、文物等部门"
+    (decode := art38p1EliminateMapping.decodeWrapped "造成不良社会影响的，应当" "")
+    (prerequisites := ["造成不良社会影响"])
+
+@[legal_model] def art38p1ReferPenaltyModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+    "并依照有关法律、行政法规的规定予以处罚。").literalModel
+    "第38条转致有关法律、行政法规予以行政处罚的分句。"
+    "因该分句是否以“造成不良社会影响”为前提存在两种未决候选解释（`art38PenaltyCandidate`），仅保留原文忠实映射而不预设上游单一前提口径。"
+    [.art38p1ReferPenalty]
+
+@[legal_model] def art38p1ReferPenaltyMapping :
+    LegalModel.EnumerationMapping art38p1ReferPenaltyModel :=
+  art38p1ReferPenaltyModel.mapSingleExplicit
+    "并依照有关法律、行政法规的规定予以处罚"
+    [.art38p1ReferPenalty]
+
+@[legal_model] def art38p1PublicSecurityModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+    "构成违反治安管理行为的，依法给予治安管理处罚；").literalModel
+    "第38条规定构成违反治安管理行为的依法给予治安管理处罚。"
+    "仅核对第38条治安管理处罚衔接分句。"
+    [.art38p1PublicSecurityPenalty]
+
+@[legal_model] def art38p1PublicSecurityMapping :
+    LegalModel.EnumerationMapping art38p1PublicSecurityModel :=
+  art38p1PublicSecurityModel.mapSingleExplicit
+    "构成违反治安管理行为的，依法给予治安管理处罚"
+    [.art38p1PublicSecurityPenalty]
+
+@[norm_projection] def art38p1PublicSecurityProjection :
+    LegalModel.EnumerationProjection art38p1PublicSecurityModel :=
+  art38p1PublicSecurityMapping.statement .penalty "公安机关"
+    (decode := art38p1PublicSecurityMapping.decodeWrapped "构成违反治安管理行为的，" "")
+    (prerequisites := ["构成违反治安管理行为"])
+
+@[legal_model] def art38p1CriminalModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_053", "2023-10-24"⟩ (.ordinary 38) "1"
+    "构成犯罪的，依法追究刑事责任。").literalModel
+    "第38条规定构成犯罪的依法追究刑事责任。"
+    "仅核对第38条刑事责任衔接分句。"
+    [.art38p1CriminalLiability]
+
+@[legal_model] def art38p1CriminalMapping : LegalModel.EnumerationMapping art38p1CriminalModel :=
+  art38p1CriminalModel.mapSingleExplicit
+    "构成犯罪的，依法追究刑事责任"
+    [.art38p1CriminalLiability]
+
+@[norm_projection] def art38p1CriminalProjection :
+    LegalModel.EnumerationProjection art38p1CriminalModel :=
+  art38p1CriminalMapping.statement .penalty "司法机关"
+    (decode := art38p1CriminalMapping.decodeWrapped "构成犯罪的，" "")
+    (prerequisites := ["构成犯罪"])
+
+/-! ### 第39、40条投影 -/
+
+@[legal_model] def art39p1NormModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  art39TargetRolesModel.reading.source.literalModel
+    "第39条规定负有职责的部门、单位不依法履职时对负有责任的领导人员和直接责任人员依法给予处分。"
+    "仅核对第39条第1款完整陈述及不依法履职前提。"
+    [.art39p1UnitDiscipline]
+
+@[legal_model] def art39p1NormMapping : LegalModel.EnumerationMapping art39p1NormModel :=
+  art39p1NormModel.mapSingleExplicit
+    "负有爱国主义教育职责的部门、单位不依法履行爱国主义教育职责的，对负有责任的领导人员和直接责任人员，依法给予处分"
+    [.art39p1UnitDiscipline]
+
+@[norm_projection] def art39p1NormProjection :
+    LegalModel.EnumerationProjection art39p1NormModel :=
+  art39p1NormMapping.statement .penalty "负有爱国主义教育职责的部门、单位"
+    (decode := art39p1NormMapping.decodeExact
+      "对负有责任的领导人员和直接责任人员依法给予处分"
+      "负有爱国主义教育职责的部门、单位不依法履行爱国主义教育职责的，对负有责任的领导人员和直接责任人员，依法给予处分")
+    (prerequisites := ["不依法履行爱国主义教育职责"])
+
+@[legal_model] def art40p1NormModel : LegalModel (List ProhibitionsLiabilityNormClause) :=
+  effectiveDateModel.reading.source.literalModel
+    "第40条规定本法自2024年1月1日起施行。"
+    "仅核对第40条第1款施行日条款。"
+    [.art40p1EffectiveDate]
+
+@[legal_model] def art40p1NormMapping : LegalModel.EnumerationMapping art40p1NormModel :=
+  art40p1NormModel.mapSingleExplicit "本法自2024年1月1日起施行" [.art40p1EffectiveDate]
+
+@[norm_projection] def art40p1NormProjection :
+    LegalModel.EnumerationProjection art40p1NormModel :=
+  art40p1NormMapping.statement .effect "本法"
+    (decode := art40p1NormMapping.decodeWrapped "本法" "")
+    (proceduralTiming := some "2024年1月1日")
 
 end CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability

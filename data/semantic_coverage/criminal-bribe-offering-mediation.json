@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "389",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.seekingIllegitimateBenefit_iff_and_competitiveAdvantage"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "389",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art389ExtortedSafeHarbor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "389",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art389ActiveBribery_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "389",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art389UnilateralExtortion_asymmetry_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.briberyCustodialBounds_and_life_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.briberyMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390Conviction_and_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390Escalation_items1to5_vs_item6_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390Quantitative_fen_and_recipient_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390Amount_monotonic"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390HeavyPunishment_allSevenFactors_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390PreFilingConfession_twoTierGate_iff_and_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art20PublicPropertyBribery_cumulative_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390_1Individual_ladder_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390_1Unit_conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390_1_fen_boundaries_and_target_coverage"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "390_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art390_vs_art390_1_tenYearCap_and_noLifeOrConfiscation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art392DualThreshold_serious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art392DualThreshold_fen_and_count_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art392PreFilingConfession_iff_and_art390_exemption_contrast"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.brokeredFundSplit_conservation_and_partial_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art17BrokeringTransformation_fiveWay_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "392",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation.art17BrokeringTransformation_interception_and_accomplice_boundaries"
+  }
+]

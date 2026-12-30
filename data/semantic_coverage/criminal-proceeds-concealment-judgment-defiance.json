@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312MonthBounds_and_fine_modality_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312MensRea_and_conduct_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312UpstreamPremise_non_conviction_exceptions_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312SingleActValuation_and_cumulative_amount_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312Art4LeniencyExemptionGate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312SeriousPlot_dual_track_2025_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312SeriousPlot_2025_fen_boundaries_and_repeal_shift"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312SeriousPlot_amount_and_loss_monotonic"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312Evaluation_conviction_and_tier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312ChargeRouting_concurrence_and_special_law_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312_vs_art191_and_art349_ceiling_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art312UnitDualPunishment_vs_usurpedName_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313MonthBounds_and_art312_penalty_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313QualifyingInstrument_and_obligor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313AbilityToExecute_living_expense_deduction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313PreJudgmentConcealment_art6_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313SeriousPlot_art3_compulsory_measure_gate_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313EspeciallySeriousPlot_art4_escalation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313OutsiderAccomplice_art8_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313LivelihoodMandatoryHeavy_art10_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313StageLeniencyAndExemption_art11_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313ConcurrenceRouting_art9_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313UnitDualPunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "313",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.ProceedsConcealmentAndJudgmentDefiance.art313PrivateProsecution_art14_iff"
+  }
+]

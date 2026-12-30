@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.difference_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.reconcile"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.collection_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.missing_account"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.opposite_balances"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.management_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.local_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.local_authority"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.earmark_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.use_rules_separate"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.activity_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.donation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.overseas_gift"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.finance_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.supervision_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFundingChannels.funding_sources"
+  }
+]

@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_05_043",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.standard_principles_status"
+  },
+  {
+    "law_id": "cn_05_043",
     "article": "32",
     "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
     "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.dredging_exception"
@@ -67,6 +73,12 @@
   },
   {
     "law_id": "cn_05_043",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.procedure_status"
+  },
+  {
+    "law_id": "cn_05_043",
     "article": "36",
     "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
     "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.all_required"
@@ -91,6 +103,12 @@
   },
   {
     "law_id": "cn_05_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.construction_duties_status"
+  },
+  {
+    "law_id": "cn_05_043",
     "article": "44",
     "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
     "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.starts_control"
@@ -106,6 +124,18 @@
     "article": "44",
     "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
     "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.double_tie"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.cooperation_status"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.joint_steps_status"
   },
   {
     "law_id": "cn_05_043",

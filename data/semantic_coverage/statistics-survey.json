@@ -85,6 +85,12 @@
   },
   {
     "law_id": "cn_05_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Statistics.Survey",
+    "theorem": "CnLaw.Semantics.Statistics.Survey.prohibitions_status"
+  },
+  {
+    "law_id": "cn_05_003",
     "article": "40",
     "module": "CnLaw.Semantics.Economic.Statistics.Survey",
     "theorem": "CnLaw.Semantics.Statistics.Survey.intervention_iff"

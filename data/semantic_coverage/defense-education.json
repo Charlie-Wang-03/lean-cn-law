@@ -15,6 +15,12 @@
     "law_id": "cn_04_038",
     "article": "27",
     "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art27p1_venue_duty_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_priority_groups"
   },
   {
@@ -22,6 +28,12 @@
     "article": "27",
     "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_public_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmissionRequired_status"
   },
   {
     "law_id": "cn_04_038",
@@ -45,6 +57,12 @@
     "law_id": "cn_04_038",
     "article": "31",
     "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art31p2p3_base_maintenance_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.canNameDefenseBase_iff"
   },
   {
@@ -52,6 +70,12 @@
     "article": "31",
     "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
     "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.mustRevokeDefenseBase_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.mustRevokeDefenseBase_status"
   },
   {
     "law_id": "cn_04_038",

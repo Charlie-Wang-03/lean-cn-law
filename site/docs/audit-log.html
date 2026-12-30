@@ -189,6 +189,7 @@
           <li><a href="#sec-135">转委托的追认与紧急保护例外</a></li>
           <li><a href="#sec-136">行政机关负责人再次出庭的通知</a></li>
           <li><a href="#sec-137">网络司法拍卖成交后悔拍</a></li>
+          <li><a href="#sec-138">《个人所得税法》综合所得税后净额表述勘误</a></li>
       </ul>
     </aside>
 
@@ -520,6 +521,8 @@
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/1190" target="_blank" rel="noopener">议题 #1190</a> 的独立只读审查指出，法释〔2020〕3号第七条所说的再次出庭也包括首次自愿到庭后，法院才首次通知出庭的情形。模型改为只看法院是否要求本庭出庭，增加 <code>first_call_after_voluntary</code> 并同步双语条文映射。该核验保留法院认定履行的裁量。</p>
 <h2 id="sec-137">网络司法拍卖成交后悔拍</h2>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/1179" target="_blank" rel="noopener">议题 #1179</a> 的独立只读审查对照<a href="https://www.court.gov.cn/zixun/xiangqing/24391.html" target="_blank" rel="noopener">法释〔2016〕18号第二十四条</a>，复核了保证金四项分配、未分余额与原买受人禁入。修订后，尚未决定重拍与已启动重拍分开处理。算术示例明确起拍价，另列符合第十七条比例的例子。九条定理、公理登记及双语页面均经复核。</p>
+<h2 id="sec-138">《个人所得税法》综合所得税后净额表述勘误</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/pull/2572" target="_blank" rel="noopener">PR #2572</a> 复核综合所得税后净额表述，并恢复一期修法建议表第 24 行的归档原文。<code>comprehensive_net_monotone</code> 只证明年度应纳税所得额增加时税后净额不下降；<code>comprehensive_net_strictly_monotone_yuan</code> 在年度应纳税所得额至少增加 1 元（<code>x₁ + 100 ≤ x₂</code>，以分为单位）时证明严格增加。例如年度应纳税所得额从 33 分增至 34 分，模型税额从 0 分增至 1 分，税后净额均为 33 分。更正说明见<a href="../research/phase-3.html#amendments">修法建议对照表 v0.3 勘误</a>，未改动模型或算例。</p>
     </article>
   </main>
 

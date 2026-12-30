@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_02_033",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.withdrawal_status"
+  },
+  {
+    "law_id": "cn_02_033",
     "article": "16",
     "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
     "theorem": "CnLaw.Semantics.VillageElection.age_boundary"
@@ -34,6 +40,12 @@
     "article": "16",
     "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
     "theorem": "CnLaw.Semantics.VillageElection.prior_registration"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.listing_status"
   },
   {
     "law_id": "cn_02_033",
@@ -85,6 +97,12 @@
   },
   {
     "law_id": "cn_02_033",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.nomination_status"
+  },
+  {
+    "law_id": "cn_02_033",
     "article": "19",
     "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
     "theorem": "CnLaw.Semantics.VillageElection.recall_iff"
@@ -97,9 +115,21 @@
   },
   {
     "law_id": "cn_02_033",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.eitherRatio_status"
+  },
+  {
+    "law_id": "cn_02_033",
     "article": "20",
     "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
     "theorem": "CnLaw.Semantics.VillageElection.resignation_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.resignation_status"
   },
   {
     "law_id": "cn_02_033",
@@ -109,9 +139,21 @@
   },
   {
     "law_id": "cn_02_033",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.automatic_status"
+  },
+  {
+    "law_id": "cn_02_033",
     "article": "23",
     "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
     "theorem": "CnLaw.Semantics.VillageElection.replacement_iff"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.VillageElection.Procedure",
+    "theorem": "CnLaw.Semantics.VillageElection.replacement_status"
   },
   {
     "law_id": "cn_02_033",

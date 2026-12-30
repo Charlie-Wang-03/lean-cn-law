@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_06_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.venue_exception"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.sale_and_public_use"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.dangerous_transfer"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "123",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.pending_tier"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.OperatorAndPublicFines.public_amounts"
+  }
+]

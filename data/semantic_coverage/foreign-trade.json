@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_05_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art13p3_customsRefusal_status"
+  },
+  {
+    "law_id": "cn_05_020",
     "article": "40",
     "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
     "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art40p1_trigger_iff"
@@ -154,6 +160,12 @@
     "article": "75",
     "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
     "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art75_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.statutoryProhibitionAllowed_status"
   },
   {
     "law_id": "cn_05_020",

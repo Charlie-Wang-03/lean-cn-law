@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_04_070",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art35_status"
+  },
+  {
+    "law_id": "cn_04_070",
     "article": "36",
     "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
     "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art36_iff"
@@ -22,6 +28,18 @@
     "article": "36",
     "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
     "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.supply_cases"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.supply_status"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art36_status"
   },
   {
     "law_id": "cn_04_070",

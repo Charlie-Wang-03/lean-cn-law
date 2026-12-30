@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="title desc" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#181830">
+  <title id="title">Two readings of “and”</title>
+  <desc id="desc">The red dot is a breach of integrity alone. It falls outside the overlap but inside the union.</desc>
+  <rect width="720" height="356" fill="#fff"/>
+  <defs>
+    <clipPath id="integrity">
+      <circle cx="-59" cy="0" r="99"/>
+    </clipPath>
+    <g id="sets">
+      <g fill="none" stroke="#1854C0" stroke-width="2">
+        <circle cx="-59" cy="0" r="99"/>
+        <circle cx="59" cy="0" r="99"/>
+      </g>
+      <g font-size="22" font-weight="600">
+        <text x="-91" y="7">Integrity</text>
+        <text x="91" y="7">Ethics</text>
+      </g>
+      <circle cx="-91" cy="41" r="9" fill="#B92844" stroke="white" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M360 28V328" stroke="#D1DDEF" stroke-width="1.5"/>
+  <g transform="translate(180 174)">
+    <text y="-126" font-size="26" font-weight="600">Both required</text>
+    <circle cx="59" cy="0" r="99" clip-path="url(#integrity)" fill="#A2C4F6"/>
+    <use href="#sets"/>
+    <text y="143" font-size="23">Outside the overlap</text>
+  </g>
+  <g transform="translate(540 174)">
+    <text y="-126" font-size="26" font-weight="600">Either sufficient</text>
+    <g fill="#A2C4F6">
+      <circle cx="-59" cy="0" r="99"/>
+      <circle cx="59" cy="0" r="99"/>
+    </g>
+    <use href="#sets"/>
+    <text y="143" font-size="23">Inside the union</text>
+  </g>
+</svg>

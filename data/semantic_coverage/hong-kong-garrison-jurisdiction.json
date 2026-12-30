@@ -64,5 +64,23 @@
     "article": "27",
     "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
     "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art27_compulsory_execution_not_barred_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.inspection_status"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.co_defendant_status"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.damages_status"
   }
 ]

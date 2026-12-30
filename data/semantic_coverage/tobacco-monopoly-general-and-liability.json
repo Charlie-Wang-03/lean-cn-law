@@ -1,0 +1,188 @@
+[
+  {
+    "law_id": "cn_05_010",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art3_monopoly_regime_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art4_dual_leadership_central_primary"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art5_research_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art5_smoking_control_distinction"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art6_autonomous_area_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art8_seed_supply_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art11_transfer_control_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art13_capacity_expansion_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art17_packaging_label_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art18_ad_ban_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art19_trademark_rule_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art20_label_printing_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art24_auxiliary_license_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art25_production_order_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art26_sales_restriction_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.GeneralAndProduction.art27_foreign_trade_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art28_penalty_and_price_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art30_product_vs_auxiliary_asymmetry"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art31_unlicensed_wholesale_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art32_unlicensed_retail_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art33_trademark_liability_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art34_illegal_printing_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art35_reselling_liability_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art36_document_forgery_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art37_smuggling_liability_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art38_inspection_obstruction_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art39_confiscated_misconduct_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art40_staff_malfeasance_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art42_implementing_regulations_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures",
+    "theorem": "CnLaw.Semantics.Economic.TobaccoMonopoly.LegalLiabilityAndProcedures.art43_effective_and_repeal_boundary"
+  }
+]

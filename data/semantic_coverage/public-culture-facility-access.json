@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_04_064",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
+    "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.land_status"
+  },
+  {
+    "law_id": "cn_04_064",
     "article": "19",
     "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
     "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.business_distinction"
@@ -55,6 +61,12 @@
   },
   {
     "law_id": "cn_04_064",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
+    "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.misuse_status"
+  },
+  {
+    "law_id": "cn_04_064",
     "article": "28",
     "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
     "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.catalogue_iff"
@@ -70,6 +82,12 @@
     "article": "29",
     "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
     "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.provision_iff"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess",
+    "theorem": "CnLaw.Semantics.PublicCulture.FacilityAccess.provision_check_status"
   },
   {
     "law_id": "cn_04_064",

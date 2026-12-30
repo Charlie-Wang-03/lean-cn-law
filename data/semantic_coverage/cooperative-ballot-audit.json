@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.grant_scope"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.grants_negated_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.register_mem_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_from_roster"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.no_pairs"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_negated_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.mismatch_dominates"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.notice_contrasts"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_holder_notice"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.individual_excess"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.hidden_excess"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.tally_rows"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.agenda_threshold"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_weight"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.charter_contrasts"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.absent_holder_shift"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.meeting_attendees"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.disclosure_source"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.threshold_sources"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeBallotAudit.threshold_from_rows"
+  }
+]

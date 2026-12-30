@@ -1,0 +1,4 @@
+[
+  {"law_id": "cn_08_001", "article": "335", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime", "theorem": "CnLaw.Semantics.CriminalMedicalAccident.art335_medical_accident_elements_iff"},
+  {"law_id": "cn_08_001", "article": "335", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MedicalAccidentCrime", "theorem": "CnLaw.Semantics.CriminalMedicalAccident.art335_fixed_term_bounds_iff"}
+]

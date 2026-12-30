@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.earmark_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.allocation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.allocation_discipline_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.return_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.diversion_consequences_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.gift_needs_separate_finding"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.severity_is_not_shared"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.credit_entry"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.credit_empty"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.closing_day_counts"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.credit_excluded"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.excluded_anywhere"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.shortfall_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.late_payment_preserves_shortfall"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Education.EducationFunds",
+    "theorem": "CnLaw.Semantics.Administrative.Education.EducationFunds.funding_sources"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "245",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime",
+    "theorem": "CnLaw.Semantics.CriminalIllegalSearchIntrusion.art245_illegal_search_or_intrusion_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "245",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime",
+    "theorem": "CnLaw.Semantics.CriminalIllegalSearchIntrusion.art245_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "245",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IllegalSearchAndIntrusionCrime",
+    "theorem": "CnLaw.Semantics.CriminalIllegalSearchIntrusion.art245_judicial_officer_abuse_from_heavy_iff"
+  }
+]

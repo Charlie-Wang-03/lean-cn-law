@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_057",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art3_import_and_crossborder_exempt"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_division_remainder_conservation"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_exact_cross_multiply_whole_yuan"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_tax_payable_monotonic_in_tier"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_tax_payable_monotonic_in_base"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art11_commencement_and_repeal_iff"
+  }
+]

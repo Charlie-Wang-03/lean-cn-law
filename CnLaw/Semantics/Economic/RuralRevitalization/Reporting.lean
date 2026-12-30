@@ -56,6 +56,17 @@ open CnLaw.Organization
   | some t => check t
   | none => if check .countyOrAbove = check .township then check .township else .undetermined
 
+/-- 县级以上可报人大或常委会，乡镇只看人大，层级未知时仅保留共同结论。 -/
+theorem check_local_status (tier : Option Tier) (npc committee : FactStatus) :
+    checkLocal tier npc committee =
+      match tier with
+      | some .countyOrAbove => npc.or committee
+      | some .township => npc
+      | none => if npc = .established then .established else if npc = .negated ∧ committee = .negated then .negated else .undetermined := by
+  cases tier with
+  | none => cases npc <;> cases committee <;> decide
+  | some t => cases t <;> cases npc <;> cases committee <;> decide
+
 @[legal_model] def localReport : LegalModel (Option Tier → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art70
      methods := [.literal]
@@ -181,6 +192,17 @@ example :
        | some .township => .negated
        | none => .undetermined
      eligible.and (direct.and regular)⟩
+
+/-- 定期检查须由县级以上政府针对下一级开展，层级不明时仍可由其他条件排除。 -/
+theorem inspection_status (tier : Option Tier) (direct regular : FactStatus) :
+    inspection.expected tier direct regular =
+      match tier with
+      | some .countyOrAbove => direct.and regular
+      | some .township => .negated
+      | none => if direct = .negated ∨ regular = .negated then .negated else .undetermined := by
+  cases tier with
+  | none => cases direct <;> cases regular <;> decide
+  | some t => cases t <;> cases direct <;> cases regular <;> decide
 
 /-- 越级检查或未经核实的定期性均不足以确认符合本款。 -/
 theorem inspection_iff (tier : Option Tier) (direct regular : FactStatus) :

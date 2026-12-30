@@ -6,17 +6,17 @@ Module `CnLaw.Semantics.Constitutional.VillageElection.Procedure`, namespace `Cn
 
 | Provision | Facts and test | Proof |
 | --- | --- | --- |
-| 15(3) | An election committee member must withdraw if nominated for the villagers’ committee or if a close relative is nominated. Membership must be confirmed. | `withdrawal_iff` |
-| 16(1–2) | The age threshold is 18 and political rights must not have been lawfully withdrawn. Locally registered villagers living away must opt in. Local residents with local household registration need no such declaration. Citizens registered elsewhere must apply, obtain consent from either assembly and meet the residence or village work test. | `age_boundary`, `local_routes`, `short_residence`, `work_year` |
+| 15(3) | An election committee member must withdraw if nominated for the villagers’ committee or if a close relative is nominated. Membership must be confirmed. | `withdrawal_iff`, `withdrawal_status` |
+| 16(1–2) | The age threshold is 18 and political rights must not have been lawfully withdrawn. Locally registered villagers living away must opt in. Local residents with local household registration need no such declaration. Citizens registered elsewhere must apply, obtain consent from either assembly and meet the residence or village work test. | `age_boundary`, `local_routes`, `short_residence`, `work_year`, `listing_status` |
 | 16(3) | Registration in the home or residence village bars participation elsewhere. The model does not prescribe corrections to another roll. | `prior_registration` |
 | 17(1–2) | Publish at least 20 days before polling. Appeal within 5 days of publication and decide within 3 days of receipt. Missing intervals remain unknown separately. | `deadlines_iff`, `unknown_days`, `decision_margin` |
-| 18(1) | Check nomination by the village Party organization or registered voters and externally assessed positive requirements. Party expulsion, criminal punishment for a crime or either specified group of unlawful activities independently bars candidacy. Candidate slots must exceed seats. | `veto` |
+| 18(1) | Check nomination by the village Party organization or registered voters and externally assessed positive requirements. Party expulsion, criminal punishment for a crime or either specified group of unlawful activities independently bars candidacy. Candidate slots must exceed seats. | `veto`, `nomination_status` |
 | 18(2) | First-round turnout must exceed 1/2 of registrants and candidate votes must exceed 1/2 of voters. A further election requires unfilled seats, selection from higher-polling unsuccessful candidates, sufficient rank and at least 1/3 of all ballots cast. | `first_iff`, `distinct_bases`, `bad_tally`, `further_iff` |
-| 19(1–2) | Recall signatures need at least 1/5 of enfranchised villagers or 1/3 of delegates. Strict majorities use registrants for turnout and voters for approval. Reasons and the right to respond are separate. | `requests`, `recall_iff` |
-| 20 | After application to the committee, office ends on approval by either assembly. Approval recorded without an application remains unresolved. | `resignation_iff` |
-| 22 | Loss of capacity or sentencing to a criminal penalty while serving independently ends office automatically. | `automatic_iff` |
-| 23 | Either assembly may fill a vacancy. The proposed term must end with the current term. Reference to Article 18 does not automatically select the further-election threshold. | `replacement_iff` |
-| 25(2) | At least 1/10 of villagers or 1/3 of delegates can trigger the committee’s duty to convene. Give at least 10 days’ notice or actual short notice in special circumstances. | `requests`, `notice_iff` |
+| 19(1–2) | Recall signatures need at least 1/5 of enfranchised villagers or 1/3 of delegates. Strict majorities use registrants for turnout and voters for approval. Reasons and the right to respond are separate. | `requests`, `recall_iff`, `eitherRatio_status` |
+| 20 | After application to the committee, office ends on approval by either assembly. Approval recorded without an application remains unresolved. | `resignation_iff`, `resignation_status` |
+| 22 | Loss of capacity or sentencing to a criminal penalty while serving independently ends office automatically. | `automatic_iff`, `automatic_status` |
+| 23 | Either assembly may fill a vacancy. The proposed term must end with the current term. Reference to Article 18 does not automatically select the further-election threshold. | `replacement_iff`, `replacement_status` |
+| 25(2) | At least 1/10 of villagers or 1/3 of delegates can trigger the committee’s duty to convene. Give at least 10 days’ notice or actual short notice in special circumstances. | `requests`, `notice_iff`, `eitherRatio_status` |
 | 26(1) | Absent special law, more than half of villagers aged 18 or older must attend or at least 2/3 of households must be represented. Approval requires a strict majority of attendees. Applicable or unresolved special law leaves the result open. | `resolution_iff`, `alternative_quorums` |
 
 ### Boundaries and questions for review

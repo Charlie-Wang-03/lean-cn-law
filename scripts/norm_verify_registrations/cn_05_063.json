@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_063",
+  "edition": "2021-06-10",
+  "models": [
+    "CnLaw.Semantics.Economic.StampDuty.PriceAndVenue",
+    "CnLaw.Semantics.Economic.StampDuty.ScopeAndAdministration",
+    "CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_063/source.json",
+    "file": "articles"
+  }
+}

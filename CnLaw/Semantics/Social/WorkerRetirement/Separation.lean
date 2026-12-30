@@ -144,6 +144,16 @@ theorem prior_below_floor (old w : Nat) (h : old < 2000) :
    fun moved rural amount => moved.and
      (if amount = 30000 then rural else if amount = 15000 then rural.not else .negated)⟩
 
+/-- 退休工人易地安家按路线核对一百五十元或三百元，其他金额不符合这两档明示标准。 -/
+theorem retirement_move_status (moved rural : FactStatus) (amount : Nat) :
+    retirementMove.expected moved rural amount =
+      if amount = 15000 then moved.and rural.not
+      else if amount = 30000 then moved.and rural else .negated := by
+  by_cases h : amount = 15000
+  · simp [retirementMove, h]
+  · simp only [retirementMove, h, ↓reduceIte]
+    split <;> simp [FactStatus.and_negated]
+
 /-- 已退职工人可以发给的金额，不推断必须发放。 -/
 @[legal_model] def separationMove : LegalModel (FactStatus → Nat → Nat → FactStatus) :=
   ⟨{ source := injuryRetirement.reading.source.atPosition 6 "2"

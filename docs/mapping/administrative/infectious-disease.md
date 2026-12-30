@@ -3,17 +3,18 @@
 ## 传染病防治法 · 自然疫源地大型建设项目
 
 [《中华人民共和国传染病防治法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_397cd55d710842979494a429d02fa2be.html)（`cn_04_015`，2025年4月30日第二次修订，依第115条自2025年9月1日起施行）。第37、109条正文及标点与 `lexifina/china-law@8cfb75cf` 一致。
-模块 `CnLaw.Semantics.Administrative.InfectiousDisease.Construction`，新定理前缀 `CnLaw.Semantics.InfectiousDisease.Construction`。事实分成立、否定、待定。
+模块 `CnLaw.Semantics.Administrative.InfectiousDisease.Construction`，命名空间 `CnLaw.Semantics.InfectiousDisease.Construction`。事实分成立、否定、待定。
 层级映射 `surveyorScopeMapping`、`enforcerScopeMapping` 分别从主体身份成立时的调查、执法判断计算范围。低于县级在两者范围外，层级未核定表示信息不足。阶段、主体、执法和办法罚款边界保留为四组匿名回归。
 
 | 条款 | 核验场景与边界 | 定理 |
 | --- | --- | --- |
-| 第37条 | 在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型项目，事先调查施工环境，建设单位依疾控机构意见采取必要措施。施工期间建设单位设专人负责工地卫生防疫，疾控机构监测可能发生的传染病。竣工后仍须监测，本条设专人的期间已结束。 | `duties_iff` |
-| 第37、109条 | 调查主体为省级以上疾控机构，执法主体为县级以上人民政府疾控部门。县级达到后者层级，未达到前者层级。身份、层级分别核定。 | `surveyor_iff`、`enforcer_iff` |
+| 第37条 | 在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型项目，事先调查施工环境，建设单位依疾控机构意见采取必要措施。施工期间建设单位设专人负责工地卫生防疫，疾控机构监测可能发生的传染病。竣工后仍须监测，本条设专人的期间已结束。 | `duties_iff`、`duties_status` |
+| 第37、109条 | 调查主体为省级以上疾控机构，执法主体为县级以上人民政府疾控部门。县级达到后者层级，未达到前者层级。身份、层级分别核定。 | `surveyor_iff`、`enforcer_iff`、`surveyor_status`、`enforcer_status` |
 | 第109条 | 在上述地域兴建该类项目，未经调查施工或未按意见采取必要措施，触发限期改正和警告。单有未调查且尚未施工，另一事由也不成立时，不触发。逾期未改正才提请有关政府依职权责令停建、拆除，并对直接负责的主管人员和其他直接责任人员依法处分。 | `breach_iff`、`escalation_iff`、`timely_correction` |
 | 第109条罚款衔接 | 事实已核定时，进入既有罚款模型任一阶段的适用范围与初始违法条件等价。仅凭共同端点50万元不能区分阶段。 | `fine_scope_iff` |
-| 第109条（补登记） | 初档并处10万至50万元，逾期不改正处50万至100万元。以分计，含两端，向外1分越界，0表示省略必处罚款。 | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的 `CnLaw.Semantics.FixedFine.ConstructionHealth` 下 `admissible_iff`、`edges1`、`edges2`、`common_positive_iff` |
+| 第109条与实施办法第67条 | 初次罚款范围没有交集，适用问题见下文复核说明。 | `initial_disagreement`、`no_common_initial_fine` |
+| 第109条（补登记） | 初档并处10万至50万元，逾期不改正处50万至100万元。以分计，含两端，向外1分越界，0表示省略必处罚款。 [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771)，命名空间 `CnLaw.Semantics.FixedFine.ConstructionHealth`。 | `admissible_iff`、`edges1`、`edges2`、`common_positive_iff` |
 
 国家确认、项目归类、调查效力、意见内容和改正期限均须外部核定。未设专人或未监测未作为第109条独立事由，不排除其他责任。提请不代表政府已决定停建、拆除。待复核低层级机构所作调查能否计入第109条的卫生调查，以及如何认定部分改正。未据此认定立法缺陷。
 
-**行政法复核队列 · 第109条与[《中华人民共和国传染病防治法实施办法》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1451)第67条**（1991年12月6日发布施行，司法部编号1451）。同一大型项目同时满足两文本的地域条件，未经卫生调查施工，无其他触发事由。初次处理时，办法写明县级以上政府卫生行政部门可以罚款2,000至20,000元，法律规定县级以上人民政府疾控部门并处罚款100,000至500,000元。20,000元仅前者接受，连省略罚款也不能同时满足两文本（`initial_disagreement`、`no_common_initial_fine`）。办法还列入可能是自然疫源地的地区，不能由此推出国家确认（`implementing_iff`，办法本身不计入全国法律登记）。请复核修法后的适用范围、职能承接和文本清理需要。此为条文差异，未证明存在两个可任选的有效处罚依据。
+**行政法复核队列 · 第109条与[《中华人民共和国传染病防治法实施办法》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1451)第67条**（1991年12月6日发布施行，司法部编号1451）。同一大型项目同时满足两文本的地域条件，未经卫生调查施工，无其他触发事由。初次处理时，办法写明县级以上政府卫生行政部门可以罚款2,000至20,000元，法律规定县级以上人民政府疾控部门并处罚款100,000至500,000元。20,000元仅前者接受，连省略罚款也不能同时满足两文本。办法还列入可能是自然疫源地的地区，不能由此推出国家确认（`implementing_iff`，办法本身不计入全国法律登记）。请复核修法后的适用范围、职能承接和文本清理需要。此为条文差异，未证明存在两个可任选的有效处罚依据。

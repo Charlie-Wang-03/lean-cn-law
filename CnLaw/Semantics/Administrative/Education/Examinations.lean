@@ -196,6 +196,24 @@ example :
     let confiscate := (disruption f).and (.ofBool (decide (0 < g)))
     (confiscate, confiscate.and (.ofBool (decide (g ≤ fine ∧ fine ≤ 5 * g))))
 
+/-- 违法所得未明时已排除扰乱行为则两项均否定，零罚款也不能满足并罚。 -/
+theorem monetary_status (f : OrderFacts) (gain : Option Nat) (fine : Nat) :
+    monetary f gain fine =
+      match gain with
+      | none =>
+        let pending := if disruption f = .negated then FactStatus.negated else .undetermined
+        (pending, if fine = 0 then .negated else pending)
+      | some g =>
+        let confiscate := if 0 < g then disruption f else FactStatus.negated
+        (confiscate, if g ≤ fine ∧ fine ≤ 5 * g then confiscate else .negated) := by
+  cases gain with
+  | none =>
+    simp only [monetary]
+    cases disruption f <;> split <;> rfl
+  | some g =>
+    by_cases h : 0 < g <;> by_cases b : g ≤ fine ∧ fine ≤ 5 * g <;>
+      simp [monetary, h, b, FactStatus.ofBool, FactStatus.and_established, FactStatus.and_negated]
+
 @[legal_model] def monetaryBinding :
     LegalModel (OrderFacts → Option Nat → Nat → FactStatus × FactStatus) :=
   ⟨{ source := orderText, methods := [.literal]

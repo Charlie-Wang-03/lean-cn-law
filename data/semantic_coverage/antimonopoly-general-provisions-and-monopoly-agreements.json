@@ -1,0 +1,686 @@
+[
+  {
+    "law_id": "cn_05_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art2_scope_domestic_and_extraterritorial_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art2_scope_domestic_and_extraterritorial_components_distinct"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art2_scope_domestic_and_extraterritorial_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art2_scope_domestic_and_extraterritorial_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art3_three_monopoly_conduct_types_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art3_three_monopoly_conduct_types_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art3_three_monopoly_conduct_types_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art3_three_monopoly_conduct_types_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art5_fair_competition_review_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art5_fair_competition_review_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art5_fair_competition_review_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art5_fair_competition_review_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art5_fair_competition_review_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art6_concentration_permission_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art6_concentration_permission_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art6_concentration_permission_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art6_concentration_permission_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art6_concentration_permission_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art7_dominance_abuse_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art7_dominance_abuse_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art7_dominance_abuse_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art7_dominance_abuse_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art7_dominance_abuse_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_protection_and_regulation_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_protection_and_regulation_components_distinct"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_protection_and_regulation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_protection_and_regulation_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_operator_duties_and_harm_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_operator_duties_and_harm_prohibition_components_distinct"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_operator_duties_and_harm_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art8_operator_duties_and_harm_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art9_digital_means_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art9_digital_means_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art9_digital_means_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art9_digital_means_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art9_digital_means_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art10_administrative_power_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art10_administrative_power_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art10_administrative_power_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art10_administrative_power_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art10_administrative_power_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_committee_functions_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_committee_functions_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_committee_functions_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_committee_functions_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_committee_functions_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_composition_delegation_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_composition_delegation_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_composition_delegation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_composition_delegation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art12_composition_delegation_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_unified_enforcement_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_unified_enforcement_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_unified_enforcement_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_unified_enforcement_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_unified_enforcement_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_delegated_enforcement_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_delegated_enforcement_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_delegated_enforcement_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_delegated_enforcement_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art13_delegated_enforcement_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art14_association_self_regulation_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art14_association_self_regulation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art14_association_self_regulation_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_operator_definition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_operator_definition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_operator_definition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_operator_definition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_operator_definition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_relevant_market_definition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_relevant_market_definition_components_distinct"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_relevant_market_definition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art15_relevant_market_definition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art16_monopoly_agreement_definition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art16_monopoly_agreement_definition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art16_monopoly_agreement_definition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art17_horizontal_agreement_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art17_horizontal_agreement_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art17_horizontal_agreement_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art17_horizontal_agreement_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art17_horizontal_agreement_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_vertical_agreement_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_vertical_agreement_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_vertical_agreement_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_vertical_agreement_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_vertical_agreement_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_no_effect_exemption_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_no_effect_exemption_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_no_effect_exemption_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_no_effect_exemption_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_no_effect_exemption_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_market_share_exemption_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_market_share_exemption_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_market_share_exemption_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art18_market_share_exemption_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art19_organizing_or_assisting_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art19_organizing_or_assisting_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art19_organizing_or_assisting_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art19_organizing_or_assisting_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art19_organizing_or_assisting_prohibition_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_statutory_exemption_grounds_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_statutory_exemption_grounds_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_statutory_exemption_grounds_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_statutory_exemption_grounds_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_statutory_exemption_grounds_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_additional_proof_duty_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_additional_proof_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_additional_proof_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art20_additional_proof_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art21_association_organization_prohibition_states"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art21_association_organization_prohibition_established_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art21_association_organization_prohibition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art21_association_organization_prohibition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements",
+    "theorem": "CnLaw.Semantics.Economic.MarketRegulation.GeneralProvisionsAndMonopolyAgreements.art21_association_organization_prohibition_provision_article"
+  }
+]

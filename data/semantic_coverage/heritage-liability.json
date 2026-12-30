@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_04_056",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Liability",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Liability.discipline_routes"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Liability",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Liability.damage_routes"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Liability",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Liability.disjoint_fines"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Liability",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Liability.criminal_threshold"
+  }
+]

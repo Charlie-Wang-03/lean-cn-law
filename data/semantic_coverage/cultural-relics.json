@@ -9,6 +9,12 @@
     "law_id": "cn_04_004",
     "article": "46",
     "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.discovery_status"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
     "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.timely_iff"
   },
   {
@@ -16,6 +22,12 @@
     "article": "76",
     "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
     "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.jointSorting_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.jointSorting_status"
   },
   {
     "law_id": "cn_04_004",
@@ -33,7 +45,19 @@
     "law_id": "cn_04_004",
     "article": "91",
     "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.consequences_status"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
     "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.sorting_fine_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.sortingConsequences_status"
   },
   {
     "law_id": "cn_04_004",

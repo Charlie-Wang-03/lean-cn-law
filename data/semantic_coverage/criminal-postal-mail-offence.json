@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "253",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PostalMailOffenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalPostalMailOffence.art253_postal_mail_offence_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PostalMailOffenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalPostalMailOffence.art253_fixed_term_bounds_iff"
+  }
+]

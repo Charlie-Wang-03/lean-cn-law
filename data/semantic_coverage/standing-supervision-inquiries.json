@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_02_039",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.attendance_criteria"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.attendance_failure"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.dispatch_alone"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.meeting_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.meeting_excluded"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.unresolved_scope"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.standards_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.standards_failure"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.report_choices"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.prior_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.study_and_materials_failure"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.study_boundary"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.both_materials"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.follow_up_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.recipient_cases"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.handling_failure"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.referral_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.referral_excluded"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.ordinary_attendance_complete"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.special_attendance_complete"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.agenda_complete"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Inquiries",
+    "theorem": "CnLaw.Semantics.StandingSupervision.Inquiries.prior_unknown_complete"
+  }
+]

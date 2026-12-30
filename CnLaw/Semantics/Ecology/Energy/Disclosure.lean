@@ -47,6 +47,13 @@ open CnLaw CnLaw.Organization
      externalFacts := ["主体资格、含服务规范、收费标准和投诉渠道等的完整公示、公共查询服务。"] },
    fun supplier published query => supplier.and (published.and query).not⟩
 
+/-- 供应企业缺公示或缺查询即违反，主体排除或两项均履行时否定。 -/
+theorem supply_status (s p q : FactStatus) :
+    supply.expected s p q =
+      if s = .established ∧ (p = .negated ∨ q = .negated) then .established
+      else if s = .negated ∨ (p = .established ∧ q = .established) then .negated else .undetermined := by
+  cases s <;> cases p <;> cases q <;> decide
+
 theorem supply_iff (s p q : FactStatus) :
     supply.expected s p q = .established ↔
     s = .established ∧ (p = .negated ∨ q = .negated) := by

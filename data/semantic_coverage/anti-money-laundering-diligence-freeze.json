@@ -25,9 +25,21 @@
   },
   {
     "law_id": "cn_05_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.diligence_status"
+  },
+  {
+    "law_id": "cn_05_039",
     "article": "30",
     "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
     "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.independent_checks"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.monitoring_status"
   },
   {
     "law_id": "cn_05_039",
@@ -52,6 +64,12 @@
     "article": "43",
     "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
     "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.approval_needed"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.investigation_status"
   },
   {
     "law_id": "cn_05_039",
@@ -82,6 +100,12 @@
     "article": "45",
     "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
     "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.referral_not_receipt"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.referral_status"
   },
   {
     "law_id": "cn_05_039",

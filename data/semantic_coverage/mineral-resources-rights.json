@@ -7,9 +7,21 @@
   },
   {
     "law_id": "cn_07_005",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.grant_status"
+  },
+  {
+    "law_id": "cn_07_005",
     "article": "22",
     "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
     "theorem": "CnLaw.Semantics.MineralResources.Rights.entry_controls"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.creation_status"
   },
   {
     "law_id": "cn_07_005",
@@ -67,9 +79,39 @@
   },
   {
     "law_id": "cn_07_005",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.renewalScreen_status"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.mining_status"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.lapse_status"
+  },
+  {
+    "law_id": "cn_07_005",
     "article": "25",
     "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
     "theorem": "CnLaw.Semantics.MineralResources.Rights.conversion_and_retention"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.conversion_status"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.retention_status"
   },
   {
     "law_id": "cn_07_005",
@@ -79,9 +121,21 @@
   },
   {
     "law_id": "cn_07_005",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.recovery_status"
+  },
+  {
+    "law_id": "cn_07_005",
     "article": "28",
     "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
     "theorem": "CnLaw.Semantics.MineralResources.Rights.survey_inside"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.noExplorationRightNeeded_status"
   },
   {
     "law_id": "cn_07_005",
@@ -94,6 +148,12 @@
     "article": "29",
     "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
     "theorem": "CnLaw.Semantics.MineralResources.Rights.separate_supervision"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.extraction_status"
   },
   {
     "law_id": "cn_07_005",
@@ -112,5 +172,11 @@
     "article": "33",
     "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
     "theorem": "CnLaw.Semantics.MineralResources.Rights.exempt_divergence"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.MineralResources.Rights",
+    "theorem": "CnLaw.Semantics.MineralResources.Rights.unlicensed_status"
   }
 ]

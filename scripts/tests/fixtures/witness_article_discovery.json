@@ -1,0 +1,1119 @@
+{
+  "source_modules": [
+    "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+  ],
+  "description": "Verbatim JSON objects emitted by semantic_coverage._witness_discovery on source_modules (trimmed to scenario items plus decoys; item payloads unedited).",
+  "rows": [
+    {
+      "law_id": "cn_08_001",
+      "article": "76",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_probation_start_missing"
+    },
+    {
+      "law_id": "cn_08_001",
+      "article": "77",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStart_exact"
+    },
+    {
+      "law_id": "cn_08_001",
+      "article": "37_1",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_term_range_iff"
+    },
+    {
+      "law_id": "cn_08_001",
+      "article": "38",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel.eq_1"
+    },
+    {
+      "law_id": "cn_00_000",
+      "article": "1",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause.occupationalBanPower.sizeOf_spec"
+    }
+  ],
+  "expected": {
+    "checked": 4,
+    "unresolved": 1,
+    "warnings": [
+      "contract.json row 2: CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStart_exact registered for cn_08_001#77, but direct conclusion models cite other articles of that law: CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel (37_1, 76). Review cross-article dependencies and any premise-only link.",
+      "contract.json row 4: CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel.eq_1 registered for cn_08_001#38, but direct conclusion models cite other articles of that law: CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel (37_1). Review cross-article dependencies and any premise-only link."
+    ]
+  },
+  "discovery": [
+    {
+      "article": 94,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.performance",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "Option CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument →\n  CnLaw.Organization.FactStatus → CnLaw.Organization.FactStatus → CnLaw.Organization.FactStatus",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "当事人必须履行人民法院发生法律效力的判决、裁定、调解书。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 90,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "Option CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument →\n  CnLaw.Organization.FactStatus →\n    CnLaw.Organization.FactStatus →\n      CnLaw.Organization.FactStatus →\n        CnLaw.Organization.FactStatus → CnLaw.Organization.FactStatus × CnLaw.Organization.FactStatus",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "当事人对已经发生法律效力的判决、裁定，认为确有错误的，可以向上一级人民法院申请再审，但判决、裁定不停止执行。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 96,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.performance",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.agencyRefusal",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal →\n  CnLaw.Organization.FactStatus →\n    CnLaw.Organization.FactStatus → CnLaw.Organization.FactStatus × CnLaw.Organization.FactStatus",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "行政机关拒绝履行判决、裁定、调解书的，第一审人民法院可以采取下列措施：",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [
+        {
+          "article": 94,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1",
+          "quotation": "当事人必须履行人民法院发生法律效力的判决、裁定、调解书。",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        },
+        {
+          "article": 96,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1.1",
+          "quotation": "对应当归还的罚款或者应当给付的款额，通知银行从该行政机关的账户内划拨；",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        },
+        {
+          "article": 96,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1.3",
+          "quotation": "将行政机关拒绝履行的情况予以公告；",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        }
+      ],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 90,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewTerms"
+      ],
+      "enumerationProjections": [],
+      "kind": "scope",
+      "law": "cn_09_002",
+      "mappedText": [
+        {
+          "kind": "enumeration",
+          "mapping": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewTerms",
+          "terms": [
+            "判决",
+            "裁定"
+          ]
+        }
+      ],
+      "meaningType": "List CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "判决、裁定",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 95,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.performance",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.privateRefusal",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal →\n  CnLaw.Organization.FactStatus →\n    CnLaw.Organization.FactStatus → CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "公民、法人或者其他组织拒绝履行判决、裁定、调解书的，行政机关或者第三人可以向第一审人民法院申请强制执行，或者由行政机关依法强制执行。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [
+        {
+          "article": 94,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1",
+          "quotation": "当事人必须履行人民法院发生法律效力的判决、裁定、调解书。",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        }
+      ],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 94,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingTerms"
+      ],
+      "enumerationProjections": [],
+      "kind": "scope",
+      "law": "cn_09_002",
+      "mappedText": [
+        {
+          "kind": "enumeration",
+          "mapping": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingTerms",
+          "terms": [
+            "判决",
+            "裁定",
+            "调解书"
+          ]
+        }
+      ],
+      "meaningType": "List CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "判决、裁定、调解书",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 97,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.actExecution",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.actExecution",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "CnLaw.Organization.FactStatus →\n  CnLaw.Organization.FactStatus →\n    CnLaw.Organization.FactStatus →\n      CnLaw.Organization.FactStatus →\n        CnLaw.Organization.FactStatus → CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.actExecution"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "公民、法人或者其他组织对行政行为在法定期限内不提起诉讼又不履行的，行政机关可以申请人民法院强制执行，或者依法强制执行。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 91,
+      "coveredModels": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.mustRetry",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds"
+      ],
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.mustRetry",
+      "directModel": true,
+      "edition": "2017-07-01",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_09_002",
+      "mappedText": [],
+      "meaningType": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds → CnLaw.Organization.FactStatus",
+      "modelTypes": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds"
+      ],
+      "models": [
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.mustRetry"
+      ],
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "当事人的申请符合下列情形之一的，人民法院应当再审：",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 0,
+      "supporting": [
+        {
+          "article": 91,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1.2",
+          "quotation": "有新的证据，足以推翻原判决、裁定的；",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        },
+        {
+          "article": 91,
+          "edition": "2017-07-01",
+          "law": "cn_09_002",
+          "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+          "paragraph": "1.5",
+          "quotation": "违反法律规定的诉讼程序，可能影响公正审判的；",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        }
+      ],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 37,
+      "coveredModels": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel"
+      ],
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel",
+      "directModel": true,
+      "edition": "2023-12-29",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_08_001",
+      "mappedText": [],
+      "meaningType": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd → Nat → Option Nat",
+      "modelTypes": [],
+      "models": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel"
+      ],
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 1,
+      "supporting": [
+        {
+          "article": 76,
+          "edition": "2023-12-29",
+          "law": "cn_08_001",
+          "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+          "paragraph": "1",
+          "quotation": "对宣告缓刑的犯罪分子，在缓刑考验期限内，依法实行社区矫正，如果没有本法第七十七条规定的情形，缓刑考验期满，原判的刑罚就不再执行，并公开予以宣告。",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        }
+      ],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 37,
+      "coveredModels": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Clause",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause"
+      ],
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Clause",
+      "directModel": true,
+      "edition": "2023-12-29",
+      "enumerationMappings": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1ClauseMapping"
+      ],
+      "enumerationProjections": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Projection"
+      ],
+      "kind": "scope",
+      "law": "cn_08_001",
+      "mappedText": [
+        {
+          "kind": "enumeration",
+          "mapping": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1ClauseMapping",
+          "terms": [
+            "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。"
+          ]
+        }
+      ],
+      "meaningType": "List CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause",
+      "modelTypes": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause"
+      ],
+      "models": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Clause"
+      ],
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 1,
+      "supporting": [
+        {
+          "article": 76,
+          "edition": "2023-12-29",
+          "law": "cn_08_001",
+          "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+          "paragraph": "1",
+          "quotation": "对宣告缓刑的犯罪分子，在缓刑考验期限内，依法实行社区矫正，如果没有本法第七十七条规定的情形，缓刑考验期满，原判的刑罚就不再执行，并公开予以宣告。",
+          "registration": "registered",
+          "suffix": 0,
+          "title": ""
+        }
+      ],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "article": 37,
+      "coveredModels": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel"
+      ],
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel",
+      "directModel": true,
+      "edition": "2023-12-29",
+      "enumerationMappings": [],
+      "enumerationProjections": [],
+      "kind": "value",
+      "law": "cn_08_001",
+      "mappedText": [],
+      "meaningType": "Nat → Bool",
+      "modelTypes": [],
+      "models": [
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel"
+      ],
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "normDeferralRequest": null,
+      "organizationActorProjections": [],
+      "paragraph": "1",
+      "quotation": "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。",
+      "reading": "declared",
+      "registration": "registered",
+      "suffix": 1,
+      "supporting": [],
+      "title": "",
+      "validityEvent": false
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "refs": [
+        "Eq",
+        "Nat",
+        "SizeOf.sizeOf",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause._sizeOf_inst",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause.occupationalBanPower",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause.occupationalBanPower.sizeOf_spec"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "refs": [
+        "Iff",
+        "Eq",
+        "Bool",
+        "CnLaw.LegalModel.expected",
+        "Nat",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel",
+        "Bool.true",
+        "And",
+        "LE.le",
+        "instLENat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_term_range_iff"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "refs": [
+        "And",
+        "Eq",
+        "Option",
+        "Nat",
+        "CnLaw.LegalModel.expected",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd.probationPeriodCompleted",
+        "Option.none",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd.prisonTermServed",
+        "Option.some",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd.paroleGranted"
+      ],
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1_probation_start_missing"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "refs": [
+        "Eq",
+        "Option",
+        "Nat",
+        "CnLaw.LegalModel.expected",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.PenalExecutionEnd",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.instReprPenalExecutionEnd.repr.match_1",
+        "Unit",
+        "Option.some",
+        "Option.none"
+      ],
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStart_exact"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "refs": [
+        "Eq",
+        "CnLaw.LegalModel",
+        "Nat",
+        "Bool",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel",
+        "CnLaw.LegalModel.mk",
+        "CnLaw.Interpretation.Reading.mk",
+        "CnLaw.LawSource.SourceText",
+        "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Source",
+        "List.cons",
+        "CnLaw.Interpretation.Method",
+        "CnLaw.Interpretation.Method.literal",
+        "List.nil",
+        "CnLaw.Interpretation.InterpretiveSupport",
+        "String",
+        "Decidable.decide",
+        "And",
+        "LE.le",
+        "instLENat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "instDecidableAnd",
+        "Nat.decLe"
+      ],
+      "theorem": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel.eq_1"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds",
+      "kind": "model_type",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+      "kind": "model_type",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+      "kind": "model_type",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+      "kind": "model_type",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingDocs",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.actExecution",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.mustRetry",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution"
+    },
+    {
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.OccupationalBanNormClause",
+      "kind": "model_type",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+    },
+    {
+      "article": 76,
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art76Source",
+      "edition": "2023-12-29",
+      "kind": "source",
+      "law": "cn_08_001",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "paragraph": "1",
+      "quotation": "对宣告缓刑的犯罪分子，在缓刑考验期限内，依法实行社区矫正，如果没有本法第七十七条规定的情形，缓刑考验期满，原判的刑罚就不再执行，并公开予以宣告。",
+      "registration": "registered",
+      "suffix": 0,
+      "title": ""
+    },
+    {
+      "article": 37,
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Source",
+      "edition": "2023-12-29",
+      "kind": "source",
+      "law": "cn_08_001",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan",
+      "paragraph": "1",
+      "quotation": "因利用职业便利实施犯罪，或者实施违背职业要求的特定义务的犯罪被判处刑罚的，人民法院可以根据犯罪情况和预防再犯罪的需要，禁止其自刑罚执行完毕之日或者假释之日起从事相关职业，期限为三年至五年。",
+      "registration": "registered",
+      "suffix": 1,
+      "title": ""
+    },
+    {
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanStartModel",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+    },
+    {
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.art37_1Clause",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+    },
+    {
+      "declaration": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan.occupationalBanTermModel",
+      "kind": "model",
+      "module": "CnLaw.Semantics.Criminal.Sentencing.OccupationalBan"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "False"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqRoutes.decEq._proof_4"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqRoutes.decEq._proof_1"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "And"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.act_execution_conditions._simp_1_3"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "False"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqRoutes.decEq._proof_3"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "False"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqRoutes.decEq._proof_2"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "Nat",
+        "SizeOf.sizeOf",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds._sizeOf_inst",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds.mk",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Organization.FactStatus._sizeOf_inst"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds.mk.sizeOf_spec"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk",
+        "And",
+        "CnLaw.Organization.FactStatus"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk.injEq"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+        "CnLaw.LegalModel.expected",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.privateRefusal",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal.mk",
+        "ite",
+        "And",
+        "Bool",
+        "Option.isSome",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "Bool.true",
+        "CnLaw.Organization.FactStatus.established",
+        "CnLaw.Organization.FactStatus.negated",
+        "instDecidableAnd",
+        "instDecidableEqBool",
+        "CnLaw.Organization.instDecidableEqFactStatus",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusalTrigger.match_1",
+        "Unit",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk",
+        "CnLaw.Organization.FactStatus.undetermined",
+        "CnLaw.Organization.FactStatus.and"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.private_execution_status"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds.mk",
+        "And",
+        "CnLaw.Organization.FactStatus"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Grounds.mk.injEq"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ofNat",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ctorIdx"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ofNat_ctorIdx"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "Nat",
+        "SizeOf.sizeOf",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes._sizeOf_inst",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Organization.FactStatus._sizeOf_inst"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk.sizeOf_spec"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "Bool",
+        "List.all",
+        "Prod",
+        "String",
+        "List",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "List.cons",
+        "Prod.mk",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment",
+        "List.nil",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ruling",
+        "Bool.and",
+        "Bool.not",
+        "BEq.beq",
+        "Std.PreorderPackage.toBEq",
+        "Std.LinearPreorderPackage.toPreorderPackage",
+        "Std.LinearOrderPackage.toLinearPreorderPackage",
+        "String.instLinearOrderPackage",
+        "Prod.fst",
+        "List.isEmpty",
+        "Prod.snd",
+        "Bool.true"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewTerms._proof_1"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "List.Perm",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "List.flatMap",
+        "Prod",
+        "String",
+        "List",
+        "Prod.snd",
+        "List.cons",
+        "Prod.mk",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment",
+        "List.nil",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ruling",
+        "CnLaw.LegalModel.expected",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewTerms._proof_4"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Organization.FactStatus.and",
+        "CnLaw.Organization.FactStatus.established",
+        "And"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition_effects_iff._simp_1_3"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Organization.FactStatus.or",
+        "CnLaw.Organization.FactStatus.negated",
+        "And"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_negative._simp_1_2"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "False"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqInstrument._proof_2"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "List.Nodup",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "List.flatMap",
+        "Prod",
+        "String",
+        "List",
+        "Prod.snd",
+        "List.cons",
+        "Prod.mk",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment",
+        "List.nil",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ruling",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.mediation"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingTerms._proof_3"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "Nat",
+        "SizeOf.sizeOf",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument._sizeOf_inst",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment.sizeOf_spec"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "And"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_negative._simp_1_4"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "List.Nodup",
+        "String",
+        "List.map",
+        "Prod",
+        "List",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "Prod.fst",
+        "List.cons",
+        "Prod.mk",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.judgment",
+        "List.nil",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.ruling",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument.mediation"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.bindingTerms._proof_2"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "And",
+        "Eq",
+        "CnLaw.Organization.FactStatus"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Routes.mk.inj"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "Or"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_positive._simp_1_4"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.LegalModel",
+        "Option",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Organization.FactStatus",
+        "Prod",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition",
+        "CnLaw.LegalModel.mk",
+        "CnLaw.Interpretation.Reading.mk",
+        "CnLaw.LawSource.SourceText",
+        "CnLaw.LawSource.SourceText.inEdition",
+        "CnLaw.Edition.Reference.mk",
+        "OfNat.ofNat",
+        "CnLaw.ArticleId",
+        "CnLaw.ArticleId.instOfNat",
+        "List.cons",
+        "CnLaw.Interpretation.Method",
+        "CnLaw.Interpretation.Method.literal",
+        "List.nil",
+        "CnLaw.Interpretation.InterpretiveSupport",
+        "String",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition.match_1",
+        "Unit",
+        "Prod.mk",
+        "CnLaw.Organization.FactStatus.undetermined",
+        "ite",
+        "And",
+        "CnLaw.Organization.FactStatus.established",
+        "Membership.mem",
+        "List",
+        "List.instMembership",
+        "CnLaw.LegalModel.expected",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.reviewDocs",
+        "instDecidableAnd",
+        "CnLaw.Organization.instDecidableEqFactStatus",
+        "List.instDecidableMemOfLawfulBEq",
+        "instBEqOfDecidableEq",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.instDecidableEqInstrument",
+        "instLawfulBEq",
+        "CnLaw.Organization.FactStatus.and"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition.eq_1"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "Eq",
+        "CnLaw.Organization.FactStatus",
+        "CnLaw.Organization.FactStatus.or",
+        "CnLaw.Organization.FactStatus.established",
+        "Or"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_positive._simp_1_2"
+    },
+    {
+      "kind": "conclusion",
+      "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+      "refs": [
+        "And",
+        "Eq",
+        "Option",
+        "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Instrument",
+        "CnLaw.Organization.FactStatus"
+      ],
+      "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.Refusal.mk.inj"
+    }
+  ]
+}

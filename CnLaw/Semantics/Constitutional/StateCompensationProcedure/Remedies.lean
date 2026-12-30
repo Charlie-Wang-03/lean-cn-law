@@ -54,6 +54,18 @@ open CnLaw CnLaw.Organization CnLaw.TimePeriod CnLaw.VotingThreshold
      externalFacts := ["制书事实及从决定至送达的日差。"] },
    fun written days => written.and (withinDays 10 days)⟩
 
+/-- 行政赔偿决定须制书并在十日内送达，日差不明时仍可由未制书排除合规。 -/
+theorem adminAward_status (w : FactStatus) (days : Option Nat) :
+    adminAward.expected w days =
+      match days with
+      | none => if w = .negated then .negated else .undetermined
+      | some n => if n > 10 then .negated else w := by
+  cases days with
+  | none => cases w <;> rfl
+  | some n =>
+    by_cases h : n ≤ 10 <;>
+      simp [adminAward, withinDays, h, FactStatus.ofBool, FactStatus.and_negated, FactStatus.and_established] <;> grind
+
 @[legal_model] def adminRefusal : LegalModel (FactStatus → FactStatus → Option Nat → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_02_025", "2013-01-01"⟩ 13 "3"
         "赔偿义务机关决定不予赔偿的，应当自作出决定之日起十日内书面通知赔偿请求人，并说明不予赔偿的理由。"
@@ -80,6 +92,18 @@ open CnLaw CnLaw.Organization CnLaw.TimePeriod CnLaw.VotingThreshold
      scopeNote := "刑事决定赔偿，所查送达对象为赔偿请求人。"
      externalFacts := ["制书事实及从决定至送达的日差。"] },
    fun written days => written.and (withinDays 10 days)⟩
+
+/-- 刑事赔偿决定须制书并在十日内送达，逾期即不合规，期限内仍查制书。 -/
+theorem criminalAward_status (w : FactStatus) (days : Option Nat) :
+    criminalAward.expected w days =
+      match days with
+      | none => if w = .negated then .negated else .undetermined
+      | some n => if n > 10 then .negated else w := by
+  cases days with
+  | none => cases w <;> rfl
+  | some n =>
+    by_cases h : n ≤ 10 <;>
+      simp [criminalAward, withinDays, h, FactStatus.ofBool, FactStatus.and_negated, FactStatus.and_established] <;> grind
 
 @[legal_model] def criminalRefusal : LegalModel (FactStatus → FactStatus → Option Nat → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_02_025", "2013-01-01"⟩ 23 "3"
@@ -155,6 +179,22 @@ theorem notice_edges (r : FactStatus) :
     if span < n then noTimelyDecision.and (window (d.addMonthsClamped? 2) (some (n - span)))
     else .negated
   | _, _, _ => .undetermined
+
+/-- 赔偿或复议机关两个月决定期届满当天尚未逾期，此后合查未按期决定和剩余救济期限，日期不全时待核。 -/
+theorem afterExpiry_status (window : Option Ymd → Option Nat → FactStatus)
+    (late : FactStatus) (received : Option Ymd) (filed : Option Nat) :
+    afterExpiry window late received filed =
+      match filed, received with
+      | some n, some d =>
+        match monthSpan 2 (some d) with
+        | none => .undetermined
+        | some span => if n ≤ span then .negated
+          else late.and (window (d.addMonthsClamped? 2) (some (n - span)))
+      | _, _ => .undetermined := by
+  cases received with
+  | none => cases filed <;> rfl
+  | some d =>
+    cases h : monthSpan 2 (some d) <;> cases filed <;> simp [afterExpiry, h] <;> grind
 
 @[legal_model] def adminSilence :
     LegalModel (FactStatus → Option Ymd → Option Nat → FactStatus) :=
@@ -279,6 +319,20 @@ theorem notice_edges (r : FactStatus) :
      externalFacts := ["第一项为不服及收到复议决定至申请日差，第二项为未按期决定、复议机关收件日及至申请日差。"] },
    (fun objects days => objects.and (withinDays 30 days),
     afterExpiry (fun _ => withinDays 30))⟩
+
+/-- 赔偿请求人不服复议决定从收件起算三十日，复议逾期则从决定期届满另算三十日。 -/
+theorem afterReview_status (o : FactStatus) (days : Option Nat)
+    (late : FactStatus) (received : Option Ymd) (filed : Option Nat) :
+    (afterReview.expected.1 o days, afterReview.expected.2 late received filed) =
+      ((match days with
+        | none => if o = .negated then .negated else .undetermined
+        | some n => if n > 30 then .negated else o),
+       afterExpiry (fun _ => withinDays 30) late received filed) := by
+  cases days with
+  | none => cases o <;> rfl
+  | some n =>
+    by_cases h : n ≤ 30 <;>
+      simp [afterReview, withinDays, h, FactStatus.ofBool, FactStatus.and_negated, FactStatus.and_established] <;> grind
 
 theorem silence_window (d : Ymd) (span n : Nat) (h : monthSpan 2 (some d) = some span)
     (late : FactStatus) :

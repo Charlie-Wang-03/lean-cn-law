@@ -82,5 +82,11 @@
     "article": "30",
     "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
     "theorem": "CnLaw.Semantics.CommonLanguage.art29_30_independent_refusals"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art30UnderLexSpecialis_status"
   }
 ]

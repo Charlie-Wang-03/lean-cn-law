@@ -1,0 +1,14 @@
+{
+  "law": "cn_02_053",
+  "edition": "2023-10-24",
+  "models": [
+    "CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors",
+    "CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples",
+    "CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport",
+    "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_053/source.json",
+    "file": "articles"
+  }
+}

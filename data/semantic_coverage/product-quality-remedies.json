@@ -25,6 +25,12 @@
   },
   {
     "law_id": "cn_05_013",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.quality_status"
+  },
+  {
+    "law_id": "cn_05_013",
     "article": "33",
     "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
     "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.intake_iff"
@@ -45,7 +51,19 @@
     "law_id": "cn_05_013",
     "article": "40",
     "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.warranty_status"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
     "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.recourse_order"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.reimbursement_status"
   },
   {
     "law_id": "cn_05_013",
@@ -64,6 +82,12 @@
     "article": "41",
     "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
     "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.science_proof"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.producer_status"
   },
   {
     "law_id": "cn_05_013",
@@ -112,5 +136,11 @@
     "article": "45",
     "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
     "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.unknown_delivery"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.extinction_status"
   }
 ]

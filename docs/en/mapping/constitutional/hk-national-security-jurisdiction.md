@@ -1,6 +1,7 @@
 ## Law of the PRC on Safeguarding National Security in the HKSAR: Scope, Two-Tier Jurisdiction, and Special Procedures
 
 The [Law of the People's Republic of China on Safeguarding National Security in the Hong Kong Special Administrative Region](http://www.npc.gov.cn/npc/c2/c30834/202007/t20200701_306793.html) (national catalog `cn_02_047`, adopted by the 20th Session of the 13th NPCSC on 30 June 2020 and effective upon promulgation; gazetted in the HKSAR as L.N. 136 of 2020 taking effect at 23:00 on 30 June 2020) was verified verbatim against both the official NPC publication and the pinned mirror `lexifina/china-law@8cfb75cf` (no textual discrepancies across the 15 modeled articles). [JurisdictionAndProcedure.lean](../../../../CnLaw/Semantics/Constitutional/HongKongNationalSecurity/JurisdictionAndProcedure.lean) formalizes territorial/extraterritorial/temporal scope, the two-tier jurisdiction split between the HKSAR and the Office for Safeguarding National Security (OSNS), procedural law routing, and special procedural boundaries. See the [article register](../../../../data/semantic_coverage/hk-national-security-jurisdiction.json).
+Module `CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure`, namespace `CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure`.
 
 | Authority | Check | Representative theorems |
 |---|---|---|
@@ -12,6 +13,13 @@ The [Law of the People's Republic of China on Safeguarding National Security in 
 | Art. 41(2), (4) | Written consent of the Secretary for Justice is required to initiate prosecution, but its absence does not bar lawful arrest, detention, or bail application. Trials are public by default. The press and public are excluded from all or part of the proceedings only if the case involves state secrets, public order or other relevant circumstances and those circumstances make a public hearing unsuitable. If either condition is ruled out, the hearing remains public. Otherwise an unresolved condition leaves the outcome undetermined. Judgment must always be pronounced publicly | `prosecution_requires_sj_consent_but_arrest_detention_bail_unaffected`, `judgment_public_even_when_trial_closed`, `hearing_public_suitability_boundary` |
 | Arts. 42(2), 44 | Bail threshold and designated judges: bail is barred unless the judge has sufficient grounds for believing the person will not continue to commit acts endangering national security; designated judges serve 1-year terms, and endangering words or acts bar designation or terminate it during the term | `bail_denied_unless_sufficient_grounds`, `endangering_conduct_bars_designation_and_terminates` |
 | Arts. 46(1), 47 | Non-jury 3-judge panel and Chief Executive certificate: a Secretary for Justice certificate in the Court of First Instance of the High Court fixes a 3-judge non-jury panel; when an HKSAR court encounters a question of whether an act involves national security or whether evidence involves state secrets, it must obtain a binding Chief Executive certificate | `non_jury_certificate_fixes_three_judge_panel`, `ce_certificate_required_and_binding_iff` |
+| 39, 66 | Unknown dates stay pending. On commencement day use the time evidence, excluding earlier dates and including later ones. | `temporalScope_status` |
+| 37, 38 | For conduct abroad check targeting for non-permanent residents and keep unknown actors and non-Hong Kong entities pending. | `extraterritorialApplicable_status` |
+| 36–39 | Time and a spatial link are required. Conduct, result, registered craft or an overseas ground can supply the link. | `lawApplicable_status` |
+| 55 | Office jurisdiction requires a statutory ground, a proposal from either designated body and central approval. | `art55Activated_status` |
+| 44 | Designation requires statutory eligibility and absence of endangering words or acts. | `eligibleForDesignation_status` |
+| 46 | The three-judge non-jury requirement needs both the specified proceedings and the Secretary’s certificate. | `nonJuryPanelRequired_status` |
+| 47 | A binding Chief Executive certificate requires a specified question before a Hong Kong court. | `ceCertificateRequiredAndBinding_status` |
 
 ### Key Boundaries and Open Questions for Legal Review
 

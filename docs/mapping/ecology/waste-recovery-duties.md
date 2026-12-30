@@ -6,12 +6,12 @@
 
 | 条款 | 事实与判断 | 定理 |
 | --- | --- | --- |
-| 2.3–4 | 直接作产品、加工后继续作产品、全部或部分作其他产品部件均可构成再利用。仅有修复记录还要查后续用途。直接用作原料或再生利用可构成资源化。 | `processing_requires_use`, `direct_or_whole`, `part_suffices`, `recovery_iff` |
+| 2.3–4 | 直接作产品、加工后继续作产品、全部或部分作其他产品部件均可构成再利用。仅有修复记录还要查后续用途。直接用作原料或再生利用可构成资源化。 | `processing_requires_use`、`reuse_status`, `direct_or_whole`, `part_suffices`, `recovery_iff`、`recovery_status` |
 | 4.2 | 只发生资源化也须保障生产安全、产品质量符合国家规定标准并防止再次污染。再利用过程中任一项明确欠缺即未满足全部要求。 | `recovery_alone`, `missing_safeguard` |
-| 15.1 | 本企业生产的列名产品或包装物废弃即须回收。可利用则负责利用。无害化处置另查是否因缺乏技术经济条件而不适合利用。 | `collect_iff`, `separate_grounds` |
-| 15.2 | 销售者或其他组织受托回收。利用、处置逐项查废物利用或处置企业身份和所受委托，具体履行依法律、行政法规和合同。 | `collection_mandate`, `seller_only`, `handler_scope` |
-| 15.3 | 消费者可直接交生产者。交销售者或其他组织时，生产者的回收委托未查明，去向是否符合要求仍未定。 | `intermediary`, `direct_return` |
-| 33 | 建设单位对工程施工产生的建筑废物应综合利用。欠缺条件时须委托具备条件的生产经营者综合利用或无害化处置。 | `construction_switch`, `commission_iff` |
+| 15.1 | 本企业生产的列名产品或包装物废弃即须回收。可利用则负责利用。无害化处置另查是否因缺乏技术经济条件而不适合利用。 | `collect_iff`、`producer_status`, `separate_grounds` |
+| 15.2 | 销售者或其他组织受托回收。利用、处置逐项查废物利用或处置企业身份和所受委托，具体履行依法律、行政法规和合同。 | `collection_mandate`、`entrusted_status`, `seller_only`, `handler_scope` |
+| 15.3 | 消费者可直接交生产者。交销售者或其他组织时，生产者的回收委托未查明，去向是否符合要求仍未定。 | `intermediary`, `direct_return`、`handover_status` |
+| 33 | 建设单位对工程施工产生的建筑废物应综合利用。欠缺条件时须委托具备条件的生产经营者综合利用或无害化处置。 | `construction_switch`, `commission_iff`、`construction_status` |
 | 36.2 | 企业对生产废物欠缺综合利用条件时须向具备条件的生产经营者提供用于综合利用。仅有委托尚不能证明已提供。 | `supply_iff` |
 | 33 与 36.2 | 条件未核实时不推定欠缺。假设两个场景都成立且都欠缺条件，仅委托合格方无害化处置，即使已交付也只满足前一条的去向要求。委托合格方并实际提供用于综合利用可同时满足两条。 | `capacity_unknown`, `disposal_only`, `joint_route` |
 

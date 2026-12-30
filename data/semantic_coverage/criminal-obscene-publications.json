@@ -1,0 +1,10 @@
+[
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_1_elements_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_1_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_1_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_1_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_1_especially_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_2_providing_book_number_elements_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_2_providing_book_number_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "363", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes", "theorem": "CnLaw.Semantics.CriminalObscenePublications.art363_2_knowing_provision_rule_iff"}
+]

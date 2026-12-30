@@ -1,0 +1,12 @@
+{
+  "law": "cn_02_037",
+  "edition": "2005-03-14",
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_037/source.json",
+    "file": "articles"
+  },
+  "imports": [
+    "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection"
+  ]
+}

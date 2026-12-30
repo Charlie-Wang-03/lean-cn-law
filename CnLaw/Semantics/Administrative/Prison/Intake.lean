@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,7 +23,7 @@ open CnLaw CnLaw.Organization
 
 /-- 交付前的余刑。只判断本法短刑门槛，另列刑诉法明示的有期徒刑适用范围。 -/
 @[legal_model] def shortTerm : LegalModel (Option Span → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 31, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 31, "3"⟩,
         "罪犯在被交付执行刑罚前，剩余刑期在三个月以下的，由看守所代为执行。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨⟨⟨.registered "cn_09_001", "2018-10-26", 264, "2"⟩,
@@ -56,7 +57,7 @@ theorem detention_boundary (d : Fin 31) (f : FactStatus) :
     detentionCentre.expected f (some ⟨0,0⟩) = .undetermined := by
   cases f <;> simp [detentionCentre, shortTerm, withinMonths]
 
-@[legal_source] def handover : LawSource.SourceText := ⟨⟨.registered "cn_04_022", "2026-11-01", 31, "2"⟩,
+@[legal_source] def handover : LawSource.SourceText := ⟨⟨.registered "cn_04_022", "2026-04-30", 31, "2"⟩,
         "人民法院应当在判决、裁定生效后十日以内将人民检察院的起诉书副本或者自诉案件的自诉状复印件、判决书、裁定书、执行通知书、结案登记表送达公安机关，生效裁判中有财产性判项的，应当一并送达财产性判项实际执行情况的材料。公安机关应当自收到上述材料之日起一个月以内将该罪犯送交监狱执行刑罚。对交付执行时未被羁押的罪犯，公安机关应当依法先行将罪犯收押或者追捕归案。"⟩
 
 /-- 法院送达公安机关。基本文书齐备与财产性判项材料分别核查。 -/
@@ -75,6 +76,15 @@ theorem detention_boundary (d : Fin 31) (f : FactStatus) :
        | none => FactStatus.undetermined
        | some d => .ofBool (decide (d ≤ 10))
      timely.and (basic.and (property.not.or attached))⟩
+
+/-- 法院须在十日内送齐基本文书，有财产性判项时还须附执行材料。 -/
+theorem courtService_status (days : Option Nat) (basic property attached : FactStatus) :
+    courtService.expected days basic property attached =
+      FactStatus.all [match days with
+        | none => .undetermined
+        | some d => .ofBool (decide (d ≤ 10)),
+        basic, FactStatus.any [property.not, attached]] := by
+  simp [courtService, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
 
 theorem service_limit (d : Nat) (basic property attached : FactStatus) :
     courtService.expected (some d) basic property attached = .established ↔
@@ -95,6 +105,12 @@ theorem service_limit (d : Nat) (basic property attached : FactStatus) :
      scopeNote := "已羁押、送监前已依法收押或已追捕归案分别取证。未推定追捕中止计时。" },
    fun elapsed held secured captured =>
      (withinMonths 1 elapsed).and (held.or (secured.or captured))⟩
+
+/-- 公安机关须在一个月内送监，已羁押、先行收押或追捕归案任一成立即可满足人身条件。 -/
+theorem transfer_status (elapsed : Option Span) (held secured captured : FactStatus) :
+    transfer.expected elapsed held secured captured =
+      (withinMonths 1 elapsed).and (FactStatus.any [held, secured, captured]) := by
+  simp [transfer, FactStatus.any, FactStatus.or_negated]
 
 theorem transfer_limit (m : Nat) (d : Fin 31) (s c : FactStatus) :
     transfer.expected (some ⟨m,d⟩) .negated s c = .established ↔
@@ -130,7 +146,7 @@ theorem missing_clocks (p s c : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def charging : LegalModel (List Paper) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "1.1"⟩,
         "（一）人民检察院的起诉书副本或者自诉案件的自诉状复印件；"⟩
      methods := [.literal]
      conclusion := "分别对应公诉和自诉，依案件类型择一。"
@@ -140,7 +156,7 @@ theorem missing_clocks (p s c : FactStatus) :
   { entries := [("起诉书副本", [.indictment]), ("自诉状复印件", [.privateComplaint])] }
 
 @[legal_model] def courtPapers : LegalModel (List Paper) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "1.2"⟩,
         "（二）人民法院的判决书、裁定书、执行通知书、结案登记表。"⟩
      methods := [.literal]
      conclusion := "列明法院文书种类。"
@@ -152,7 +168,7 @@ theorem missing_clocks (p s c : FactStatus) :
                 ("执行通知书", [.executionNotice]), ("结案登记表", [.closingForm])] }
 
 @[legal_model] def additional : LegalModel (List Paper) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "2"⟩,
         "罪犯被撤销缓刑、假释或者被决定收监执行的，公安机关还应当将人民法院的撤销缓刑裁定书、撤销假释裁定书、收监执行决定书送达监狱。"⟩
      methods := [.literal]
      conclusion := "撤销缓刑、撤销假释、决定收监执行各自追加相应文书。"
@@ -166,7 +182,7 @@ theorem missing_clocks (p s c : FactStatus) :
 /-- 逐件核查。适用性由本案裁判及撤销、决定事实确定，送达按各款的时间要求核实。 -/
 @[legal_model] def papers :
     LegalModel (FactStatus → (Paper → FactStatus) → (Paper → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "1"⟩,
         "罪犯被交付执行刑罚时，公安机关应当将下列法律文书同时送达监狱："⟩
      methods := [.literal, .systematic]
      supporting := [⟨charging.reading.source, .relatedProvision, "按案件类型选择。"⟩,
@@ -186,6 +202,17 @@ theorem missing_clocks (p s c : FactStatus) :
          | .executionNotice | .closingForm => FactStatus.established
          | _ => applies p
        acc.and (required.not.or (sent p))) charge⟩
+
+/-- 公安机关交付时须依案件性质选起诉文书，核齐固定文书和适用的裁判及追加文书。 -/
+theorem papers_status (kind : FactStatus) (applies sent : Paper → FactStatus) :
+    papers.expected kind applies sent =
+      let charge := if kind = .established then sent .privateComplaint
+        else if kind = .negated ∨ sent .indictment = sent .privateComplaint then sent .indictment
+        else .undetermined
+      let item := fun p => (applies p).not.or (sent p)
+      [item .judgment, item .ruling, sent .executionNotice, sent .closingForm,
+       item .probationRevocation, item .paroleRevocation, item .admissionDecision].foldl FactStatus.and charge := by
+  cases kind <;> simp [papers, courtPapers, additional, FactStatus.not, FactStatus.negated_or, eq_comm]
 
 theorem parole_paper (kind required : FactStatus) :
     papers.expected kind (fun p => if p = .paroleRevocation then required else .established)
@@ -210,7 +237,7 @@ example : papers.expected .negated (fun _ => .negated)
 
 @[legal_model] def screening :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → Initial) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "3"⟩,
         "监狱没有收到上述文件的，不得收监；上述文件不齐全或者记载有误的，作出生效裁判的人民法院应当及时补充齐全或者作出更正；对其中送交罪犯与法律文书不符、刑罚记载错误等原因可能导致错误收监的，不予收监。监狱不予收监的，应当出具书面说明并抄送人民检察院，人民检察院认为理由不成立，向监狱出具书面意见的，监狱应当收监。"⟩
      methods := [.literal]
      conclusion := "全未收到单列。已有来件时，缺件或记载错误须及时补正，可能错收另触发不予收监。"
@@ -224,6 +251,15 @@ example : papers.expected .negated (fun _ => .negated)
          ⟨.undetermined, .undetermined, .undetermined⟩
        else ⟨.established, .undetermined, .undetermined⟩
      | .undetermined => ⟨.undetermined, .undetermined, .undetermined⟩⟩
+
+/-- 监狱按收件情况分别核对禁收、法院补正和错收风险，未收件却报有瑕疵或风险时三项待核。 -/
+theorem screening_status (received missing error risk : FactStatus) :
+    screening.expected received missing error risk =
+      if received = .established then ⟨.negated, missing.or error, risk⟩
+      else if received = .negated ∧ missing ≠ .established ∧ error ≠ .established ∧ risk ≠ .established then
+        ⟨.established, .undetermined, .undetermined⟩
+      else ⟨.undetermined, .undetermined, .undetermined⟩ := by
+  cases received <;> cases missing <;> cases error <;> cases risk <;> decide
 
 theorem separate_grounds (missing error risk : FactStatus) :
     screening.expected .negated .negated .negated .negated =
@@ -244,6 +280,14 @@ theorem separate_grounds (missing error risk : FactStatus) :
    fun refused rejected written =>
      (refused, if refused = .established then rejected.and written else .undetermined)⟩
 
+/-- 监狱不予收监须说明并抄送，检察院认定理由不成立且出具书面意见才触发收监。 -/
+theorem review_status (refused rejected written : FactStatus) :
+    review.expected refused rejected written =
+      match refused with
+      | .established => (.established, FactStatus.all [rejected, written])
+      | other => (other, .undetermined) := by
+  cases refused <;> cases rejected <;> cases written <;> decide
+
 theorem written_opinion (r j w : FactStatus) :
     (review.expected r j w).2 = .established ↔
       r = .established ∧ j = .established ∧ w = .established := by
@@ -252,7 +296,7 @@ theorem written_opinion (r j w : FactStatus) :
 /-- 第四款的积极依据与第三款初审阻却并列。冲突或未核实时不裁定最终结果。 -/
 @[legal_model] def admission :
     LegalModel (Initial → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 32, "4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 32, "4"⟩,
         "罪犯被交付执行刑罚，符合第一款、第二款规定，或者作出生效裁判的人民法院及时补充相关文件、作出更正的，应当予以收监。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨screening.reading.source, .relatedProvision, "复查当前材料的阻却事由。"⟩,
@@ -262,6 +306,14 @@ theorem written_opinion (r j w : FactStatus) :
    fun now compliant corrected =>
      let basis := compliant.or corrected
      (basis, if now = ⟨.negated, .negated, .negated⟩ then basis else .undetermined)⟩
+
+/-- 文书合规或及时补正提供收监依据，初审三项全否才据此给出收监判断。 -/
+theorem admission_status (now : Initial) (ok fixed : FactStatus) :
+    admission.expected now ok fixed =
+      let ground := FactStatus.any [ok, fixed]
+      (ground, if now.barred = .negated ∧ now.repair = .negated ∧ now.refuse = .negated then ground else .undetermined) := by
+  cases now
+  simp [admission, FactStatus.any, FactStatus.or_negated]
 
 theorem correction_or_compliance (ok fixed : FactStatus) :
     (admission.expected (screening.expected .established .negated .negated .negated)
@@ -278,7 +330,7 @@ theorem competing_signals (fixed : FactStatus) :
 /-- 每件物品分别核没收、转交近亲属或监护人、监狱代管。 -/
 @[legal_model] def belongings :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 33, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 33, "1"⟩,
         "罪犯收监时，监狱应当严格对其人身和所携带的物品进行检查。违禁品依法予以没收；其他物品征得罪犯同意后转交其近亲属或者监护人，罪犯不同意转交或者无法转交的由监狱代为保管。"⟩
      methods := [.literal]
      conclusion := "违禁品依法没收。其他物品转交须同意且能转交，不同意或无法转交任一即代管。"
@@ -286,6 +338,13 @@ theorem competing_signals (fixed : FactStatus) :
      externalFacts := ["是否违禁、是否同意、能否转交法定对象。"] },
    fun banned consent feasible =>
      (banned, banned.not.and (consent.and feasible), banned.not.and (consent.not.or feasible.not))⟩
+
+/-- 监狱没收违禁品，其他物品经同意且能转交才转交，否则代管。 -/
+theorem belongings_status (banned consent feasible : FactStatus) :
+    belongings.expected banned consent feasible =
+      let deliver := consent.and feasible
+      (banned, deliver.and banned.not, deliver.not.and banned.not) := by
+  cases banned <;> cases consent <;> cases feasible <;> decide
 
 theorem custody_iff (b c f : FactStatus) :
     (belongings.expected b c f).2.2 = .established ↔
@@ -295,7 +354,7 @@ theorem custody_iff (b c f : FactStatus) :
 /-- 收监时须严格检查人身与携带物。女犯另核女性人民警察检查。 -/
 @[legal_model] def inspection :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 33, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 33, "2"⟩,
         "女犯由女性人民警察检查。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨belongings.reading.source, .relatedProvision, "人身、所携物品均须检查。"⟩]
@@ -303,6 +362,14 @@ theorem custody_iff (b c f : FactStatus) :
      scopeNote := "只核严格检查范围和女犯的人员条件，其他警察资格另核。" },
    fun female person items womanOfficer =>
      (person.and items).and (female.not.or womanOfficer)⟩
+
+/-- 监狱须检查人身和物品，女犯还须由女性人民警察检查。 -/
+theorem inspection_status (female person items officer : FactStatus) :
+    inspection.expected female person items officer =
+      FactStatus.all [person, items, female.not.or officer] := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> decide
+  simp [inspection, FactStatus.all, FactStatus.and_established, assoc]
 
 theorem female_inspection (p i w : FactStatus) :
     inspection.expected .established p i w = .established ↔
@@ -312,13 +379,19 @@ theorem female_inspection (p i w : FactStatus) :
 /-- 收监后体检查出伤残或严重疾病，分别核询问记录义务和书面建议权限。 -/
 @[legal_model] def medical :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 34, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 34, "1"⟩,
         "罪犯收监后，监狱应当对其进行身体检查，发现身体有伤残或者严重疾病的，应当询问情况，做好记录。经检查，对于具有暂予监外执行情形的，监狱可以提出书面建议，报省、自治区、直辖市监狱管理机关批准。"⟩
      methods := [.literal]
      conclusion := "发现伤残或严重疾病须询问并记录。另有暂予监外执行情形才可书面建议报省级监狱管理机关批准。"
      scopeNote := "限收监后已体检者，不判批准结果。"
      externalFacts := ["伤残、严重疾病、法定暂予监外执行情形分别核实。"] },
    fun disability illness eligible => (disability.or illness, eligible)⟩
+
+/-- 监狱发现伤残或严重疾病须询问记录，提出监外执行建议的资格另核。 -/
+theorem medical_status (injury illness eligible : FactStatus) :
+    medical.expected injury illness eligible =
+      (FactStatus.any [injury, illness], eligible) := by
+  cases injury <;> cases illness <;> cases eligible <;> decide
 
 theorem medical_separation (a b : FactStatus) :
     ((medical.expected a b .negated).1 = .established ↔ a = .established ∨ b = .established) ∧
@@ -328,7 +401,7 @@ theorem medical_separation (a b : FactStatus) :
 /-- 法定分工与实际送交机关分别取证。仅对公安、国家安全两种机关核职权和送监条件。 -/
 @[legal_model] def competentTransfer :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 36, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 36, "1"⟩,
         "依法应当由国家安全机关负责送交监狱执行刑罚的罪犯，由国家安全机关依照本法第三十一条、第三十二条、第三十五条有关公安机关的规定送交监狱。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨handover, .relatedProvision, "送交期限和顺序。"⟩,
@@ -341,6 +414,12 @@ theorem medical_separation (a b : FactStatus) :
      | .established, .established | .negated, .negated => timing.and documents
      | _, _ => .undetermined⟩
 
+/-- 法定送交机关和实际机关确证一致才合并核对时限与文书。 -/
+theorem competentTransfer_status (assigned actual timing papersSent : FactStatus) :
+    competentTransfer.expected assigned actual timing papersSent =
+      if assigned = actual ∧ assigned ≠ .undetermined then timing.and papersSent else .undetermined := by
+  cases assigned <;> cases actual <;> simp [competentTransfer]
+
 theorem substitution (a t p : FactStatus) :
     competentTransfer.expected a .established t p = .established ↔
       a = .established ∧ t = .established ∧ p = .established := by
@@ -350,7 +429,7 @@ theorem substitution (a t p : FactStatus) :
 @[legal_model] def notice :
     LegalModel (Option Nat → FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 37, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 37, "1"⟩,
         "罪犯收监后，监狱应当通知罪犯家属或者监护人。罪犯无家属、监护人或者无法通知其家属、监护人的，监狱应当通知罪犯户籍所在地或者居住地居民委员会、村民委员会。通知书应当自收监之日起五个工作日以内发出。"⟩
      methods := [.literal]
      conclusion := "没有家属及监护人或无法通知时转向法定基层组织。第五个工作日发出仍合限。"
@@ -368,6 +447,17 @@ theorem substitution (a t p : FactStatus) :
      match absent, primary with
      | .established, .established => (alt, timely, .undetermined)
      | _, _ => (alt, timely, timely.and target)⟩
+
+/-- 监狱在无家属监护人或无法通知时改通知基层组织，分别核对改送、五个工作日和通知结果。 -/
+theorem notice_status (days : Option Nat) (absent unreachable primary localSent : FactStatus) :
+    notice.expected days absent unreachable primary localSent =
+      let alt := absent.or unreachable
+      let timely := match days with
+        | none => FactStatus.undetermined
+        | some n => .ofBool (decide (n ≤ 5))
+      let target := if alt = .established then localSent else if alt = .negated then primary else .undetermined
+      (alt, timely, if absent = .established ∧ primary = .established then .undetermined else timely.and target) := by
+  cases absent <;> cases unreachable <;> cases primary <;> rfl
 
 theorem dispatch_limit (n : Nat) (a u dest : FactStatus) :
     (notice.expected (some n) a u .negated dest).2.2 = .established ↔
@@ -396,7 +486,7 @@ theorem notice_unknown (a u p l : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def appeal : LegalModel (FactStatus → FactStatus → FactStatus → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 39, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 39, "1"⟩,
         "罪犯对生效的判决、裁定不服提出申诉的，人民检察院或者人民法院收到申诉材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱和罪犯。"⟩
      methods := [.literal]
      conclusion := "对生效判决或裁定不服的申诉，检法收件后适用规定期限，处理结果书面告知监狱和罪犯。"
@@ -406,6 +496,12 @@ theorem notice_unknown (a u p l : FactStatus) :
      if qualifies.and received = .established then ⟨timely, .established, .established⟩
      else ⟨.undetermined, .undetermined, .undetermined⟩⟩
 
+/-- 检察院或法院收到符合条件的申诉后核对处理期限，并须书面告知监狱和罪犯。 -/
+theorem appeal_status (qualifies received timely : FactStatus) :
+    appeal.expected qualifies received timely =
+      if qualifies = .established ∧ received = .established then ⟨timely, .established, .established⟩ else ⟨.undetermined, .undetermined, .undetermined⟩ := by
+  simp [appeal, FactStatus.and_eq_established_iff]
+
 theorem appeal_recipients (q r t : FactStatus) :
     appeal.expected q r t = ⟨t, .established, .established⟩ ↔
       q = .established ∧ r = .established := by
@@ -413,17 +509,25 @@ theorem appeal_recipients (q r t : FactStatus) :
 
 /-- 实名附加告知义务适用于两种处理路径。否仅表示本款未触发。 -/
 @[legal_model] def namedNotice : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 40, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 40, "2"⟩,
         "罪犯实名控告、检举的，处理机关还应当按照规定将处理结果书面告知罪犯。"⟩
      methods := [.literal]
      conclusion := "处理机关已核定时，实名触发向罪犯书面告知的附加义务。"
      scopeNote := "不由未实名推出禁止通知。" },
    fun competent named => if competent = .established then named else .undetermined⟩
 
+/-- 处理机关身份明确后，是否还须书面告知罪犯取决于控告检举是否实名。 -/
+theorem namedNotice_status (competent named : FactStatus) :
+    namedNotice.expected competent named =
+      match competent with
+      | .established => named
+      | _ => .undetermined := by
+  cases competent <;> cases named <;> decide
+
 /-- 内办与转送收件互斥。均成立、均否或路径未核时不推定适用任何一套期限。 -/
 @[legal_model] def complaint :
     LegalModel (FactStatus → FactStatus → Option Span → FactStatus → FactStatus → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-11-01", 40, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_022", "2026-04-30", 40, "1"⟩,
         "罪犯提出的控告、检举，由监狱处理的，应当在三个月以内处理完毕；转送监察机关、人民检察院或者公安机关处理的，监察机关、人民检察院或者公安机关收到监狱转递的材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨namedNotice.reading.source, .relatedProvision, "实名附加告知。"⟩]
@@ -464,5 +568,416 @@ example :
     (courtService.reading.supporting ++ shortTerm.reading.supporting).map
       (fun s => (s.source.provision.article, s.source.provision.paragraph)) =
       [(264,"1"), (264,"2")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第31至34、36、37、39、40条） -/
+
+/-- 第31至34、36、37、39、40条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive IntakeClause where
+  | art31Para1ExecutePenalty
+  | art31Para2CourtServeWithin10Days
+  | art31Para2PoliceTransferWithin1Month
+  | art31Para2DetainOrPursue
+  | art31Para3DetentionCentreSubstitute
+  | art32Para1DeliverDocsStem
+  | art32Para1Item1Charging
+  | art32Para1Item2CourtDocs
+  | art32Para2AdditionalDocs
+  | art32Para3NoDocsNoAdmission
+  | art32Para3CourtSupplementOrCorrect
+  | art32Para3MismatchRefuse
+  | art32Para3WrittenReasonToProcuratorate
+  | art32Para3AdmitOnProcuratorateOpinion
+  | art32Para4AdmitWhenCompliant
+  | art33Para1IntakeSearchAndBelongings
+  | art33Para2FemaleOfficerInspection
+  | art34Para1MedicalCheckAndRecord
+  | art34Para1TemporaryReleaseProposal
+  | art36Para1StateSecurityTransfer
+  | art37Para1FamilyOrCommitteeNotice
+  | art39Para1AppealHandlingAndNotice
+  | art40Para1PrisonHandleWithin3Months
+  | art40Para1ReferralHandleAndNotice
+  | art40Para2RealNameNoticeToPrisoner
+  deriving DecidableEq, Repr
+
+@[legal_model] def art31Para1ClauseModel : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 31 "1"
+    "监狱依据人民法院的生效判决、裁定、决定对罪犯执行刑罚。").literalModel
+    "监狱依据人民法院生效判决、裁定、决定对罪犯执行刑罚。"
+    "仅核对第31条第1款全文。"
+    [.art31Para1ExecutePenalty]
+@[legal_model] def art31Para1ClauseMap : LegalModel.EnumerationMapping art31Para1ClauseModel :=
+  art31Para1ClauseModel.mapSingleExplicit "监狱依据人民法院的生效判决、裁定、决定对罪犯执行刑罚" [.art31Para1ExecutePenalty]
+@[norm_projection] def art31Para1Projection : LegalModel.EnumerationProjection art31Para1ClauseModel :=
+  art31Para1ClauseMap.statement .authority "监狱"
+    (decode := art31Para1ClauseMap.decodeExact
+      "依据人民法院的生效判决、裁定、决定对罪犯执行刑罚"
+      "监狱依据人民法院的生效判决、裁定、决定对罪犯执行刑罚")
+    (prerequisites := ["人民法院的判决、裁定、决定生效"])
+
+@[legal_model] def art31Para2Rec1Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 31 "2"
+    "人民法院应当在判决、裁定生效后十日以内将人民检察院的起诉书副本或者自诉案件的自诉状复印件、判决书、裁定书、执行通知书、结案登记表送达公安机关，生效裁判中有财产性判项的，应当一并送达财产性判项实际执行情况的材料。").literalModel
+    "人民法院须在判决、裁定生效后十日以内送达基本文书及财产性判项执行情况材料至公安机关。"
+    "仅核对第31条第2款第1句。"
+    [.art31Para2CourtServeWithin10Days]
+@[legal_model] def art31Para2Rec1Map : LegalModel.EnumerationMapping art31Para2Rec1Model :=
+  art31Para2Rec1Model.mapSingleExplicit
+    "人民法院应当在判决、裁定生效后十日以内将人民检察院的起诉书副本或者自诉案件的自诉状复印件、判决书、裁定书、执行通知书、结案登记表送达公安机关，生效裁判中有财产性判项的，应当一并送达财产性判项实际执行情况的材料"
+    [.art31Para2CourtServeWithin10Days]
+@[norm_projection] def art31Para2Rec1Projection : LegalModel.EnumerationProjection art31Para2Rec1Model :=
+  art31Para2Rec1Map.statement .duty "人民法院"
+    (decode := art31Para2Rec1Map.decodeExact
+      "将人民检察院的起诉书副本或者自诉案件的自诉状复印件、判决书、裁定书、执行通知书、结案登记表送达公安机关，生效裁判中有财产性判项的，一并送达财产性判项实际执行情况的材料"
+      "人民法院应当在判决、裁定生效后十日以内将人民检察院的起诉书副本或者自诉案件的自诉状复印件、判决书、裁定书、执行通知书、结案登记表送达公安机关，生效裁判中有财产性判项的，应当一并送达财产性判项实际执行情况的材料")
+    (prerequisites := ["判决、裁定生效后十日以内"])
+    (proceduralTiming := some "判决、裁定生效后十日以内")
+    (quantityConstraint := some "十日以内")
+
+@[legal_model] def art31Para2Rec2Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 31 "2"
+    "公安机关应当自收到上述材料之日起一个月以内将该罪犯送交监狱执行刑罚。").literalModel
+    "公安机关须自收到上述材料之日起一个月以内将罪犯送交监狱执行刑罚。"
+    "仅核对第31条第2款第2句。"
+    [.art31Para2PoliceTransferWithin1Month]
+@[legal_model] def art31Para2Rec2Map : LegalModel.EnumerationMapping art31Para2Rec2Model :=
+  art31Para2Rec2Model.mapSingleExplicit "公安机关应当自收到上述材料之日起一个月以内将该罪犯送交监狱执行刑罚" [.art31Para2PoliceTransferWithin1Month]
+@[norm_projection] def art31Para2Rec2Projection : LegalModel.EnumerationProjection art31Para2Rec2Model :=
+  art31Para2Rec2Map.statement .duty "公安机关"
+    (decode := art31Para2Rec2Map.decodeExact
+      "将该罪犯送交监狱执行刑罚"
+      "公安机关应当自收到上述材料之日起一个月以内将该罪犯送交监狱执行刑罚")
+    (prerequisites := ["收到上述材料之日起一个月以内"])
+    (proceduralTiming := some "收到上述材料之日起一个月以内")
+    (quantityConstraint := some "一个月以内")
+
+@[legal_model] def art31Para2Rec3Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 31 "2"
+    "对交付执行时未被羁押的罪犯，公安机关应当依法先行将罪犯收押或者追捕归案。").literalModel
+    "对交付执行时未被羁押的罪犯，公安机关应当依法先行收押或追捕归案。"
+    "仅核对第31条第2款第3句。"
+    [.art31Para2DetainOrPursue]
+@[legal_model] def art31Para2Rec3Map : LegalModel.EnumerationMapping art31Para2Rec3Model :=
+  art31Para2Rec3Model.mapSingleExplicit "对交付执行时未被羁押的罪犯，公安机关应当依法先行将罪犯收押或者追捕归案" [.art31Para2DetainOrPursue]
+@[norm_projection] def art31Para2Rec3Projection : LegalModel.EnumerationProjection art31Para2Rec3Model :=
+  art31Para2Rec3Map.statement .duty "公安机关"
+    (decode := art31Para2Rec3Map.decodeExact
+      "依法先行将罪犯收押或者追捕归案"
+      "对交付执行时未被羁押的罪犯，公安机关应当依法先行将罪犯收押或者追捕归案")
+    (prerequisites := ["对交付执行时未被羁押的罪犯"])
+
+@[legal_model] def art31Para3ClauseModel : LegalModel (List IntakeClause) :=
+  shortTerm.reading.source.literalModel
+    "交付执行前剩余刑期在三个月以下的罪犯由看守所代为执行。"
+    "仅核对第31条第3款全文。"
+    [.art31Para3DetentionCentreSubstitute]
+@[legal_model] def art31Para3ClauseMap : LegalModel.EnumerationMapping art31Para3ClauseModel :=
+  art31Para3ClauseModel.mapSingleExplicit "罪犯在被交付执行刑罚前，剩余刑期在三个月以下的，由看守所代为执行" [.art31Para3DetentionCentreSubstitute]
+@[norm_projection] def art31Para3Projection : LegalModel.EnumerationProjection art31Para3ClauseModel :=
+  art31Para3ClauseMap.statement .procedure "看守所"
+    (decode := art31Para3ClauseMap.decodeExact
+      "代为执行刑罚"
+      "罪犯在被交付执行刑罚前，剩余刑期在三个月以下的，由看守所代为执行")
+    (prerequisites := ["罪犯在被交付执行刑罚前，剩余刑期在三个月以下"])
+    (proceduralTiming := some "交付执行刑罚前")
+    (quantityConstraint := some "剩余刑期三个月以下")
+
+@[legal_model] def art32Para1StemModel : LegalModel (List IntakeClause) :=
+  papers.reading.source.literalModel
+    "交付执行时公安机关应当将两项法定法律文书同时送达监狱。"
+    "仅核对第32条第1款统领句。"
+    [.art32Para1DeliverDocsStem]
+@[legal_model] def art32Para1StemMap : LegalModel.EnumerationMapping art32Para1StemModel :=
+  art32Para1StemModel.mapSingleExplicit "罪犯被交付执行刑罚时，公安机关应当将下列法律文书同时送达监狱" [.art32Para1DeliverDocsStem]
+@[norm_projection] def art32Para1Projection : LegalModel.EnumerationProjection art32Para1StemModel :=
+  art32Para1StemMap.statement .duty "公安机关"
+    (decode := art32Para1StemMap.decodeExact
+      "将下列法律文书同时送达监狱：（一）人民检察院的起诉书副本或者自诉案件的自诉状复印件；（二）人民法院的判决书、裁定书、执行通知书、结案登记表"
+      "罪犯被交付执行刑罚时，公安机关应当将下列法律文书同时送达监狱")
+    (prerequisites := ["罪犯被交付执行刑罚时"])
+    (proceduralTiming := some "交付执行刑罚时")
+
+@[legal_model] def art32Para1ItemsModel : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "1"
+    "罪犯被交付执行刑罚时，公安机关应当将下列法律文书同时送达监狱：\n（一）人民检察院的起诉书副本或者自诉案件的自诉状复印件；\n（二）人民法院的判决书、裁定书、执行通知书、结案登记表。").literalModel
+    "第32条第1款两项列明交付执行时随送的控诉文书与法院裁判执行文书。"
+    "补齐第32条第1款两项子项完整原文映射（上游规范抽取仅截取统领句）。"
+    [.art32Para1Item1Charging, .art32Para1Item2CourtDocs]
+@[legal_model] def art32Para1ItemsMap : LegalModel.EnumerationMapping art32Para1ItemsModel :=
+  art32Para1ItemsModel.mapAtoms [
+    ("（一）人民检察院的起诉书副本或者自诉案件的自诉状复印件", .art32Para1Item1Charging),
+    ("（二）人民法院的判决书、裁定书、执行通知书、结案登记表", .art32Para1Item2CourtDocs)
+  ]
+
+@[legal_model] def art32Para2ClauseModel : LegalModel (List IntakeClause) :=
+  additional.reading.source.literalModel
+    "被撤销缓刑、假释或决定收监执行的，公安机关还须送达相应裁定书或决定书。"
+    "仅核对第32条第2款全文。"
+    [.art32Para2AdditionalDocs]
+@[legal_model] def art32Para2ClauseMap : LegalModel.EnumerationMapping art32Para2ClauseModel :=
+  art32Para2ClauseModel.mapSingleExplicit
+    "罪犯被撤销缓刑、假释或者被决定收监执行的，公安机关还应当将人民法院的撤销缓刑裁定书、撤销假释裁定书、收监执行决定书送达监狱"
+    [.art32Para2AdditionalDocs]
+@[norm_projection] def art32Para2Projection : LegalModel.EnumerationProjection art32Para2ClauseModel :=
+  art32Para2ClauseMap.statement .duty "公安机关"
+    (decode := art32Para2ClauseMap.decodeExact
+      "将人民法院的撤销缓刑裁定书、撤销假释裁定书、收监执行决定书送达监狱"
+      "罪犯被撤销缓刑、假释或者被决定收监执行的，公安机关还应当将人民法院的撤销缓刑裁定书、撤销假释裁定书、收监执行决定书送达监狱")
+    (prerequisites := ["罪犯被撤销缓刑、假释或者被决定收监执行"])
+
+@[legal_model] def art32Para3Rec1Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "3"
+    "监狱没有收到上述文件的，不得收监；").literalModel
+    "监狱没有收到上述文件的不得收监。"
+    "仅核对第32条第3款第1分句。"
+    [.art32Para3NoDocsNoAdmission]
+@[legal_model] def art32Para3Rec1Map : LegalModel.EnumerationMapping art32Para3Rec1Model :=
+  art32Para3Rec1Model.mapSingleExplicit "监狱没有收到上述文件的，不得收监" [.art32Para3NoDocsNoAdmission]
+@[norm_projection] def art32Para3Rec1Projection : LegalModel.EnumerationProjection art32Para3Rec1Model :=
+  art32Para3Rec1Map.statement .prohibition "监狱"
+    (decode := art32Para3Rec1Map.decodeExact "不得收监" "监狱没有收到上述文件的，不得收监")
+    (prerequisites := ["没有收到上述文件"])
+
+@[legal_model] def art32Para3Rec2Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "3"
+    "上述文件不齐全或者记载有误的，作出生效裁判的人民法院应当及时补充齐全或者作出更正；").literalModel
+    "文件不齐全或记载有误的，作出生效裁判的人民法院应当及时补充齐全或更正。"
+    "仅核对第32条第3款第2分句。"
+    [.art32Para3CourtSupplementOrCorrect]
+@[legal_model] def art32Para3Rec2Map : LegalModel.EnumerationMapping art32Para3Rec2Model :=
+  art32Para3Rec2Model.mapSingleExplicit "上述文件不齐全或者记载有误的，作出生效裁判的人民法院应当及时补充齐全或者作出更正"
+  [.art32Para3CourtSupplementOrCorrect]
+@[norm_projection] def art32Para3Rec2Projection : LegalModel.EnumerationProjection art32Para3Rec2Model :=
+  art32Para3Rec2Map.statement .duty "作出生效裁判的人民法院"
+    (decode := art32Para3Rec2Map.decodeExact
+      "及时补充齐全或者作出更正"
+      "上述文件不齐全或者记载有误的，作出生效裁判的人民法院应当及时补充齐全或者作出更正")
+    (prerequisites := ["上述文件不齐全或者记载有误"])
+
+@[legal_model] def art32Para3Rec3Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "3"
+    "对其中送交罪犯与法律文书不符、刑罚记载错误等原因可能导致错误收监的，不予收监。").literalModel
+    "送交罪犯与法律文书不符、刑罚记载错误等可能导致错误收监的不予收监。"
+    "仅核对第32条第3款第3分句。"
+    [.art32Para3MismatchRefuse]
+@[legal_model] def art32Para3Rec3Map : LegalModel.EnumerationMapping art32Para3Rec3Model :=
+  art32Para3Rec3Model.mapSingleExplicit "对其中送交罪犯与法律文书不符、刑罚记载错误等原因可能导致错误收监的，不予收监" [.art32Para3MismatchRefuse]
+@[norm_projection] def art32Para3Rec3Projection : LegalModel.EnumerationProjection art32Para3Rec3Model :=
+  art32Para3Rec3Map.statement .prohibition "监狱"
+    (decode := art32Para3Rec3Map.decodeExact
+      "不予收监"
+      "对其中送交罪犯与法律文书不符、刑罚记载错误等原因可能导致错误收监的，不予收监")
+    (prerequisites := ["送交罪犯与法律文书不符、刑罚记载错误等原因可能导致错误收监"])
+
+@[legal_model] def art32Para3Rec4Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "3"
+    "监狱不予收监的，应当出具书面说明并抄送人民检察院，").literalModel
+    "监狱不予收监的应当出具书面说明并抄送人民检察院。"
+    "仅核对第32条第3款第4分句。"
+    [.art32Para3WrittenReasonToProcuratorate]
+@[legal_model] def art32Para3Rec4Map : LegalModel.EnumerationMapping art32Para3Rec4Model :=
+  art32Para3Rec4Model.mapSingleExplicit "监狱不予收监的，应当出具书面说明并抄送人民检察院" [.art32Para3WrittenReasonToProcuratorate]
+@[norm_projection] def art32Para3Rec4Projection : LegalModel.EnumerationProjection art32Para3Rec4Model :=
+  art32Para3Rec4Map.statement .duty "监狱"
+    (decode := art32Para3Rec4Map.decodeExact
+      "出具书面说明并抄送人民检察院"
+      "监狱不予收监的，应当出具书面说明并抄送人民检察院")
+    (prerequisites := ["监狱不予收监"])
+
+@[legal_model] def art32Para3Rec5Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 32 "3"
+    "人民检察院认为理由不成立，向监狱出具书面意见的，监狱应当收监。").literalModel
+    "人民检察院认为理由不成立并向监狱出具书面意见的，监狱应当收监。"
+    "仅核对第32条第3款第5分句。"
+    [.art32Para3AdmitOnProcuratorateOpinion]
+@[legal_model] def art32Para3Rec5Map : LegalModel.EnumerationMapping art32Para3Rec5Model :=
+  art32Para3Rec5Model.mapSingleExplicit "人民检察院认为理由不成立，向监狱出具书面意见的，监狱应当收监" [.art32Para3AdmitOnProcuratorateOpinion]
+@[norm_projection] def art32Para3Rec5Projection : LegalModel.EnumerationProjection art32Para3Rec5Model :=
+  art32Para3Rec5Map.statement .duty "监狱"
+    (decode := art32Para3Rec5Map.decodeExact
+      "收监"
+      "人民检察院认为理由不成立，向监狱出具书面意见的，监狱应当收监")
+    (prerequisites := ["人民检察院认为理由不成立，向监狱出具书面意见"])
+
+@[legal_model] def art32Para4ClauseModel : LegalModel (List IntakeClause) :=
+  admission.reading.source.literalModel
+    "符合前两款规定或法院及时补充、更正的，监狱应当予以收监。"
+    "仅核对第32条第4款全文。"
+    [.art32Para4AdmitWhenCompliant]
+@[legal_model] def art32Para4ClauseMap : LegalModel.EnumerationMapping art32Para4ClauseModel :=
+  art32Para4ClauseModel.mapSingleExplicit
+    "罪犯被交付执行刑罚，符合第一款、第二款规定，或者作出生效裁判的人民法院及时补充相关文件、作出更正的，应当予以收监"
+    [.art32Para4AdmitWhenCompliant]
+@[norm_projection] def art32Para4Projection : LegalModel.EnumerationProjection art32Para4ClauseModel :=
+  art32Para4ClauseMap.statement .duty "监狱"
+    (decode := art32Para4ClauseMap.decodeExact
+      "予以收监"
+      "罪犯被交付执行刑罚，符合第一款、第二款规定，或者作出生效裁判的人民法院及时补充相关文件、作出更正的，应当予以收监")
+    (prerequisites := ["罪犯被交付执行刑罚，符合第一款、第二款规定，或者作出生效裁判的人民法院及时补充相关文件、作出更正"])
+
+@[legal_model] def art33Para1ClauseModel : LegalModel (List IntakeClause) :=
+  belongings.reading.source.literalModel
+    "罪犯收监时监狱应严格检查人身与携带物品并依法没收违禁品或转交、代管其他物品。"
+    "仅核对第33条第1款全文。"
+    [.art33Para1IntakeSearchAndBelongings]
+@[legal_model] def art33Para1ClauseMap : LegalModel.EnumerationMapping art33Para1ClauseModel :=
+  art33Para1ClauseModel.mapSingleExplicit
+    "罪犯收监时，监狱应当严格对其人身和所携带的物品进行检查。违禁品依法予以没收；其他物品征得罪犯同意后转交其近亲属或者监护人，罪犯不同意转交或者无法转交的由监狱代为保管"
+    [.art33Para1IntakeSearchAndBelongings]
+@[norm_projection] def art33Para1Projection : LegalModel.EnumerationProjection art33Para1ClauseModel :=
+  art33Para1ClauseMap.statement .duty "监狱"
+    (decode := art33Para1ClauseMap.decodeExact
+      "严格对罪犯人身和所携带的物品进行检查；违禁品依法予以没收；其他物品征得罪犯同意后转交其近亲属或者监护人，罪犯不同意转交或者无法转交的由监狱代为保管"
+      "罪犯收监时，监狱应当严格对其人身和所携带的物品进行检查。违禁品依法予以没收；其他物品征得罪犯同意后转交其近亲属或者监护人，罪犯不同意转交或者无法转交的由监狱代为保管")
+    (prerequisites := ["罪犯收监时"])
+    (proceduralTiming := some "收监时")
+
+@[legal_model] def art33Para2ClauseModel : LegalModel (List IntakeClause) :=
+  inspection.reading.source.literalModel
+    "女犯由女性人民警察检查。"
+    "仅核对第33条第2款全文。"
+    [.art33Para2FemaleOfficerInspection]
+@[legal_model] def art33Para2ClauseMap : LegalModel.EnumerationMapping art33Para2ClauseModel :=
+  art33Para2ClauseModel.mapSingleExplicit "女犯由女性人民警察检查" [.art33Para2FemaleOfficerInspection]
+@[norm_projection] def art33Para2Projection : LegalModel.EnumerationProjection art33Para2ClauseModel :=
+  art33Para2ClauseMap.statement .procedure "女性人民警察"
+    (decode := art33Para2ClauseMap.decodeExact "检查女犯" "女犯由女性人民警察检查")
+    (prerequisites := ["女犯"])
+
+@[legal_model] def art34Para1Rec1Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 34 "1"
+    "罪犯收监后，监狱应当对其进行身体检查，发现身体有伤残或者严重疾病的，应当询问情况，做好记录。").literalModel
+    "罪犯收监后监狱应进行体检，发现伤残或严重疾病的应询问并做好记录。"
+    "仅核对第34条第1款第1句。"
+    [.art34Para1MedicalCheckAndRecord]
+@[legal_model] def art34Para1Rec1Map : LegalModel.EnumerationMapping art34Para1Rec1Model :=
+  art34Para1Rec1Model.mapSingleExplicit
+    "罪犯收监后，监狱应当对其进行身体检查，发现身体有伤残或者严重疾病的，应当询问情况，做好记录"
+    [.art34Para1MedicalCheckAndRecord]
+@[norm_projection] def art34Para1Rec1Projection : LegalModel.EnumerationProjection art34Para1Rec1Model :=
+  art34Para1Rec1Map.statement .duty "监狱"
+    (decode := art34Para1Rec1Map.decodeExact
+      "对罪犯进行身体检查，发现身体有伤残或者严重疾病的，询问情况，做好记录"
+      "罪犯收监后，监狱应当对其进行身体检查，发现身体有伤残或者严重疾病的，应当询问情况，做好记录")
+    (prerequisites := ["罪犯收监后"])
+    (proceduralTiming := some "收监后")
+
+@[legal_model] def art34Para1Rec2Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 34 "1"
+    "经检查，对于具有暂予监外执行情形的，监狱可以提出书面建议，报省、自治区、直辖市监狱管理机关批准。").literalModel
+    "经检查具有暂予监外执行情形的，监狱可提出书面建议报省级监狱管理机关批准。"
+    "仅核对第34条第1款第2句。"
+    [.art34Para1TemporaryReleaseProposal]
+@[legal_model] def art34Para1Rec2Map : LegalModel.EnumerationMapping art34Para1Rec2Model :=
+  art34Para1Rec2Model.mapSingleExplicit
+    "经检查，对于具有暂予监外执行情形的，监狱可以提出书面建议，报省、自治区、直辖市监狱管理机关批准"
+    [.art34Para1TemporaryReleaseProposal]
+@[norm_projection] def art34Para1Rec2Projection : LegalModel.EnumerationProjection art34Para1Rec2Model :=
+  art34Para1Rec2Map.statement .authority "监狱"
+    (decode := art34Para1Rec2Map.decodeExact
+      "提出书面建议，报省、自治区、直辖市监狱管理机关批准"
+      "经检查，对于具有暂予监外执行情形的，监狱可以提出书面建议，报省、自治区、直辖市监狱管理机关批准")
+    (prerequisites := ["经检查，对于具有暂予监外执行情形"])
+
+@[legal_model] def art36ClauseModel : LegalModel (List IntakeClause) :=
+  competentTransfer.reading.source.literalModel
+    "依法由国家安全机关负责送交监狱的罪犯，参照公安机关规定送交。"
+    "仅核对第36条全文。"
+    [.art36Para1StateSecurityTransfer]
+@[legal_model] def art36ClauseMap : LegalModel.EnumerationMapping art36ClauseModel :=
+  art36ClauseModel.mapSingleExplicit
+    "依法应当由国家安全机关负责送交监狱执行刑罚的罪犯，由国家安全机关依照本法第三十一条、第三十二条、第三十五条有关公安机关的规定送交监狱"
+    [.art36Para1StateSecurityTransfer]
+@[norm_projection] def art36Projection : LegalModel.EnumerationProjection art36ClauseModel :=
+  art36ClauseMap.statement .duty "国家安全机关"
+    (decode := art36ClauseMap.decodeExact
+      "依照本法第三十一条、第三十二条、第三十五条有关公安机关的规定送交监狱"
+      "依法应当由国家安全机关负责送交监狱执行刑罚的罪犯，由国家安全机关依照本法第三十一条、第三十二条、第三十五条有关公安机关的规定送交监狱")
+    (prerequisites := ["依法应当由国家安全机关负责送交监狱执行刑罚的罪犯"])
+
+@[legal_model] def art37ClauseModel : LegalModel (List IntakeClause) :=
+  notice.reading.source.literalModel
+    "罪犯收监后五工作日内通知家属或监护人，无或无法通知的转通知基层组织。"
+    "仅核对第37条全文。"
+    [.art37Para1FamilyOrCommitteeNotice]
+@[legal_model] def art37ClauseMap : LegalModel.EnumerationMapping art37ClauseModel :=
+  art37ClauseModel.mapSingleExplicit
+    "罪犯收监后，监狱应当通知罪犯家属或者监护人。罪犯无家属、监护人或者无法通知其家属、监护人的，监狱应当通知罪犯户籍所在地或者居住地居民委员会、村民委员会。通知书应当自收监之日起五个工作日以内发出"
+    [.art37Para1FamilyOrCommitteeNotice]
+@[norm_projection] def art37Projection : LegalModel.EnumerationProjection art37ClauseModel :=
+  art37ClauseMap.statement .duty "监狱"
+    (decode := art37ClauseMap.decodeExact
+      "通知罪犯家属或者监护人；无家属、监护人或者无法通知的，通知罪犯户籍所在地或者居住地居民委员会、村民委员会"
+      "罪犯收监后，监狱应当通知罪犯家属或者监护人。罪犯无家属、监护人或者无法通知其家属、监护人的，监狱应当通知罪犯户籍所在地或者居住地居民委员会、村民委员会。通知书应当自收监之日起五个工作日以内发出")
+    (prerequisites := ["罪犯收监后"])
+    (exceptions := ["罪犯无家属、监护人或者无法通知其家属、监护人"])
+    (proceduralTiming := some "自收监之日起五个工作日以内发出通知书")
+    (quantityConstraint := some "五个工作日")
+
+@[legal_model] def art39ClauseModel : LegalModel (List IntakeClause) :=
+  appeal.reading.source.literalModel
+    "人民检察院或人民法院收到罪犯申诉材料后应在规定期限内处理并书面告知监狱和罪犯。"
+    "仅核对第39条全文。"
+    [.art39Para1AppealHandlingAndNotice]
+@[legal_model] def art39ClauseMap : LegalModel.EnumerationMapping art39ClauseModel :=
+  art39ClauseModel.mapSingleExplicit
+    "罪犯对生效的判决、裁定不服提出申诉的，人民检察院或者人民法院收到申诉材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱和罪犯"
+    [.art39Para1AppealHandlingAndNotice]
+@[norm_projection] def art39Projection : LegalModel.EnumerationProjection art39ClauseModel :=
+  art39ClauseMap.statement .duty "人民检察院或者人民法院"
+    (decode := art39ClauseMap.decodeExact
+      "收到申诉材料后，在规定期限内作出处理，并按照规定将处理结果书面告知监狱和罪犯"
+      "罪犯对生效的判决、裁定不服提出申诉的，人民检察院或者人民法院收到申诉材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱和罪犯")
+    (prerequisites := ["罪犯对生效的判决、裁定不服提出申诉"])
+    (proceduralTiming := some "收到申诉材料后规定期限内")
+
+@[legal_model] def art40Para1Rec1Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 40 "1"
+    "罪犯提出的控告、检举，由监狱处理的，应当在三个月以内处理完毕；").literalModel
+    "监狱处理罪犯控告、检举应当在三个月以内处理完毕。"
+    "仅核对第40条第1款前段。"
+    [.art40Para1PrisonHandleWithin3Months]
+@[legal_model] def art40Para1Rec1Map : LegalModel.EnumerationMapping art40Para1Rec1Model :=
+  art40Para1Rec1Model.mapSingleExplicit "罪犯提出的控告、检举，由监狱处理的，应当在三个月以内处理完毕" [.art40Para1PrisonHandleWithin3Months]
+@[norm_projection] def art40Para1Rec1Projection : LegalModel.EnumerationProjection art40Para1Rec1Model :=
+  art40Para1Rec1Map.statement .duty "监狱"
+    (decode := art40Para1Rec1Map.decodeExact
+      "对罪犯提出的控告、检举在三个月以内处理完毕"
+      "罪犯提出的控告、检举，由监狱处理的，应当在三个月以内处理完毕")
+    (prerequisites := ["罪犯提出的控告、检举由监狱处理"])
+    (proceduralTiming := some "三个月以内")
+    (quantityConstraint := some "三个月")
+
+@[legal_model] def art40Para1Rec2Model : LegalModel (List IntakeClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 40 "1"
+    "转送监察机关、人民检察院或者公安机关处理的，监察机关、人民检察院或者公安机关收到监狱转递的材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱。").literalModel
+    "转送监察机关、检察院或公安机关处理的，收件后在规定期限内处理并书面告知监狱。"
+    "仅核对第40条第1款后段。"
+    [.art40Para1ReferralHandleAndNotice]
+@[legal_model] def art40Para1Rec2Map : LegalModel.EnumerationMapping art40Para1Rec2Model :=
+  art40Para1Rec2Model.mapSingleExplicit
+    "转送监察机关、人民检察院或者公安机关处理的，监察机关、人民检察院或者公安机关收到监狱转递的材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱"
+    [.art40Para1ReferralHandleAndNotice]
+@[norm_projection] def art40Para1Rec2Projection : LegalModel.EnumerationProjection art40Para1Rec2Model :=
+  art40Para1Rec2Map.statement .duty "监察机关、人民检察院或者公安机关"
+    (decode := art40Para1Rec2Map.decodeExact
+      "收到监狱转递的材料后，在规定期限内作出处理，并按照规定将处理结果书面告知监狱"
+      "转送监察机关、人民检察院或者公安机关处理的，监察机关、人民检察院或者公安机关收到监狱转递的材料后，应当在规定期限内作出处理，并按照规定将处理结果书面告知监狱")
+    (prerequisites := ["罪犯提出的控告、检举转送监察机关、人民检察院或者公安机关处理"])
+    (proceduralTiming := some "收到监狱转递的材料后规定期限内")
+
+@[legal_model] def art40Para2ClauseModel : LegalModel (List IntakeClause) :=
+  namedNotice.reading.source.literalModel
+    "罪犯实名控告、检举的，处理机关还应按规定将处理结果书面告知罪犯。"
+    "仅核对第40条第2款全文。"
+    [.art40Para2RealNameNoticeToPrisoner]
+@[legal_model] def art40Para2ClauseMap : LegalModel.EnumerationMapping art40Para2ClauseModel :=
+  art40Para2ClauseModel.mapSingleExplicit "罪犯实名控告、检举的，处理机关还应当按照规定将处理结果书面告知罪犯" [.art40Para2RealNameNoticeToPrisoner]
+@[norm_projection] def art40Para2Projection : LegalModel.EnumerationProjection art40Para2ClauseModel :=
+  art40Para2ClauseMap.statement .duty "处理机关"
+    (decode := art40Para2ClauseMap.decodeExact
+      "按照规定将处理结果书面告知罪犯"
+      "罪犯实名控告、检举的，处理机关还应当按照规定将处理结果书面告知罪犯")
+    (prerequisites := ["罪犯实名控告、检举"])
 
 end CnLaw.Semantics.Administrative.Prison.Intake

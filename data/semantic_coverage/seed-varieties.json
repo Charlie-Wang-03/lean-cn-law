@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_05_031",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.reviewed_status"
+  },
+  {
+    "law_id": "cn_05_031",
     "article": "19",
     "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
     "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.incomplete_filing"
@@ -81,6 +87,12 @@
     "law_id": "cn_05_031",
     "article": "45",
     "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.user_claim_status"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
     "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.annotation_loss"
   },
   {
@@ -93,7 +105,19 @@
     "law_id": "cn_05_031",
     "article": "72",
     "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.methods_status"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
     "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.statutory_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.statutory_status"
   },
   {
     "law_id": "cn_05_031",

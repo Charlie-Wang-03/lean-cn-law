@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_07_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.securityDuty_status"
+  },
+  {
+    "law_id": "cn_07_025",
     "article": "52",
     "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
     "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art52_prohibited_iff"

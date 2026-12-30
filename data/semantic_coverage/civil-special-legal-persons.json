@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art96_special_category_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art96_special_category_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art97_organ_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art97_organ_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art97_official_activity_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art97_official_activity_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_organ_termination_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_organ_termination_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_successor_takes_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_successor_takes_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_deciding_organ_takes_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art98_deciding_organ_takes_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art99_rural_special_rule_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art99_rural_special_rule_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art100_cooperative_special_rule_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art100_cooperative_special_rule_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_committee_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_committee_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_committee_activity_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_committee_activity_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_village_substitution_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.SpecialLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SpecialLegalPersons.art101_village_substitution_negated_iff"
+  }
+]

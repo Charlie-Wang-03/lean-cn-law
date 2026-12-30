@@ -1,5 +1,7 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.TemporalValidity
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
@@ -28,17 +30,17 @@ open CnLaw CnLaw.Organization
 /-! ## 一、第10条：施行日期边界 -/
 
 @[legal_source] def art10Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 10, "1"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 10, "1"⟩
   quotation := "本法自公布之日起施行。"
 
 /-- 《反分裂国家法》由中华人民共和国主席令第三十四号于2005年3月14日公布并自同日起施行。 -/
-@[legal_model] def effectiveDay : DatedReference.Day := 20050314
+@[legal_model] def effectiveDay : TemporalValidity.Day := 20050314
 
 /-- 按公历 `YYYYMMDD` 日期判定《反分裂国家法》是否已届施行日。 -/
-@[legal_model] def isStatuteInForceOn (day : DatedReference.Day) : Bool :=
+@[legal_model] def isStatuteInForceOn (day : TemporalValidity.Day) : Bool :=
   decide (effectiveDay ≤ day)
 
-@[legal_model] def effectiveDateModel : LegalModel (DatedReference.Day → Bool) :=
+@[legal_model] def effectiveDateModel : LegalModel (TemporalValidity.Day → Bool) :=
   ⟨{ source := art10Source
      methods := [.literal, .historical]
      conclusion := "本法自2005年3月14日公布之日起施行，当日及之后处于施行期间，此前尚未施行。"
@@ -48,13 +50,13 @@ open CnLaw CnLaw.Organization
    isStatuteInForceOn⟩
 
 /-- 第10条施行边界充要条件：当且仅当查询日不早于2005年3月14日时本法处于施行状态。 -/
-theorem statute_in_force_iff (day : DatedReference.Day) :
+theorem statute_in_force_iff (day : TemporalValidity.Day) :
     isStatuteInForceOn day = true ↔ 20050314 ≤ day := by
   unfold isStatuteInForceOn effectiveDay
   exact decide_eq_true_iff
 
 /-- 2005年3月14日公布前，本法尚未施行。 -/
-theorem statute_not_in_force_before_promulgation (day : DatedReference.Day) (h : day < 20050314) :
+theorem statute_not_in_force_before_promulgation (day : TemporalValidity.Day) (h : day < 20050314) :
     isStatuteInForceOn day = false := by
   simp [isStatuteInForceOn, effectiveDay, Nat.not_le.mpr h]
 
@@ -65,7 +67,7 @@ example : isStatuteInForceOn 20050313 = false ∧
 /-! ## 二、第5条第3款：和平统一后的制度安排许可前提 -/
 
 @[legal_source] def art5p3Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 5, "3"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 5, "3"⟩
   quotation := "国家和平统一后，台湾可以实行不同于大陆的制度，高度自治。"
 
 /-- 核验第5条第3款适用前提所需的两项外部事实状态：是否已实现国家统一、是否以和平方式实现。 -/
@@ -111,8 +113,8 @@ example : postPeacefulAutonomyPermitted ⟨.established, .established⟩ = .esta
 /-! ## 三、第6条第1款与第7条第2款：明列措施与协商谈判事项 -/
 
 @[legal_source] def art6p1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 6, "1"⟩
-  quotation := "国家采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系：\n\n（一）鼓励和推动两岸人员往来，增进了解，增强互信；\n\n（二）鼓励和推动两岸经济交流与合作，直接通邮通航通商，密切两岸经济关系，互利互惠；\n\n（三）鼓励和推动两岸教育、科技、文化、卫生、体育交流，共同弘扬中华文化的优秀传统；\n\n（四）鼓励和推动两岸共同打击犯罪；\n\n（五）鼓励和推动有利于维护台湾海峡地区和平稳定、发展两岸关系的其他活动。"
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 6, "1"⟩
+  quotation := "国家采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系：\n（一）鼓励和推动两岸人员往来，增进了解，增强互信；\n（二）鼓励和推动两岸经济交流与合作，直接通邮通航通商，密切两岸经济关系，互利互惠；\n（三）鼓励和推动两岸教育、科技、文化、卫生、体育交流，共同弘扬中华文化的优秀传统；\n（四）鼓励和推动两岸共同打击犯罪；\n（五）鼓励和推动有利于维护台湾海峡地区和平稳定、发展两岸关系的其他活动。"
 
 /-- 第6条第1款明列的五类维护台海和平稳定、发展两岸关系措施（第（五）项为开放兜底）。 -/
 @[legal_model, legal_non_action] inductive PeacefulMeasure where
@@ -169,8 +171,8 @@ theorem peaceful_measures_catchall_unique (m : PeacefulMeasure) :
   cases m <;> decide
 
 @[legal_source] def art7p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 7, "2"⟩
-  quotation := "台湾海峡两岸可以就下列事项进行协商和谈判：\n\n（一）正式结束两岸敌对状态；\n\n（二）发展两岸关系的规划；\n\n（三）和平统一的步骤和安排；\n\n（四）台湾当局的政治地位；\n\n（五）台湾地区在国际上与其地位相适应的活动空间；\n\n（六）与实现和平统一有关的其他任何问题。"
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 7, "2"⟩
+  quotation := "台湾海峡两岸可以就下列事项进行协商和谈判：\n（一）正式结束两岸敌对状态；\n（二）发展两岸关系的规划；\n（三）和平统一的步骤和安排；\n（四）台湾当局的政治地位；\n（五）台湾地区在国际上与其地位相适应的活动空间；\n（六）与实现和平统一有关的其他任何问题。"
 
 /-- 第7条第2款明列的六类两岸可协商和谈判事项（第（六）项为开放兜底）。 -/
 @[legal_model, legal_non_action] inductive NegotiationTopic where
@@ -232,7 +234,7 @@ theorem negotiation_topics_catchall_unique (t : NegotiationTopic) :
 /-! ## 四、第8条：非和平方式触发条件、决定与实施权限及报告义务 -/
 
 @[legal_source] def art8p1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 8, "1"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 8, "1"⟩
   quotation := "“台独”分裂势力以任何名义、任何方式造成台湾从中国分裂出去的事实，或者发生将会导致台湾从中国分裂出去的重大事变，或者和平统一的可能性完全丧失，国家得采取非和平方式及其他必要措施，捍卫国家主权和领土完整。"
 
 /-- 第8条第1款明列的三项择一法定触发情形。 -/
@@ -318,7 +320,7 @@ theorem nonpeaceful_undetermined_when_none_established_and_some_unknown (f : Tri
     simp_all [nonPeacefulAuthorized, FactStatus.or]
 
 @[legal_source] def art8p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 8, "2"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 8, "2"⟩
   quotation := "依照前款规定采取非和平方式及其他必要措施，由国务院、中央军事委员会决定和组织实施，并及时向全国人民代表大会常务委员会报告。"
 
 /-- 第8条第2款明列的国家机关：国务院、中央军事委员会、全国人民代表大会常务委员会。 -/
@@ -437,6 +439,13 @@ theorem nonpeaceful_undetermined_when_none_established_and_some_unknown (f : Tri
   FactStatus.and (nonPeacefulAuthorized p.triggers)
     (FactStatus.or p.stateCouncilDecided p.cmcDecided)
 
+/-- 择一决定读法下须满足实体事由且国务院或中央军委至少一方作出决定。 -/
+theorem decisionAuthorizedEither_status (p : OrganProcedureFacts) :
+    decisionAuthorizedEither p =
+      FactStatus.all [(p.triggers.secessionFact.or p.triggers.majorSecessionIncident).or
+        p.triggers.peacefulReunificationExhausted, FactStatus.any [p.stateCouncilDecided, p.cmcDecided]] := by
+  simp [decisionAuthorizedEither, nonPeacefulAuthorized, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 @[legal_model] def decisionAuthorizedEitherModel : LegalModel (OrganProcedureFacts → FactStatus) :=
   ⟨{ source := art8p2Source
      methods := [.systematic, .purposive]
@@ -554,11 +563,11 @@ example :
 /-! ## 五、第6条第2款与第9条：平时与非和平方式实施期间的分类保护义务 -/
 
 @[legal_source] def art6p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 6, "2"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 6, "2"⟩
   quotation := "国家依法保护台湾同胞的权利和利益。"
 
 @[legal_source] def art9Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_037", "2005-03-14", 9, "1"⟩
+  provision := ⟨.registered "cn_02_037", "2005-03-14", .ordinary 9, "1"⟩
   quotation := "依照本法规定采取非和平方式及其他必要措施并组织实施时，国家尽最大可能保护台湾平民和在台湾的外国人的生命财产安全和其他正当权益，减少损失；同时，国家依法保护台湾同胞在中国其他地区的权利和利益。"
 
 /-- 第9条明列的三类受保护人群与地域组合。 -/
@@ -776,5 +785,231 @@ example :
 
 @[legal_model, legal_organization_use] def reportingOrgansRefs :
     OrganizationReferences reportingOrgansMapping := ⟨statutoryOrganRef⟩
+
+/-! ## 六、逐条原文—规则机器核验投影（第 5 至 10 条） -/
+
+@[legal_model, legal_non_action] inductive MeasuresNormClause where
+  | art5p1OneChinaFoundation
+  | art5p2PeacefulCommitment
+  | art5p3PostPeacefulAutonomy
+  | art6p1PeacefulMeasuresLead
+  | art6p2ProtectTaiwanCompatriots
+  | art7p1EqualNegotiation
+  | art7p2NegotiationTopicsLead
+  | art8p1NonPeacefulAuthorization
+  | art8p2DecisionAndReportProcedure
+  | art9p1DifferentiatedProtection
+  | art10p1Commencement
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt5p1Model : LegalModel (List MeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_037", "2005-03-14"⟩ (.ordinary 5) "1"
+    "坚持一个中国原则，是实现祖国和平统一的基础。").literalModel
+    "定位第 5 条第 1 款坚持一个中国原则作为实现和平统一的基础。" "仅用于第 5 条第 1 款原文核对。"
+    [.art5p1OneChinaFoundation]
+
+@[legal_model] def nvArt5p1Map : LegalModel.EnumerationMapping nvArt5p1Model :=
+  nvArt5p1Model.mapSingleExplicit "坚持一个中国原则，是实现祖国和平统一的基础。"
+    [.art5p1OneChinaFoundation]
+
+@[norm_projection] def nvArt5p1Proj : LegalModel.EnumerationProjection nvArt5p1Model :=
+  nvArt5p1Map.statement .purpose "中国"
+    (decode := nvArt5p1Map.decodeExact
+      "坚持一个中国原则是实现祖国和平统一的基础"
+      "坚持一个中国原则，是实现祖国和平统一的基础。")
+    (variants := [(fun _ => "其他基础", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt5p2Model : LegalModel (List MeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_037", "2005-03-14"⟩ (.ordinary 5) "2"
+    "以和平方式实现祖国统一，最符合台湾海峡两岸同胞的根本利益。国家以最大的诚意，尽最大的努力，实现和平统一。").literalModel
+    "定位第 5 条第 2 款和平方式统一宗旨与国家最大诚意和努力宣示。" "仅用于第 5 条第 2 款原文核对。"
+    [.art5p2PeacefulCommitment]
+
+@[legal_model] def nvArt5p2Map : LegalModel.EnumerationMapping nvArt5p2Model :=
+  nvArt5p2Model.mapSingleExplicit
+    "以和平方式实现祖国统一，最符合台湾海峡两岸同胞的根本利益。国家以最大的诚意，尽最大的努力，实现和平统一。"
+    [.art5p2PeacefulCommitment]
+
+@[norm_projection] def nvArt5p2Proj : LegalModel.EnumerationProjection nvArt5p2Model :=
+  nvArt5p2Map.statement .purpose "国家"
+    (decode := nvArt5p2Map.decodeExact
+      "以和平方式实现祖国统一，最符合台湾海峡两岸同胞的根本利益；国家以最大的诚意，尽最大的努力，实现和平统一"
+      "以和平方式实现祖国统一，最符合台湾海峡两岸同胞的根本利益。国家以最大的诚意，尽最大的努力，实现和平统一。")
+    (variants := [(fun _ => "放弃和平统一努力", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt5p3Model : LegalModel (List MeasuresNormClause) :=
+  art5p3Source.literalModel
+    "定位第 5 条第 3 款国家和平统一后台湾可以实行不同于大陆的制度、高度自治的许可。"
+    "仅用于第 5 条第 3 款原文核对。"
+    [.art5p3PostPeacefulAutonomy]
+
+@[legal_model] def nvArt5p3Map : LegalModel.EnumerationMapping nvArt5p3Model :=
+  nvArt5p3Model.mapSingleExplicit "国家和平统一后，台湾可以实行不同于大陆的制度，高度自治。"
+    [.art5p3PostPeacefulAutonomy]
+
+@[norm_projection] def nvArt5p3Proj : LegalModel.EnumerationProjection nvArt5p3Model :=
+  nvArt5p3Map.statement .permission "台湾"
+    (decode := nvArt5p3Map.decodeExact
+      "实行不同于大陆的制度，高度自治"
+      "国家和平统一后，台湾可以实行不同于大陆的制度，高度自治。")
+    (prerequisites := ["国家和平统一后"])
+    (variants := [(fun _ => "实行相同制度", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+-- 第 6 条第 1 款上游 S037.i_9 引文截断于冒号（漏录第（一）至（五）项）；五项措施已由
+-- `peacefulMeasuresMapping` 完整逐字映射，此处对统领句记录建立投影并保持诚实部分核验。
+@[legal_model] def nvArt6p1LeadModel : LegalModel (List MeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_037", "2005-03-14"⟩ (.ordinary 6) "1"
+    "国家采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系：").literalModel
+    "定位第 6 条第 1 款统领句授权（五项具体措施另见 peacefulMeasuresMapping）。"
+    "仅用于第 6 条第 1 款上游截断统领记录核对，不掩盖上游引文漏录子项。"
+    [.art6p1PeacefulMeasuresLead]
+
+@[legal_model] def nvArt6p1LeadMap : LegalModel.EnumerationMapping nvArt6p1LeadModel :=
+  nvArt6p1LeadModel.mapSingleExplicit
+    "国家采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系："
+    [.art6p1PeacefulMeasuresLead]
+
+@[norm_projection] def nvArt6p1LeadProj : LegalModel.EnumerationProjection nvArt6p1LeadModel :=
+  nvArt6p1LeadMap.statement .authority "国家"
+    (decode := nvArt6p1LeadMap.decodeExact
+      "采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系：鼓励和推动两岸人员往来，增进了解，增强互信；鼓励和推动两岸经济交流与合作，直接通邮通航通商，密切两岸经济关系，互利互惠；鼓励和推动两岸教育、科技、文化、卫生、体育交流，共同弘扬中华文化的优秀传统；鼓励和推动两岸共同打击犯罪；鼓励和推动有利于维护台湾海峡地区和平稳定、发展两岸关系的其他活动"
+      "国家采取下列措施，维护台湾海峡地区和平稳定，发展两岸关系：")
+    (variants := [(fun _ => "采取下列措施：其他措施", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt6p2Model : LegalModel (List MeasuresNormClause) :=
+  art6p2Source.literalModel
+    "定位第 6 条第 2 款国家依法保护台湾同胞权利和利益义务。" "仅用于第 6 条第 2 款原文核对。"
+    [.art6p2ProtectTaiwanCompatriots]
+
+@[legal_model] def nvArt6p2Map : LegalModel.EnumerationMapping nvArt6p2Model :=
+  nvArt6p2Model.mapSingleExplicit "国家依法保护台湾同胞的权利和利益。"
+    [.art6p2ProtectTaiwanCompatriots]
+
+@[norm_projection] def nvArt6p2Proj : LegalModel.EnumerationProjection nvArt6p2Model :=
+  nvArt6p2Map.statement .duty "国家"
+    (decode := nvArt6p2Map.decodeExact
+      "依法保护台湾同胞的权利和利益"
+      "国家依法保护台湾同胞的权利和利益。")
+    (variants := [(fun _ => "不保护台湾同胞权益", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt7p1Model : LegalModel (List MeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_037", "2005-03-14"⟩ (.ordinary 7) "1"
+    "国家主张通过台湾海峡两岸平等的协商和谈判，实现和平统一。协商和谈判可以有步骤、分阶段进行，方式可以灵活多样。").literalModel
+    "定位第 7 条第 1 款国家主张两岸平等协商谈判及分步骤灵活方式规定。" "仅用于第 7 条第 1 款原文核对。"
+    [.art7p1EqualNegotiation]
+
+@[legal_model] def nvArt7p1Map : LegalModel.EnumerationMapping nvArt7p1Model :=
+  nvArt7p1Model.mapSingleExplicit
+    "国家主张通过台湾海峡两岸平等的协商和谈判，实现和平统一。协商和谈判可以有步骤、分阶段进行，方式可以灵活多样。"
+    [.art7p1EqualNegotiation]
+
+@[norm_projection] def nvArt7p1Proj : LegalModel.EnumerationProjection nvArt7p1Model :=
+  nvArt7p1Map.statement .purpose "国家"
+    (decode := nvArt7p1Map.decodeExact
+      "主张通过台湾海峡两岸平等的协商和谈判，实现和平统一；协商和谈判可以有步骤、分阶段进行，方式可以灵活多样"
+      "国家主张通过台湾海峡两岸平等的协商和谈判，实现和平统一。协商和谈判可以有步骤、分阶段进行，方式可以灵活多样。")
+    (variants := [(fun _ => "拒绝协商谈判", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+-- 第 7 条第 2 款上游 S037.i_12 引文截断于冒号（漏录第（一）至（六）项）；六项议题已由
+-- `negotiationTopicsMapping` 完整逐字映射，此处对统领句记录建立投影并保持诚实部分核验。
+@[legal_model] def nvArt7p2LeadModel : LegalModel (List MeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_037", "2005-03-14"⟩ (.ordinary 7) "2"
+    "台湾海峡两岸可以就下列事项进行协商和谈判：").literalModel
+    "定位第 7 条第 2 款统领句许可（六项具体议题另见 negotiationTopicsMapping）。"
+    "仅用于第 7 条第 2 款上游截断统领记录核对，不掩盖上游引文漏录子项。"
+    [.art7p2NegotiationTopicsLead]
+
+@[legal_model] def nvArt7p2LeadMap : LegalModel.EnumerationMapping nvArt7p2LeadModel :=
+  nvArt7p2LeadModel.mapSingleExplicit "台湾海峡两岸可以就下列事项进行协商和谈判："
+    [.art7p2NegotiationTopicsLead]
+
+@[norm_projection] def nvArt7p2LeadProj : LegalModel.EnumerationProjection nvArt7p2LeadModel :=
+  nvArt7p2LeadMap.statement .permission "台湾海峡两岸"
+    (decode := nvArt7p2LeadMap.decodeExact
+      "就下列事项进行协商和谈判：正式结束两岸敌对状态；发展两岸关系的规划；和平统一的步骤和安排；台湾当局的政治地位；台湾地区在国际上与其地位相适应的活动空间；与实现和平统一有关的其他任何问题"
+      "台湾海峡两岸可以就下列事项进行协商和谈判：")
+    (variants := [(fun _ => "就下列事项进行协商和谈判：其他事项", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt8p1Model : LegalModel (List MeasuresNormClause) :=
+  art8p1Source.literalModel
+    "定位第 8 条第 1 款三项择一触发情形下国家采取非和平方式及其他必要措施的授权。"
+    "仅用于第 8 条第 1 款原文核对。"
+    [.art8p1NonPeacefulAuthorization]
+
+@[legal_model] def nvArt8p1Map : LegalModel.EnumerationMapping nvArt8p1Model :=
+  nvArt8p1Model.mapSingleExplicit
+    "“台独”分裂势力以任何名义、任何方式造成台湾从中国分裂出去的事实，或者发生将会导致台湾从中国分裂出去的重大事变，或者和平统一的可能性完全丧失，国家得采取非和平方式及其他必要措施，捍卫国家主权和领土完整。"
+    [.art8p1NonPeacefulAuthorization]
+
+@[norm_projection] def nvArt8p1Proj : LegalModel.EnumerationProjection nvArt8p1Model :=
+  nvArt8p1Map.statement .authority "国家"
+    (decode := nvArt8p1Map.decodeExact
+      "采取非和平方式及其他必要措施，捍卫国家主权和领土完整"
+      "“台独”分裂势力以任何名义、任何方式造成台湾从中国分裂出去的事实，或者发生将会导致台湾从中国分裂出去的重大事变，或者和平统一的可能性完全丧失，国家得采取非和平方式及其他必要措施，捍卫国家主权和领土完整。")
+    (prerequisites := ["“台独”分裂势力以任何名义、任何方式造成台湾从中国分裂出去的事实，或者发生将会导致台湾从中国分裂出去的重大事变，或者和平统一的可能性完全丧失"])
+    (variants := [(fun _ => "仅采取和平方式", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt8p2Model : LegalModel (List MeasuresNormClause) :=
+  art8p2Source.literalModel
+    "定位第 8 条第 2 款国务院、中央军事委员会决定和组织实施并及时向全国人大常委会报告程序。"
+    "仅用于第 8 条第 2 款原文核对，共同决定与分工/择一决定两种候选读法见上文模型。"
+    [.art8p2DecisionAndReportProcedure]
+
+@[legal_model] def nvArt8p2Map : LegalModel.EnumerationMapping nvArt8p2Model :=
+  nvArt8p2Model.mapSingleExplicit
+    "依照前款规定采取非和平方式及其他必要措施，由国务院、中央军事委员会决定和组织实施，并及时向全国人民代表大会常务委员会报告。"
+    [.art8p2DecisionAndReportProcedure]
+
+@[norm_projection] def nvArt8p2Proj : LegalModel.EnumerationProjection nvArt8p2Model :=
+  nvArt8p2Map.statement .procedure "国务院、中央军事委员会"
+    (decode := nvArt8p2Map.decodeExact
+      "决定和组织实施非和平方式及其他必要措施，并及时向全国人民代表大会常务委员会报告"
+      "依照前款规定采取非和平方式及其他必要措施，由国务院、中央军事委员会决定和组织实施，并及时向全国人民代表大会常务委员会报告。")
+    (prerequisites := ["依照前款规定采取非和平方式及其他必要措施"])
+    (variants := [(fun _ => "仅报告而不组织实施", none), (fun _ => "", none)])
+    (wrongActors := ["全国人民代表大会常务委员会"])
+
+@[legal_model] def nvArt9p1Model : LegalModel (List MeasuresNormClause) :=
+  art9Source.literalModel
+    "定位第 9 条非和平方式组织实施期间对台湾平民、在台湾的外国人及中国其他地区台湾同胞的保护义务。"
+    "仅用于第 9 条第 1 款原文核对。"
+    [.art9p1DifferentiatedProtection]
+
+@[legal_model] def nvArt9p1Map : LegalModel.EnumerationMapping nvArt9p1Model :=
+  nvArt9p1Model.mapSingleExplicit
+    "依照本法规定采取非和平方式及其他必要措施并组织实施时，国家尽最大可能保护台湾平民和在台湾的外国人的生命财产安全和其他正当权益，减少损失；同时，国家依法保护台湾同胞在中国其他地区的权利和利益。"
+    [.art9p1DifferentiatedProtection]
+
+@[norm_projection] def nvArt9p1Proj : LegalModel.EnumerationProjection nvArt9p1Model :=
+  nvArt9p1Map.statement .duty "国家"
+    (decode := nvArt9p1Map.decodeExact
+      "尽最大可能保护台湾平民和在台湾的外国人的生命财产安全和其他正当权益，减少损失；依法保护台湾同胞在中国其他地区的权利和利益"
+      "依照本法规定采取非和平方式及其他必要措施并组织实施时，国家尽最大可能保护台湾平民和在台湾的外国人的生命财产安全和其他正当权益，减少损失；同时，国家依法保护台湾同胞在中国其他地区的权利和利益。")
+    (prerequisites := ["依照本法规定采取非和平方式及其他必要措施并组织实施时"])
+    (variants := [(fun _ => "不承担保护义务", none), (fun _ => "", none)])
+    (wrongActors := ["外国势力"])
+
+@[legal_model] def nvArt10p1Model : LegalModel (List MeasuresNormClause) :=
+  art10Source.literalModel
+    "定位第 10 条本法自公布之日起施行效力条款。" "仅用于第 10 条第 1 款原文核对。"
+    [.art10p1Commencement]
+
+@[legal_model] def nvArt10p1Map : LegalModel.EnumerationMapping nvArt10p1Model :=
+  nvArt10p1Model.mapSingleExplicit "本法自公布之日起施行。" [.art10p1Commencement]
+
+@[norm_projection] def nvArt10p1Proj : LegalModel.EnumerationProjection nvArt10p1Model :=
+  nvArt10p1Map.statement .effect "本法"
+    (decode := nvArt10p1Map.decodeExact "本法自公布之日起施行" "本法自公布之日起施行。")
+    (proceduralTiming := some "自公布之日起")
+    (variants := [(fun _ => "自次年起施行", none), (fun _ => "", none)])
+    (wrongActors := ["国家"])
 
 end CnLaw.Semantics.Constitutional.AntiSecession

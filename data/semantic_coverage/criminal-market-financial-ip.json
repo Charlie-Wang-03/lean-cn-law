@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "191",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.moneyLaunderingLiability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "191",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.self_vs_thirdParty_laundering_bifurcation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "191",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.moneyLaunderingSerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "191",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.moneyLaundering_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.relativesOrUnitSafeHarbor_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.illegalPublicDepositQualifies_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.relatives_or_unit_internal_excluded"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art176PreProsecutionMitigation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.fundraising_all_tier_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "192",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art192FundraisingFraud_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "192",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art176_vs_art192_possession_purpose_bifurcation"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "213",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art213_twoMarks_strictly_dominates_singleMark"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "213",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art213_service_and_mixed_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "214",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art214Sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "214",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art214_unsold_threefold_and_tenfold_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "215",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art215_fivefold_and_badge_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "217",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art217_monetary_and_copy_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "219",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art219Sentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "219",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.FinancialAndIpCrimes.art219_fashi2025_loss_gain_boundaries"
+  }
+]

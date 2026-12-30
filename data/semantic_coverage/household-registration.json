@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_04_001",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art1_purposes_complete"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art2_regime_established"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art3_jurisdiction_partition"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art4_booklet_issuance_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art5_household_formation_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations.art6_permanent_established"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art7_declarant_established"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art8_immediate_report_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art9_dual_duty_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art10_gates_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art11_conscription_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art12_arrest_notice_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art13_deadline_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration.art14_supervised_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art15_temp_stay_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art15_delays_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art16_return_duty_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art16_outstanding_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art17_rules_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art19_change_duty_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art20_liability_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art21_referral_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art22_authority_and_fee_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art23_separate_measures_iff"
+  },
+  {
+    "law_id": "cn_04_001",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges",
+    "theorem": "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges.art24_commencement_boundary"
+  }
+]

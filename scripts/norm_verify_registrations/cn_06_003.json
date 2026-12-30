@@ -1,0 +1,14 @@
+{
+  "law": "cn_06_003",
+  "edition": "2009-08-27",
+  "models": [
+    "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "CnLaw.Semantics.Social.ReturnedOverseasChinese.Safeguards",
+    "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_06_003/source.json",
+    "file": "articles"
+  }
+}

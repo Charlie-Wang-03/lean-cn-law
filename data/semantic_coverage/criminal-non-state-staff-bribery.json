@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_non_state_staff_bribery_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_huge_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_especially_huge_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_rebate_fee_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_paragraph2_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime",
+    "theorem": "CnLaw.Semantics.CriminalNonStateStaffBribery.art163_state_staff_referral_iff"
+  }
+]

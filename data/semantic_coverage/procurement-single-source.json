@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_05_032",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art31_over_cap_art39_agreement"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art31_ground_art39_readings"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art39_duty_fields"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurement.NormVerifyCh3To4.art39_decoded_compliance"
+  }
+]

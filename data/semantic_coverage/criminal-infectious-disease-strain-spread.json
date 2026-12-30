@@ -1,0 +1,6 @@
+[
+  {"law_id": "cn_08_001", "article": "331", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime", "theorem": "CnLaw.Semantics.CriminalInfectiousDiseaseStrainSpread.art331_infectious_disease_strain_spread_elements_iff"},
+  {"law_id": "cn_08_001", "article": "331", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime", "theorem": "CnLaw.Semantics.CriminalInfectiousDiseaseStrainSpread.art331_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "331", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime", "theorem": "CnLaw.Semantics.CriminalInfectiousDiseaseStrainSpread.art331_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "331", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime", "theorem": "CnLaw.Semantics.CriminalInfectiousDiseaseStrainSpread.art331_aggravated_fixed_term_bounds_iff"}
+]

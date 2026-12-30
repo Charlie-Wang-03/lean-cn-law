@@ -15,11 +15,14 @@ import argparse
 import glob
 import json
 import math
+import posixpath
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -783,13 +786,598 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
     return outputs, stats
 
 
+_RAW_DEFECT_ENUM_RE = re.compile(
+    r"\b(legislativeDefect|interpretiveGap|constructiveLeave|falsePositive)\b"
+)
+
+_FENCE_OPEN_RE = re.compile(r"^(?: {0,3}>[ \t]?)* {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def _iter_lines_with_fence_state(text: str) -> Iterator[tuple[int, str, bool]]:
+    """Yield (lineno, line, in_fence) applying CommonMark 4.5 fenced code block rules.
+
+    A fence opens with three or more backticks or tildes indented at most three
+    spaces (a backtick fence's info string may not contain another backtick) and
+    closes only with the same marker character, at least as long as the opener,
+    followed by spaces or tabs only. Four-space-indented markers are indented code
+    blocks, not fences. Fence marker lines themselves are reported as
+    ``in_fence=True``.
+    """
+    fence_char: str | None = None
+    fence_len = 0
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if fence_char is not None:
+            close = rf"^(?: {{0,3}}>[ \t]?)* {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$"
+            if re.match(close, line):
+                fence_char = None
+                fence_len = 0
+            yield lineno, line, True
+            continue
+        fm = _FENCE_OPEN_RE.match(line)
+        if fm and not (fm.group(1)[0] == "`" and "`" in fm.group(2)):
+            fence_char = fm.group(1)[0]
+            fence_len = len(fm.group(1))
+            yield lineno, line, True
+            continue
+        yield lineno, line, False
+_VERIFY_STAGE_TOPIC_RE = re.compile(r"verify_all\.py[^\n]*--stage\s+topic\b")
+_LEAN_NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_.']*)", re.M)
+
+
+def _extract_doc_declared_scopes(text: str, by_name: dict[str, int]) -> tuple[tuple[str, ...], tuple[str, ...], bool]:
+    """Return (doc_scopes, row_scopes, has_theorem_table) using the same rules as `parse_mapping_docs`."""
+    def _scopes_on_line(line: str, *, row: bool = False, pending: bool = False) -> tuple[str, ...]:
+        scopes: list[str] = []
+        previous_end = None
+        for match in CNLAW.finditer(line):
+            prefix = line[: match.start()]
+            if match[0] not in by_name and (
+                SCOPE_LEAD.search(prefix)
+                or (pending and not prefix.strip(" -*\t`"))
+                or (row and ROW_SCOPE_LEAD.search(prefix))
+                or (previous_end is not None and SCOPE_LIST_SEP.fullmatch(prefix[previous_end:]))
+            ):
+                scopes.append(match[0])
+                previous_end = match.end()
+        return tuple(dict.fromkeys(scopes))
+
+    lines = text.splitlines()
+    declared: list[str] = []
+    row_declared: list[str] = []
+    pending = False
+    for line in lines:
+        if not line.strip():
+            continue
+        if not line.startswith("|"):
+            declared.extend(_scopes_on_line(line, pending=pending))
+        pending = not line.startswith("|") and bool(MODULE_HEADING.search(line))
+
+    has_theorem_table = False
+    idx = 0
+    while idx < len(lines):
+        line = lines[idx]
+        if line.startswith("|") and idx + 1 < len(lines) and TABLE_SEP.match(lines[idx + 1]):
+            row_declared.extend(TABLE_SCOPE.findall(line))
+            row_idx = idx + 2
+            while row_idx < len(lines) and lines[row_idx].startswith("|"):
+                row = lines[row_idx]
+                row_idx += 1
+                row_declared.extend(_scopes_on_line(row, row=True))
+                cells = [c.strip() for c in row.strip().strip("|").split("|")]
+                for cell in cells:
+                    tokens = BT.findall(cell)
+                    if tokens:
+                        rem = BT.sub("", cell)
+                        if SEP.match(rem) or COLON.match(cell):
+                            if any(t not in ("none", "true", "false", "some") for t in tokens):
+                                has_theorem_table = True
+            idx = row_idx
+            continue
+        idx += 1
+
+    return tuple(dict.fromkeys(declared)), tuple(dict.fromkeys(row_declared)), has_theorem_table
+
+
+def _topic_changed_paths(root: Path, base: str) -> list[str]:
+    """List repo-relative added/modified/renamed-to paths from `base` (committed + uncommitted + untracked)."""
+    base_sha = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}"],
+        cwd=root,
+        text=True,
+    ).strip()
+    committed_and_wt = subprocess.check_output(
+        ["git", "diff", "--name-only", "-M", "--diff-filter=AMR", base_sha],
+        cwd=root,
+        text=True,
+    ).splitlines()
+    untracked = subprocess.check_output(
+        ["git", "ls-files", "--others", "--exclude-standard"],
+        cwd=root,
+        text=True,
+    ).splitlines()
+    paths = sorted({p.strip().replace("\\", "/") for p in (*committed_and_wt, *untracked) if p.strip()})
+    return paths
+
+
+_URI_SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+
+
+def _mask_inline_code_and_comments(text: str, in_comment: bool) -> tuple[str, bool]:
+    """Mask a text block without moving links to different source lines."""
+    if not in_comment and "`" not in text and "<!--" not in text:
+        return text, False
+    # Index the next complete run of each length once. An unmatched opener is
+    # literal. A backslash can escape the first tick outside code, never inside.
+    next_end: dict[int, int] = {}
+    code_end: dict[int, int] = {}
+    for run in reversed(list(re.finditer(r"`+", text))):
+        start, end = run.span()
+        opener = start + int(_is_backslash_escaped(text, start))
+        if end - opener in next_end:
+            code_end[opener] = next_end[end - opener]
+        next_end[end - start] = end
+
+    out = list(text)
+    i = 0
+    while i < len(text):
+        if in_comment or text.startswith("<!--", i):
+            close = text.find("-->", i if in_comment else i + 4)
+            in_comment = close < 0
+            end = len(text) if in_comment else close + 3
+        elif i in code_end:
+            end = code_end[i]
+        else:
+            i += 1
+            continue
+        for j in range(i, end):
+            if text[j] != "\n":
+                out[j] = " "
+        i = end
+    return "".join(out), in_comment
+
+
+_LINK_DEF_RE = re.compile(r"^ {0,3}\[(?!\^)((?:\\.|[^\[\]\\]){1,999})\]:[ \t]*(?P<target>.*)$")
+_REF_TITLE = r"""(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\))"""
+_REF_DEST_RE = re.compile(rf"(?:<(?P<angle>[^<>]+)>|(?P<bare>[^\s<>]+))(?:[ \t]+(?P<title>{_REF_TITLE}))?")
+
+
+def _reference_target(text: str) -> tuple[str, bool] | None:
+    """Return the destination and whether a title is present, never just the first word of prose."""
+    text = text.strip(" \t")
+    match = _REF_DEST_RE.fullmatch(text)
+    if not match or text.startswith(("<!--", "`")) or re.match(r"!?\[[^\]]*\][(:\[]", text):
+        return None
+    if target := match["bare"]:
+        unescaped = re.sub(r"\\[\\()]", "", target)
+        if unescaped.count("(") != unescaped.count(")") or _link_target_at(unescaped, 0) != unescaped:
+            return None
+    return re.sub(r"\\([\\()])", r"\1", target or match["angle"]), bool(match["title"])
+
+
+# CommonMark 4.1 thematic break and GFM footnote definition: both end the
+# preceding paragraph, so a reference definition may start right after them.
+_THEMATIC_BREAK_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
+_FOOTNOTE_DEF_RE = re.compile(r"^ {0,3}\[\^[^\]]+\]:")
+
+
+def _mapping_text_blocks(text: str) -> Iterator[tuple[int, list[str]]]:
+    """Keep soft breaks within prose, isolating fences, headings, list items, table rows,
+    thematic breaks and footnote definitions."""
+    lines: list[str] = []
+    start = 1
+    for lineno, line, fenced in _iter_lines_with_fence_state(text):
+        separate = bool(re.match(r"^ {0,3}(?:#{1,6}(?:[ \t]|$)|[|>]|<!--|(?:[-+*]|\d+[.)])[ \t])", line)) or bool(
+            _THEMATIC_BREAK_RE.match(line) or _FOOTNOTE_DEF_RE.match(line)
+        )
+        if line.startswith(("    ", "\t")):
+            # A definition can continue with an indented destination (CommonMark 4.7).
+            previous = _LINK_DEF_RE.match(lines[-1]) if lines else None
+            separate = not (previous and not previous["target"] and _reference_target(line))
+        if "-->" in line:
+            separate = True
+        if fenced or not line.strip() or separate:
+            if lines:
+                yield start, lines
+                lines = []
+            if separate and not fenced:
+                yield lineno, [line]
+            continue
+        if not lines:
+            start = lineno
+        lines.append(line)
+    if lines:
+        yield start, lines
+
+
+def _link_target_at(text: str, start: int) -> str:
+    if start >= len(text):
+        return ""
+    if text[start] == "<":
+        end = text.find(">", start + 1)
+        return text[start + 1:end].strip() if end != -1 else ""
+    depth = 0
+    k = start
+    while k < len(text):
+        ch = text[k]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            if depth == 0:
+                break
+            depth -= 1
+        elif ch.isspace() and depth == 0:
+            break
+        k += 1
+    return text[start:k].strip()
+
+
+def _is_backslash_escaped(text: str, pos: int) -> bool:
+    backslashes = 0
+    i = pos - 1
+    while i >= 0 and text[i] == "\\":
+        backslashes += 1
+        i -= 1
+    return backslashes % 2 == 1
+
+
+def extract_mapping_link_targets(text: str) -> list[tuple[int, str]]:
+    """Extract (lineno, target) of Markdown links outside code spans, fences, HTML comments and escapes.
+
+    Covers inline links `[label](target)` (including images and optional titles) and leading
+    reference definitions `[id]: target`, including targets on the immediately following line
+    (excluding footnote definitions `[^id]: ...`). Opening brackets
+    preceded by an odd number of backslashes are treated as escaped text, and an HTML comment's
+    closing `-->` is recognized even on an indented line so trailing text on that line is parsed.
+    """
+    links: list[tuple[int, str]] = []
+    in_comment = False
+    for start, lines in _mapping_text_blocks(text):
+        if not in_comment and lines[0].startswith(("    ", "\t")):
+            continue
+        i = 0
+        # Definitions precede inline parsing. Ticks in their titles are literal.
+        while not in_comment and i < len(lines) and (definition := _LINK_DEF_RE.match(lines[i])):
+            if not definition[1].strip():
+                break
+            dest = i if definition["target"] else i + 1
+            if dest == len(lines):
+                break
+            result = _reference_target(definition["target"] or lines[dest])
+            if result is None:
+                break
+            target, has_title = result
+            links.append((start + dest, target))
+            i = dest + 1
+            if not has_title and i < len(lines) and re.fullmatch(_REF_TITLE, lines[i].strip(" \t")):
+                i += 1
+        masked, in_comment = _mask_inline_code_and_comments("\n".join(lines[i:]), in_comment)
+        for lineno, line in enumerate(masked.split("\n"), start + i):
+            for m in re.finditer(r"\]\(\s*", line):
+                open_idx = line.rfind("[", 0, m.start())
+                if open_idx == -1 or _is_backslash_escaped(line, open_idx):
+                    continue
+                target = _link_target_at(line, m.end())
+                if target:
+                    links.append((lineno, target))
+    return links
+
+
+def _relative_link_candidates(rel: str, text: str) -> list[tuple[int, str, str]]:
+    """Return ordered (lineno, raw target, normalized target) for repo-relative link targets."""
+    candidates: list[tuple[int, str, str]] = []
+    doc_dir = posixpath.dirname(rel)
+    for lineno, raw in extract_mapping_link_targets(text):
+        t = raw.strip()
+        if not t or t.startswith("#") or t.startswith("//") or t.startswith("/"):
+            continue
+        if _URI_SCHEME_RE.match(t):
+            continue
+        path_part = t.split("#", 1)[0].split("?", 1)[0]
+        if not path_part:
+            continue
+        decoded = unquote(path_part)
+        norm_rel = posixpath.normpath(posixpath.join(doc_dir, decoded))
+        candidates.append((lineno, raw, norm_rel))
+    return candidates
+
+
+def _base_tree_existing_paths(root: Path, base_sha: str, norm_rels: set[str]) -> set[str]:
+    """Return the subset of `norm_rels` that exist in the base Git tree (not the working tree)."""
+    existing: set[str] = set()
+    paths = sorted(
+        p for p in norm_rels
+        if p and p != ".." and not p.startswith("../") and not p.startswith(":") and "\x00" not in p
+    )
+    for i in range(0, len(paths), 200):
+        batch = paths[i:i + 200]
+        # A batch can name a directory and a file inside it. Keep the directory
+        # when Git descends into it, but ignore incidental ancestors/siblings.
+        proc = subprocess.run(
+            ["git", "--literal-pathspecs", "ls-tree", "--full-tree", "-t", "-z",
+             "--end-of-options", base_sha, "--", *batch],
+            cwd=root,
+            check=True,
+            capture_output=True,
+        )
+        for entry in proc.stdout.split(b"\x00"):
+            if not entry or b"\t" not in entry:
+                continue
+            meta, raw_path = entry.split(b"\t", 1)
+            parts = meta.split()
+            if len(parts) >= 2 and parts[1] in (b"blob", b"tree"):
+                existing.add(raw_path.decode("utf-8", errors="surrogateescape"))
+    return existing & norm_rels
+
+
+def mapping_relative_link_errors(
+    root: Path,
+    base: str | None,
+    paths: list[str] | None = None,
+) -> list[str]:
+    """Check repository-relative inline Markdown links in mapping docs.
+
+    External URI schemes, protocol-relative URLs (`//`), site-root paths (`/`), pure `#fragment`
+    links and fragments/queries on existing files are handled by design; code spans, fenced code
+    blocks (fenced or 4-space/tab indented), HTML comments and backslash-escaped link openings are
+    ignored. With `base` set, broken targets that already resolved to missing entries in the base
+    Git tree version of the same file are tolerated by occurrence count (only new broken targets
+    or extra occurrences fail), so unrelated edits are not blocked by legacy debt. With `base=None`,
+    every broken link is reported.
+    """
+    from topic_base import TopicBaseError, read_base_file
+
+    can_use_git_base = base is not None and (root / ".git").exists()
+    base_sha: str | None = None
+    if can_use_git_base and base is not None:
+        base_sha = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}"],
+            cwd=root,
+            text=True,
+        ).strip()
+    if paths is None:
+        candidates = (
+            _topic_changed_paths(root, base)
+            if can_use_git_base and base is not None else sorted(
+                p.relative_to(root).as_posix()
+                for folder in ("docs/mapping", "docs/en/mapping")
+                for p in (root / folder).rglob("*.md")
+            )
+        )
+    else:
+        candidates = list(paths)
+    selected = sorted({
+        p for p in candidates
+        if (p.startswith("docs/mapping/") or p.startswith("docs/en/mapping/"))
+        and p.endswith(".md") and Path(p).name != "README.md" and (root / p).is_file()
+    })
+
+    errors: list[str] = []
+    for rel in selected:
+        text = (root / rel).read_text(encoding="utf-8")
+        current_broken = [
+            (lineno, raw, norm_rel)
+            for lineno, raw, norm_rel in _relative_link_candidates(rel, text)
+            if norm_rel == ".." or norm_rel.startswith("../")
+            or not (root / Path(*norm_rel.split("/"))).exists()
+        ]
+        remaining: Counter[str] = Counter()
+        if base_sha is not None:
+            try:
+                prev_text = read_base_file(root, base, rel)
+            except TopicBaseError as exc:
+                errors.append(f"{rel}: cannot read base version for link ratchet: {exc}")
+                continue
+            if prev_text is not None:
+                prev_candidates = _relative_link_candidates(rel, prev_text)
+                base_existing = _base_tree_existing_paths(
+                    root, base_sha, {norm_rel for _, _, norm_rel in prev_candidates}
+                )
+                for _, _, norm_rel in prev_candidates:
+                    if norm_rel == ".." or norm_rel.startswith("../") or norm_rel not in base_existing:
+                        remaining[norm_rel] += 1
+        for lineno, raw, norm_rel in current_broken:
+            if remaining[norm_rel] > 0:
+                remaining[norm_rel] -= 1
+                continue
+            extra = " outside repository root" if (norm_rel == ".." or norm_rel.startswith("../")) else ""
+            errors.append(
+                f"{rel}:{lineno}: broken relative Markdown link `{raw}` "
+                f"(resolved repository target `{norm_rel}` does not exist{extra}); "
+                "fix the relative path depth or point to an existing repository file"
+            )
+    return errors
+
+
+def check_topic_mapping_bindings(
+    root: Path,
+    base: str,
+    *,
+    changed_paths: list[str] | None = None,
+) -> tuple[list[str], dict[str, Any]]:
+    """Fail-closed incremental validation of changed mapping docs & semantic coverage shards.
+
+    Catches the exact post-merge theorem-map defects that bypass regular Lean builds:
+    1. Missing `模块 ...` / `命名空间 ...` scope declaration (`SCOPE_LEAD`) in Chinese mapping docs
+    2. Zero theorem bindings (e.g., module path != Lean `namespace`, causing 0/N silent loss)
+    3. Cross-law theorem binding theft / collision outside declared scope
+    4. Changed `data/semantic_coverage/*.json` theorems missing from live Lean declarations or
+       dropped by the PR's changed Chinese mapping doc
+    5. Mapping hygiene regressions (`verify_all.py --stage topic` missing `--base`, raw English
+       defect enum names leaked into Chinese mapping docs)
+    6. New broken repository-relative Markdown links in changed mapping docs (base-ratcheted; shared with `build_site.py --check-topic`)
+    """
+    import sync_registry  # noqa: E402
+
+    paths = _topic_changed_paths(root, base) if changed_paths is None else sorted(changed_paths)
+    zh_mappings = [
+        p for p in paths
+        if p.startswith("docs/mapping/") and p.endswith(".md") and Path(p).name != "README.md" and (root / p).is_file()
+    ]
+    en_mappings = [
+        p for p in paths
+        if p.startswith("docs/en/mapping/") and p.endswith(".md") and Path(p).name != "README.md" and (root / p).is_file()
+    ]
+    cov_shards = [
+        p for p in paths
+        if p.startswith("data/semantic_coverage/") and p.endswith(".json") and (root / p).is_file()
+    ]
+    changed_lean = [
+        p for p in paths
+        if (p.startswith("CnLaw/Semantics/") or p.startswith("CnLaw/Findings/"))
+        and p.endswith(".lean")
+        and (root / p).is_file()
+    ]
+
+    summary: dict[str, Any] = {
+        "zh_mappings_checked": len(zh_mappings),
+        "en_mappings_checked": len(en_mappings),
+        "coverage_shards_checked": len(cov_shards),
+        "bound_by_doc": {},
+    }
+    if not zh_mappings and not en_mappings and not cov_shards:
+        return [], summary
+
+    live_theorems = sorted(set(sync_registry.discover_public_theorems(root)))
+    by_name = {name: idx for idx, name in enumerate(live_theorems)}
+    short_to: dict[str, list[int]] = defaultdict(list)
+    for idx, name in enumerate(live_theorems):
+        short_to[name.split(".")[-1]].append(idx)
+
+    entries, _ = parse_mapping_docs(root, live_theorems, by_name, short_to)
+
+    topic_namespaces: set[str] = set()
+    for rel in changed_lean:
+        src = (root / rel).read_text(encoding="utf-8", errors="replace")
+        for ns in _LEAN_NS_RE.findall(src):
+            topic_namespaces.add(ns)
+
+    errors: list[str] = []
+
+    for rel in zh_mappings:
+        text = (root / rel).read_text(encoding="utf-8")
+        doc_scope, row_scope, has_table = _extract_doc_declared_scopes(text, by_name)
+        all_scopes = tuple(dict.fromkeys((*doc_scope, *row_scope)))
+        bound_names = sorted(live_theorems[idx] for idx, entry in entries.items() if entry["doc"] == rel)
+        summary["bound_by_doc"][rel] = len(bound_names)
+
+        if has_table and not all_scopes:
+            hint = f" (detected Lean namespaces: {sorted(topic_namespaces)[:4]})" if topic_namespaces else ""
+            errors.append(
+                f"{rel}: missing explicit scope declaration (`模块 ...` / `命名空间 ...`) required by "
+                f"theorem_map_build.py{hint}; add `模块 CnLaw.Semantics.<...>，命名空间 <Namespace>` near the top."
+            )
+
+        if has_table and len(bound_names) == 0:
+            hint = f"; detected Lean namespaces in PR: {sorted(topic_namespaces)[:4]}" if topic_namespaces else ""
+            errors.append(
+                f"{rel}: theorem_map_build.py bound 0 theorems (declared scope={list(all_scopes)}{hint}). "
+                f"Ensure `命名空间` matches the actual Lean `namespace` enclosing the public theorems."
+            )
+
+        if all_scopes and bound_names:
+            explicit_full = set(CNLAW.findall(text))
+            prefixes = tuple(s + "." for s in all_scopes)
+            foreign = [
+                n for n in bound_names
+                if not n.startswith(prefixes) and n not in explicit_full
+            ]
+            if foreign:
+                errors.append(
+                    f"{rel}: bound theorems outside declared scope {list(all_scopes)} "
+                    f"(cross-law collision risk): {foreign[:5]}"
+                )
+
+    # Hygiene checks across both Chinese and English changed mapping docs
+    for rel in (*zh_mappings, *en_mappings):
+        text = (root / rel).read_text(encoding="utf-8")
+        for lineno, line, in_fence in _iter_lines_with_fence_state(text):
+            if _VERIFY_STAGE_TOPIC_RE.search(line) and not any(
+                flag in line for flag in ("--base", "--ci", "--no-base")
+            ):
+                errors.append(
+                    f"{rel}:{lineno}: `verify_all.py --stage topic` is missing `--base origin/main`."
+                )
+            if not in_fence and rel.startswith("docs/mapping/"):
+                m = _RAW_DEFECT_ENUM_RE.search(line)
+                if m:
+                    errors.append(
+                        f"{rel}:{lineno}: raw English defect enum {m.group(1)!r} in Chinese mapping doc; "
+                        f"use plain Chinese wording (立法技术瑕疵 / 待补解释空白 / 立法有意留白)."
+                    )
+
+    # Check changed coverage shards against live theorems and PR mapping bindings
+    bound_set = {live_theorems[idx] for idx in entries}
+    for rel in cov_shards:
+        try:
+            payload = json.loads((root / rel).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{rel}: invalid JSON: {exc}")
+            continue
+        if not isinstance(payload, list):
+            errors.append(f"{rel}: expected a JSON array of coverage records")
+            continue
+        missing_live: list[str] = []
+        unbound: list[str] = []
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            thm = item.get("theorem")
+            if not isinstance(thm, str) or not thm:
+                continue
+            if thm not in by_name:
+                missing_live.append(thm)
+            elif zh_mappings and thm not in bound_set:
+                unbound.append(thm)
+        if missing_live:
+            errors.append(f"{rel}: registered theorems absent from live Lean declarations: {missing_live[:5]}")
+        if unbound:
+            errors.append(
+                f"{rel}: {len(unbound)} registered theorem(s) were not bound by any Chinese mapping doc "
+                f"(first 5: {unbound[:5]}); check `模块`/`命名空间` header and table theorem names."
+            )
+
+    errors.extend(mapping_relative_link_errors(root, base, [*zh_mappings, *en_mappings]))
+
+    return errors, summary
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build or verify the production theorem-map data assets")
-    parser.add_argument("--check", action="store_true", help="Validate sources and verify generated assets are current")
-    parser.add_argument("--write", action="store_true", help="Validate sources and write generated assets")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true", help="Validate sources and verify generated assets are current")
+    mode.add_argument("--write", action="store_true", help="Validate sources and write generated assets")
+    mode.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Incrementally validate changed docs/mapping/ scope headers, theorem bindings, and coverage shards",
+    )
+    parser.add_argument(
+        "--base",
+        help="Comparison Git commit or ref (required with --check-topic)",
+    )
     args = parser.parse_args(argv)
-    if args.check == args.write:
-        parser.error("choose exactly one of --check or --write")
+    if args.check_topic:
+        if not args.base:
+            parser.error("--check-topic requires --base <commit-or-ref>")
+        try:
+            errors, summary = check_topic_mapping_bindings(ROOT, args.base)
+        except (subprocess.CalledProcessError, OSError, TheoremMapError) as exc:
+            print(f"Topic mapping binding check failed: {exc}", file=sys.stderr)
+            return 1
+        if errors:
+            for err in errors:
+                print(f"ERROR: {err}", file=sys.stderr)
+            return 1
+        print(
+            f"Topic mapping binding check passed "
+            f"(zh_mappings={summary['zh_mappings_checked']}, "
+            f"en_mappings={summary['en_mappings_checked']}, "
+            f"coverage_shards={summary['coverage_shards_checked']}, "
+            f"bound={summary['bound_by_doc']})."
+        )
+        return 0
+    if args.base:
+        parser.error("--base is only valid with --check-topic")
     try:
         outputs, stats = build_theorem_map(ROOT)
         if args.write:

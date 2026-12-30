@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_04_073",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.foreign_review_status"
+  },
+  {
+    "law_id": "cn_04_073",
     "article": "24",
     "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
     "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.administrative_check"
@@ -88,6 +94,18 @@
     "article": "25",
     "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
     "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.release_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.release_omission_status"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.designation_status"
   },
   {
     "law_id": "cn_04_073",

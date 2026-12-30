@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "387",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387MonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "387",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387Conviction_dual_channel_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "387",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387TierSelection_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "387",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "387",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art387_art18_para2_post_bribe_collective_division_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "391",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art391MonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "391",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art391Evaluation_dual_subject_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "391",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art391_individual_vs_unit_asymmetry_and_count_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "393",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art393_vs_art390_ceiling_and_dual_fine_structure"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "393",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art393ChargeRouting_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "393",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art393UnitSentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "393",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art393_fen_and_official_count_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "393",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art393_personal_gain_and_commingling_conversion_impact"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "395",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art395MonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "395",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art395UnexplainedProperty_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "395",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art395UnexplainedProperty_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "395",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art395OverseasDeposit_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "395",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art395OverseasDeposit_edges_and_repatriation_gate"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "396",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art396MonthBounds_and_fine_modality_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "396",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art396AmountTier_dual_track_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "396",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art396_fen_boundaries_and_specific_fund_halving"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "396",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.collectiveDivisionChargeRouting_five_way_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "396",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitBriberyAndAssetCrimes.art396_leadership_concealed_graft_conversion_irrespective_of_collective_study"
+  }
+]

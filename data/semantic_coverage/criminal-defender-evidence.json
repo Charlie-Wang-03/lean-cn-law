@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalDefenderEvidence.art306_defender_evidence_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalDefenderEvidence.art306_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalDefenderEvidence.art306_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalDefenderEvidence.art306_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DefenderEvidenceCrime",
+    "theorem": "CnLaw.Semantics.CriminalDefenderEvidence.art306_not_fabricated_exclusion_iff"
+  }
+]

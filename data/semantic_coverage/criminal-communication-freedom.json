@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "252",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime",
+    "theorem": "CnLaw.Semantics.CriminalCommunicationFreedom.art252_communication_freedom_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "252",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CommunicationFreedomCrime",
+    "theorem": "CnLaw.Semantics.CriminalCommunicationFreedom.art252_fixed_term_bounds_iff"
+  }
+]

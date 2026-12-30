@@ -17,3 +17,5 @@
 | 刑法 | [`criminal.md`](criminal.md) / `criminal/<topic>.md` | `CnLaw/Semantics/Criminal/` |
 | 诉讼与非诉讼程序法 | [`procedural.md`](procedural.md) / `procedural/<topic>.md` | `CnLaw/Semantics/Procedural/` |
 | 跨部门与共享基础设施 | [`cross-department.md`](cross-department.md) / `cross-department/<topic>.md` | `CnLaw/Semantics/Shared/ & CnLaw/Findings/` |
+
+> `CnLaw/Findings/` 下的缺陷或专题证明仍按其实际所属法律部门归档到对应的 `docs/mapping/<dept>/<topic>.md`（例如刑法缺陷写入 `docs/mapping/criminal/<topic>.md`），只有同时跨多个部门或属于共享基础设施时才放入 `cross-department/`。英文对应文件同步写入 `docs/en/mapping/`。

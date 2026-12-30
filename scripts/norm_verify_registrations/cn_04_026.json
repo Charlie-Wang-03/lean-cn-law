@@ -1,0 +1,23 @@
+{
+  "law": "cn_04_026",
+  "edition": "2021-01-22",
+  "declaration": "NormSemanticsPilot.snapshot_cn_04_026",
+  "imports": [
+    "CnLaw.Semantics.Administrative.AdministrativePenalty.LimitationExact",
+    "CnLawNormVerify.AdministrativePenaltyLimitation"
+  ],
+  "checks": [
+    {
+      "function": "CnLawNormVerify.AdministrativePenaltyLimitation.art36Checks",
+      "arguments": [
+        {
+          "declaration": "NormSemanticsPilot.snapshot_cn_04_026"
+        }
+      ]
+    }
+  ],
+  "complete_text": {
+    "manifest": "corpus/manifest.json",
+    "corpus_id": "administrative_penalty_law"
+  }
+}

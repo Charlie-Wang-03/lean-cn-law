@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.proposed_months_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.open_duration"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.missing_date_reviews"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.absent_dates"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.same_day_order"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.calendar_upper"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.provincial_targets"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.qualifying_duration"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.overlap_range"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.personal_exception"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_priority"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.anniversary_cases"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.evidence_cases"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.before_decision"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.actual_penalty_cases"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.exception_cases"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.unknown_period_result"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.revocation_output"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.litigation_output"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.RepeatDiscipline.source_bindings"
+  }
+]

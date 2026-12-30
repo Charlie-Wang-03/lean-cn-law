@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "120_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime",
+    "theorem": "CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_assisting_terrorism_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime",
+    "theorem": "CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime",
+    "theorem": "CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime",
+    "theorem": "CnLaw.Semantics.CriminalAssistingTerrorism.art120_1_aggravated_fixed_term_bounds_iff"
+  }
+]

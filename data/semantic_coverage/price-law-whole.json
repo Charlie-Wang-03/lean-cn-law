@@ -1,0 +1,200 @@
+[
+  {
+    "law_id": "cn_05_030",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art2_price_scope_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art4_price_order_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art5_price_work_competence_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art6_default_market_pricing_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art7_pricing_principles_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art8_pricing_basis_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art9_cost_and_profit_duty_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art10_internal_price_system_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art11_new_product_trial_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art13_price_marking_spec"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art15_intermediary_fee_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art16_import_export_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Price.GeneralAndOperators",
+    "theorem": "CnLaw.Semantics.Economic.Price.GeneralAndOperators.art17_trade_association_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art21_gov_pricing_criteria_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art24_price_publication_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art25_adjustment_and_proposal_spec"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art26_macro_target_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art27_reserve_and_fund_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art28_price_monitoring_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art29_protective_price_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Price.PriceExecution",
+    "theorem": "CnLaw.Semantics.PriceExecution.art32_lifting_duty_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art33_inspection_competence_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art34_inspection_powers_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art35_truthful_provision_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art36_staff_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art37_public_media_supervision_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art38_reporting_system_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art42_price_marking_fine_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art43_defiance_fine_positive_iff"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art43_defiance_zero_base_undetermined"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art46_price_staff_liability_spec"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.Price.RegulationAndSupervision.art48_commencement_iff"
+  }
+]

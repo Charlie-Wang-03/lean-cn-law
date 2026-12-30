@@ -25,6 +25,12 @@
   },
   {
     "law_id": "cn_05_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.device_barrier_status"
+  },
+  {
+    "law_id": "cn_05_022",
     "article": "18",
     "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
     "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.health_iff"
@@ -64,6 +70,12 @@
     "article": "34",
     "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
     "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.role_required"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.defect_status"
   },
   {
     "law_id": "cn_05_022",
@@ -112,5 +124,11 @@
     "article": "46",
     "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
     "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.name_only_difference"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.review_comparison_status"
   }
 ]

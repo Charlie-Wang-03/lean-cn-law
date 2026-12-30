@@ -49,6 +49,12 @@
   },
   {
     "law_id": "cn_04_028",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.prohibited_transfer_status"
+  },
+  {
+    "law_id": "cn_04_028",
     "article": "40",
     "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
     "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.silence_does_not_waive_duty"

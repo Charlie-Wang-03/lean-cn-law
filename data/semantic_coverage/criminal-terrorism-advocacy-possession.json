@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "120_3",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_3_terrorism_advocacy_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_3",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_3_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_3",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_3_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_3",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_3_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_5",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_5_forced_wearing_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_5",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_5_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_6",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_6_terrorist_material_possession_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "120_6",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.TerrorismAdvocacyAndPossessionCrimes",
+    "theorem": "CnLaw.Semantics.CriminalTerrorismAdvocacyOffences.art120_6_fixed_term_bounds_iff"
+  }
+]

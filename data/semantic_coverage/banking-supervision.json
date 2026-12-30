@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_05_035",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.shareholderReview_status"
+  },
+  {
+    "law_id": "cn_05_035",
     "article": "18",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.filing_cannot_replace_approval"
@@ -21,6 +27,12 @@
     "law_id": "cn_05_035",
     "article": "22",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.decision_status"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.written_refusal"
   },
   {
@@ -28,6 +40,18 @@
     "article": "37",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.overdue_or_urgent"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.correction_status"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.combine_status"
   },
   {
     "law_id": "cn_05_035",
@@ -55,9 +79,21 @@
   },
   {
     "law_id": "cn_05_035",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.takeover_status"
+  },
+  {
+    "law_id": "cn_05_035",
     "article": "39",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.open_revocation"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.revocation_status"
   },
   {
     "law_id": "cn_05_035",
@@ -73,9 +109,21 @@
   },
   {
     "law_id": "cn_05_035",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.service_status"
+  },
+  {
+    "law_id": "cn_05_035",
     "article": "41",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.account_scope"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.accounts_status"
   },
   {
     "law_id": "cn_05_035",
@@ -88,6 +136,12 @@
     "article": "42",
     "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
     "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.city_boundary"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.investigation_status"
   },
   {
     "law_id": "cn_05_035",

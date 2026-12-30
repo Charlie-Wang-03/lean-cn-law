@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -9,13 +10,16 @@ https://www.shanghai.gov.cn/nw9771/20200906/0001-9771_681.html
 第七、八条确定衔序和编制幅度，第十五、十九条分别计算应升、应降目标。
 适用于已核实持有关衔的海关工作人员，输入为原关衔和新职务，不接受警衔。
 职务变动事由可待核。不判断实际授衔、培训合格或批准手续已完成。
+
+文末逐条机器核验投影把第七、八条列举的衔级与职务幅度、第十五条和第十九条的实际抽取记录
+分别绑定到本模块的类型化值；第七、八条抽取记录只引统领句，列举内容由同款各项提供词项。
 -/
 
 namespace CnLaw.Semantics.CustomsRank
 open CnLaw CnLaw.Organization
 
 /-- 按第七条列举顺序排列，同一等内一级高于二级。 -/
-@[legal_model] inductive Rank where
+@[legal_model, legal_non_action] inductive Rank where
   | «海关总监» | «海关副总监»
   | «一级关务监督» | «二级关务监督» | «三级关务监督»
   | «一级关务督察» | «二级关务督察» | «三级关务督察»
@@ -40,7 +44,7 @@ open CnLaw CnLaw.Organization
   | .«二级关务员» => 1
 
 @[legal_source] def art7 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_041", "2003-02-28", ⟨7, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_041", "2003-02-28", .ordinary 7, "1"⟩
   quotation := "海关关衔设下列五等十三级：
 （一）海关总监、海关副总监；
 （二）关务监督：一级、二级、三级；
@@ -81,7 +85,7 @@ theorem levels_exact (n : Nat) : (∃ r, level r = n) ↔ 1 ≤ n ∧ n ≤ 13 :
     · exact ⟨.«海关总监», rfl⟩
 
 /-- 第八条的十种职务，保留条例用语。 -/
-@[legal_model] inductive Post where
+@[legal_model, legal_non_action] inductive Post where
   | «署级正职» | «署级副职» | «局级正职» | «局级副职» | «处级正职» | «处级副职»
   | «科级正职» | «科级副职» | «科员职» | «办事员职»
   deriving DecidableEq, Repr
@@ -100,7 +104,7 @@ theorem levels_exact (n : Nat) : (∃ r, level r = n) ↔ 1 ≤ n ∧ n ≤ 13 :
   | .«办事员职» => (.«二级关务员», .«二级关务督办»)
 
 @[legal_source] def art8 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_041", "2003-02-28", ⟨8, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_041", "2003-02-28", .ordinary 8, "1"⟩
   quotation := "海关工作人员实行下列职务等级编制关衔：
 （一）署级正职：海关总监；
 （二）署级副职：海关副总监；
@@ -145,7 +149,7 @@ theorem single_rank_iff (p : Post) :
   assess (level old < level (band p).1) promoted (band p).1
 
 @[legal_source] def art15 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_041", "2003-02-28", ⟨15, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_041", "2003-02-28", .ordinary 15, "1"⟩
   quotation := "海关工作人员提升职务，其关衔低于新任职务等级编制关衔的最低关衔的，应当晋升至新任职务等级编制关衔的最低关衔。"
 
 @[legal_model] def promotionModel : LegalModel (Rank → Post → FactStatus → Duty Rank) :=
@@ -177,7 +181,7 @@ theorem raise_pending_iff (r : Rank) (p : Post) (f : FactStatus) :
   assess (level (band p).2 < level old) reassignedForIncompetence ⟨(band p).2, old⟩
 
 @[legal_source] def art19 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_041", "2003-02-28", ⟨19, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_041", "2003-02-28", .ordinary 19, "1"⟩
   quotation := "海关工作人员因不胜任现任职务被调任下级职务的，其关衔高于新任职务等级编制关衔的最高关衔的，应当降级至新任职务等级编制关衔的最高关衔。关衔降级的批准权限与原关衔的批准权限相同。"
 
 /-- 两种调整共用相同的事实判定，保留各自不同的法律后果。 -/
@@ -234,5 +238,224 @@ example : lowerToCeiling .«三级关务督察» .«科级正职» .established 
 example : lowerToCeiling .«一级关务督察» .«科级正职» .negated = .inactive ∧
     lowerToCeiling .«一级关务督察» .«科级正职» .undetermined = .pending ∧
     raiseToFloor .«一级关务员» .«科级正职» .established = .required .«二级关务督办» := by decide
+
+/-! ## 第七、八条列举的类型化词项
+
+第七条五项与第八条十项逐项映射到 `Rank` 与 `(Post, 最低衔, 最高衔)`，
+并证明映射值与 `level`、`band` 的计算结果一致。 -/
+
+@[legal_model] def art7RankListModel : LegalModel (List Rank) :=
+  art7.literalModel
+    "第七条五项依次列明十三级关衔，顺序即由高到低。"
+    "仅绑定第七条明列的十三级，不含警衔或其他称号。"
+    [.«海关总监», .«海关副总监»,
+     .«一级关务监督», .«二级关务监督», .«三级关务监督»,
+     .«一级关务督察», .«二级关务督察», .«三级关务督察»,
+     .«一级关务督办», .«二级关务督办», .«三级关务督办»,
+     .«一级关务员», .«二级关务员»]
+
+@[legal_model] def art7RankListMapping : LegalModel.EnumerationMapping art7RankListModel :=
+  art7RankListModel.mapEntries
+    [("海关总监、海关副总监", [.«海关总监», .«海关副总监»]),
+     ("关务监督：一级、二级、三级", [.«一级关务监督», .«二级关务监督», .«三级关务监督»]),
+     ("关务督察：一级、二级、三级", [.«一级关务督察», .«二级关务督察», .«三级关务督察»]),
+     ("关务督办：一级、二级、三级", [.«一级关务督办», .«二级关务督办», .«三级关务督办»]),
+     ("关务员：一级、二级", [.«一级关务员», .«二级关务员»])]
+
+/-- 第七条列举顺序与 `level` 由高到低逐一对应，十三级无遗漏。 -/
+theorem art7_list_levels :
+    art7RankListModel.expected.map level = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1] := by
+  decide
+
+theorem art7_list_complete (r : Rank) : r ∈ art7RankListModel.expected := by
+  cases r <;> decide
+
+@[legal_model] def art8BandListModel : LegalModel (List (Post × Rank × Rank)) :=
+  art8.literalModel
+    "第八条十项逐项列明职务及其编制关衔的最低、最高衔，单列一衔时两端相同。"
+    "原文按由高到低书写幅度，类型化值按最低、最高排列，与 `band` 一致。"
+    [(.«署级正职», .«海关总监», .«海关总监»),
+     (.«署级副职», .«海关副总监», .«海关副总监»),
+     (.«局级正职», .«二级关务监督», .«一级关务监督»),
+     (.«局级副职», .«三级关务监督», .«二级关务监督»),
+     (.«处级正职», .«二级关务督察», .«三级关务监督»),
+     (.«处级副职», .«三级关务督察», .«一级关务督察»),
+     (.«科级正职», .«二级关务督办», .«二级关务督察»),
+     (.«科级副职», .«三级关务督办», .«三级关务督察»),
+     (.«科员职», .«一级关务员», .«一级关务督办»),
+     (.«办事员职», .«二级关务员», .«二级关务督办»)]
+
+@[legal_model] def art8BandListMapping : LegalModel.EnumerationMapping art8BandListModel :=
+  art8BandListModel.mapAtoms
+    [("署级正职：海关总监", (.«署级正职», .«海关总监», .«海关总监»)),
+     ("署级副职：海关副总监", (.«署级副职», .«海关副总监», .«海关副总监»)),
+     ("局级正职：一级关务监督至二级关务监督", (.«局级正职», .«二级关务监督», .«一级关务监督»)),
+     ("局级副职：二级关务监督至三级关务监督", (.«局级副职», .«三级关务监督», .«二级关务监督»)),
+     ("处级正职：三级关务监督至二级关务督察", (.«处级正职», .«二级关务督察», .«三级关务监督»)),
+     ("处级副职：一级关务督察至三级关务督察", (.«处级副职», .«三级关务督察», .«一级关务督察»)),
+     ("科级正职：二级关务督察至二级关务督办", (.«科级正职», .«二级关务督办», .«二级关务督察»)),
+     ("科级副职：三级关务督察至三级关务督办", (.«科级副职», .«三级关务督办», .«三级关务督察»)),
+     ("科员职：一级关务督办至一级关务员", (.«科员职», .«一级关务员», .«一级关务督办»)),
+     ("办事员职：二级关务督办至二级关务员", (.«办事员职», .«二级关务员», .«二级关务督办»))]
+
+/-- 第八条逐项映射恰为 `band` 的图像：每一职务恰有一项，且两端与 `band` 相同。 -/
+theorem art8_list_iff_band (p : Post) (b : Rank × Rank) :
+    (p, b) ∈ art8BandListModel.expected ↔ band p = b := by
+  cases p <;> rcases b with ⟨lo, hi⟩ <;> cases lo <;> cases hi <;> decide
+
+/-! ## 逐条机器核验投影（第七、八、十五、十九条） -/
+
+/-- 第七、八条统领句与第十五、十九条实际抽取记录的逐句承载项。 -/
+@[legal_model, legal_non_action] inductive AdjustmentNormClause where
+  | art7Intro
+  | art8Intro
+  | art15p1Raise
+  | art19p1Lower
+  | art19p1Approval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art7IntroTextModel : LegalModel (List AdjustmentNormClause) :=
+  art7.literalModel
+    "第七条统领句设定五等十三级，具体等级由同款五项列明。"
+    "仅映射统领句原文，各项内容由 `art7RankListMapping` 映射。"
+    [.art7Intro]
+
+@[legal_model] def art7IntroTextMapping : LegalModel.EnumerationMapping art7IntroTextModel :=
+  art7IntroTextModel.mapSingleExplicit "海关关衔设下列五等十三级" [.art7Intro]
+
+/-- 抽取记录只引统领句，列举内容在事项字段中，由同款五项提供词项。 -/
+@[legal_model] def art7IntroModel : LegalModel (List Rank) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_041", "2003-02-28"⟩ (.ordinary 7) "1"
+    "海关关衔设下列五等十三级：").literalModel
+    "第七条统领句所设五等十三级，依同款五项展开为十三级关衔。"
+    "仅核对第七条第1款抽取记录的事项字段，各项词项取自同款完整原文。"
+    [.«海关总监», .«海关副总监»,
+     .«一级关务监督», .«二级关务监督», .«三级关务监督»,
+     .«一级关务督察», .«二级关务督察», .«三级关务督察»,
+     .«一级关务督办», .«二级关务督办», .«三级关务督办»,
+     .«一级关务员», .«二级关务员»]
+    (methods := [.literal, .systematic])
+    (supporting := [.related art7 "同款五项列明五等十三级的具体关衔。"])
+
+@[legal_model] def art7IntroMapping : LegalModel.EnumerationMapping art7IntroModel :=
+  art7IntroModel.mapEntries
+    [("海关总监、海关副总监", [.«海关总监», .«海关副总监»]),
+     ("关务监督：一级、二级、三级", [.«一级关务监督», .«二级关务监督», .«三级关务监督»]),
+     ("关务督察：一级、二级、三级", [.«一级关务督察», .«二级关务督察», .«三级关务督察»]),
+     ("关务督办：一级、二级、三级", [.«一级关务督办», .«二级关务督办», .«三级关务督办»]),
+     ("关务员：一级、二级", [.«一级关务员», .«二级关务员»])]
+
+@[norm_projection] def art7IntroProjection : LegalModel.EnumerationProjection art7IntroModel :=
+  art7IntroMapping.statement .composition "海关关衔"
+    (decode := art7IntroMapping.decodeStrippedSplit "；" (dropPre := "设下列五等十三级："))
+    (quantityConstraint := some "五等十三级")
+    (wrongStatements :=
+      ["设下列五等十三级：海关总监、海关副总监；关务监督：一级、二级、三级；关务督察：一级、二级、三级；关务督办：一级、二级、三级"])
+
+@[legal_model] def art8IntroTextModel : LegalModel (List AdjustmentNormClause) :=
+  art8.literalModel
+    "第八条统领句规定海关工作人员实行职务等级编制关衔，具体幅度由同款十项列明。"
+    "仅映射统领句原文，各项内容由 `art8BandListMapping` 映射。"
+    [.art8Intro]
+
+@[legal_model] def art8IntroTextMapping : LegalModel.EnumerationMapping art8IntroTextModel :=
+  art8IntroTextModel.mapSingleExplicit "海关工作人员实行下列职务等级编制关衔" [.art8Intro]
+
+/-- 抽取记录只引统领句，十项幅度在事项字段中，由同款十项提供词项。 -/
+@[legal_model] def art8IntroModel : LegalModel (List (Post × Rank × Rank)) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_041", "2003-02-28"⟩ (.ordinary 8) "1"
+    "海关工作人员实行下列职务等级编制关衔：").literalModel
+    "第八条统领句所称职务等级编制关衔，依同款十项展开为职务与最低、最高衔。"
+    "仅核对第八条第1款抽取记录的事项字段，各项词项取自同款完整原文。"
+    [(.«署级正职», .«海关总监», .«海关总监»),
+     (.«署级副职», .«海关副总监», .«海关副总监»),
+     (.«局级正职», .«二级关务监督», .«一级关务监督»),
+     (.«局级副职», .«三级关务监督», .«二级关务监督»),
+     (.«处级正职», .«二级关务督察», .«三级关务监督»),
+     (.«处级副职», .«三级关务督察», .«一级关务督察»),
+     (.«科级正职», .«二级关务督办», .«二级关务督察»),
+     (.«科级副职», .«三级关务督办», .«三级关务督察»),
+     (.«科员职», .«一级关务员», .«一级关务督办»),
+     (.«办事员职», .«二级关务员», .«二级关务督办»)]
+    (methods := [.literal, .systematic])
+    (supporting := [.related art8 "同款十项列明各职务等级的编制关衔幅度。"])
+
+@[legal_model] def art8IntroMapping : LegalModel.EnumerationMapping art8IntroModel :=
+  art8IntroModel.mapAtoms
+    [("署级正职：海关总监", (.«署级正职», .«海关总监», .«海关总监»)),
+     ("署级副职：海关副总监", (.«署级副职», .«海关副总监», .«海关副总监»)),
+     ("局级正职：一级关务监督至二级关务监督", (.«局级正职», .«二级关务监督», .«一级关务监督»)),
+     ("局级副职：二级关务监督至三级关务监督", (.«局级副职», .«三级关务监督», .«二级关务监督»)),
+     ("处级正职：三级关务监督至二级关务督察", (.«处级正职», .«二级关务督察», .«三级关务监督»)),
+     ("处级副职：一级关务督察至三级关务督察", (.«处级副职», .«三级关务督察», .«一级关务督察»)),
+     ("科级正职：二级关务督察至二级关务督办", (.«科级正职», .«二级关务督办», .«二级关务督察»)),
+     ("科级副职：三级关务督察至三级关务督办", (.«科级副职», .«三级关务督办», .«三级关务督察»)),
+     ("科员职：一级关务督办至一级关务员", (.«科员职», .«一级关务员», .«一级关务督办»)),
+     ("办事员职：二级关务督办至二级关务员", (.«办事员职», .«二级关务员», .«二级关务督办»))]
+
+@[norm_projection] def art8IntroProjection : LegalModel.EnumerationProjection art8IntroModel :=
+  art8IntroMapping.statement .other "海关工作人员"
+    (decode := art8IntroMapping.decodeStrippedSplit "；" (dropPre := "实行职务等级编制关衔，具体对应关系为："))
+    (wrongStatements :=
+      ["实行职务等级编制关衔，具体对应关系为：署级正职：海关总监；署级副职：海关副总监；局级正职：一级关务监督至二级关务监督；局级副职：二级关务监督至三级关务监督；处级正职：三级关务监督至二级关务督察；处级副职：一级关务督察至三级关务督察；科级正职：二级关务督察至二级关务督办；科级副职：三级关务督察至三级关务督办；科员职：一级关务督办至一级关务员"])
+
+/-- 两个统领句投影的类型化值与第七、八条完整原文映射值相同。 -/
+theorem intro_models_agree :
+    art7IntroModel.expected = art7RankListModel.expected ∧
+    art8IntroModel.expected = art8BandListModel.expected := ⟨rfl, rfl⟩
+
+@[legal_model] def art15p1Model : LegalModel (List AdjustmentNormClause) :=
+  art15.literalModel
+    "提升职务且原关衔低于新职最低关衔时，应当晋升至该最低关衔。"
+    "仅核对第十五条第1款，应达目标由 `raiseToFloor` 计算。"
+    [.art15p1Raise]
+
+@[legal_model] def art15p1Mapping : LegalModel.EnumerationMapping art15p1Model :=
+  art15p1Model.mapSingleExplicit
+    "海关工作人员提升职务，其关衔低于新任职务等级编制关衔的最低关衔的，应当晋升至新任职务等级编制关衔的最低关衔"
+    [.art15p1Raise]
+
+@[norm_projection] def art15p1Projection : LegalModel.EnumerationProjection art15p1Model :=
+  art15p1Mapping.statement .duty "海关工作人员"
+    (decode := art15p1Mapping.decodeExact
+      "提升职务时，关衔低于新任职务等级编制关衔的最低关衔的，应当晋升至新任职务等级编制关衔的最低关衔"
+      "海关工作人员提升职务，其关衔低于新任职务等级编制关衔的最低关衔的，应当晋升至新任职务等级编制关衔的最低关衔")
+    (prerequisites := ["提升职务", "关衔低于新任职务等级编制关衔的最低关衔"])
+    (proceduralTiming := some "提升职务时")
+
+@[legal_model] def art19p1LowerModel : LegalModel (List AdjustmentNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_041", "2003-02-28"⟩ (.ordinary 19) "1"
+    "海关工作人员因不胜任现任职务被调任下级职务的，其关衔高于新任职务等级编制关衔的最高关衔的，应当降级至新任职务等级编制关衔的最高关衔。").literalModel
+    "因不胜任被调任下级职务且原关衔高于新职最高关衔时，应当降级至该最高关衔。"
+    "仅核对第十九条第1款第一句，目标由 `lowerToCeiling` 计算。"
+    [.art19p1Lower]
+
+@[legal_model] def art19p1LowerMapping : LegalModel.EnumerationMapping art19p1LowerModel :=
+  art19p1LowerModel.mapSingleExplicit
+    "海关工作人员因不胜任现任职务被调任下级职务的，其关衔高于新任职务等级编制关衔的最高关衔的，应当降级至新任职务等级编制关衔的最高关衔"
+    [.art19p1Lower]
+
+@[norm_projection] def art19p1LowerProjection : LegalModel.EnumerationProjection art19p1LowerModel :=
+  art19p1LowerMapping.statement .duty "因不胜任现任职务被调任下级职务的海关工作人员"
+    (decode := art19p1LowerMapping.decodeExact
+      "关衔高于新任职务等级编制关衔的最高关衔的，应当降级至新任职务等级编制关衔的最高关衔"
+      "海关工作人员因不胜任现任职务被调任下级职务的，其关衔高于新任职务等级编制关衔的最高关衔的，应当降级至新任职务等级编制关衔的最高关衔")
+    (prerequisites := ["因不胜任现任职务被调任下级职务", "关衔高于新任职务等级编制关衔的最高关衔"])
+
+@[legal_model] def art19p1ApprovalModel : LegalModel (List AdjustmentNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_041", "2003-02-28"⟩ (.ordinary 19) "1"
+    "关衔降级的批准权限与原关衔的批准权限相同。").literalModel
+    "第十九条降级的批准权限按原关衔确定。"
+    "仅核对第十九条第1款第二句，`Reduction.approvalBasis` 保留原关衔。"
+    [.art19p1Approval]
+
+@[legal_model] def art19p1ApprovalMapping : LegalModel.EnumerationMapping art19p1ApprovalModel :=
+  art19p1ApprovalModel.mapSingleExplicit "关衔降级的批准权限与原关衔的批准权限相同" [.art19p1Approval]
+
+@[norm_projection] def art19p1ApprovalProjection : LegalModel.EnumerationProjection art19p1ApprovalModel :=
+  art19p1ApprovalMapping.statement .procedure "关衔降级批准机关"
+    (decode := art19p1ApprovalMapping.decodeExact
+      "关衔降级的批准权限与原关衔的批准权限相同"
+      "关衔降级的批准权限与原关衔的批准权限相同")
 
 end CnLaw.Semantics.CustomsRank

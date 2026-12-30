@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.complaint_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.protection_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.individual_request_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.outstanding_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.response_pending"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.group_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unit_only"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.direct_exists"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.assistance_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.aid_excluded"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_without_aid"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unmet_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.complaint_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.advocate_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.handling_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.support_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.group_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.access_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.direct_negated"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityRehabSecurity.RightsRelief.unmet_negated"
+  }
+]

@@ -7,6 +7,18 @@
   },
   {
     "law_id": "cn_05_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.art2_goods_complete"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.art2p2_products_match_pred"
+  },
+  {
+    "law_id": "cn_05_010",
     "article": "22",
     "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
     "theorem": "CnLaw.Semantics.TobaccoMonopoly.breach22_iff"

@@ -314,6 +314,23 @@ theorem art41p2_security_subjects_complete (s : SecuritySubject) :
     | .undetermined => .undetermined
   listed.and (f.isUnit.and (f.holds.or f.operates))
 
+/-- 单位持有或营运列举对象即负安保义务，对象待核时仍可由主体或行为明确不符排除。 -/
+theorem securityDuty_status (f : SecurityFact) :
+    securityDuty f =
+      let actor := f.isUnit.and (f.holds.or f.operates)
+      match f.subject with
+      | .applies _ => actor
+      | .excluded => .negated
+      | .undetermined => if actor = .negated then .negated else .undetermined := by
+  obtain ⟨subject, u, h, o⟩ := f
+  cases subject with
+  | applies s => cases s <;> simp [securityDuty, art41p2SecuritySubjects, FactStatus.ofBool,
+      FactStatus.established_and]
+  | excluded => rfl
+  | undetermined =>
+    simp only [securityDuty]
+    cases u.and (h.or o) <;> rfl
+
 @[legal_model] def art41p2Binding : LegalModel (SecurityFact → FactStatus) :=
   ⟨{ source := art41p2Source
      methods := [.literal]

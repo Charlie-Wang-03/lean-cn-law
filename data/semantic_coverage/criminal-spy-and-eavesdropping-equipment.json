@@ -1,0 +1,7 @@
+[
+  {"law_id": "cn_08_001", "article": "283", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes", "theorem": "CnLaw.Semantics.CriminalSpyAndEavesdroppingEquipment.art283_1_elements_iff"},
+  {"law_id": "cn_08_001", "article": "283", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes", "theorem": "CnLaw.Semantics.CriminalSpyAndEavesdroppingEquipment.art283_1_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "283", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes", "theorem": "CnLaw.Semantics.CriminalSpyAndEavesdroppingEquipment.art283_1_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "283", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes", "theorem": "CnLaw.Semantics.CriminalSpyAndEavesdroppingEquipment.art283_1_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "283", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.SpyAndEavesdroppingEquipmentCrimes", "theorem": "CnLaw.Semantics.CriminalSpyAndEavesdroppingEquipment.art283_2_unit_crime_rule_iff"}
+]

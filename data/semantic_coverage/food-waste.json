@@ -52,5 +52,53 @@
     "article": "29",
     "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
     "theorem": "CnLaw.Semantics.FoodWaste.implementation_boundary"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.delivery_criteria"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.reminder_routes"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.page_effect"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.reminder_disagreement"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.excess_action"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.excess_range"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.production_status"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.production_first"
   }
 ]

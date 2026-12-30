@@ -12,9 +12,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import declaration_impact as graph
 import benchmark_declaration_shadow as shadow
+import benchmark_declaration_holdout as holdout
 
 
 class KernelTests(unittest.TestCase):
+    def test_live_auditor_and_frozen_traces_match_the_replay_bridge(self):
+        self.assertEqual(graph.rt.protocol(), holdout.frozen.REPLAY_PROTOCOL)
+        self.assertEqual(graph.spec.digest(dict(holdout.frozen.traces())), holdout.TRACES)
+
     def test_proof_edge_predicts_real_failure_before_recompilation(self):
         # Neither the theorem statement nor its consumer source changes.
         rule = "namespace Probe\ndef limit : Nat := {}\ndef unrelated : Nat := {}\nend Probe\n"

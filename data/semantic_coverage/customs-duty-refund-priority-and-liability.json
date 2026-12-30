@@ -1,0 +1,902 @@
+[
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_refund_permission_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_refund_permission_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_refund_permission_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_refund_permission_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_refund_permission_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_written_application_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_written_application_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_written_application_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_written_application_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_written_application_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_customs_verification_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_customs_verification_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_customs_verification_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_customs_verification_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_customs_verification_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_taxpayer_refund_procedure_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_taxpayer_refund_procedure_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_taxpayer_refund_procedure_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_taxpayer_refund_procedure_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_taxpayer_refund_procedure_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_other_law_refund_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_other_law_refund_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_other_law_refund_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_other_law_refund_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art52_other_law_refund_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art53_interest_on_refund_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art53_interest_on_refund_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art53_interest_on_refund_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art53_interest_on_refund_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art53_interest_on_refund_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art54_anti_circumvention_power_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art54_anti_circumvention_power_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art54_anti_circumvention_power_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art54_anti_circumvention_power_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_taxpayer_name_joint_liability_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_taxpayer_name_joint_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_taxpayer_name_joint_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_broker_name_joint_liability_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_broker_name_joint_liability_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_broker_name_joint_liability_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_broker_name_joint_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art55_broker_name_joint_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art56_custody_loss_tax_liability_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art56_custody_loss_tax_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art56_custody_loss_tax_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_split_report_and_settlement_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_split_report_and_settlement_components_distinct"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_split_report_and_settlement_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_split_report_and_settlement_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_succession_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_succession_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_merger_succession_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_split_joint_liability_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_split_joint_liability_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_split_joint_liability_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_supervision_restructuring_report_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_supervision_restructuring_report_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_supervision_restructuring_report_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_supervision_restructuring_report_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_supervision_restructuring_report_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_restructuring_payment_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_restructuring_payment_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_restructuring_payment_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_restructuring_payment_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_preference_continuation_procedure_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_preference_continuation_procedure_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_preference_continuation_procedure_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_preference_continuation_procedure_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_preference_continuation_procedure_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_pre_liquidation_report_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_pre_liquidation_report_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_pre_liquidation_report_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_pre_liquidation_report_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_pre_liquidation_report_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_customs_clearance_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_customs_clearance_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_customs_clearance_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_customs_clearance_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art57_customs_clearance_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_unsecured_claims_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_unsecured_claims_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_unsecured_claims_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_unsecured_claims_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_unsecured_claims_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_mortgage_pledge_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_mortgage_pledge_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_mortgage_pledge_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_mortgage_pledge_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_mortgage_pledge_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_penalties_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_penalties_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_penalties_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art58_priority_over_penalties_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_remittance_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_remittance_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_remittance_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_remittance_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_remittance_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_refund_procedure_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_refund_procedure_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_refund_procedure_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_refund_procedure_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art59_treasury_refund_procedure_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_rmb_calculation_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_rmb_calculation_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_rmb_calculation_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_rmb_calculation_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_rmb_calculation_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_foreign_currency_conversion_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_foreign_currency_conversion_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_foreign_currency_conversion_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_foreign_currency_conversion_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_foreign_currency_conversion_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_exchange_rate_definition_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_exchange_rate_definition_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_exchange_rate_definition_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_exchange_rate_definition_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art60_exchange_rate_definition_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_information_query_power_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_information_query_power_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_information_query_power_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_information_query_power_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_information_query_power_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_assistance_duty_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_assistance_duty_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_assistance_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_assistance_duty_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_assistance_duty_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_purpose_limitation_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_purpose_limitation_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_purpose_limitation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_purpose_limitation_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art61_purpose_limitation_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art62_warning_and_fine_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art62_warning_and_fine_components_distinct"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art62_warning_and_fine_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art62_warning_and_fine_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art63_evasion_of_recovery_fine_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art63_evasion_of_recovery_fine_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art63_evasion_of_recovery_fine_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art63_evasion_of_recovery_fine_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art64_withholding_agent_fine_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art64_withholding_agent_fine_components_distinct"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art64_withholding_agent_fine_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art64_withholding_agent_fine_provision_article"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_states"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_established_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_negated_iff"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_gate_undetermined_witness"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RefundPriorityAndLiability.art65_residual_penalty_referral_provision_article"
+  }
+]

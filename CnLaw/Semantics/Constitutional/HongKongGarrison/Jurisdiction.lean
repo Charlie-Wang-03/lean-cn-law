@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -24,11 +25,11 @@ open CnLaw CnLaw.Organization
 /-! ## 第 7 条：装备物资与持证执行职务人员、车辆免受检查、搜查和扣押 -/
 
 @[legal_source] def art7p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 7, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 7, "1"⟩
   quotation := "香港驻军的飞行器、舰船等武器装备和物资以及持有香港驻军制发的证件或者证明文件的执行职务的人员和车辆，不受香港特别行政区执法人员检查、搜查和扣押。"
 
 @[legal_source] def art7p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 7, "2"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 7, "2"⟩
   quotation := "香港驻军和香港驻军人员并享有在香港特别行政区实施的法律规定的其他权利和豁免。"
 
 /-- 第 7 条第 1 款所列三类免受检查、搜查和扣押的对象类别。 -/
@@ -66,6 +67,16 @@ open CnLaw CnLaw.Organization
   | some .weaponsAndSupplies => .established
   | some .personnel | some .vehicle => onDuty.and holdsGarrisonCertificate
   | none => .undetermined
+
+/-- 武器装备和物资直接免检，人员车辆须执行职务并持证，对象不明时待核。 -/
+theorem inspection_status (t : Option EnforcementTarget) (duty certificate : FactStatus) :
+    exemptFromHksarInspection t duty certificate =
+      if t.isNone then .undetermined
+      else if t = some .weaponsAndSupplies then .established
+      else if duty = .negated ∨ certificate = .negated then .negated
+      else if duty = .established ∧ certificate = .established then .established
+      else .undetermined := by
+  rcases t with _ | (_ | _ | _) <;> cases duty <;> cases certificate <;> decide
 
 @[legal_model] def art7ExemptionBinding :
     LegalModel (Option EnforcementTarget → FactStatus → FactStatus → FactStatus) :=
@@ -106,15 +117,15 @@ example : exemptFromHksarInspection (some .vehicle) .negated .established = .neg
 /-! ## 第 20 条：刑事管辖划分、双方协商移交与共同被告分案 -/
 
 @[legal_source] def art20p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 20, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 20, "1"⟩
   quotation := "香港驻军人员犯罪的案件由军事司法机关管辖；但是，香港驻军人员非执行职务的行为，侵犯香港居民、香港驻军以外的其他人的人身权、财产权以及其他违反香港特别行政区法律构成犯罪的案件，由香港特别行政区法院以及有关的执法机关管辖。"
 
 @[legal_source] def art20p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 20, "2"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 20, "2"⟩
   quotation := "军事司法机关和香港特别行政区法院以及有关的执法机关对各自管辖的香港驻军人员犯罪的案件，如果认为由对方管辖更为适宜，经双方协商一致后，可以移交对方管辖。"
 
 @[legal_source] def art20p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 20, "3"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 20, "3"⟩
   quotation := "军事司法机关管辖的香港驻军人员犯罪的案件中，涉及的被告人中的香港居民、香港驻军人员以外的其他人，由香港特别行政区法院审判。"
 
 /-- 第 20 条第 1 款明列的两类刑事管辖机关。 -/
@@ -203,6 +214,13 @@ example : exemptFromHksarInspection (some .vehicle) .negated .established = .neg
     (militaryJurisdictionCase nonGarrisonDefendant : FactStatus) : FactStatus :=
   militaryJurisdictionCase.and nonGarrisonDefendant
 
+/-- 军事司法机关管辖的案件中，非驻军被告由香港法院审判，任一要件排除即不适用本款。 -/
+theorem co_defendant_status (military outsider : FactStatus) :
+    coDefendantTriedByHksarCourt military outsider =
+      if military = .established ∧ outsider = .established then .established
+      else if military = .negated ∨ outsider = .negated then .negated else .undetermined := by
+  cases military <;> cases outsider <;> decide
+
 @[legal_model] def art20p3Binding : LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art20p3
      methods := [.literal]
@@ -253,7 +271,7 @@ example : transferredCriminalForum (some .militaryJudicialOrgans) .established .
 /-! ## 第 21 条：拘捕后移交香港驻军羁押与第 20 条管辖衔接 -/
 
 @[legal_source] def art21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 21, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 21, "1"⟩
   quotation := "香港特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是香港驻军人员的，应当移交香港驻军羁押。被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。"
 
 /-- 第 21 条：香港特区执法人员依法拘捕的涉嫌犯罪人员，查明系香港驻军人员时应当移交香港驻军羁押。 -/
@@ -289,7 +307,7 @@ example : mustHandOverToGarrisonCustody .established .undetermined = .undetermin
 /-! ## 第 22 条：香港特区法院判处自由刑的执行地点与协商例外 -/
 
 @[legal_source] def art22p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 22, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 22, "1"⟩
   quotation := "香港驻军人员被香港特别行政区法院判处剥夺或者限制人身自由的刑罚的，依照香港特别行政区的法律规定送交执行；但是，香港特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外。"
 
 /-- 第 22 条明列的两种刑罚执行地点路径。 -/
@@ -358,11 +376,11 @@ example : penaltyExecutionVenue .negated .negated = none := by decide
 /-! ## 第 23 条与第 26 条：民事侵权管辖二分、损害赔偿准据法与国家行为豁免 -/
 
 @[legal_source] def art23p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 23, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
   quotation := "香港驻军人员违反香港特别行政区的法律，侵害香港居民、香港驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。香港驻军人员非执行职务的行为引起的民事侵权案件，由香港特别行政区法院管辖；执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用香港特别行政区法律。"
 
 @[legal_source] def art26p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 26, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 26, "1"⟩
   quotation := "香港驻军的国防等国家行为不受香港特别行政区法院管辖。"
 
 /-- 第 23 条明列的民事侵权诉讼两类管辖法院。 -/
@@ -408,6 +426,14 @@ example : penaltyExecutionVenue .negated .negated = none := by decide
 @[legal_model] def onDutyTortDamagesApplyHksarLaw
     (qualifyingTort unwillingOrFailedMediation onDuty : FactStatus) : FactStatus :=
   (qualifyingTort.and unwillingOrFailedMediation).and onDuty
+
+/-- 在模型的起诉路径内，侵权、不愿协商调解或未果及执行职务三项共同决定赔偿适用香港法的结论。 -/
+theorem damages_status (tort unresolved duty : FactStatus) :
+    onDutyTortDamagesApplyHksarLaw tort unresolved duty =
+      if tort = .negated ∨ unresolved = .negated ∨ duty = .negated then .negated
+      else if tort = .established ∧ unresolved = .established ∧ duty = .established
+      then .established else .undetermined := by
+  cases tort <;> cases unresolved <;> cases duty <;> decide
 
 @[legal_model] def art23Binding :
     LegalModel ((FactStatus → FactStatus → FactStatus → Option TortForum) ×
@@ -458,7 +484,7 @@ example : tortJurisdiction .established .established .undetermined = none := by 
 /-! ## 第 24 条：合同纠纷的协商调解、书面仲裁与法院诉讼顺序 -/
 
 @[legal_source] def art24p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 24, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 24, "1"⟩
   quotation := "香港驻军的机关或者单位在香港特别行政区与香港居民、香港驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向香港特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。"
 
 /-- 第 24 条在协商、调解以外明列的三类正式争议解决路径。 -/
@@ -549,7 +575,7 @@ example : contractDisputeRoute .established .established .negated .undetermined 
 /-! ## 第 25 条：驻军证明文件的证据效力与反证推翻 -/
 
 @[legal_source] def art25p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 25, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 25, "1"⟩
   quotation := "在香港特别行政区法院的诉讼活动中，香港驻军对香港驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外。"
 
 /-- 第 25 条：香港驻军在特区法院诉讼中就驻军人员身份、执行职务行为等事实发出的证明文件，在相反证据未成立时为有效证据。 -/
@@ -585,7 +611,7 @@ example : garrisonCertificateValid .established .established .undetermined = .un
 /-! ## 第 27 条：判决履行义务与禁止对驻军财产强制执行的非对称结构 -/
 
 @[legal_source] def art27p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_030", "1997-07-01", 27, "1"⟩
+  provision := ⟨.registered "cn_02_030", "1996-12-30", .ordinary 27, "1"⟩
   quotation := "香港特别行政区法院作出的判决、裁定涉及香港驻军的机关或者单位的财产执行的，香港驻军的机关或者单位必须履行；但是，香港特别行政区法院不得对香港驻军的武器装备、物资和其他财产实施强制执行。"
 
 /-- 第 27 条前段：香港特区法院裁判涉及驻军机关或单位财产执行的，该机关或单位负有履行义务。 -/
@@ -630,5 +656,446 @@ theorem art27_compulsory_execution_not_barred_iff (isGarrisonProp : FactStatus) 
   cases isGarrisonProp <;> decide
 
 example : hksarCompulsoryExecutionBarredByArt27 .negated = .negated := by decide
+
+/-! ## NormVerify 规范映射与结构化对照投影（第 7、20–27 条）
+
+本节将本模块所覆盖条款与 `CnLawNational.N.Constitutional.S030` 逐条对照：
+- **第 20 条第 2 款（`i_32[0]`）**：上游结构化字段遗漏「对各自管辖的香港驻军人员犯罪的案件」之适用范围限定，故将投影收窄至后半句移交条件规则，并为前半句保留未投影的逐字原文映射（如实保持 `partial`）；
+- **第 23 条（`i_36[3]`）**：上游结构化字段仅抽取最高人民法院管辖，遗漏「侵权行为的损害赔偿适用香港特别行政区法律」之准据法规则，故将投影收窄至管辖分句，并为损害赔偿准据法分句保留未投影的逐字原文映射（如实保持 `partial`）。
+-/
+
+section NormVerifyProjections
+
+open CnLaw.LawSource CnLaw.LegalModel
+
+/-- 本模块 NormVerify 逐条对照的条款切面枚举。 -/
+@[legal_model, legal_non_action] inductive JurisdictionNormClause where
+  | art7p1Exemption
+  | art7p2OtherRights
+  | art20p1CriminalJurisdiction
+  | art20p2ScopeText
+  | art20p2Transfer
+  | art20p3CoDefendant
+  | art21p1CustodyHandover
+  | art21p1JurisdictionRef
+  | art22p1Execution
+  | art23p1Mediation
+  | art23p1Litigation
+  | art23p1HksarJurisdiction
+  | art23p1SpcJurisdiction
+  | art23p1DamagesLawText
+  | art24p1Mediation
+  | art24p1Arbitration
+  | art24p1Litigation
+  | art25p1Certificate
+  | art26p1ActOfState
+  | art27p1Comply
+  | art27p1NoExecution
+  deriving DecidableEq, Repr
+
+@[legal_model] def art7p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  art7p1.literalModel
+    "第 7 条第 1 款规定香港驻军武器装备物资以及持证执行职务的人员和车辆免受检查、搜查和扣押。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_7`。"
+    [.art7p1Exemption]
+
+@[legal_model] def art7p1NormMapping : EnumerationMapping art7p1NormModel :=
+  art7p1NormModel.mapSingleExplicit
+    "香港驻军的飞行器、舰船等武器装备和物资以及持有香港驻军制发的证件或者证明文件的执行职务的人员和车辆，不受香港特别行政区执法人员检查、搜查和扣押。"
+    [.art7p1Exemption]
+
+@[norm_projection] def art7p1NormProjection : EnumerationProjection art7p1NormModel :=
+  EnumerationProjection.statement .exemption
+    "香港驻军的飞行器、舰船等武器装备和物资以及持有香港驻军制发的证件或者证明文件的执行职务的人员和车辆"
+    (art7p1NormMapping.decodeExact
+      "不受香港特别行政区执法人员检查、搜查和扣押"
+      "香港驻军的飞行器、舰船等武器装备和物资以及持有香港驻军制发的证件或者证明文件的执行职务的人员和车辆，不受香港特别行政区执法人员检查、搜查和扣押。")
+    (wrongActors := ["香港特别行政区执法人员"])
+
+@[legal_model] def art7p2NormModel : LegalModel (List JurisdictionNormClause) :=
+  art7p2.literalModel
+    "第 7 条第 2 款保留香港驻军及人员依在香港特区实施的法律享有的其他权利和豁免。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_8`。"
+    [.art7p2OtherRights]
+
+@[legal_model] def art7p2NormMapping : EnumerationMapping art7p2NormModel :=
+  art7p2NormModel.mapSingleExplicit
+    "香港驻军和香港驻军人员并享有在香港特别行政区实施的法律规定的其他权利和豁免。"
+    [.art7p2OtherRights]
+
+@[norm_projection] def art7p2NormProjection : EnumerationProjection art7p2NormModel :=
+  EnumerationProjection.statement .right "香港驻军和香港驻军人员"
+    (art7p2NormMapping.decodeExact
+      "享有在香港特别行政区实施的法律规定的其他权利和豁免"
+      "香港驻军和香港驻军人员并享有在香港特别行政区实施的法律规定的其他权利和豁免。")
+    (wrongActors := ["香港特别行政区政府"])
+
+@[legal_model] def art20p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  art20p1.literalModel
+    "第 20 条第 1 款划分香港驻军人员犯罪案件的军事司法机关原则管辖与香港特区但书管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_31`。"
+    [.art20p1CriminalJurisdiction]
+
+@[legal_model] def art20p1NormMapping : EnumerationMapping art20p1NormModel :=
+  art20p1NormModel.mapSingleExplicit
+    "香港驻军人员犯罪的案件由军事司法机关管辖；但是，香港驻军人员非执行职务的行为，侵犯香港居民、香港驻军以外的其他人的人身权、财产权以及其他违反香港特别行政区法律构成犯罪的案件，由香港特别行政区法院以及有关的执法机关管辖。"
+    [.art20p1CriminalJurisdiction]
+
+@[norm_projection] def art20p1NormProjection : EnumerationProjection art20p1NormModel :=
+  EnumerationProjection.statement .procedure "军事司法机关"
+    (art20p1NormMapping.decodeExact
+      "管辖香港驻军人员犯罪的案件"
+      "香港驻军人员犯罪的案件由军事司法机关管辖；但是，香港驻军人员非执行职务的行为，侵犯香港居民、香港驻军以外的其他人的人身权、财产权以及其他违反香港特别行政区法律构成犯罪的案件，由香港特别行政区法院以及有关的执法机关管辖。")
+    (prerequisites := ["香港驻军人员犯罪"])
+    (exceptions := ["香港驻军人员非执行职务的行为，侵犯香港居民、香港驻军以外的其他人的人身权、财产权以及其他违反香港特别行政区法律构成犯罪的案件，由香港特别行政区法院以及有关的执法机关管辖"])
+    (wrongActors := ["香港特别行政区政府"])
+
+/-- 第 20 条第 2 款前段适用范围逐字原文映射（上游 `i_32[0]` 结构化字段遗漏「对各自管辖的香港驻军人员犯罪的案件」，故不加 `@[norm_projection]`）。 -/
+@[legal_model] def art20p2ScopeTextModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 20, "2"⟩
+    "军事司法机关和香港特别行政区法院以及有关的执法机关对各自管辖的香港驻军人员犯罪的案件").literalModel
+    "第 20 条第 2 款前段逐字原文映射；因上游 `i_32[0]` 结构化字段遗漏适用案件范围，保留未投影状态。"
+    "不替上游漏抽的案件范围签发 `@[norm_projection]`。"
+    [.art20p2ScopeText]
+
+@[legal_model] def art20p2ScopeTextMapping : EnumerationMapping art20p2ScopeTextModel :=
+  art20p2ScopeTextModel.mapSingleExplicit
+    "军事司法机关和香港特别行政区法院以及有关的执法机关对各自管辖的香港驻军人员犯罪的案件"
+    [.art20p2ScopeText]
+
+@[legal_model] def art20p2TransferModel : LegalModel (List JurisdictionNormClause) :=
+  art20p2.literalModel
+    "第 20 条第 2 款后段规定经双方协商一致后可以移交对方管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_32[0]`；映射词项严格收窄至其结构化字段真实覆盖的移交条件分句，不覆盖上游漏抽的适用案件范围。"
+    [.art20p2Transfer]
+
+@[legal_model] def art20p2TransferMapping : EnumerationMapping art20p2TransferModel :=
+  art20p2TransferModel.mapSingleExplicit
+    "如果认为由对方管辖更为适宜，经双方协商一致后，可以移交对方管辖。"
+    [.art20p2Transfer]
+
+@[norm_projection] def art20p2TransferProjection : EnumerationProjection art20p2TransferModel :=
+  EnumerationProjection.statement .procedure "军事司法机关和香港特别行政区法院以及有关的执法机关"
+    (art20p2TransferMapping.decodeExact
+      "移交对方管辖"
+      "如果认为由对方管辖更为适宜，经双方协商一致后，可以移交对方管辖。")
+    (prerequisites := ["认为由对方管辖更为适宜", "经双方协商一致"])
+    (wrongActors := ["中央人民政府"])
+
+@[legal_model] def art20p3NormModel : LegalModel (List JurisdictionNormClause) :=
+  art20p3.literalModel
+    "第 20 条第 3 款规定军事司法机关管辖案件中涉案非驻军被告人由香港特别行政区法院审判。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_33`。"
+    [.art20p3CoDefendant]
+
+@[legal_model] def art20p3NormMapping : EnumerationMapping art20p3NormModel :=
+  art20p3NormModel.mapSingleExplicit
+    "军事司法机关管辖的香港驻军人员犯罪的案件中，涉及的被告人中的香港居民、香港驻军人员以外的其他人，由香港特别行政区法院审判。"
+    [.art20p3CoDefendant]
+
+@[norm_projection] def art20p3NormProjection : EnumerationProjection art20p3NormModel :=
+  EnumerationProjection.statement .procedure "香港特别行政区法院"
+    (art20p3NormMapping.decodeExact
+      "审判被告人中的香港居民、香港驻军人员以外的其他人"
+      "军事司法机关管辖的香港驻军人员犯罪的案件中，涉及的被告人中的香港居民、香港驻军人员以外的其他人，由香港特别行政区法院审判。")
+    (prerequisites := ["军事司法机关管辖的香港驻军人员犯罪的案件中，涉及的被告人中的香港居民、香港驻军人员以外的其他人"])
+    (wrongActors := ["军事司法机关"])
+
+@[legal_model] def art21p1CustodyModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 21, "1"⟩
+    "香港特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是香港驻军人员的，应当移交香港驻军羁押。").literalModel
+    "第 21 条前句规定依法拘捕并查明系香港驻军人员的，应当移交香港驻军羁押。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_34[0]`。"
+    [.art21p1CustodyHandover]
+
+@[legal_model] def art21p1CustodyMapping : EnumerationMapping art21p1CustodyModel :=
+  art21p1CustodyModel.mapSingleExplicit
+    "香港特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是香港驻军人员的，应当移交香港驻军羁押。"
+    [.art21p1CustodyHandover]
+
+@[norm_projection] def art21p1CustodyProjection : EnumerationProjection art21p1CustodyModel :=
+  EnumerationProjection.statement .duty "香港特别行政区执法人员"
+    (art21p1CustodyMapping.decodeExact
+      "移交香港驻军羁押"
+      "香港特别行政区执法人员依法拘捕的涉嫌犯罪的人员，查明是香港驻军人员的，应当移交香港驻军羁押。")
+    (prerequisites := ["依法拘捕的涉嫌犯罪的人员，查明是香港驻军人员"])
+    (wrongActors := ["香港驻军"])
+
+@[legal_model] def art21p1JurisdictionRefModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 21, "1"⟩
+    "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。").literalModel
+    "第 21 条后句规定被羁押人员所涉案件依照本法第 20 条确定管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_34[1]`。"
+    [.art21p1JurisdictionRef]
+
+@[legal_model] def art21p1JurisdictionRefMapping : EnumerationMapping art21p1JurisdictionRefModel :=
+  art21p1JurisdictionRefModel.mapSingleExplicit
+    "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。"
+    [.art21p1JurisdictionRef]
+
+@[norm_projection] def art21p1JurisdictionRefProjection :
+    EnumerationProjection art21p1JurisdictionRefModel :=
+  EnumerationProjection.statement .procedure "有关机关"
+    (art21p1JurisdictionRefMapping.decodeExact
+      "依照本法第二十条的规定确定管辖"
+      "被羁押的人员所涉及的案件，依照本法第二十条的规定确定管辖。")
+    (prerequisites := ["被羁押的人员所涉及的案件"])
+    (wrongActors := ["中央人民政府"])
+
+@[legal_model] def art22p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  art22p1.literalModel
+    "第 22 条规定特区法院判处自由刑原则上依香港特区法律送交执行及另行协商例外。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_35`。"
+    [.art22p1Execution]
+
+@[legal_model] def art22p1NormMapping : EnumerationMapping art22p1NormModel :=
+  art22p1NormModel.mapSingleExplicit
+    "香港驻军人员被香港特别行政区法院判处剥夺或者限制人身自由的刑罚的，依照香港特别行政区的法律规定送交执行；但是，香港特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外。"
+    [.art22p1Execution]
+
+@[norm_projection] def art22p1NormProjection : EnumerationProjection art22p1NormModel :=
+  EnumerationProjection.statement .procedure "香港特别行政区"
+    (art22p1NormMapping.decodeExact
+      "依照香港特别行政区的法律规定送交执行"
+      "香港驻军人员被香港特别行政区法院判处剥夺或者限制人身自由的刑罚的，依照香港特别行政区的法律规定送交执行；但是，香港特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外。")
+    (prerequisites := ["香港驻军人员被香港特别行政区法院判处剥夺或者限制人身自由的刑罚"])
+    (exceptions := ["香港特别行政区有关执法机关与军事司法机关对执行的地点另行协商确定的除外"])
+    (wrongActors := ["香港驻军"])
+
+@[legal_model] def art23p1MediationModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
+    "香港驻军人员违反香港特别行政区的法律，侵害香港居民、香港驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；").literalModel
+    "第 23 条首句规定民事侵权纠纷当事人可以通过协商、调解解决。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_36[0]`。"
+    [.art23p1Mediation]
+
+@[legal_model] def art23p1MediationMapping : EnumerationMapping art23p1MediationModel :=
+  art23p1MediationModel.mapSingleExplicit
+    "香港驻军人员违反香港特别行政区的法律，侵害香港居民、香港驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；"
+    [.art23p1Mediation]
+
+@[norm_projection] def art23p1MediationProjection : EnumerationProjection art23p1MediationModel :=
+  EnumerationProjection.statement .permission "当事人"
+    (art23p1MediationMapping.decodeExact
+      "通过协商、调解解决民事侵权纠纷"
+      "香港驻军人员违反香港特别行政区的法律，侵害香港居民、香港驻军以外的其他人的民事权利的，当事人可以通过协商、调解解决；")
+    (prerequisites := ["香港驻军人员违反香港特别行政区的法律，侵害香港居民、香港驻军以外的其他人的民事权利"])
+    (wrongActors := ["香港特别行政区法院"])
+
+@[legal_model] def art23p1LitigationModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
+    "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。").literalModel
+    "第 23 条次句规定不愿或未能协商调解时被侵权人可以向法院提起诉讼。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_36[1]`。"
+    [.art23p1Litigation]
+
+@[legal_model] def art23p1LitigationMapping : EnumerationMapping art23p1LitigationModel :=
+  art23p1LitigationModel.mapSingleExplicit
+    "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。"
+    [.art23p1Litigation]
+
+@[norm_projection] def art23p1LitigationProjection : EnumerationProjection art23p1LitigationModel :=
+  EnumerationProjection.statement .right "被侵权人"
+    (art23p1LitigationMapping.decodeExact
+      "向法院提起诉讼"
+      "不愿通过协商、调解解决或者协商、调解不成的，被侵权人可以向法院提起诉讼。")
+    (prerequisites := ["不愿通过协商、调解解决或者协商、调解不成"])
+    (wrongActors := ["香港驻军"])
+
+@[legal_model] def art23p1HksarJurisdictionModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
+    "香港驻军人员非执行职务的行为引起的民事侵权案件，由香港特别行政区法院管辖；").literalModel
+    "第 23 条第三句规定非执行职务行为引起的民事侵权案件由香港特别行政区法院管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_36[2]`。"
+    [.art23p1HksarJurisdiction]
+
+@[legal_model] def art23p1HksarJurisdictionMapping :
+    EnumerationMapping art23p1HksarJurisdictionModel :=
+  art23p1HksarJurisdictionModel.mapSingleExplicit
+    "香港驻军人员非执行职务的行为引起的民事侵权案件，由香港特别行政区法院管辖；"
+    [.art23p1HksarJurisdiction]
+
+@[norm_projection] def art23p1HksarJurisdictionProjection :
+    EnumerationProjection art23p1HksarJurisdictionModel :=
+  EnumerationProjection.statement .procedure "香港特别行政区法院"
+    (art23p1HksarJurisdictionMapping.decodeExact
+      "管辖民事侵权案件"
+      "香港驻军人员非执行职务的行为引起的民事侵权案件，由香港特别行政区法院管辖；")
+    (prerequisites := ["香港驻军人员非执行职务的行为引起的民事侵权案件"])
+    (wrongActors := ["中华人民共和国最高人民法院"])
+
+@[legal_model] def art23p1SpcJurisdictionModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
+    "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖，侵权行为的损害赔偿适用香港特别行政区法律。").literalModel
+    "第 23 条末句前段规定执行职务行为引起的民事侵权案件由最高人民法院管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_36[3]`；映射词项严格收窄至其结构化字段真实覆盖的管辖分句，不覆盖上游漏抽的损害赔偿准据法分句。"
+    [.art23p1SpcJurisdiction]
+
+@[legal_model] def art23p1SpcJurisdictionMapping : EnumerationMapping art23p1SpcJurisdictionModel :=
+  art23p1SpcJurisdictionModel.mapSingleExplicit
+    "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖"
+    [.art23p1SpcJurisdiction]
+
+@[norm_projection] def art23p1SpcJurisdictionProjection :
+    EnumerationProjection art23p1SpcJurisdictionModel :=
+  EnumerationProjection.statement .procedure "中华人民共和国最高人民法院"
+    (art23p1SpcJurisdictionMapping.decodeExact
+      "管辖民事侵权案件"
+      "执行职务的行为引起的民事侵权案件，由中华人民共和国最高人民法院管辖")
+    (prerequisites := ["执行职务的行为引起的民事侵权案件"])
+    (wrongActors := ["香港特别行政区法院"])
+
+/-- 第 23 条末句损害赔偿准据法逐字原文映射（上游 `i_36[3]` 遗漏该准据法规则，故不加 `@[norm_projection]`）。 -/
+@[legal_model] def art23p1DamagesLawModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 23, "1"⟩
+    "侵权行为的损害赔偿适用香港特别行政区法律。").literalModel
+    "第 23 条末句损害赔偿准据法逐字原文映射；因上游 `i_36[3]` 漏抽该规则，保留未投影状态以如实暴露上游遗漏。"
+    "不替上游漏抽的准据法规则签发 `@[norm_projection]`。"
+    [.art23p1DamagesLawText]
+
+@[legal_model] def art23p1DamagesLawMapping : EnumerationMapping art23p1DamagesLawModel :=
+  art23p1DamagesLawModel.mapSingleExplicit
+    "侵权行为的损害赔偿适用香港特别行政区法律。"
+    [.art23p1DamagesLawText]
+
+@[legal_model] def art24p1MediationModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 24, "1"⟩
+    "香港驻军的机关或者单位在香港特别行政区与香港居民、香港驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。").literalModel
+    "第 24 条首句规定驻军机关或单位合同纠纷当事人可通过协商、调解解决。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_37[0]`。"
+    [.art24p1Mediation]
+
+@[legal_model] def art24p1MediationMapping : EnumerationMapping art24p1MediationModel :=
+  art24p1MediationModel.mapSingleExplicit
+    "香港驻军的机关或者单位在香港特别行政区与香港居民、香港驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。"
+    [.art24p1Mediation]
+
+@[norm_projection] def art24p1MediationProjection : EnumerationProjection art24p1MediationModel :=
+  EnumerationProjection.statement .permission "当事人"
+    (art24p1MediationMapping.decodeExact
+      "通过协商、调解解决合同纠纷"
+      "香港驻军的机关或者单位在香港特别行政区与香港居民、香港驻军以外的其他人发生合同纠纷时，当事人可以通过协商、调解解决。")
+    (prerequisites := ["香港驻军的机关或者单位在香港特别行政区与香港居民、香港驻军以外的其他人发生合同纠纷"])
+    (wrongActors := ["香港特别行政区政府"])
+
+@[legal_model] def art24p1ArbitrationModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 24, "1"⟩
+    "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。").literalModel
+    "第 24 条次句规定不愿或未能协商调解时当事人可依仲裁条款或事后书面仲裁协议申请仲裁。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_37[1]`。"
+    [.art24p1Arbitration]
+
+@[legal_model] def art24p1ArbitrationMapping : EnumerationMapping art24p1ArbitrationModel :=
+  art24p1ArbitrationModel.mapSingleExplicit
+    "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。"
+    [.art24p1Arbitration]
+
+@[norm_projection] def art24p1ArbitrationProjection : EnumerationProjection art24p1ArbitrationModel :=
+  EnumerationProjection.statement .permission "当事人"
+    (art24p1ArbitrationMapping.decodeExact
+      "依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁"
+      "当事人不愿通过协商、调解解决或者协商、调解不成的，可以依据合同中的仲裁条款或者事后达成的书面仲裁协议，向仲裁机构申请仲裁。")
+    (prerequisites := ["不愿通过协商、调解解决或者协商、调解不成"])
+    (wrongActors := ["香港特别行政区法院"])
+
+@[legal_model] def art24p1LitigationModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 24, "1"⟩
+    "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向香港特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。").literalModel
+    "第 24 条末句规定无仲裁条款且无事后书面仲裁协议时可向香港特区法院起诉及协议管辖例外。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_37[2]`。"
+    [.art24p1Litigation]
+
+@[legal_model] def art24p1LitigationMapping : EnumerationMapping art24p1LitigationModel :=
+  art24p1LitigationModel.mapSingleExplicit
+    "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向香港特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。"
+    [.art24p1Litigation]
+
+@[norm_projection] def art24p1LitigationProjection : EnumerationProjection art24p1LitigationModel :=
+  EnumerationProjection.statement .permission "当事人"
+    (art24p1LitigationMapping.decodeExact
+      "向香港特别行政区法院提起诉讼"
+      "当事人没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议的，可以向香港特别行政区法院提起诉讼；但是，当事人对提起诉讼的法院另有约定的除外。")
+    (prerequisites := ["没有在合同中订立仲裁条款，事后又没有达成书面仲裁协议"])
+    (exceptions := ["当事人对提起诉讼的法院另有约定的除外"])
+    (wrongActors := ["军事司法机关"])
+
+@[legal_model] def art25p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  art25p1.literalModel
+    "第 25 条规定香港驻军就身份及执行职务行为等事实出具的证明文件在特区法院诉讼中为有效证据及反证例外。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_38`。"
+    [.art25p1Certificate]
+
+@[legal_model] def art25p1NormMapping : EnumerationMapping art25p1NormModel :=
+  art25p1NormModel.mapSingleExplicit
+    "在香港特别行政区法院的诉讼活动中，香港驻军对香港驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外。"
+    [.art25p1Certificate]
+
+@[norm_projection] def art25p1NormProjection : EnumerationProjection art25p1NormModel :=
+  EnumerationProjection.statement .effect "香港驻军"
+    (art25p1NormMapping.decodeExact
+      "对香港驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据"
+      "在香港特别行政区法院的诉讼活动中，香港驻军对香港驻军人员身份、执行职务的行为等事实发出的证明文件为有效证据。但是，相反证据成立的除外。")
+    (prerequisites := ["在香港特别行政区法院的诉讼活动中"])
+    (exceptions := ["相反证据成立的除外"])
+    (wrongActors := ["香港特别行政区政府"])
+
+@[legal_model] def art26p1NormModel : LegalModel (List JurisdictionNormClause) :=
+  art26p1.literalModel
+    "第 26 条规定香港驻军的国防等国家行为不受香港特别行政区法院管辖。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_39`。"
+    [.art26p1ActOfState]
+
+@[legal_model] def art26p1NormMapping : EnumerationMapping art26p1NormModel :=
+  art26p1NormModel.mapSingleExplicit
+    "香港驻军的国防等国家行为不受香港特别行政区法院管辖。"
+    [.art26p1ActOfState]
+
+@[norm_projection] def art26p1NormProjection : EnumerationProjection art26p1NormModel :=
+  EnumerationProjection.statement .exemption "香港驻军的国防等国家行为"
+    (art26p1NormMapping.decodeExact
+      "不受香港特别行政区法院管辖"
+      "香港驻军的国防等国家行为不受香港特别行政区法院管辖。")
+    (wrongActors := ["香港特别行政区政府"])
+
+@[legal_model] def art27p1ComplyModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 27, "1"⟩
+    "香港特别行政区法院作出的判决、裁定涉及香港驻军的机关或者单位的财产执行的，香港驻军的机关或者单位必须履行；").literalModel
+    "第 27 条前段规定涉及驻军机关或单位财产执行的特区法院裁判须由该机关或单位履行。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_40[0]`。"
+    [.art27p1Comply]
+
+@[legal_model] def art27p1ComplyMapping : EnumerationMapping art27p1ComplyModel :=
+  art27p1ComplyModel.mapSingleExplicit
+    "香港特别行政区法院作出的判决、裁定涉及香港驻军的机关或者单位的财产执行的，香港驻军的机关或者单位必须履行；"
+    [.art27p1Comply]
+
+@[norm_projection] def art27p1ComplyProjection : EnumerationProjection art27p1ComplyModel :=
+  EnumerationProjection.statement .duty "香港驻军的机关或者单位"
+    (art27p1ComplyMapping.decodeExact
+      "必须履行香港特别行政区法院作出的涉及财产执行的判决、裁定"
+      "香港特别行政区法院作出的判决、裁定涉及香港驻军的机关或者单位的财产执行的，香港驻军的机关或者单位必须履行；")
+    (prerequisites := ["香港特别行政区法院作出的判决、裁定涉及香港驻军的机关或者单位的财产执行"])
+    (wrongActors := ["香港特别行政区法院"])
+
+@[legal_model] def art27p1NoExecutionModel : LegalModel (List JurisdictionNormClause) :=
+  (SourceText.mk ⟨.registered "cn_02_030", "1996-12-30", .ordinary 27, "1"⟩
+    "但是，香港特别行政区法院不得对香港驻军的武器装备、物资和其他财产实施强制执行。").literalModel
+    "第 27 条但书禁止香港特区法院对香港驻军的武器装备、物资和其他财产实施强制执行。"
+    "对应 `CnLawNational.N.Constitutional.S030.i_40[1]`。"
+    [.art27p1NoExecution]
+
+@[legal_model] def art27p1NoExecutionMapping : EnumerationMapping art27p1NoExecutionModel :=
+  art27p1NoExecutionModel.mapSingleExplicit
+    "但是，香港特别行政区法院不得对香港驻军的武器装备、物资和其他财产实施强制执行。"
+    [.art27p1NoExecution]
+
+@[norm_projection] def art27p1NoExecutionProjection : EnumerationProjection art27p1NoExecutionModel :=
+  EnumerationProjection.statement .prohibition "香港特别行政区法院"
+    (art27p1NoExecutionMapping.decodeExact
+      "不得对香港驻军的武器装备、物资和其他财产实施强制执行"
+      "但是，香港特别行政区法院不得对香港驻军的武器装备、物资和其他财产实施强制执行。")
+    (wrongActors := ["香港驻军的机关或者单位"])
+
+end NormVerifyProjections
 
 end CnLaw.Semantics.HongKongGarrison.Jurisdiction

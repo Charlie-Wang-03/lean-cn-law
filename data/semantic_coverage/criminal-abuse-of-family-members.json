@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_abuse_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfFamilyMembers.art260_complaint_required_iff"
+  }
+]

@@ -696,3 +696,7 @@ Independent read-only review of [issue #1190](https://github.com/lean-cn-law/lea
 ## Buyer default after an online judicial auction
 
 The independent read-only review for [issue #1179](https://github.com/lean-cn-law/lean-cn-law/issues/1179) checked the four uses of the deposit, the unapplied balance and the bar on the original buyer against [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html). The revision distinguishes a pending decision from a reauction in progress. The arithmetic example now specifies the opening price and a separate example meets the Article 17 percentage limit. The reviewer rechecked all nine theorems, their audit entries and the bilingual pages.
+
+## Correction to the Individual Income Tax Law description of comprehensive net income
+
+[PR #2572](https://github.com/lean-cn-law/lean-cn-law/pull/2572) corrects the description of comprehensive after-tax net income and restores the archived text of row 24 in the Phase 1 amendment-proposals table. `comprehensive_net_monotone` proves only that after-tax net income does not decrease when annual taxable income increases; `comprehensive_net_strictly_monotone_yuan` proves a strict increase when annual taxable income rises by at least CNY 1 (`x₁ + 100 ≤ x₂`, in fen). For example, raising annual taxable income from 33 to 34 fen raises modeled tax from 0 to 1 fen, leaving 33 fen net in both cases. The erratum appears in the [amendment-proposals comparison](../../site/en/research/phase-3.html#amendments); no model or example was changed.

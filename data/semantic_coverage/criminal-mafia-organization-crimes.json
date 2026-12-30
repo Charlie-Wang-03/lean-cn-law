@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_1_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_1_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_1_organize_lead_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_1_active_participant_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_1_other_participant_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_2_incoming_development_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_2_incoming_development_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_3_shielding_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_3_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_3_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_3_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_4_combined_punishment_rule_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalMafiaOrganization.art294_5_organization_features_iff"
+  }
+]

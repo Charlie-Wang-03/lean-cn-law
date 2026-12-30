@@ -88,5 +88,11 @@
     "article": "10",
     "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
     "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.statute_in_force_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.decisionAuthorizedEither_status"
   }
 ]

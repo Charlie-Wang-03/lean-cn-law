@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_05_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardNumbering",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardNumbering.breach_classification"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardNumbering",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardNumbering.never_numbered"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies.formulationGuidance_iff"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies.coordinationMechanismTrigger_iff"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies.art34Duty_iff"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies.six_items_separate"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.StandardSupervisionAndRemedies",
+    "theorem": "CnLaw.Semantics.MarketDuties.StandardSupervisionAndRemedies.unnumbered_unfiled_distinguish"
+  }
+]

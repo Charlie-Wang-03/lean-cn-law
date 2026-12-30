@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_06_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.in_scope_status"
+  },
+  {
+    "law_id": "cn_06_011",
     "article": "26",
     "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
     "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.qualification_iff"

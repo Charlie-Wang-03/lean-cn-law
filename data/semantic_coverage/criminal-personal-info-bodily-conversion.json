@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "234",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.personalOrderCustodialBounds_and_fine_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "234",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.personalOrderMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "234",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art234InjuryLadder_iff_and_noFine"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.personalInfoScope_and_stateProvisions_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art3Para2_anonymizedCarveOut_iff_and_reversible_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art11_recordCount_deduplication_nonDouble_and_multiRecipient"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art5WeightedAggregation_iff_and_exact_proportion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art253_1GeneralLadder_serious_and_especiallySerious_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art253_1General_all_thresholds_and_insider_halving_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art253_1General_monotonic_in_counts_and_gain"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art253_1SentenceBand_insider_and_unit_dualPunishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art6LegitimateBusinessPurchase_iff_and_resale_fallback"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art8And9_cyberCrimeRouting_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art10FirstOffenderRestitution_gate_iff_and_espSerious_bar"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "253_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art12IllegalGainFineBand_iff_and_fen_boundaries"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art333Para1_organizing_vs_forced_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art333LiteralRedirect_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.noHiding_art333ForcedBlood_minorInjury_disjoint_inversion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.noHiding_art333ForcedBlood_ordinarySeriousInjury_floor_and_fine_inversion"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art333HeavierPenaltyPatch_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art333HeavierPenaltyPatch_restores_full_monotonicity"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "333",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion.art333_candidates_disagree"
+  }
+]

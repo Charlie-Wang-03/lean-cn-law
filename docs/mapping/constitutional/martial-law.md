@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | 第3条第1、2款 | 全国或个别省级行政区域全域须国务院提请、全国人大常委会决定、主席据此发布。省级行政区域内部分地区须国务院决定、总理发布。 | `procedure_iff` |
 | 第12条第1、2款 | 依第2条实行戒严的紧急状态消除后须及时解除。按相应地域另核解除程序，范围未核定则保留未定。 | `mustLift_iff`、`lifting_routes` |
-| 第17条第1款末句、第2款 | 实施征用须开单。使用完毕或戒严解除有一项成立即应及时归还。因征用致损由县级以上人民政府按国家有关规定相应补偿。 | `returnDue_iff`、`either_event`、`return_pending`、`compensationDue_iff`、`lifting_duty_before_return` |
+| 第17条第1、2款 | 县级以上人民政府可根据执行戒严任务需要临时征用明列主体的明列标的（“等”字开放项须另核）；非常紧急情况下现场指挥员可直接决定临时征用并触发地方人民政府协助义务；实施征用须开单。使用完毕或戒严解除有一项成立即应及时归还；因征用致损由县级以上人民政府按国家有关规定相应补偿。 | `countyRequisitionAllowed_iff`、`urgentCommanderRequisitionAllowed_iff`、`localGovAssistDue_iff`、`returnDue_iff`、`either_event`、`return_pending`、`compensationDue_iff`、`lifting_duty_before_return` |
 
 合成对照中，紧急状态已消除、尚未解除、仍在使用且征用致损时，开单与补偿条件已具备，归还尚未触发。只改变使用完毕或实际解除任一事实即可触发归还。若仍在使用且解除未核定，归还待定。未量化“及时”，未判断征用权限、具体补偿机关或金额。
 

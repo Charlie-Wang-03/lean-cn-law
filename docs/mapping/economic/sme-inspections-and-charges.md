@@ -10,11 +10,11 @@
 
 | 条文 | 前提、结果与边界 | 定理 |
 | --- | --- | --- |
-| 52 | 地方各级政府实施检查，依据未明时不能断定无依据。即使没有检查，变相强制参加培训仍触犯禁令。 | `inspection_basis`, `disguised_training` |
+| 52 | 地方各级政府实施检查，依据未明时不能断定无依据。即使没有检查，变相强制参加培训仍触犯禁令。 | `inspection_basis`, `disguised_training`, `coercion_status`, `localViolations_status` |
 | 56 | 对县级以上地方政府有关部门的一组监督检查，将多项理解为至少2项。1项不触发。2项或3项能合并时，同部门应合并，跨部门由本级政府组织合并或联合检查。无法合并时两路均不触发，项数未知时均不能肯定。 | `below_multiple`, `multiple_routes`, `infeasible`, `unknown_count` |
-| 55.2 | 首分句中，目录外禁令针对行政事业性收费。列入目录仍不能排除擅自提标或扩围。 | `catalogue_scope`, `listed_still_restricted` |
+| 55.2 | 首分句中，目录外禁令针对行政事业性收费。列入目录仍不能排除擅自提标或扩围。 | `catalogue_scope`, `listed_still_restricted`, `feeBreach_status` |
 | 54 | 单位违法收费、无依据罚款或摊派财物，企业均可拒绝并举报、控告。仅有罚款且依据未明时，结论未定。 | `refusal_iff`, `catalogue_to_refusal`, `fine_alone` |
-| 60 | 县级以上地方政府有关部门在职责内查处，无须企业先拒绝。强制参加活动的行为人不限于地方政府，其他侵权也可触发。处分特定人员另查其是否为直接负责的主管人员或其他直接责任人员。 | `outside_duty`, `coercion_beyond_government`, `residual_ground`, `direct_responsibility`, `investigation_without_discipline` |
+| 60 | 县级以上地方政府有关部门在职责内查处，无须企业先拒绝。强制参加活动的行为人不限于地方政府，其他侵权也可触发。处分特定人员另查其是否为直接负责的主管人员或其他直接责任人员。 | `outside_duty`, `coercion_beyond_government`, `residual_ground`, `direct_responsibility`, `investigation_without_discipline`, `enforcement_status` |
 
 例如，某单位向一家中小企业执行目录外行政事业性收费。第55条的禁令给出了第54条所需的违法依据。即便待核人员不属于两类直接责任人员，主管部门仍应依第60条在职责范围内查处，但该人不属于本条处分对象。
 

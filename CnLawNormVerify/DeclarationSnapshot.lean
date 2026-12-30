@@ -57,7 +57,9 @@ private def kind : ConstantInfo → String
   | .axiomInfo _ => "assumption"
   | .quotInfo _ => "quotient"
 
-def main (modules : List String) : IO Unit := do
+-- The independent audit imports several extractors together. Only the
+-- one-shot stdin driver in declaration_impact.py defines a root-level main.
+def CnLawAudit.declarationSnapshot (modules : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let names := modules.toArray.map String.toName
   let env ← importModules (names.map fun n => ({module := n} : Import)) {}

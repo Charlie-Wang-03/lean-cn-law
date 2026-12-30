@@ -64,5 +64,53 @@
     "article": "116",
     "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
     "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.shared_endpoint"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.breach_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.breach_pending_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.amount_route"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.amount_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.assessment_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.common_endpoint"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.severity_decisive"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalDispatch",
+    "theorem": "CnLaw.Semantics.YellowRiver.EcologicalDispatch.missing_amount"
   }
 ]

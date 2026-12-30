@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "278",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime",
+    "theorem": "CnLaw.Semantics.CriminalIncitementViolentResistance.art278_incitement_violent_resistance_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "278",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime",
+    "theorem": "CnLaw.Semantics.CriminalIncitementViolentResistance.art278_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "278",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime",
+    "theorem": "CnLaw.Semantics.CriminalIncitementViolentResistance.art278_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "278",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IncitementViolentResistanceCrime",
+    "theorem": "CnLaw.Semantics.CriminalIncitementViolentResistance.art278_aggravated_fixed_term_bounds_iff"
+  }
+]

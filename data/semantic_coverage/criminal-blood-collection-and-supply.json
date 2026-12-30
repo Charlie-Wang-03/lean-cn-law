@@ -1,0 +1,9 @@
+[
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_elements_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_1_especially_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_2_elements_iff"},
+  {"law_id": "cn_08_001", "article": "334", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes", "theorem": "CnLaw.Semantics.CriminalBloodCollectionAndSupply.art334_2_personnel_fixed_term_bounds_iff"}
+]

@@ -1,0 +1,13 @@
+{
+  "law": "cn_05_058",
+  "edition": "2020-08-11",
+  "models": [
+    "CnLaw.Semantics.Economic.Taxation.DeedTaxBaseAndAdministration",
+    "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_058/source.json",
+    "file": "articles"
+  }
+}

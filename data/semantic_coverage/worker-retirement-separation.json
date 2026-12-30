@@ -57,6 +57,12 @@
     "law_id": "cn_06_001",
     "article": "body",
     "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.retirement_move_status"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
     "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.separation_move_iff"
   },
   {

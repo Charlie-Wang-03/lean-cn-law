@@ -1,0 +1,20 @@
+## Criminal Law Art. 305: perjury
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 305: in criminal proceedings, a witness, expert, recorder or interpreter who intentionally makes a false proof, expert opinion, record or translation on a matter important to the case, with intent to frame another or conceal criminal evidence — up to three years or criminal detention; where the circumstances are serious — three to seven years. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime` · namespace `CnLaw.Semantics.CriminalPerjury`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 305 (elements) | In criminal proceedings ∧ witness/expert/recorder/interpreter ∧ matter important to the case ∧ intentionally makes a false proof/opinion/record/translation ∧ (intent to frame another ∨ conceal criminal evidence) → elements established. | `art305_perjury_elements_iff`, `art305_perjury_elements_negated_iff`, `art305_perjury_elements_edges` |
+| Article 305 two penalty tiers | Elements established and circumstances not serious → up to three years or criminal detention (basic tier); elements established and circumstances serious → three to seven years (aggravated tier); the tiers are mutually exclusive. | `art305_penalty_tiers_iff`, `art305_penalty_tiers_negated_iff`, `art305_penalty_tiers_exclusive`, `art305_penalty_tiers_edges` |
+| Article 305 basic-tier fixed-term bounds | Up to three years is 6 to 36 months (Article 45 six-month floor; Article 99 inclusive); criminal detention not modeled here. | `art305_basic_fixed_term_bounds_iff`, `art305_basic_fixed_term_bounds_negated_iff`, `art305_basic_fixed_term_bounds_edges` |
+| Article 305 aggravated-tier fixed-term bounds | Three to seven years is 36 to 84 months (Article 99 inclusive). | `art305_aggravated_fixed_term_bounds_iff`, `art305_aggravated_fixed_term_bounds_negated_iff`, `art305_aggravated_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “in criminal proceedings”, “witness, expert, recorder or interpreter”, “matter important to the case”, “intentionally makes a false proof, expert opinion, record or translation”, “frame another”, “conceal criminal evidence” and “serious circumstances”; the interface with Article 307 (suborning perjury, destroying or falsifying evidence); surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** The elements of Article 305 are “in criminal proceedings ∧ witness/expert/recorder/interpreter ∧ matter important to the case ∧ intentionally makes a false proof/opinion/record/translation ∧ (intent to frame another ∨ conceal criminal evidence)”; the two penalty tiers are the basic tier (up to three years) and the aggravated tier for serious circumstances (three to seven years), mutually exclusive; fixed-term months follow Articles 45 and 99 (6–36 / 36–84). Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/PerjuryCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第305条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-perjury.json`](../../../../data/semantic_coverage/criminal-perjury.json).

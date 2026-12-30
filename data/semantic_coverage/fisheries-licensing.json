@@ -7,6 +7,12 @@
   },
   {
     "law_id": "cn_07_004",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Licensing",
+    "theorem": "CnLaw.Semantics.Fisheries.Licensing.premature_status"
+  },
+  {
+    "law_id": "cn_07_004",
     "article": "32",
     "module": "CnLaw.Semantics.Ecology.Fisheries.Licensing",
     "theorem": "CnLaw.Semantics.Fisheries.Licensing.county_limit"
@@ -70,6 +76,12 @@
     "article": "35",
     "module": "CnLaw.Semantics.Ecology.Fisheries.Licensing",
     "theorem": "CnLaw.Semantics.Fisheries.Licensing.zone_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Licensing",
+    "theorem": "CnLaw.Semantics.Fisheries.Licensing.zoneBreach_status"
   },
   {
     "law_id": "cn_07_004",

@@ -31,6 +31,13 @@ private theorem eitherFact (a b : FactStatus) :
      externalFacts := ["成员身份、本人及近亲属被提名事实。"] },
    fun member self kin => if member = .established then self.or kin else .undetermined⟩
 
+/-- 选举委员会成员本人或近亲属被提名即须退出，身份未确认则待核。 -/
+theorem withdrawal_status (m s k : FactStatus) :
+    withdrawal.expected m s k =
+      if m ≠ .established then .undetermined else if s = .established ∨ k = .established then .established
+      else if s = .negated ∧ k = .negated then .negated else .undetermined := by
+  cases m <;> cases s <;> cases k <;> rfl
+
 theorem withdrawal_iff (m s k : FactStatus) :
     withdrawal.expected m s k = .established ↔
       m = .established ∧ (s = .established ∨ k = .established) := by
@@ -102,6 +109,31 @@ theorem age_boundary (n : Nat) (d : FactStatus) :
        let residence := e.nonlocalResides.and (both.not.or (year e.yearsResident))
        FactStatus.all [eligible, residence.or (year e.yearsWorking), e.applied,
          e.assembly.or e.delegates]⟩
+
+/-- 按户籍和居住情况分查选举资格与表态，外村户籍还须申请及任一会议同意，居住年限保留两种读法。 -/
+theorem listing_status (both : FactStatus) (e : Entry) :
+    listing.expected both e =
+      let eligible := franchise.expected e.age e.deprived
+      let year := measured (fun n => decide (1 ≤ n))
+      match e.group with
+      | none => .undetermined
+      | some .residentLocal => eligible
+      | some .absentLocal => eligible.and e.declared
+      | some .nonlocal =>
+        let duration := match both with
+          | .established => year e.yearsResident
+          | .negated => FactStatus.established
+          | .undetermined => if year e.yearsResident = .established then .established else .undetermined
+        let stay := e.nonlocalResides.and duration
+        eligible.and ((stay.or (year e.yearsWorking)).and
+          (e.applied.and (e.assembly.or e.delegates))) := by
+  have duration (y : FactStatus) : both.not.or y =
+      (match both with
+       | .established => y
+       | .negated => .established
+       | .undetermined => if y = .established then .established else .undetermined) := by
+    cases both <;> cases y <;> rfl
+  simp [listing, FactStatus.all, FactStatus.and_established, duration]
 
 theorem local_routes (b : FactStatus) (e : Entry) :
     listing.expected b {e with group := some .residentLocal} = franchise.expected e.age e.deprived ∧
@@ -211,6 +243,17 @@ theorem decision_margin (l a r lag : Nat)
      let clear := FactStatus.all (bars.expected.map fun b => (facts b).not)
      (clear.not, FactStatus.all [party.or voters, merits, clear])⟩
 
+/-- 先查村委会候选人禁入事由，再合并提名主体、推荐条件和无禁入要求。 -/
+theorem nomination_status (f : Bar → FactStatus) (p v m : FactStatus) :
+    nomination.expected f p v m =
+      let barred := (f .expelled).or ((f .criminalPenalty).or
+        ((f .clanOrGang).or (f .religionOrCult)))
+      (barred, (p.or v).and (m.and barred.not)) := by
+  have deMorgan (a b : FactStatus) : a.not.and b.not = (a.or b).not := by
+    cases a <;> cases b <;> rfl
+  have double (a : FactStatus) : a.not.not = a := by cases a <;> rfl
+  simp [nomination, bars, FactStatus.all, FactStatus.and_established, deMorgan, double]
+
 theorem veto (f : Bar → FactStatus) (p v m : FactStatus) (b : Bar) (h : f b = .established) :
     nomination.expected f p v m = (.established, .negated) := by
   have absorb (a : FactStatus) : a.and .negated = .negated := by cases a <;> rfl
@@ -319,6 +362,16 @@ theorem further_iff (s f b v : Nat) (p r : FactStatus) :
     let right := if reps = 0 then FactStatus.undetermined else .ofBool (atLeastThird.meets y reps)
     left.or right
 
+/-- 村民或代表任一路达标即可，人数倒挂时整体待核，零分母只使该路待核。 -/
+theorem eitherRatio_status (r : RatioThreshold) (n x reps y : Nat) :
+    eitherRatio r n x reps y =
+      if x ≤ n ∧ y ≤ reps then
+        (if 0 < n then FactStatus.ofBool (r.meets x n) else .undetermined).or
+          (if 0 < reps then FactStatus.ofBool (atLeastThird.meets y reps) else .undetermined)
+      else .undetermined := by
+  unfold eitherRatio
+  grind
+
 @[legal_model] def recallRequest : LegalModel (Nat → Nat → Nat → Nat → FactStatus) :=
   ⟨{ source := villagersFamily.source .amended2025 19 "1" "本村五分之一以上有选举权的村民或者三分之一以上的村民代表联名，可以提出罢免村民委员会成员的要求，并说明要求罢免的理由。被提出罢免的村民委员会成员有权提出申辩意见。"
      methods := [.literal]
@@ -366,6 +419,19 @@ theorem recall_iff (n t y : Nat) :
      if member ≠ .established ∨ (applied = .negated ∧ approved = .established) then .undetermined
      else applied.and approved⟩
 
+/-- 村委会成员申请且任一会议通过才终止职务，未申请却通过时待核。 -/
+theorem resignation_status (m a : FactStatus) (p : Forum → FactStatus) :
+    resignation.expected m a p =
+      let approval := (p .assembly).or (p .delegates)
+      if m = .established then
+        match a with
+        | .established => approval
+        | .negated => if approval = .established then .undetermined else .negated
+        | .undetermined => if approval = .negated then .negated else .undetermined
+      else .undetermined := by
+  simp only [resignation]
+  cases m <;> cases a <;> cases (p .assembly).or (p .delegates) <;> rfl
+
 example (m : FactStatus) : resignation.expected m .negated (fun _ => .established) =
     .undetermined := by cases m <;> decide
 
@@ -383,6 +449,13 @@ theorem resignation_iff (m a : FactStatus) (f : Forum → FactStatus) :
      scopeNote := "核对发生时的成员身份，不从曾受处罚推断任内发生。"
      externalFacts := ["成员身份及任内两项事由。"] },
    fun member lost sentenced => if member = .established then lost.or sentenced else .undetermined⟩
+
+/-- 村委会成员丧失行为能力或被判刑任一成立即自行终止职务，两项均否才排除。 -/
+theorem automatic_status (m l s : FactStatus) :
+    automatic.expected m l s =
+      if m ≠ .established then .undetermined else if l = .established ∨ s = .established then .established
+      else if l = .negated ∧ s = .negated then .negated else .undetermined := by
+  cases m <;> cases l <;> cases s <;> rfl
 
 theorem automatic_iff (m l s : FactStatus) :
     automatic.expected m l s = .established ↔
@@ -413,6 +486,13 @@ theorem automatic_iff (m l s : FactStatus) :
      if replacementBodies.expected.contains f then
        (vacancy, if vacancy = .established then .ofBool (current == proposed) else .undetermined)
      else (.undetermined, .undetermined)⟩
+
+/-- 村民会议和代表会议均可在出缺时补选，仅此时核对任期是否止于本届届满。 -/
+theorem replacement_status (v : FactStatus) (f : Option Forum) (c p : Nat) :
+    replacement.expected v f c p =
+      if f.isSome then (v, if v = .established then FactStatus.ofBool (c == p) else .undetermined)
+      else (.undetermined, .undetermined) := by
+  rcases f with _ | (_ | _) <;> rfl
 
 theorem replacement_iff (v : FactStatus) (f : Option Forum) (c p : Nat) :
     (replacement.expected v f c p = (.established, .established) ↔

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
 
@@ -86,6 +87,68 @@ theorem strictly_last_iff (active : FactStatus) (rs : List Rival) :
   simp only [priority, FactStatus.and_eq_established_iff, FactStatus.all_eq_established_iff,
     List.forall_mem_map, pass]
 
+/-- 从清单直接检验严格在后。需指出至少一项确有抵触且早于候选的处分，
+并逐一说明其余各项为何不妨碍优先。 -/
+theorem strictly_last_inputs_iff (active : FactStatus) (rs : List Rival) :
+    (priority.expected active rs).strictlyLast = .established ↔
+      active = .established ∧
+      (∃ r ∈ rs, r.operative = .established ∧ r.conflicts = .established ∧ r.order = some .gt) ∧
+      ∀ r ∈ rs, r.operative = .negated ∨ r.conflicts = .negated ∨ r.order = some .gt := by
+  rw [strictly_last_iff, applies_iff]
+  constructor
+  · rintro ⟨⟨ha, r, hr, ho, hc⟩, hall⟩
+    have ord := hall r hr
+    simp only [ho, hc, reduceCtorEq, false_or] at ord
+    exact ⟨ha, ⟨r, hr, ho, hc, ord⟩, hall⟩
+  · rintro ⟨ha, ⟨r, hr, ho, hc, _⟩, hall⟩
+    exact ⟨⟨ha, r, hr, ho, hc⟩, hall⟩
+
+-- 同一房屋的处分，乙已证实晚于甲。丙与乙是否抵触、先后如何均待核，
+-- 不能只看甲乙就认定乙严格在后。
+example :
+    priority.expected .established
+        [⟨.established, .established, some .gt⟩, ⟨.established, .undetermined, none⟩] =
+      ⟨.established, .undetermined⟩ := by rfl
+
+/-- 只有候选本身被排除，或其余每一项都能排除，才可断定无需比较。
+一项处分能否参与比较、是否抵触仍待核时，不能仅凭缺少肯定证据将其剔除。 -/
+theorem applies_negated_iff (active : FactStatus) (rs : List Rival) :
+    (priority.expected active rs).applies = .negated ↔
+      active = .negated ∨ ∀ r ∈ rs, r.operative = .negated ∨ r.conflicts = .negated := by
+  simp only [priority, FactStatus.and_eq_negated_iff]
+  apply or_congr_right
+  induction rs with
+  | nil => simp
+  | cons r rs ih =>
+    simp only [List.foldr_cons, FactStatus.or_eq_negated_iff, FactStatus.and_eq_negated_iff,
+      ih, List.forall_mem_cons]
+
+/-- 严格在后为否有两类原因。一类是无需比较，另一类是已有可参与比较的
+抵触处分，且候选比它更早或与它同时。先后不明本身不能据此否定。 -/
+theorem strictly_last_negated_iff (active : FactStatus) (rs : List Rival) :
+    (priority.expected active rs).strictlyLast = .negated ↔
+      (active = .negated ∨ ∀ r ∈ rs, r.operative = .negated ∨ r.conflicts = .negated) ∨
+      ∃ r ∈ rs, r.operative = .established ∧ r.conflicts = .established ∧
+        (r.order = some .lt ∨ r.order = some .eq) := by
+  have fail (r : Rival) :
+      (r.operative.and r.conflicts).not.or (match r.order with
+        | none => .undetermined
+        | some ord => FactStatus.ofBool (ord == .gt)) = .negated ↔
+      r.operative = .established ∧ r.conflicts = .established ∧
+        (r.order = some .lt ∨ r.order = some .eq) := by
+    rcases r with ⟨o, c, _ | ord⟩
+    · cases o <;> cases c <;> decide
+    · cases o <;> cases c <;> cases ord <;> decide
+  rw [← applies_negated_iff]
+  simp only [priority, FactStatus.and_eq_negated_iff, FactStatus.all_eq_negated_iff]
+  apply or_congr_right
+  constructor
+  · rintro ⟨x, hx, heq⟩
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hx
+    exact ⟨r, hr, (fail r).mp heq⟩
+  · rintro ⟨r, hr, h⟩
+    exact ⟨_, List.mem_map.mpr ⟨r, hr, rfl⟩, (fail r).mpr h⟩
+
 /-- 一份遗嘱或空清单不发生本款的优先比较。 -/
 theorem no_rival (active : FactStatus) :
     priority.expected active [] = ⟨.negated, .negated⟩ := by cases active <;> rfl
@@ -136,6 +199,42 @@ theorem strict_priority_asymmetric (a b conflict : FactStatus) (ord : Option Ord
        | d, none => d
        | some d, some e => if d = e then some d else none
      ⟨operative, conflicts, checked⟩⟩
+
+/-- 日期核查只决定顺序，分别保留另一项能否参与比较及是否抵触的认定。
+异日时，另行查明的顺序与日期相合或未提供顺序，才采用日期给出的先后。 -/
+theorem dated_rival_fields (a b : FormalWill) (operative conflicts : FactStatus)
+    (evidence : Option Ordering) :
+    datedRival.expected a b operative conflicts evidence =
+      ⟨operative, conflicts,
+        if dateLater a.date b.date then
+          if evidence = none ∨ evidence = some .gt then some .gt else none
+        else if dateLater b.date a.date then
+          if evidence = none ∨ evidence = some .lt then some .lt else none
+        else evidence⟩ := by
+  rcases evidence with _ | e
+  · cases h : dateLater a.date b.date <;> cases k : dateLater b.date a.date <;>
+      simp [datedRival, h, k]
+  · cases e <;> cases h : dateLater a.date b.date <;> cases k : dateLater b.date a.date <;>
+      simp [datedRival, h, k]
+
+/-- 候选的设立日更晚且没有另行提供顺序时，日期仍不能代替抵触认定。
+对方可参与比较时，抵触属实、已排除、仍待核分别决定两个结论。 -/
+theorem later_date_scope (a b : FormalWill) (later : dateLater a.date b.date = true)
+    (conflicts : FactStatus) :
+    priority.expected .established [datedRival.expected a b .established conflicts none] =
+      ⟨conflicts, conflicts⟩ := by
+  rw [dated_rival_fields]
+  simp only [later, ite_true, true_or]
+  cases conflicts <;> rfl
+
+/-- 已核日期显示候选更早，另有认定却指向候选更晚或两项同时。
+仍须比较两项抵触处分，先后退回待核。 -/
+theorem earlier_date_disputed (a b : FormalWill) (notLater : dateLater a.date b.date = false)
+    (earlier : dateLater b.date a.date = true) (e : Ordering) (disputed : e = .gt ∨ e = .eq) :
+    priority.expected .established [datedRival.expected a b .established .established (some e)] =
+      ⟨.established, .undetermined⟩ := by
+  rw [dated_rival_fields]
+  rcases disputed with rfl | rfl <;> simp [notLater, earlier] <;> rfl
 
 /-- 同日的两项有效抵触处分，先后取决于另经查明的顺序。 -/
 theorem same_date_evidence (a b : FormalWill) (same : a.date = b.date) (e : Option Ordering) :
@@ -211,5 +310,91 @@ theorem third_will (operative : FactStatus) :
         [⟨.established, .established, some .gt⟩, ⟨operative, .established, some .lt⟩] =
       ⟨.established, operative.not⟩ := by
   cases operative <;> rfl
+
+/-! ## 逐条原文—规则机器核验投影（NormVerify：《民法典》第 1142 条） -/
+
+open CnLaw.LegalModel
+
+/-- 《民法典》第 1142 条三款（撤回变更遗嘱、相反行为视为撤回及数份抵触遗嘱以最后为准）的规范要素。 -/
+@[legal_model, legal_non_action]
+inductive Art1142NormClause where
+  | testatorActor
+  | revokeOrModifyWill
+  | afterMakingWill
+  | contraryCivilAct
+  | deemedRevocationEffect
+  | multipleConflictingWills
+  | lastWillPrevailsEffect
+  deriving DecidableEq, Repr
+
+@[legal_model] def art1142p1Clauses : LegalModel (List Art1142NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1142, "1"⟩,
+      "遗嘱人可以撤回、变更自己所立的遗嘱。"⟩
+    "第1142条第1款确认遗嘱人可以撤回、变更自己所立的遗嘱。"
+    "对应本模块 Rival.operative 的撤回与变更前置事实来源。"
+    [.testatorActor, .revokeOrModifyWill]
+
+@[legal_model] def art1142p1Mapping : EnumerationMapping art1142p1Clauses :=
+  art1142p1Clauses.mapAtoms
+    [("遗嘱人", .testatorActor),
+     ("可以撤回、变更自己所立的遗嘱", .revokeOrModifyWill)]
+
+@[norm_projection] def art1142p1Projection : EnumerationProjection art1142p1Clauses :=
+  art1142p1Mapping.statement .permission "遗嘱人"
+    (decode := fun text => do
+      let core ← art1142p1Mapping.decodeWrapped "可以" "" text
+      let actor ← art1142p1Mapping.decode "遗嘱人"
+      return actor ++ core)
+    (variants := [(fun t => t.replace "撤回、变更" "公证确认", none)])
+    (wrongActors := ["继承人"])
+
+@[legal_model] def art1142p2Clauses : LegalModel (List Art1142NormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 1142, "2"⟩,
+      "立遗嘱后，遗嘱人实施与遗嘱内容相反的民事法律行为的，视为对遗嘱相关内容的撤回。"⟩
+    "第1142条第2款规定立遗嘱后实施与遗嘱内容相反的民事法律行为视为对相关内容的撤回。"
+    "对应本模块 Rival.operative 的法定视为撤回情形。"
+    [.afterMakingWill, .contraryCivilAct, .deemedRevocationEffect]
+
+@[legal_model] def art1142p2Mapping : EnumerationMapping art1142p2Clauses :=
+  art1142p2Clauses.mapAtoms
+    [("立遗嘱后", .afterMakingWill),
+     ("遗嘱人实施与遗嘱内容相反的民事法律行为的", .contraryCivilAct),
+     ("视为对遗嘱相关内容的撤回", .deemedRevocationEffect)]
+
+@[norm_projection] def art1142p2Projection : EnumerationProjection art1142p2Clauses :=
+  art1142p2Mapping.statement .effect "遗嘱人"
+    (prerequisites := ["立遗嘱后实施与遗嘱内容相反的民事法律行为"])
+    (proceduralTiming := some "立遗嘱后")
+    (decode := fun text => do
+      let core ← art1142p2Mapping.decodeExact
+        "实施与遗嘱内容相反的民事法律行为视为对遗嘱相关内容的撤回"
+        "视为对遗嘱相关内容的撤回" text
+      let t ← art1142p2Mapping.decode "立遗嘱后"
+      let act ← art1142p2Mapping.decode "遗嘱人实施与遗嘱内容相反的民事法律行为的"
+      return t ++ act ++ core)
+    (variants := [(fun t => t.replace "撤回" "确认有效", none)])
+    (wrongActors := ["受遗赠人"])
+
+@[legal_model] def art1142p3Clauses : LegalModel (List Art1142NormClause) :=
+  priority.withExpected [.multipleConflictingWills, .lastWillPrevailsEffect]
+    "第1142条第3款规定立有数份遗嘱且内容相抵触的，以最后的遗嘱为准。"
+    "直接与本模块 priority 核心模型共享第1142条第3款法源。"
+
+@[legal_model] def art1142p3Mapping : EnumerationMapping art1142p3Clauses :=
+  art1142p3Clauses.mapAtoms
+    [("立有数份遗嘱，内容相抵触的", .multipleConflictingWills),
+     ("以最后的遗嘱为准", .lastWillPrevailsEffect)]
+
+@[norm_projection] def art1142p3Projection : EnumerationProjection art1142p3Clauses :=
+  art1142p3Mapping.statement .effect "遗嘱人"
+    (prerequisites := ["立有数份遗嘱且内容相抵触"])
+    (decode := fun text => do
+      let core ← art1142p3Mapping.decode text
+      let cond ← art1142p3Mapping.decode "立有数份遗嘱，内容相抵触的"
+      return cond ++ core)
+    (variants := [(fun t => t.replace "最后的遗嘱" "最早的遗嘱", none)])
+    (wrongActors := ["继承人"])
 
 end CnLaw.Semantics.WillPriority

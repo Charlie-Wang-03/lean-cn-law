@@ -13,9 +13,21 @@
   },
   {
     "law_id": "cn_04_034",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.design_status"
+  },
+  {
+    "law_id": "cn_04_034",
     "article": "12",
     "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
     "theorem": "CnLaw.Semantics.FireProtection.Regime.construction_bars"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.construction_status"
   },
   {
     "law_id": "cn_04_034",
@@ -34,6 +46,18 @@
     "article": "13",
     "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
     "theorem": "CnLaw.Semantics.FireProtection.Regime.filing_duty_and_stop"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.use_bars_status"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.completion_status"
   },
   {
     "law_id": "cn_04_034",
@@ -67,9 +91,21 @@
   },
   {
     "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.permit_status"
+  },
+  {
+    "law_id": "cn_04_034",
     "article": "17",
     "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
     "theorem": "CnLaw.Semantics.FireProtection.Regime.patrol_cumulative"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.patrol_status"
   },
   {
     "law_id": "cn_04_034",

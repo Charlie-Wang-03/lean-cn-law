@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "280_1",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalIdentityDocumentImpersonation.art280_1_false_identity_document_use_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "280_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalIdentityDocumentImpersonation.art280_2_impersonation_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "280_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalIdentityDocumentImpersonation.art280_2_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "280_2",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.IdentityDocumentAndImpersonationCrimes",
+    "theorem": "CnLaw.Semantics.CriminalIdentityDocumentImpersonation.art280_2_organizing_or_directing_iff"
+  }
+]

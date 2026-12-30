@@ -7,9 +7,27 @@
   },
   {
     "law_id": "cn_04_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.art7_list_levels"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.art7_list_complete"
+  },
+  {
+    "law_id": "cn_04_041",
     "article": "8",
     "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
     "theorem": "CnLaw.Semantics.CustomsRank.single_rank_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.art8_list_iff_band"
   },
   {
     "law_id": "cn_04_041",

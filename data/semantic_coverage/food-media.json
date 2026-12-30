@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_04_074",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.MediaDuties",
+    "theorem": "CnLaw.Semantics.FoodWaste.MediaDuties.content_criteria"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.MediaDuties",
+    "theorem": "CnLaw.Semantics.FoodWaste.MediaDuties.fine_band"
+  }
+]

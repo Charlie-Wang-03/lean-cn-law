@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.destination"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.inclusion_yes"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.inclusion_no"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.omission_yes"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.omission_no"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.designation_alone"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.failure_yes"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.failure_no"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.basis_yes"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.basis_no"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance",
+    "theorem": "CnLaw.Semantics.TCM.Insurance.slices_omitted"
+  }
+]

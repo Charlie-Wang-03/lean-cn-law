@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_09_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Procedural.Maritime.SecurityAmount",
+    "theorem": "CnLaw.Semantics.Maritime.SecurityAmount.cap_rule"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "77",
+    "module": "CnLaw.Semantics.Procedural.Maritime.SecurityAmount",
+    "theorem": "CnLaw.Semantics.Maritime.SecurityAmount.adjustment_rule"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "78",
+    "module": "CnLaw.Semantics.Procedural.Maritime.SecurityAmount",
+    "theorem": "CnLaw.Semantics.Maritime.SecurityAmount.damages_rule"
+  }
+]

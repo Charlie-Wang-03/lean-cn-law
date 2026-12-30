@@ -110,6 +110,19 @@ def anyEvidence {α : Type} (xs : List α) (f : α → FactStatus) :=
     basic.and (education.and (service.and (exam.and (exclusion a.history).not)))
   else .undetermined
 
+/-- 职位范围未确认时待核，确认后合查基本条件、学历路径、年限、初任考试与禁任事由。 -/
+theorem assess_status {R : Type} (scope confirmation : R → FactStatus)
+    (routes : List Route) (exclusion : History → FactStatus) (a : Application R) :
+    assess scope confirmation routes exclusion a =
+      if scope a.review = .established then
+        FactStatus.all [FactStatus.all [a.nationality, a.constitutionalAndPoliticalSupport,
+            a.qualitiesAndConduct, a.physicalCapacity],
+          FactStatus.any [anyEvidence routes (routeMet a.study), localRoute a.localPolicy (confirmation a.review)],
+          experience a.study a.fourYearApplied a.threeYearApplied a.years,
+          FactStatus.any [a.firstAppointment.not, a.unifiedExamQualification], (exclusion a.history).not]
+      else .undetermined := by
+  simp [assess, FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.or_negated]
+
 /-- 离任及拟任诉讼代理人或辩护人的事实按机关分别核实。 -/
 @[legal_model] structure CourtDeparture where
   formerJudge : FactStatus

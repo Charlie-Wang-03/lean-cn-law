@@ -1,0 +1,15 @@
+---
+
+## Urban Maintenance and Construction Tax Law · Tax base, import exemption, rate tiers, and commencement (Articles 2–5 and 11)
+
+[Urban Maintenance and Construction Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html) (`cn_05_057`, adopted 2020-08-11, effective 2021-09-01). Module [`CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates`](../../../../CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean), namespace `CnLaw.Semantics.UrbanMaintenanceTaxRates`.
+
+| Article | Rule and public theorems | Effect of changing the facts |
+| --- | --- | --- |
+| 2(1)–(2) | `domesticTaxBaseFen` · `art2_tax_base_conservation`, `art2_excess_refund_zeroes_base`, `art2_missing_main_tax_returns_none` | Computes the tax base as actually paid VAT plus consumption tax minus refunded end-of-period excess VAT credit; preserves base-plus-refund conservation when refund does not exceed total principal taxes, zeroes the base when refund meets or exceeds total principal taxes, and returns `none` when either principal tax payment is missing. |
+| 3 | `isSubjectToUmct` · `art3_import_and_crossborder_exempt` | VAT and consumption tax paid on imported goods or overseas-to-domestic supplies of labor services, services, or intangible assets incur zero urban maintenance and construction tax regardless of taxpayer location tier. |
+| 4(1) | `statutoryRatePct` · `art4_three_rate_tiers`, `art4_rate_tier_monotonicity`, `art4_art5_tier_ratio_cross_multiply` | Fixes the three statutory tiers at 7% (urban district), 5% (county seat or town), and 1% (other areas), strictly increasing and satisfying exact integer cross-multiplication ratios on whole-yuan tax bases. |
+| 5 | `computeTaxFen` · `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base` | Computes tax payable as tax base multiplied by the applicable rate (denominator 100), proving exact quotient-remainder conservation for arbitrary fen inputs, zero remainder on whole-yuan bases, and monotonicity in both tier and base. |
+| 11 | `art11CommencementAndRepeal` · `art11_commencement_and_repeal_iff` | Validates Gregorian calendar dates and disjointly partitions the 1985 Interim Regulations window (1985-02-08 through 2021-08-31) from the 2021-09-01 onward window where this Law enters into force and simultaneously repeals the 1985 Interim Regulations, rejecting invalid dates such as 2021-02-29. |
+
+**NormVerify note**　Articles 2(1), 3, 5, and both sentences of Article 11 carry verified NormVerify typed projections. Article 2(2) (where upstream extraction distorts "deduct according to regulations" into "deduct according to the tax base") and Article 4(1) (where upstream extraction flattens newlines, drops child items, and abbreviates rates) are preserved as full verbatim lexical mappings without typed projections, keeping Articles 2 and 4 honestly partial. The optional external surcharge parameter and demo output are marked auxiliary outside the statutory core.

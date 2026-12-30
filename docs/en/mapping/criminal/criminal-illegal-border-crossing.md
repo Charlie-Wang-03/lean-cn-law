@@ -1,0 +1,20 @@
+## Criminal Law Art. 322: illegally crossing the national border
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Article 322: violating the regulations on national border management and illegally crossing the border, under serious circumstances — up to one year, criminal detention or public surveillance, and a fine; where the crossing is for the purpose of joining a terrorist organization, receiving terrorist training or carrying out terrorist activities — one to three years and a fine. Articles 45 and 99 support the month bounds.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime` · namespace `CnLaw.Semantics.CriminalIllegalBorderCrossing`. Distinct from the other articles of the same chapter; no duplication.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 322 (basic elements) | Violates border management regulations ∧ illegally crosses the border ∧ serious circumstances → elements established. | `art322_illegal_crossing_elements_iff`, `art322_illegal_crossing_elements_negated_iff`, `art322_illegal_crossing_elements_edges` |
+| Article 322 basic-tier fixed-term bounds | Up to one year is 6 to 12 months (Article 45 six-month floor; Article 99 inclusive); criminal detention, public surveillance and fine not modeled here. | `art322_illegal_crossing_fixed_term_bounds_iff`, `art322_illegal_crossing_fixed_term_bounds_negated_iff`, `art322_illegal_crossing_fixed_term_bounds_edges` |
+| Article 322 (terrorist-purpose case) | For the purpose of joining a terrorist organization, receiving terrorist training or carrying out terrorist activities ∧ illegally crosses the border → elements established. | `art322_terror_purpose_crossing_elements_iff`, `art322_terror_purpose_crossing_elements_negated_iff`, `art322_terror_purpose_crossing_elements_edges` |
+| Article 322 terrorist-purpose fixed-term bounds | One to three years is 12 to 36 months (Article 99 inclusive); fine not modeled here. | `art322_terror_purpose_fixed_term_bounds_iff`, `art322_terror_purpose_fixed_term_bounds_negated_iff`, `art322_terror_purpose_fixed_term_bounds_edges` |
+
+**Outside this module.** The assessment of “violates the regulations on national border management”, “illegally crosses the border”, “serious circumstances” and “for the purpose of joining a terrorist organization, receiving terrorist training or carrying out terrorist activities”; fine amounts; surrender, meritorious service, combined punishment; and sentencing discretion — all determined by external norms or facts.
+
+**Scope note.** Article 322 provides two cases: the basic case is “violates border management regulations ∧ illegally crosses the border ∧ serious circumstances”, fixed-term months 6–12; the terrorist-purpose case is “for the purpose of joining a terrorist organization, receiving terrorist training or carrying out terrorist activities ∧ illegally crosses the border”, fixed-term months 12–36. Every model carries both `.established` and `.negated` characterizations (#3066), which together exhaust the three values. None of this is stated as a legislative defect.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.IllegalBorderCrossingCrime`; `python scripts/check_semantics_conformance.py --base origin/main` (0 structural issues for this module); `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/IllegalBorderCrossingCrime.lean --check-downstream` (24 candidates: 24 valid, 0 invalid; killed 24/24, 0 survivors). `#print axioms` on its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/national/cn_08_001/articles/第322条.md`, `第045条.md` and `第099条.md`; national coverage entries are in [`data/semantic_coverage/criminal-illegal-border-crossing.json`](../../../../data/semantic_coverage/criminal-illegal-border-crossing.json).

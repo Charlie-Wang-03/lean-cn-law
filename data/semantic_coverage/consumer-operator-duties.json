@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art16_operator_duty_exact"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art17_supervision_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art18_safety_duty_exact"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.OperatorGeneralDuties.art19_defect_response_exact"
+  }
+]

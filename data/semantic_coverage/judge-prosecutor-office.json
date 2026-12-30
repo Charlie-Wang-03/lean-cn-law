@@ -64,5 +64,11 @@
     "article": "37",
     "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
     "theorem": "CnLaw.Semantics.JudicialOffice.conflicting_capacity"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.assess_status"
   }
 ]

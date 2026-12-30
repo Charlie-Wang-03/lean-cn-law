@@ -37,6 +37,18 @@
   },
   {
     "law_id": "cn_05_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.sourceIncome_status"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.scope_status"
+  },
+  {
+    "law_id": "cn_05_040",
     "article": "37",
     "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
     "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.no_office"
@@ -46,6 +58,12 @@
     "article": "37",
     "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
     "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.domestic_routes"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.withholding_status"
   },
   {
     "law_id": "cn_05_040",
@@ -76,6 +94,12 @@
     "article": "10",
     "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
     "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.outside_donation"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.donationWindow_status"
   },
   {
     "law_id": "cn_05_040",

@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_02_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_pending_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.partner_pending"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_failure_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_failure_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_pending_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_failure_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.plan_pending_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.existing_radio_use"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.public_plan_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.public_plan_failure_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.communication_source"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Communications",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.Communications.radio_plan_source"
+  }
+]

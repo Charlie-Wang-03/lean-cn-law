@@ -1,10 +1,11 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
 # 《中华人民共和国车辆购置税法》第2、6、7条：计税价格确定与无同类售价/无凭证情形
 
-2018年12月29日通过，2019年7月1日起施行（现行文本，施行日定位）。
+2018年12月29日通过（固定版别 `2018-12-29`），2019年7月1日起施行（现行文本）。
 官方来源：国家法律法规数据库 https://flk.npc.gov.cn/（核对日期 2026-12-15）。
 
 依次核验：
@@ -27,22 +28,22 @@ import CnLaw.Kernel.Organization
 -/
 
 namespace CnLaw.Semantics.VehiclePurchaseTaxBase
-open CnLaw CnLaw.Organization
+open CnLaw CnLaw.Organization CnLaw.LawSource
 
 @[legal_source] def art2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_054", "2019-07-01", 2, "1"⟩
+  provision := ⟨.registered "cn_05_054", "2018-12-29", .ordinary 2, "1"⟩
   quotation := "本法所称购置，是指以购买、进口、自产、受赠、获奖或者其他方式取得并自用应税车辆的行为。"
 
 @[legal_source] def art6 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_054", "2019-07-01", 6, "1"⟩
-  quotation := "应税车辆的计税价格，按照下列规定确定： （一）纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款； （二）纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税； （三）纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款； （四）纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款。"
+  provision := ⟨.registered "cn_05_054", "2018-12-29", .ordinary 6, "1"⟩
+  quotation := "应税车辆的计税价格，按照下列规定确定：\n（一）纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款；\n（二）纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税；\n（三）纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款；\n（四）纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款。"
 
 @[legal_source] def art7 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_054", "2019-07-01", 7, "1"⟩
+  provision := ⟨.registered "cn_05_054", "2018-12-29", .ordinary 7, "1"⟩
   quotation := "纳税人申报的应税车辆计税价格明显偏低，又无正当理由的，由税务机关依照《中华人民共和国税收征收管理法》的规定核定其应纳税额。"
 
 @[legal_source] def art17 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_054", "2019-07-01", 17, "1"⟩
+  provision := ⟨.registered "cn_05_054", "2018-12-29", .ordinary 17, "1"⟩
   quotation := "车辆购置税的征收管理，依照本法和《中华人民共和国税收征收管理法》的规定执行。"
 
 /-- 第2条列举的购置方式。类型仅表示取得方式，不表示个案是否已自用。 -/
@@ -190,7 +191,7 @@ def missingPriceDomain (c : AssessmentCase) : Prop :=
 
 @[legal_model] def literalArticlesOnlyCandidate : Interpretation.Candidate AssessmentCase where
   id := "vehicle-tax-base-articles6-7-literal"
-  provisionId := "cn_05_054:2019-07-01:6.3"
+  provisionId := "cn_05_054:2018-12-29:6.3"
   methods := [.literal]
   basis := { kind := .statutoryText
              sourceTitle := "《中华人民共和国车辆购置税法》第6、7条"
@@ -201,7 +202,7 @@ def missingPriceDomain (c : AssessmentCase) : Prop :=
 
 @[legal_model] def generalAssessmentCandidate : Interpretation.Candidate AssessmentCase where
   id := "vehicle-tax-base-general-assessment-fills"
-  provisionId := "cn_05_054:2019-07-01:7.1"
+  provisionId := "cn_05_054:2018-12-29:7.1"
   methods := [.systematic, .purposive]
   basis := { kind := .counterfactualOrDraft
              sourceTitle := "第7条、第17条与税收征收管理法一般核定权衔接假设"
@@ -244,5 +245,192 @@ theorem missingBaseCandidates_disagree_and_pending :
   · intro h
     change statutoryResolution missingSelfProduceCase = true at h
     exact absurd h (by decide)
+
+/-! ## 逐条原文—规则机器核验投影（第2、6、7条） -/
+
+/-- 第2、6、7条逐款逐项规范条目枚举。 -/
+@[legal_model, legal_non_action] inductive TaxBaseNormClause where
+  | art2AcquisitionDefinition
+  | art6LeadIn
+  | art6Item1Purchase
+  | art6Item2Import
+  | art6Item3SelfProduced
+  | art6Item4GiftAwardOther
+  | art6Item1Printed
+  | art6Item2Printed
+  | art6Item3Printed
+  | art6Item4Printed
+  | art7ObviouslyLowAssessment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2p1ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  acquisitionModes.withExpected [.art2AcquisitionDefinition]
+
+@[legal_model] def art2p1ClauseMapping : LegalModel.EnumerationMapping art2p1ClauseModel :=
+  art2p1ClauseModel.mapSingleExplicit
+    "本法所称购置，是指以购买、进口、自产、受赠、获奖或者其他方式取得并自用应税车辆的行为"
+    [.art2AcquisitionDefinition]
+
+@[norm_projection] def art2p1ClauseProjection :
+    LegalModel.EnumerationProjection art2p1ClauseModel :=
+  art2p1ClauseMapping.statement .composition "本法"
+    (decode := art2p1ClauseMapping.decodeExact
+      "界定购置是指以购买、进口、自产、受赠、获奖或者其他方式取得并自用应税车辆的行为"
+      "本法所称购置，是指以购买、进口、自产、受赠、获奖或者其他方式取得并自用应税车辆的行为")
+    (territorialScope := some "车辆购置税征收范围")
+    (wrongActors := ["税务机关"])
+
+/-- 第6条引导句逐字映射：上游规范快照 `S054.i_5` 分四条记录对应（一）至（四）项正文而未单列本引导句，
+故本引导句保留逐字映射而不附 `@[norm_projection]`，如实保持第6条 `partial` 上限。 -/
+@[legal_model] def art6LeadInModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1"
+    "应税车辆的计税价格，按照下列规定确定：").literalModel
+    "第6条引导句引出四类应税车辆计税价格确定规则。"
+    "上游规范快照未抽取本引导句，仅保留逐字文本映射。"
+    [.art6LeadIn]
+
+@[legal_model] def art6LeadInMapping : LegalModel.EnumerationMapping art6LeadInModel :=
+  art6LeadInModel.mapSingleExplicit "应税车辆的计税价格，按照下列规定确定" [.art6LeadIn]
+
+@[legal_model] def art6Item1ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1"
+    "纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款；").literalModel
+    "第6条第（一）项规定购买自用应税车辆的计税价格为实际支付给销售者的全部价款（不含增值税）。"
+    "对应上游规范快照第6条第1条记录。"
+    [.art6Item1Purchase]
+
+@[legal_model] def art6Item1ClauseMapping : LegalModel.EnumerationMapping art6Item1ClauseModel :=
+  art6Item1ClauseModel.mapSingleExplicit
+    "纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款"
+    [.art6Item1Purchase]
+
+@[norm_projection] def art6Item1ClauseProjection :
+    LegalModel.EnumerationProjection art6Item1ClauseModel :=
+  art6Item1ClauseMapping.statement .composition "纳税人"
+    (decode := art6Item1ClauseMapping.decodeExact
+      "购买自用应税车辆的计税价格为实际支付给销售者的全部价款，不包括增值税税款"
+      "纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款")
+    (prerequisites := ["购买自用应税车辆"])
+    (wrongActors := ["税务机关"])
+
+@[legal_model] def art6Item2ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1"
+    "纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税；").literalModel
+    "第6条第（二）项规定进口自用应税车辆的计税价格为关税完税价格加上关税和消费税。"
+    "对应上游规范快照第6条第2条记录。"
+    [.art6Item2Import]
+
+@[legal_model] def art6Item2ClauseMapping : LegalModel.EnumerationMapping art6Item2ClauseModel :=
+  art6Item2ClauseModel.mapSingleExplicit
+    "纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税"
+    [.art6Item2Import]
+
+@[norm_projection] def art6Item2ClauseProjection :
+    LegalModel.EnumerationProjection art6Item2ClauseModel :=
+  art6Item2ClauseMapping.statement .composition "纳税人"
+    (decode := art6Item2ClauseMapping.decodeExact
+      "进口自用应税车辆的计税价格为关税完税价格加上关税和消费税"
+      "纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税")
+    (prerequisites := ["进口自用应税车辆"])
+    (wrongActors := ["税务机关"])
+
+@[legal_model] def art6Item3ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1"
+    "纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款；").literalModel
+    "第6条第（三）项规定自产自用应税车辆的计税价格按照同类应税车辆销售价格确定（不含增值税）。"
+    "对应上游规范快照第6条第3条记录。"
+    [.art6Item3SelfProduced]
+
+@[legal_model] def art6Item3ClauseMapping : LegalModel.EnumerationMapping art6Item3ClauseModel :=
+  art6Item3ClauseModel.mapSingleExplicit
+    "纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款"
+    [.art6Item3SelfProduced]
+
+@[norm_projection] def art6Item3ClauseProjection :
+    LegalModel.EnumerationProjection art6Item3ClauseModel :=
+  art6Item3ClauseMapping.statement .composition "纳税人"
+    (decode := art6Item3ClauseMapping.decodeExact
+      "自产自用应税车辆的计税价格按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款"
+      "纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款")
+    (prerequisites := ["自产自用应税车辆"])
+    (wrongActors := ["税务机关"])
+
+@[legal_model] def art6Item4ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1"
+    "纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款。").literalModel
+    "第6条第（四）项规定受赠、获奖或其他方式取得自用应税车辆的计税价格按相关凭证载明价格确定（不含增值税）。"
+    "对应上游规范快照第6条第4条记录。"
+    [.art6Item4GiftAwardOther]
+
+@[legal_model] def art6Item4ClauseMapping : LegalModel.EnumerationMapping art6Item4ClauseModel :=
+  art6Item4ClauseModel.mapSingleExplicit
+    "纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款"
+    [.art6Item4GiftAwardOther]
+
+@[norm_projection] def art6Item4ClauseProjection :
+    LegalModel.EnumerationProjection art6Item4ClauseModel :=
+  art6Item4ClauseMapping.statement .composition "纳税人"
+    (decode := art6Item4ClauseMapping.decodeExact
+      "以受赠、获奖或者其他方式取得自用应税车辆的计税价格按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款"
+      "纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款")
+    (prerequisites := ["以受赠、获奖或者其他方式取得自用应税车辆"])
+    (wrongActors := ["税务机关"])
+
+@[legal_model] def art6Item1PrintedModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1.1"
+    "（一）纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款；").literalModel
+    "第6条第（一）项印刷分项原文。" "对应路径 1.1。" [.art6Item1Printed]
+
+@[legal_model] def art6Item1PrintedMapping : LegalModel.EnumerationMapping art6Item1PrintedModel :=
+  art6Item1PrintedModel.mapSingleExplicit
+    "纳税人购买自用应税车辆的计税价格，为纳税人实际支付给销售者的全部价款，不包括增值税税款"
+    [.art6Item1Printed]
+
+@[legal_model] def art6Item2PrintedModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1.2"
+    "（二）纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税；").literalModel
+    "第6条第（二）项印刷分项原文。" "对应路径 1.2。" [.art6Item2Printed]
+
+@[legal_model] def art6Item2PrintedMapping : LegalModel.EnumerationMapping art6Item2PrintedModel :=
+  art6Item2PrintedModel.mapSingleExplicit
+    "纳税人进口自用应税车辆的计税价格，为关税完税价格加上关税和消费税"
+    [.art6Item2Printed]
+
+@[legal_model] def art6Item3PrintedModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1.3"
+    "（三）纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款；").literalModel
+    "第6条第（三）项印刷分项原文。" "对应路径 1.3。" [.art6Item3Printed]
+
+@[legal_model] def art6Item3PrintedMapping : LegalModel.EnumerationMapping art6Item3PrintedModel :=
+  art6Item3PrintedModel.mapSingleExplicit
+    "纳税人自产自用应税车辆的计税价格，按照纳税人生产的同类应税车辆的销售价格确定，不包括增值税税款"
+    [.art6Item3Printed]
+
+@[legal_model] def art6Item4PrintedModel : LegalModel (List TaxBaseNormClause) :=
+  (SourceText.inEdition ⟨"cn_05_054", "2018-12-29"⟩ (.ordinary 6) "1.4"
+    "（四）纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款。").literalModel
+    "第6条第（四）项印刷分项原文。" "对应路径 1.4。" [.art6Item4Printed]
+
+@[legal_model] def art6Item4PrintedMapping : LegalModel.EnumerationMapping art6Item4PrintedModel :=
+  art6Item4PrintedModel.mapSingleExplicit
+    "纳税人以受赠、获奖或者其他方式取得自用应税车辆的计税价格，按照购置应税车辆时相关凭证载明的价格确定，不包括增值税税款"
+    [.art6Item4Printed]
+
+@[legal_model] def art7p1ClauseModel : LegalModel (List TaxBaseNormClause) :=
+  art7Model.withExpected [.art7ObviouslyLowAssessment]
+
+@[legal_model] def art7p1ClauseMapping : LegalModel.EnumerationMapping art7p1ClauseModel :=
+  art7p1ClauseModel.mapSingleExplicit
+    "纳税人申报的应税车辆计税价格明显偏低，又无正当理由的，由税务机关依照《中华人民共和国税收征收管理法》的规定核定其应纳税额"
+    [.art7ObviouslyLowAssessment]
+
+@[norm_projection] def art7p1ClauseProjection :
+    LegalModel.EnumerationProjection art7p1ClauseModel :=
+  art7p1ClauseMapping.statement .authority "税务机关"
+    (decode := art7p1ClauseMapping.decodeExact
+      "依照《中华人民共和国税收征收管理法》的规定核定应纳税额"
+      "纳税人申报的应税车辆计税价格明显偏低，又无正当理由的，由税务机关依照《中华人民共和国税收征收管理法》的规定核定其应纳税额")
+    (prerequisites := ["纳税人申报的应税车辆计税价格明显偏低，又无正当理由"])
+    (wrongActors := ["纳税人"])
 
 end CnLaw.Semantics.VehiclePurchaseTaxBase

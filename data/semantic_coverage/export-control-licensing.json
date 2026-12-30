@@ -43,6 +43,12 @@
   },
   {
     "law_id": "cn_05_059",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.prohibition_status"
+  },
+  {
+    "law_id": "cn_05_059",
     "article": "12",
     "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
     "theorem": "CnLaw.Semantics.ExportControl.Licensing.direct_routes"
@@ -63,7 +69,19 @@
     "law_id": "cn_05_059",
     "article": "18",
     "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.trade_status"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
     "theorem": "CnLaw.Semantics.ExportControl.Licensing.removal_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.removal_status"
   },
   {
     "law_id": "cn_05_059",
@@ -76,6 +94,12 @@
     "article": "19",
     "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
     "theorem": "CnLaw.Semantics.ExportControl.Licensing.customs_grounds"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.customs_status"
   },
   {
     "law_id": "cn_05_059",

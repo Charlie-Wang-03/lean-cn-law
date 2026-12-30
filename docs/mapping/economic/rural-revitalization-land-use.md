@@ -6,9 +6,9 @@
 
 | 条款 | 核验问题与结论 | 定理 |
 | --- | --- | --- |
-| 14.1 | 同一地块从农用地转为建设用地受严格控制，来源不限耕地。另一类要求从耕地转为林地、园地或其他类型农用地。省级区域总量持平满足数量目标，质量还要提高。 | `construction_iff`、`other_farm_iff`、`targets_iff`、`area_edges` |
+| 14.1 | 同一地块从农用地转为建设用地受严格控制，来源不限耕地。另一类要求从耕地转为林地、园地或其他类型农用地。省级区域总量持平满足数量目标，质量还要提高。 | `construction_iff`、`other_farm_iff`、`targets_iff`、`area_edges`、`construction_status` |
 | 38.2 | 核实同一次占地是否为了建房、是否占用耕地及占地是否违法。即使涉及第14条管制，前两项已证实而违法性未核时，禁令判断仍未定。 | `housing_iff`、`control_without_illegality_evidence` |
-| 51.1 | 对县级或乡镇政府在本行政区域撤并村庄，分别查违背意愿和违反程序。恰有一项证实、另一项被否定时，任一项即触禁与必须同时违反的检验给出相反答案。 | `merger_notice`、`merger_difference`、`merger_scope` |
+| 51.1 | 对县级或乡镇政府在本行政区域撤并村庄，分别查违背意愿和违反程序。恰有一项证实、另一项被否定时，任一项即触禁与必须同时违反的检验给出相反答案。 | `merger_notice`、`merger_difference`、`merger_scope`、`both_required_status`、`merger_conduct_status` |
 | 55.2 | 县级以上地方政府（含县级）要求农民退出土地承包经营权、宅基地使用权、集体收益分配权中任一项才准进城落户，即触及禁止。明列项均排除时，其他退出条件是否落入本款仍须查明。 | `settlement_iff`、`settlement_scope`、`residual_rights` |
 | 61.1 | 比较土地使用权出让收入中农业农村投入比例。仅严格上升算提高。通分后相差1个分子单位即可区分上升、下降与持平。缺可比数据、分母为0或分子超过分母时未定。 | `increase_iff`、`invalid_share`、`share_edges` |
 | 67.3 | 核对同一宗集体经营性建设用地。国土空间规划须确定工业、商业或其他经营性用途，还须依法登记。只核地块条件，不判交易效力。 | `parcel_iff`、`registration_needed` |

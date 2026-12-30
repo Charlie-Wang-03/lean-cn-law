@@ -1,0 +1,22 @@
+## Occupation fees, decorations and extensions under an invalid urban lease
+
+Module `CnLaw.Semantics.CivilCommercial.Contracts.UrbanLeaseInvalidity`, namespace `CnLaw.Semantics.CivilCommercial.UrbanLeaseInvalidity`.
+
+Articles 4, 7, 11 and 12 of the [Supreme People's Court Interpretation on Urban Housing Lease Contract Disputes](https://www.court.gov.cn/zixun/xiangqing/282621.html). The [original interpretation](https://www.court.gov.cn/zixun/xiangqing/70.html) took effect on 1 September 2009. The amendment (Fa Shi [2020] No. 17) was adopted on 23 December 2020. The model uses the revised numbering and effective date of 1 January 2021. The source key `urban_house_lease_interp` awaits registration.
+
+Check Articles 1 and 16 first. The interpretation applies in city and town planning areas. Courts may refer to it in township and village planning areas unless otherwise provided by law. Disputes over public, low-rent or affordable housing leased under national welfare policies are excluded. Also excluded are cases finally adjudicated before the interpretation took effect where retrial was subsequently requested or ordered under adjudication supervision procedures. Check transitional issues separately.
+
+| Provision | Question verified | Theorem |
+| --- | --- | --- |
+| Article 4 paragraphs 1 and 2 | For an invalid lease, courts generally support a claim for an occupation fee based on the agreed rent. A distinct claim for invalidity losses refers to Civil Code Article 157 and Articles 7, 11 and 12 of the interpretation. | `claims_exact` |
+| Article 4 paragraph 2 | The general damages route reuses [Civil Code Article 157](https://www.court.gov.cn/zixun/xiangqing/233181.html). It requires fault, resulting loss to the other party and no special statutory provision. | `general_fault_exact` |
+| Article 7 paragraphs 1 and 2 | For authorized decorations under an invalid lease, consent to use permits transfer to the landlord at a valuation regardless of attachment. Upon refusal, the tenant may remove unattached items. Upon refusal to use attached items, the parties share present-value loss according to fault causing invalidity. Damage from removing unattached items independently requires restoration by the tenant. | `decoration_exact` |
+| Article 11 | The tenant bears unauthorized decoration or extension expenses. Courts support the landlord’s request for restoration or damages, tested separately as alternatives. | `unauthorized_exact` |
+| Article 12 items 1 and 2 | For an authorized extension without a cost agreement, the landlord bears construction costs if lawful formalities were completed. Otherwise the parties share costs according to fault when noncompletion is established. | `extension_exact` |
+| Articles 11 and 12 | Tenant liability for an unauthorized extension excludes both default allocations for authorized extensions. | `unauthorized_excludes_defaults` |
+| Article 12 item 2 | With consent and no cost agreement, unverified formalities leave both allocations pending. Treating uncertainty as noncompletion wrongly triggers fault sharing. | `missing_permit_evidence_changes_result` |
+| Article 12 opening clause and both items | Both allocations are pending exactly when lawful formalities are unresolved, lack of consent has not been established and no cost agreement has been confirmed. Consent or the agreement itself may be unresolved. | `both_allocations_pending_iff` |
+| Article 7 paragraph 1, final sentence | Under an invalid lease, removal of authorized, unattached decorations damages the premises. If consent to use is unresolved, permission to remove remains pending while restoration is required under this reading. Requiring refusal would leave restoration pending too. | `removal_pending_restoration_established` |
+| Three-state proof helper | Given exact conditions for confirmation and exclusion, a component is pending precisely when neither holds. The proof for Article 12 applies this result to each allocation. | `pending_iff` |
+
+Use the same consent fact for the same work and assess decorations and extensions separately. Articles 11 and 12 do not require invalidity. General damages use the validity input from Article 4 and only the fault, causal loss and special-law facts from Article 157. Exceptions to fee recovery, valuation, fault shares and cumulative remedies require individual assessment. Expiry or termination under Articles 8 to 10 and delayed vacation by a subtenant under Article 13 are outside scope.

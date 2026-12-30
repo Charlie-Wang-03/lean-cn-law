@@ -271,6 +271,14 @@ theorem implementation_iff (approved conforms : FactStatus) :
      (FactStatus.all [done, competent, passed, published],
       FactStatus.all [done, managed, monitored], done.and need)⟩
 
+/-- 修复完成是验收公开、管理监测和按需评估三项判断的共同条件。 -/
+theorem aftercare_status (done competent passed published managed monitored need : FactStatus) :
+    aftercare.expected done competent passed published managed monitored need =
+      (done.and (competent.and (passed.and published)),
+       done.and (managed.and monitored), need.and done) := by
+  have comm (x y : FactStatus) : x.and y = y.and x := by cases x <;> cases y <;> rfl
+  simp [aftercare, FactStatus.all, FactStatus.and_established, comm need]
+
 theorem acceptance_iff (d c p u m t n : FactStatus) :
     (aftercare.expected d c p u m t n).1 = .established ↔
       d = .established ∧ c = .established ∧ p = .established ∧ u = .established := by

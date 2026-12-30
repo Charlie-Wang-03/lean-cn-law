@@ -51,6 +51,12 @@
     "law_id": "cn_04_015",
     "article": "45",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.case_report_status"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Control.b_clock"
   },
   {
@@ -64,6 +70,12 @@
     "article": "57",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Control.concurrent_disclosure"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.disclosure_status"
   },
   {
     "law_id": "cn_04_015",
@@ -99,6 +111,12 @@
     "law_id": "cn_04_015",
     "article": "66",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.blockade_status"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Control.reserved"
   },
   {
@@ -112,5 +130,11 @@
     "article": "67",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Control.release_scope"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.safeguards_status"
   }
 ]

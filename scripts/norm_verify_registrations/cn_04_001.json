@@ -1,0 +1,13 @@
+{
+  "law": "cn_04_001",
+  "edition": "1958-01-09",
+  "complete_text": {
+    "manifest": "corpus/national/cn_04_001/source.json",
+    "file": "articles"
+  },
+  "imports": [
+    "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationFoundations",
+    "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationVitalAndMigration",
+    "CnLaw.Semantics.Administrative.PublicServices.HouseholdRegistrationStayAndChanges"
+  ]
+}

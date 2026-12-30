@@ -42,6 +42,18 @@ open CnLaw CnLaw.Organization
      ((area.or (atRisk .period)).and exception.not,
       (area.not.and migrating).and corridor)⟩
 
+/-- 保护地、禁区或禁期受法定例外限制，区外通道禁猎另查迁徙期与通道，不受该例外影响。 -/
+theorem huntingBars_status (r : Restriction → FactStatus) (e m c : FactStatus) :
+    huntingBars.expected r e m c =
+      ((FactStatus.any [r .reserve, r .zone, r .period]).and e.not,
+       FactStatus.all [(r .reserve).not, (r .zone).not, m, c]) := by
+  have outside (x y a b : FactStatus) :
+      ((x.or y).not.and a).and b = FactStatus.all [x.not, y.not, a, b] := by
+    cases x <;> cases y <;> cases a <;> cases b <;> rfl
+  have areas (x y z : FactStatus) : (x.or y).or z = FactStatus.any [x,y,z] := by
+    cases x <;> cases y <;> cases z <;> rfl
+  simp only [huntingBars, areas, outside]
+
 /-- 区外通道中的迁徙期猎捕，即使第一款有例外，第二款仍独立禁止。 -/
 theorem corridor_independent (period exception : FactStatus) :
     (huntingBars.expected (fun | .period => period | _ => .negated)
@@ -97,6 +109,25 @@ example : huntingBars.expected (fun | .zone => .established | _ => .negated)
      | some .first => (trigger, .negated)
      | some .second => (.negated, trigger)
      | none => (trigger.and .undetermined, trigger.and .undetermined)⟩
+
+/-- 特殊原因和猎捕需要共同决定申请义务，级别不明时任一必要条件已排除则两处均不触发。 -/
+theorem specialApplication_status (grade : Option Grade) (g : HuntGround → FactStatus)
+    (n : FactStatus) :
+    specialApplication.expected grade g n =
+      let reason := FactStatus.any [g .research, g .control, g .monitoring, g .other]
+      let duty := n.and reason
+      let unresolved := if duty = .negated then FactStatus.negated else .undetermined
+      match grade with
+      | none => (unresolved, unresolved)
+      | some .first => (duty, .negated)
+      | some .second => (.negated, duty) := by
+  have assoc (a b c : FactStatus) : (a.or b).or c = a.or (b.or c) := by
+    cases a <;> cases b <;> cases c <;> rfl
+  have pending (a : FactStatus) : a.and .undetermined =
+      if a = .negated then .negated else .undetermined := by cases a <;> rfl
+  rcases grade with _ | (_ | _) <;>
+    simp [specialApplication, huntGrounds, FactStatus.any,
+      FactStatus.negated_or, FactStatus.or_negated, assoc, pending]
 
 /-- 一项原因已足，其他原因未确定不改变申请去向。 -/
 theorem application_split (g : HuntGround → FactStatus) (h : g .research = .established) :
@@ -252,6 +283,16 @@ theorem filing_cannot_replace_permit (a : Approval) :
        ((listed .valued).or (listed .local))
      (duty, duty.and proof.not)⟩
 
+/-- 购买不触发本款来源证明义务，出售和利用分别核对象范围及缺证事实。 -/
+theorem originProof_status (a : Transaction) (l : Listing → FactStatus) (p : FactStatus) :
+    originProof.expected a l p =
+      if a = .purchase then (.negated, .negated)
+      else
+        let covered := (l .valued).or (l .local)
+        (covered, covered.and p.not) := by
+  cases a <;> simp [originProof, originActs, FactStatus.ofBool,
+    FactStatus.negated_and, FactStatus.established_and]
+
 theorem local_source_duty (v : FactStatus) :
     let listed : Listing → FactStatus := fun | .local => .established | .valued => v
     (originProof.expected .sale listed .negated).2 = .established ∧
@@ -308,6 +349,18 @@ theorem local_source_duty (v : FactStatus) :
      externalFacts := ["对象类别及持有情况、名录资格、省级主管部门或其授权部门核验的年度生产数量是否覆盖本批。"] },
    fun required held listed provincial delegated =>
      (listed.and (held (requiredDocument.expected required))).and (provincial.or delegated)⟩
+
+/-- 直接取标须入录、按类别持证或备案，并有省级或授权部门核验数量支持。 -/
+theorem directMark_status (s : Stock) (h : Credential → FactStatus) (l p d : FactStatus) :
+    directMark.expected s h l p d =
+      let document := match s with
+        | .national => h .permit
+        | .valued => h .record
+      FactStatus.all [l, document, FactStatus.any [p, d]] := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> rfl
+  cases s <;> simp [directMark, requiredDocument, FactStatus.any, FactStatus.all,
+    FactStatus.or_negated, FactStatus.and_established, assoc]
 
 theorem verified_output (r : Stock) (h : Credential → FactStatus) (l p d : FactStatus) :
     directMark.expected r h l p d = .established ↔
@@ -377,6 +430,27 @@ inductive MarkReading where
          (eligible.and f.markUsed).and retained
        else .negated
      f.traceable.and (ordinary.or direct)⟩
+
+/-- 国家重点保护对象交易均须可追溯，购买只查通常手续，出售利用另按三种读法核凭标识路径。 -/
+theorem nationalTrade_status (r : MarkReading) (a : Transaction) (f : Trade) :
+    nationalTrade.expected r a f =
+      let need := FactStatus.any [f.need .science, f.need .breeding, f.need .display,
+        f.need .heritage, f.need .other]
+      let ordinary := FactStatus.all [need, f.approval.valid, f.markRequired.not.or f.markUsed]
+      let retained := match r with
+        | .independent => FactStatus.established
+        | .replacesApproval => need
+        | .acquisitionOnly => need.and f.approval.valid
+      let marked := FactStatus.all [f.listed, f.permit, f.provincial.or f.delegated,
+        f.markUsed, retained]
+      f.traceable.and (if a = .purchase then ordinary else ordinary.or marked) := by
+  have disj (x y z : FactStatus) : (x.or y).or z = x.or (y.or z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  have conj (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  cases a <;> simp [nationalTrade, specialGrounds, markedActs, directMark_status,
+    FactStatus.all, FactStatus.any, FactStatus.and_established, FactStatus.negated_or,
+    FactStatus.or_negated, disj, conj]
 
 theorem purchase_invariant (r s : MarkReading) (f : Trade) :
     nationalTrade.expected r .purchase f = nationalTrade.expected s .purchase f := by
@@ -480,6 +554,16 @@ theorem missing_trace (r : MarkReading) (a : Transaction) (f : Trade) :
        let supply := (covered.and purpose).and wild
        (covered, if act ∈ foodActs.expected then supply else .undetermined)
      else (.undetermined, .undetermined)⟩
+
+/-- 野生动物身份确认后，禁食看国家重点或陆生属性，猎捕交易运输禁令还要求食用目的和野外自然生长繁殖。 -/
+theorem foodBans_status (w l n : FactStatus) (a : FoodAct) (p b : FactStatus) :
+    foodBans.expected w l n a p b =
+      if w = .established then
+        (n.or l, FactStatus.all [n.or l, p, b])
+      else (.undetermined, .undetermined) := by
+  have assoc (x y z : FactStatus) : (x.and y).and z = x.and (y.and z) := by
+    cases x <;> cases y <;> cases z <;> rfl
+  cases a <;> simp [foodBans, foodActs, FactStatus.all, FactStatus.and_established, assoc]
 
 /-- 人工繁育且已核实不属野外自然生长繁殖的陆生野生动物。 -/
 theorem captive_land (n p : FactStatus) (a : FoodAct) :

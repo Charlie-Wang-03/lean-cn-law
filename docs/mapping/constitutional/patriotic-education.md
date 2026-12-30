@@ -2,7 +2,9 @@
 
 ## 爱国主义教育法：仪式要求、禁止行为、分级责任与施行边界
 
-[《中华人民共和国爱国主义教育法》](http://www.npc.gov.cn/npc/c2/c30834/202310/t20231024_432535.html)（2023 年 10 月 24 日第十四届全国人民代表大会常务委员会第六次会议通过，依第 40 条自 2024 年 1 月 1 日起施行）。经逐条核对，中国人大网官方发布文本与仓库固定镜像（`lexifina/china-law@8cfb75cf`）就本专题所涉第 30、37、38、39、40 条完全一致，无异文。全国目录编号 `cn_02_053`，版别取施行日 `2024-01-01`。Lean 模块 [`ProhibitionsAndLiability.lean`](../../../CnLaw/Semantics/Constitutional/PatrioticEducation/ProhibitionsAndLiability.lean)，专题证据登记 [`patriotic-education.json`](../../../data/semantic_coverage/patriotic-education.json)。
+[《中华人民共和国爱国主义教育法》](http://www.npc.gov.cn/npc/c2/c30834/202310/t20231024_432535.html)（2023 年 10 月 24 日第十四届全国人民代表大会常务委员会第六次会议通过，依第 40 条自 2024 年 1 月 1 日起施行）。经逐条核对，中国人大网官方发布文本与仓库固定镜像（`lexifina/china-law@8cfb75cf`）就本专题所涉第 30、37、38、39、40 条完全一致，无异文。全国目录编号 `cn_02_053`，权威版别取通过日 `2023-10-24`（施行日 `2024-01-01`）。
+
+模块 `CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability`，命名空间 `CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability`；专题证据登记 [`patriotic-education.json`](../../../data/semantic_coverage/patriotic-education.json)。
 
 | 条款 | 判断与边界 | 代表公开定理 |
 | --- | --- | --- |
@@ -25,6 +27,6 @@
 1. **受前句限定口径（`requireAdverseImpact`）**：将“并……予以处罚”隶属于“造成不良社会影响的”条件之下，未造成不良社会影响时仅触发及时制止。
 2. **独立转致口径（`independentOfAdverseImpact`）**：将“造成不良社会影响的”仅限定于“责令及时消除影响”，若外部法律、行政法规对违反第 37 条的行为已独立规定行政处罚，不因本条另行要求不良社会影响而被排除。
 
-`penaltyReferral_disagree_iff` 与 `penaltyReferral_disagreeOn` 证明，两种口径产生分歧当且仅当法定职责内、违反第 37 条且存在外部法律/行政法规处罚依据，但“造成不良社会影响”未成立（否定或未核定）。此外，`referralGap_when_no_external_basis` 证明：因第 38 条本身未设独立罚款或拘留幅度，若涉案行为（如第 37 条第（四）项侵占、破坏、污损爱国主义教育设施）造成不良社会影响但既不构成治安管理违法或犯罪、又无外部法律或行政法规提供具体处罚依据，则两种口径下均只能触发及时制止与责令消除影响，转致行政处罚不成立（待法学复核其是否属于 `interpretiveGap` 或配套法规衔接范围）。
+`penaltyReferral_disagree_iff` 与 `penaltyReferral_disagreeOn` 证明，两种口径产生分歧当且仅当法定职责内、违反第 37 条且存在外部法律/行政法规处罚依据，但“造成不良社会影响”未成立（否定或未核定）。此外，`referralGap_when_no_external_basis` 证明：因第 38 条本身未设独立罚款或拘留幅度，若涉案行为（如第 37 条第（四）项侵占、破坏、污损爱国主义教育设施）造成不良社会影响但既不构成治安管理违法或犯罪、又无外部法律或行政法规提供具体处罚依据，则两种口径下均只能触发及时制止与责令消除影响，转致行政处罚不成立（待法学复核其是否属于待补解释空白或配套法规衔接范围）。
 
-本模型中，“重大”“大型”“不良社会影响”“法定职责”“负有爱国主义教育职责”以及是否构成违反治安管理行为或犯罪均须外部事实核定，未核定状态保留为 `undetermined`。本专题与仓内既有的[国旗法](national-flag.md)、[国歌法](national-anthem.md)、[国徽法](national-emblem.md)及[英雄烈士保护法](heroes-martyrs.md)映射专题相互衔接，但不替代上述单行法、治安管理处罚法、刑法或公职人员政务处分法的实体要件与裁量幅度。尚无本专题独立 Norm 对照。
+本模型中，“重大”“大型”“不良社会影响”“法定职责”“负有爱国主义教育职责”以及是否构成违反治安管理行为或犯罪均须外部事实核定，未核定状态保留为 `undetermined`。本专题与仓内既有的[国旗法](national-flag.md)、[国歌法](national-anthem.md)、[国徽法](national-emblem.md)及[英雄烈士保护法](heroes-martyrs.md)映射专题相互衔接，但不替代上述单行法、治安管理处罚法、刑法或公职人员政务处分法的实体要件与裁量幅度。本专题已按权威版别 `2023-10-24` 接入逐条原文—规则机器核验（NormVerify，`CnLaw.Generated.Constitutional.S053.NormVerify`）：第 30、39、40 条完成整条结构化核验；第 37 条完成全条原文映射与正面义务及五项禁止行为核验（因上游抽取引文跨换行拼接第（一）项且结构字段未收引导语，结论保持部分核验）；第 38 条完成全条原文映射与制止、消除影响、治安管理处罚及刑事责任四项核验（因上游结构字段遗漏“应当按照法定职责”，且转致处罚分句保留上述未决双读法而未按单一前提预设投影，结论保持部分核验）。

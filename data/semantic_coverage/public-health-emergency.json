@@ -43,6 +43,12 @@
   },
   {
     "law_id": "cn_04_081",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.general_report_status"
+  },
+  {
+    "law_id": "cn_04_081",
     "article": "32",
     "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
     "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.protection_iff"

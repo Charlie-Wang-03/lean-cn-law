@@ -189,6 +189,7 @@
           <li><a href="#sec-135">Ratification and the emergency exception for subdelegation</a></li>
           <li><a href="#sec-136">Notice to appear again as an agency head</a></li>
           <li><a href="#sec-137">Buyer default after an online judicial auction</a></li>
+          <li><a href="#sec-138">Correction to the Individual Income Tax Law description of comprehensive net income</a></li>
       </ul>
     </aside>
 
@@ -520,6 +521,8 @@
 <p>Independent read-only review of <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1190" target="_blank" rel="noopener">issue #1190</a> identified an Article 7 case under Fa Shi [2020] No. 3. A court’s first notice can require a second appearance if the first was voluntary. The model now checks whether the court called for attendance at the current hearing. The revision adds <code>first_call_after_voluntary</code> and updates both language versions of the mapping. Recognition of performance remains discretionary.</p>
 <h2 id="sec-137">Buyer default after an online judicial auction</h2>
 <p>The independent read-only review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1179" target="_blank" rel="noopener">issue #1179</a> checked the four uses of the deposit, the unapplied balance and the bar on the original buyer against <a href="https://www.court.gov.cn/zixun/xiangqing/24391.html" target="_blank" rel="noopener">Article 24 of the online judicial auction provisions</a>. The revision distinguishes a pending decision from a reauction in progress. The arithmetic example now specifies the opening price and a separate example meets the Article 17 percentage limit. The reviewer rechecked all nine theorems, their audit entries and the bilingual pages.</p>
+<h2 id="sec-138">Correction to the Individual Income Tax Law description of comprehensive net income</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/pull/2572" target="_blank" rel="noopener">PR #2572</a> corrects the description of comprehensive after-tax net income and restores the archived text of row 24 in the Phase 1 amendment-proposals table. <code>comprehensive_net_monotone</code> proves only that after-tax net income does not decrease when annual taxable income increases; <code>comprehensive_net_strictly_monotone_yuan</code> proves a strict increase when annual taxable income rises by at least CNY 1 (<code>x₁ + 100 ≤ x₂</code>, in fen). For example, raising annual taxable income from 33 to 34 fen raises modeled tax from 0 to 1 fen, leaving 33 fen net in both cases. The erratum appears in the <a href="../../en/research/phase-3.html#amendments">amendment-proposals comparison</a>; no model or example was changed.</p>
     </article>
   </main>
 

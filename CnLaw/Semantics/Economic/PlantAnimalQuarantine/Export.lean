@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.NumericBounds
 
@@ -37,7 +38,7 @@ private theorem either_established (a b : FactStatus) :
 
 @[legal_model] def exportObjectsMapping : LegalModel.EnumerationMapping exportObjects where
   entries :=
-    [ ("动植物", [.animalOrPlant]),
+    [ ("动植物、", [.animalOrPlant]),
       ("动植物产品", [.product]),
       ("其他检疫物", [.otherQuarantineObject]) ]
   termsPresent := by decide
@@ -72,6 +73,20 @@ private def anyListed {α : Type} (items : List α) (status : α → FactStatus)
   match items with
   | [] => .negated
   | first :: rest => rest.foldl (fun acc item => acc.or (status item)) (status first)
+
+/-- 报检、合格或验放等备选事由按任一成立判断，空表为否，有待核而无肯定则待核。 -/
+@[legal_auxiliary "有限列表三值析取的完整取值，不决定各项的法律含义"]
+theorem anyListed_status (items : List α) (status : α → FactStatus) :
+    anyListed items status =
+      FactStatus.any (items.map status) := by
+  have fold (xs : List α) (a : FactStatus) :
+      xs.foldl (fun acc item => acc.or (status item)) a = a.or (FactStatus.any (xs.map status)) := by
+    induction xs generalizing a with
+    | nil => exact (FactStatus.or_negated a).symm
+    | cons x xs ih =>
+      simp only [List.foldl_cons, ih, List.map_cons, FactStatus.any]
+      cases a <;> cases status x <;> cases FactStatus.any (xs.map status) <;> rfl
+  cases items <;> simp [anyListed, fold, FactStatus.any]
 
 @[legal_model] def filing (owner agent beforeExit toPortAuthority : FactStatus) : FactStatus :=
   let eligible := anyListed filers.expected fun
@@ -157,6 +172,13 @@ theorem site_iff (a i : FactStatus) :
 
 @[legal_model] def prohibition (failed effectiveMethod : FactStatus) : FactStatus :=
   failed.and effectiveMethod.not
+
+/-- 检疫不合格且无有效除害方法才禁止出境，方法有效性未明时不能据不合格直接禁止。 -/
+theorem prohibition_status (failed effectiveMethod : FactStatus) :
+    prohibition failed effectiveMethod =
+      if failed = .negated ∨ effectiveMethod = .established then .negated
+      else if failed = .established then effectiveMethod.not else .undetermined := by
+  cases failed <;> cases effectiveMethod <;> rfl
 
 @[legal_model] def prohibitionBinding := LegalModel.mk
   { source := exitText
@@ -313,5 +335,129 @@ theorem destination_difference (d : FactStatus) :
 example :
     expired 0 0 = .negated ∧ expired 9 10 = .negated ∧ expired 10 10 = .negated ∧
     expired 11 10 = .established := by decide
+
+
+/-! ## NormVerify 逐条原文与抽取记录对照投影（第20、21、22条） -/
+
+/-- 出境检疫第20—22条逐句规范条目分类，与既有可执行规则共同锚定原文。 -/
+@[legal_model, legal_non_action] inductive ExportClause where
+  | filingDuty
+  | isolationSiteRule
+  | portInspectionDuty
+  | exitProhibitionRule
+  | approvalRelease
+  | customsReleaseProof
+  | refilingDutyLead
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20FilingClause : LegalModel (List ExportClause) :=
+  filingBinding.withExpected [.filingDuty]
+    (conclusion := "第20条第1款：货主或其代理人在动植物、动植物产品和其他检疫物出境前，须向口岸动植物检疫机关报检。")
+    (scopeNote := "仅对照第20条第1款报检义务原文句段，实体要件与三态判断见 filing。")
+
+@[legal_model] def art20FilingClauseMapping : LegalModel.EnumerationMapping art20FilingClause :=
+  art20FilingClause.mapSingleExplicit "货主或者其代理人在动植物、动植物产品和其他检疫物出境前，向口岸动植物检疫机关报检" [.filingDuty]
+
+@[norm_projection] def art20FilingProjection : LegalModel.EnumerationProjection art20FilingClause :=
+  art20FilingClauseMapping.statement .duty "货主或者其代理人"
+    (decode := art20FilingClauseMapping.decodeWrapped "货主或者其代理人在动植物、动植物产品和其他检疫物出境前，")
+    (prerequisites := ["动植物、动植物产品和其他检疫物出境前"])
+    (proceduralTiming := some "出境前")
+
+@[legal_model] def art20IsolationClause : LegalModel (List ExportClause) :=
+  isolationBinding.withExpected [.isolationSiteRule]
+    (conclusion := "第20条第2款：出境前需经隔离检疫的动物，须在口岸动植物检疫机关指定的隔离场所检疫。")
+    (scopeNote := "仅对照第20条第2款指定隔离场所程序句段，实体要件见 designatedSiteRequired。")
+
+@[legal_model] def art20IsolationClauseMapping : LegalModel.EnumerationMapping art20IsolationClause :=
+  art20IsolationClause.mapSingleExplicit "出境前需经隔离检疫的动物，在口岸动植物检疫机关指定的隔离场所检疫" [.isolationSiteRule]
+
+@[norm_projection] def art20IsolationProjection : LegalModel.EnumerationProjection art20IsolationClause :=
+  art20IsolationClauseMapping.statement .procedure "口岸动植物检疫机关"
+    (decode := art20IsolationClauseMapping.decodeExact
+      "在指定的隔离场所检疫"
+      "出境前需经隔离检疫的动物，在口岸动植物检疫机关指定的隔离场所检疫")
+    (prerequisites := ["出境前需经隔离检疫的动物"])
+    (proceduralTiming := some "出境前")
+
+@[legal_model] def art21InspectionClause : LegalModel (List ExportClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_011", "2009-08-27"⟩ 21 "1"
+      "输出动植物、动植物产品和其他检疫物，由口岸动植物检疫机关实施检疫，")
+    "第21条第1款首句：输出动植物、动植物产品和其他检疫物由口岸动植物检疫机关实施检疫。"
+    "对应第21条第1款实施检疫职责句段，与准予出境及不准出境句段分列核验。"
+    [.portInspectionDuty]
+
+@[legal_model] def art21InspectionMapping : LegalModel.EnumerationMapping art21InspectionClause :=
+  art21InspectionClause.mapSingleExplicit "输出动植物、动植物产品和其他检疫物，由口岸动植物检疫机关实施检疫" [.portInspectionDuty]
+
+@[norm_projection] def art21InspectionProjection : LegalModel.EnumerationProjection art21InspectionClause :=
+  art21InspectionMapping.statement .duty "口岸动植物检疫机关"
+    (decode := art21InspectionMapping.decodeWrapped "输出动植物、动植物产品和其他检疫物，由口岸动植物检疫机关")
+    (prerequisites := ["输出动植物、动植物产品和其他检疫物"])
+
+@[legal_model] def art21ApprovalClause : LegalModel (List ExportClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_011", "2009-08-27"⟩ 21 "1"
+      "经检疫合格或者经除害处理合格的，准予出境；")
+    "第21条第1款准予出境句段：经检疫合格或经除害处理合格任一成立即准予出境。"
+    "直接复用 Qualification 合格结果集合，与 permission 规则一致。"
+    [.approvalRelease]
+
+@[legal_model] def art21ApprovalMapping : LegalModel.EnumerationMapping art21ApprovalClause :=
+  art21ApprovalClause.mapSingleExplicit "经检疫合格或者经除害处理合格的，准予出境" [.approvalRelease]
+
+@[norm_projection] def art21ApprovalProjection : LegalModel.EnumerationProjection art21ApprovalClause :=
+  art21ApprovalMapping.statement .permission "输出动植物、动植物产品和其他检疫物的货主或其代理人"
+    (decode := art21ApprovalMapping.decodeWrapped "经检疫合格或者经除害处理合格的，")
+    (prerequisites := ["经检疫合格或者经除害处理合格"])
+
+@[legal_model] def art21ReleaseClause : LegalModel (List ExportClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_011", "2009-08-27"⟩ 21 "1"
+      "海关凭口岸动植物检疫机关签发的检疫证书或者在报关单上加盖的印章验放。")
+    "第21条第1款验放句段：海关凭检疫证书或在报关单上加盖的印章验放。"
+    "直接复用 ReleaseEvidence 凭据集合，与 releaseBasis 规则一致。"
+    [.customsReleaseProof]
+
+@[legal_model] def art21ReleaseMapping : LegalModel.EnumerationMapping art21ReleaseClause :=
+  art21ReleaseClause.mapSingleExplicit "海关凭口岸动植物检疫机关签发的检疫证书或者在报关单上加盖的印章验放" [.customsReleaseProof]
+
+@[norm_projection] def art21ReleaseProjection : LegalModel.EnumerationProjection art21ReleaseClause :=
+  art21ReleaseMapping.statement .duty "海关"
+    (decode := art21ReleaseMapping.decodeWrapped "海关")
+    (prerequisites := ["输出动植物、动植物产品和其他检疫物经检疫合格或者经除害处理合格"])
+
+@[legal_model] def art21ProhibitionClause : LegalModel (List ExportClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_011", "2009-08-27"⟩ 21 "1"
+      "检疫不合格又无有效方法作除害处理的，不准出境。")
+    "第21条第1款末句：检疫不合格又无有效方法作除害处理的，不准出境。"
+    "对应第21条不准出境禁令句段，实体三态判断见 prohibition。"
+    [.exitProhibitionRule]
+
+@[legal_model] def art21ProhibitionMapping : LegalModel.EnumerationMapping art21ProhibitionClause :=
+  art21ProhibitionClause.mapSingleExplicit "检疫不合格又无有效方法作除害处理的，不准出境" [.exitProhibitionRule]
+
+@[norm_projection] def art21ProhibitionProjection : LegalModel.EnumerationProjection art21ProhibitionClause :=
+  art21ProhibitionMapping.statement .prohibition "输出动植物、动植物产品和其他检疫物的货主或其代理人"
+    (decode := art21ProhibitionMapping.decodeWrapped "检疫不合格又无有效方法作除害处理的，不准")
+    (prerequisites := ["检疫不合格又无有效方法作除害处理"])
+
+@[legal_model] def art22RefilingLeadClause : LegalModel (List ExportClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_011", "2009-08-27"⟩ 22 "1"
+      "经检疫合格的动植物、动植物产品和其他检疫物，有下列情形之一的，货主或者其代理人应当重新报检：")
+    "第22条第1款统领句：经检疫合格的出境检疫物具备所列情形之一时，货主或其代理人应当重新报检。"
+    "与既有 refilingGroundsMapping 三项事由共同覆盖第22条全部实质原文；三项子项在抽取侧仅合入 cond 字段，保留独立抽取复核标记。"
+    [.refilingDutyLead]
+
+@[legal_model] def art22RefilingLeadMapping : LegalModel.EnumerationMapping art22RefilingLeadClause :=
+  art22RefilingLeadClause.mapSingleExplicit "经检疫合格的动植物、动植物产品和其他检疫物，有下列情形之一的，货主或者其代理人应当重新报检" [.refilingDutyLead]
+
+@[norm_projection] def art22RefilingLeadProjection : LegalModel.EnumerationProjection art22RefilingLeadClause :=
+  art22RefilingLeadMapping.statement .duty "货主或者其代理人"
+    (decode := art22RefilingLeadMapping.decodeWrapped "经检疫合格的动植物、动植物产品和其他检疫物，有下列情形之一的，货主或者其代理人应当")
+    (prerequisites := ["经检疫合格的动植物、动植物产品和其他检疫物，有下列情形之一的：（一）更改输入国家或者地区，更改后的输入国家或者地区又有不同检疫要求的；（二）改换包装或者原未拼装后来拼装的；（三）超过检疫规定有效期限的"])
 
 end CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export

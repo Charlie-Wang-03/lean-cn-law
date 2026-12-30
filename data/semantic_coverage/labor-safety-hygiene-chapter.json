@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_06_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art52_all_met_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art53_all_obligations_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art54_duties_established_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art55_both_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art56_two_rights_established_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art57_layers_established_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art56_rule_compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art56_rule_compliance_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art56_criticize_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art56_criticize_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art57_handling_compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.Labor.SafetyAndHygiene",
+    "theorem": "CnLaw.Semantics.SafetyAndHygiene.art57_handling_compliance_undetermined_iff"
+  }
+]

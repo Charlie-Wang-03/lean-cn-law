@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "246",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime",
+    "theorem": "CnLaw.Semantics.CriminalInsultDefamation.art246_insult_or_defamation_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "246",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime",
+    "theorem": "CnLaw.Semantics.CriminalInsultDefamation.art246_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "246",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime",
+    "theorem": "CnLaw.Semantics.CriminalInsultDefamation.art246_complaint_required_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "246",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime",
+    "theorem": "CnLaw.Semantics.CriminalInsultDefamation.art246_network_evidence_assistance_iff"
+  }
+]

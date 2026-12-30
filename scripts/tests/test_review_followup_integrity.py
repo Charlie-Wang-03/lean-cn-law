@@ -79,7 +79,7 @@ class ProtocolInventoryTests(unittest.TestCase):
         # by the endpoint. No Python code from either Git endpoint is executed.
         unrelated = {"scripts/build_review.py": {"build", "render_outputs"},
                      "scripts/review_ledger.py": {"main"},
-                     "scripts/build_skeleton.py": {"main"},
+                     "scripts/build_skeleton.py": {"main", "build_all_outputs"},
                      "scripts/build_national_skeleton.py": {"build_all"}}
         pending, seen = ["scripts/sync_registry.py", "scripts/build_review.py"], set()
         while pending:

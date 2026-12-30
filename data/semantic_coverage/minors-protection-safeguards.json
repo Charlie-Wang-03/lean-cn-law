@@ -21,7 +21,19 @@
     "law_id": "cn_06_005",
     "article": "22",
     "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.discharge_status"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
     "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.hearing_omitted"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.hearing_status"
   },
   {
     "law_id": "cn_06_005",
@@ -64,6 +76,12 @@
     "article": "62",
     "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
     "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.other_discovery"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.staff_status"
   },
   {
     "law_id": "cn_06_005",

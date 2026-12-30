@@ -24,6 +24,13 @@ open CnLaw CnLaw.Organization
      externalFacts := ["该船是否须取得指标，申请人是否已在申请前取得。"] },
    fun required prior => required.and prior.not⟩
 
+/-- 无需指标或申请前已取得均排除顺序违反，必须取得且尚未取得才确认违反。 -/
+theorem premature_status (r p : FactStatus) :
+    premature.expected r p =
+      if r = .established ∧ p = .negated then .established
+      else if r = .negated ∨ p = .established then .negated else .undetermined := by
+  cases r <;> cases p <;> decide
+
 theorem premature_iff (r p : FactStatus) :
     premature.expected r p = .established ↔ r = .established ∧ p = .negated := by
   cases r <;> cases p <;> decide
@@ -264,6 +271,13 @@ theorem outside_place (ok : Term → FactStatus) (h : ok .place = .negated) :
      scopeNote := "限有可核对航区的渔业船舶，不以发证层级或捕捞场所替代航区。"
      externalFacts := ["航行是否越区、作业是否越区。未经查明的航区不能按未越区处理。"] },
    fun sailing working => sailing.or working⟩
+
+/-- 越区航行或越区作业任一成立即违反，两项均排除才否定。 -/
+theorem zoneBreach_status (a b : FactStatus) :
+    zoneBreach.expected a b =
+      if a = .established ∨ b = .established then .established
+      else if a = .negated ∧ b = .negated then .negated else .undetermined := by
+  cases a <;> cases b <;> decide
 
 theorem zone_iff (s w : FactStatus) :
     zoneBreach.expected s w = .established ↔ s = .established ∨ w = .established := by

@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.projected_deadlines"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.report_date_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.opinion_status"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.later_established_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.uniform_later_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ReviewTimeline.after_delivery_iff"
+  }
+]

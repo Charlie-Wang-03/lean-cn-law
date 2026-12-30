@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_assignment"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_referral"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_prohibition"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "120",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art120_branches"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "120",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art120_conditions"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_no_act"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_event"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_witness"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_exclusion"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_pending"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_external"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.Appraisal.art124_no_splicing"
+  }
+]

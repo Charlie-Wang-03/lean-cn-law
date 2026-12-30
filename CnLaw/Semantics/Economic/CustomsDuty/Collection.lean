@@ -38,6 +38,16 @@ open CnLaw CnLaw.Organization
        | .negated, .negated => .negated
        | _, _ => .undetermined⟩
 
+/-- 特别规定优先，无特别规定时区分完全获得、多地生产及事实相互矛盾或待核的情形。 -/
+theorem origin_status (special conforms wholly multiple lastChange : FactStatus) :
+    origin.expected special conforms wholly multiple lastChange =
+      if special = .established then conforms
+      else if special = .undetermined then .undetermined
+      else if multiple = .negated then wholly
+      else if multiple = .established ∧ wholly = .negated then lastChange
+      else .undetermined := by
+  cases special <;> cases wholly <;> cases multiple <;> rfl
+
 theorem origin_priority (w m l x : FactStatus) :
     origin.expected .established x w m l = x ∧
     origin.expected .undetermined x w m l = .undetermined ∧
@@ -227,6 +237,21 @@ theorem treaty_switch (n : Nat) :
        (risk, FactStatus.all [risk, f.ordered, f.noSecurity, approved f.approval])
      else (.undetermined, .undetermined)⟩
 
+/-- 货物纳税人身份未获确认时两项待核，确认后分别核期限内风险及责令、未担保与批准。 -/
+theorem security_status (f : Security) :
+    security.expected f =
+      if f.goodsTaxpayer ≠ .established then (.undetermined, .undetermined)
+      else
+        let danger := FactStatus.any [f.clearTransferOrConcealment, f.otherRiskOfNonpayment]
+        let permission := f.approval.regionalChief.or
+          (f.approval.subordinateChief.and f.approval.delegatedByRegional)
+        (f.withinTerm.and danger,
+         FactStatus.all [f.withinTerm, danger, f.ordered, f.noSecurity, permission]) := by
+  have assoc (a b c : FactStatus) : (a.and b).and c = a.and (b.and c) := by
+    cases a <;> cases b <;> cases c <;> rfl
+  by_cases h : f.goodsTaxpayer = .established <;>
+    simp [security, h, FactStatus.any, FactStatus.or_negated, FactStatus.all, approved, assoc]
+
 theorem security_iff (f : Security) :
     (security.expected f).2 = .established ↔
       f.goodsTaxpayer = .established ∧ f.withinTerm = .established ∧
@@ -264,6 +289,21 @@ theorem order_first (a : Approval) (x : FactStatus) :
        (f.missedPaymentOrRemittance, FactStatus.all [f.missedPaymentOrRemittance,
         f.orderedToPay, f.stillUnpaidAfterLimit, f.justified.not, approved f.approval])
      else (.undetermined, .undetermined)⟩
+
+/-- 主体未确认或限缴事实矛盾时两项待核，否则分别判断责令限缴义务和强制执行条件。 -/
+theorem enforcement_status (f : CollectionFacts) :
+    enforcement.expected f =
+      if f.taxpayerOrWithholder ≠ .established ∨
+          (f.orderedToPay = .negated ∧ f.stillUnpaidAfterLimit = .established) then
+        (.undetermined, .undetermined)
+      else
+        let permission := f.approval.regionalChief.or
+          (f.approval.subordinateChief.and f.approval.delegatedByRegional)
+        (f.missedPaymentOrRemittance,
+         f.missedPaymentOrRemittance.and (f.orderedToPay.and
+           (f.stillUnpaidAfterLimit.and (f.justified.not.and permission)))) := by
+  by_cases h : f.taxpayerOrWithholder = .established <;>
+    simp [enforcement, h, approved, FactStatus.all, FactStatus.and_established]
 
 theorem execution_iff (f : CollectionFacts) :
     (enforcement.expected f).2 = .established ↔
@@ -429,6 +469,16 @@ none 表示没有核定到明列身份；不得切换成第二款。 -/
      externalFacts := ["是否为不服该行为的当事人，行为是否属于前款征税事项。"] },
    fun party tax =>
      if party = .established then (tax.not, tax.not) else (.undetermined, .undetermined)⟩
+
+/-- 当事人身份确认后非征税行为可任选复议或诉讼，身份不明时两项待核。 -/
+theorem other_review_status (p t : FactStatus) :
+    otherReview.expected p t =
+      let route : FactStatus :=
+        if p ≠ .established then .undetermined
+        else if t = .negated then .established
+        else if t = .established then .negated else .undetermined
+      (route, route) := by
+  cases p <;> cases t <;> rfl
 
 theorem listed_review (p : Party) (m : Matter) :
     taxReview.expected (some p) (taxNature.expected (.inl m)) .negated =

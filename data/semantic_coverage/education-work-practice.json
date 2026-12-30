@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.worker_learning_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.staff_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.staff_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.lifelong_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.cooperation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.permission_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.individual_support"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_duty_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_without_employment"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.gap_witness"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.clear_inventory"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.incomplete_review"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.separate_events"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Education.WorkAndPractice",
+    "theorem": "CnLaw.Semantics.Administrative.Education.WorkAndPractice.practice_sources"
+  }
+]

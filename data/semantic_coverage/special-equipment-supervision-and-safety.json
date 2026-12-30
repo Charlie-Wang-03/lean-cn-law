@@ -1,0 +1,374 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_staff_routes"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_part_time_only"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_public_examples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_site_safeguards"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_care_records"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_device_records"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_worker_triggers"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_both_recipients"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_passenger_scopes"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_preopening_steps"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.OperationalChecks.equipment_notice_visibility"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_grant_bar_cases"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_decision_days"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_decision_endpoints"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_refusal_reasons"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_bar_without_refusal"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_unconfirmed_scope"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_oversight_triggers"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.directive_written_test"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.directive_reissue_test"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.supervision_scope_guard"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.escalation_report_test"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.hazard_directive_escalation"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_repeat_license"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_repeat_inspection"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_components"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_ban_locality"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.repeat_demand_stages"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_count"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_endpoints"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_team_missing_count"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_team_threshold"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_team_neighbors"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_count_missing"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.equipment_record_and_refusal"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_without_refusal"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.inspection_refusal_record"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_components_of_no_conflict"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.filing_from_record"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.LicensingAndSupervision.supervision_secrecy_test"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unqualified_stages"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_correction_record"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "87",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_operator_alternatives"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unit_amount"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_unit_no_band"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_percent"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_no_rate"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_principal_discipline"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_conditions"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_negative"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_divergence"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_projections"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_apply"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_hold"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_causation_review"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_candidates_unverified"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_revocation_no_current_conclusion"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_exclusion_scope"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_construction_route"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.CorrectionAndLiability.equipment_supervision_overlap"
+  }
+]

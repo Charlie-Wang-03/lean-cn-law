@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "304",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PostalDelayCrime",
+    "theorem": "CnLaw.Semantics.CriminalPostalDelay.art304_postal_delay_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "304",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.PostalDelayCrime",
+    "theorem": "CnLaw.Semantics.CriminalPostalDelay.art304_fixed_term_bounds_iff"
+  }
+]

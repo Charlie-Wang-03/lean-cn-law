@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "314",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DisposingSealedPropertyCrime",
+    "theorem": "CnLaw.Semantics.CriminalDisposingSealedProperty.art314_disposing_sealed_property_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "314",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.DisposingSealedPropertyCrime",
+    "theorem": "CnLaw.Semantics.CriminalDisposingSealedProperty.art314_fixed_term_bounds_iff"
+  }
+]

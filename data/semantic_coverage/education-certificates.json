@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.declaration_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.disposition_gap_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.missing_recall_record"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.proceeds_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.discipline_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.qualification_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.separate_measures"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.suspension_bounds"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.supply_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.supplier_consequences_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.revocation_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.fraud_does_not_settle_issuance"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.buyer_or_user_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.Education.CertificateConsequences",
+    "theorem": "CnLaw.Semantics.Administrative.Education.CertificateConsequences.certificate_sources"
+  }
+]

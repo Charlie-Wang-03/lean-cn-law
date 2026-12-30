@@ -1168,6 +1168,14 @@ theorem urgentRulingWithin48_iff (urgent : FactStatus) (hours : Nat) :
       urgent = .established ∧ hours ≤ 48 := by
   cases urgent <;> by_cases h : hours ≤ 48 <;> simp [urgentRulingWithin48, h]
 
+/-- 未认定紧急时不判断是否逾越特别期限，只有紧急成立且超过四十八小时才是否定。 -/
+theorem urgentRulingWithin48_other_outcomes (urgent : FactStatus) (hours : Nat) :
+    (urgentRulingWithin48 urgent hours = .undetermined ↔ urgent ≠ .established) ∧
+    (urgentRulingWithin48 urgent hours = .negated ↔
+      urgent = .established ∧ 48 < hours) := by
+  cases urgent <;> by_cases h : hours ≤ 48 <;>
+    simp [urgentRulingWithin48, h] <;> omega
+
 /-- 超过四十八小时即不符合紧急裁定特别期限；四十八小时本身仍在期限内。 -/
 theorem urgentRulingWithin48_boundary :
     urgentRulingWithin48 .established 48 = .established ∧
@@ -1500,5 +1508,143 @@ theorem reverse_examples :
     lawfulSourceDefense .established .established .established = .established ∧
     lawfulSourceDefense .negated .established .undetermined = .undetermined := by
   decide
+
+/-! ## 第4、14条：列举入口、裁判及反向工程取得 -/
+@[legal_model] def reverseObtained : LegalModel
+    (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art14p2
+     methods := [.literal, .systematic]
+     supporting := [⟨art14p1, .relatedProvision, "取得的信息与被诉侵权信息关联。"⟩]
+     conclusion := "公开渠道产品经技术手段拆卸测绘分析等取得有关技术信息，且该信息为被诉侵权信息。"
+     scopeNote := "取得结果和与被诉信息的关联分别核实；不裁定侵权。"
+     externalFacts := ["产品来源、技术手段、拆卸测绘分析、信息取得及被诉信息关联。"] },
+   fun s t a g i => s.and (t.and (a.and (g.and i)))⟩
+
+@[legal_model] def reverseDefenseDetailed : LegalModel
+    (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art14p1
+     methods := [.literal, .systematic]
+     supporting := [⟨art14p2, .relatedProvision, "反向工程定义和取得结果。"⟩,
+       ⟨art14p3, .relatedProvision, "先不正当获取后以反向工程抗辩不予支持。"⟩]
+     conclusion := "反向工程取得被诉信息且第3款排除情形不存在时，该路径成立。"
+     scopeNote := "先后与不正当获取外部认定；未知不等于不存在；不判断自行开发路径。"
+     externalFacts := ["各反向工程事实、信息关联及先行不正当获取。"] },
+   fun s t a g i p => (reverseObtained.expected s t a g i).and p.not⟩
+
+@[legal_model] def publicDiscretionBoundary : LegalModel
+    ((PublicKnowledgeGround → FactStatus) → FactStatus → FactStatus × FactStatus) :=
+  ⟨{ source := art4p1
+     methods := [.literal]
+     conclusion := "并列给出五项列举情形入口和外部裁判结果。"
+     scopeNote := "入口否定不代表信息非公知；裁判结果不由模型推定，亦可能依据其他材料。"
+     externalFacts := ["五项公开情形及法院对该信息的裁判认定。"] },
+   fun grounds decision => (publiclyKnown grounds, decision)⟩
+
+theorem reverseObtained_established_iff (s t a g i : FactStatus) :
+    reverseObtained.expected s t a g i = .established ↔
+      s = .established ∧ t = .established ∧ a = .established ∧
+        g = .established ∧ i = .established := by
+  simp [reverseObtained, FactStatus.and_eq_established_iff]
+
+theorem reverseObtained_negated_iff (s t a g i : FactStatus) :
+    reverseObtained.expected s t a g i = .negated ↔
+      s = .negated ∨ t = .negated ∨ a = .negated ∨ g = .negated ∨ i = .negated := by
+  simp [reverseObtained, FactStatus.and_eq_negated_iff]
+
+theorem reverseDefenseDetailed_established_iff (s t a g i p : FactStatus) :
+    reverseDefenseDetailed.expected s t a g i p = .established ↔
+      s = .established ∧ t = .established ∧ a = .established ∧
+        g = .established ∧ i = .established ∧ p = .negated := by
+  simp [reverseDefenseDetailed, reverseObtained, FactStatus.and_eq_established_iff,
+    FactStatus.not_eq_established_iff, and_assoc]
+
+theorem reverseDefenseDetailed_negated_iff (s t a g i p : FactStatus) :
+    reverseDefenseDetailed.expected s t a g i p = .negated ↔
+      s = .negated ∨ t = .negated ∨ a = .negated ∨ g = .negated ∨
+        i = .negated ∨ p = .established := by
+  simp [reverseDefenseDetailed, reverseObtained, FactStatus.and_eq_negated_iff,
+    FactStatus.not_eq_negated_iff, or_assoc]
+
+theorem publicDiscretionBoundary_spec (f : PublicKnowledgeGround → FactStatus) (d : FactStatus) :
+    ((publicDiscretionBoundary.expected f d).1 = .established ↔
+      f .generalCustomOrIndustryPractice = .established ∨
+      f .observableFromListedProduct = .established ∨
+      f .publicPublicationOrMedia = .established ∨
+      f .publicReportExhibition = .established ∨ f .otherPublicChannel = .established) ∧
+    ((publicDiscretionBoundary.expected f d).2 = d) := by
+  exact ⟨publiclyKnown_iff f, rfl⟩
+
+theorem publicDiscretionBoundary_negated_iff (f : PublicKnowledgeGround → FactStatus) (d : FactStatus) :
+    (publicDiscretionBoundary.expected f d).1 = .negated ↔
+      f .generalCustomOrIndustryPractice = .negated ∧
+      f .observableFromListedProduct = .negated ∧
+      f .publicPublicationOrMedia = .negated ∧
+      f .publicReportExhibition = .negated ∧ f .otherPublicChannel = .negated := by
+  simp [publicDiscretionBoundary, publiclyKnown, FactStatus.or_eq_negated_iff, and_assoc]
+
+/-- 与成立和否定规格合用，逐一覆盖所有未定情形。 -/
+@[legal_auxiliary "三值事实状态的通用互斥穷尽等价式，不涉及具体法律判断"]
+theorem detailedStatus_undetermined (x : FactStatus) :
+    x = .undetermined ↔ x ≠ .established ∧ x ≠ .negated := by
+  cases x <;> decide
+
+example : reverseObtained.reading.source = art14p2 ∧
+    reverseDefenseDetailed.reading.source = art14p1 ∧
+    publicDiscretionBoundary.reading.source = art4p1 := by exact ⟨rfl, rfl, rfl⟩
+
+example : art14p1.quotation = "通过自行开发研制或者反向工程获得被诉侵权信息的，人民法院应当认定不属于反不正当竞争法第九条规定的侵犯商业秘密行为。" ∧
+    art14p2.quotation = "前款所称的反向工程，是指通过技术手段对从公开渠道取得的产品进行拆卸、测绘、分析等而获得该产品的有关技术信息。" ∧
+    art14p3.quotation = "被诉侵权人以不正当手段获取权利人的商业秘密后，又以反向工程为由主张未侵犯商业秘密的，人民法院不予支持。" := by exact ⟨rfl, rfl, rfl⟩
+
+example : reverseObtained.expected .established .established .established .negated .established = .negated := by decide
+example : reverseDefenseDetailed.expected .established .established .established .established .established .undetermined = .undetermined := by decide
+example : (publicDiscretionBoundary.expected (fun _ => .established) .undetermined).2 = .undetermined := by decide
+
+/-- 对所有事实组合保留待核结果；否定不是缺证的默认值。 -/
+theorem customerClaimSucceeds_undetermined_iff (sole full : FactStatus) :
+    customerClaimSucceeds sole full = .undetermined ↔
+      (full = .undetermined ∧ sole ≠ .established) ∨
+      (sole = .undetermined ∧ full ≠ .negated) := by
+  cases sole <;> cases full <;> decide
+
+/-- 第九条所有自然数款号的结构，包含零和上界外的输入。 -/
+theorem currentAULClauseExists_article9 (p : Nat) :
+    currentAULClauseExists 9 p = .ofBool (decide (1 ≤ p ∧ p ≤ 2)) := by rfl
+
+/-- 既有来源组合的逐值契约，不改变自行开发与先前获取的法律评价。 -/
+theorem lawfulSourceDefense_all (i r p : FactStatus) :
+    lawfulSourceDefense i r p = i.or (r.and p.not) := by rfl
+
+example : art1p1.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (1 : ArticleId), "1"⟩ := by rfl
+
+example : art1p2.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (1 : ArticleId), "2"⟩ := by rfl
+
+example : art1p3.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (1 : ArticleId), "3"⟩ := by rfl
+
+example : art2p1.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (2 : ArticleId), "1"⟩ := by rfl
+
+example : art2p2.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (2 : ArticleId), "2"⟩ := by rfl
+
+example : art3.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (3 : ArticleId), "1"⟩ := by rfl
+
+example : art4p1.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (4 : ArticleId), "1"⟩ := by rfl
+
+example : art4p2.provision = ⟨.pending "spc-trade-secret-interp-2020"
+    "最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定",
+    "2020-09-12", (4 : ArticleId), "2"⟩ := by rfl
 
 end CnLaw.Semantics.TradeSecretInterpretation

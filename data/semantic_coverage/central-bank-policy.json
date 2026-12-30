@@ -19,6 +19,12 @@
   },
   {
     "law_id": "cn_05_023",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CentralBank.PolicyAndInspection",
+    "theorem": "CnLaw.Semantics.CentralBank.PolicyAndInspection.immediate_status"
+  },
+  {
+    "law_id": "cn_05_023",
     "article": "18",
     "module": "CnLaw.Semantics.Economic.CentralBank.PolicyAndInspection",
     "theorem": "CnLaw.Semantics.CentralBank.PolicyAndInspection.unified_iff"

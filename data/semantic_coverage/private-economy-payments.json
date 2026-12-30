@@ -51,6 +51,12 @@
     "law_id": "cn_05_068",
     "article": "73",
     "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.payment_breach_status"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
     "theorem": "CnLaw.Semantics.PrivateEconomy.consequences_iff"
   },
   {

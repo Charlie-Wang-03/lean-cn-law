@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.custodialMonthBounds_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.custodialMonthsWithinTier_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.progressiveScale_edges_and_tier"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165SoeConviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165PrivateConviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165_soe_vs_private_law_violation_asymmetry"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165_fail_closed_undetermined"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165_para2_conviction_without_literal_gain_tier"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165_lossOrGain_total_coverage_on_convicted"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165LiteralGainSentencing_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165LossOrGainSentencing_edges"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art165_candidates_disagree"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "166",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art166_private_conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "166",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art166_amendment12_service_tunneling_covered"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "166",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art166_para2_literal_sentencing_total_on_convicted"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "168",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art168Conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "168",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art168_malpractice_vs_negligence_and_soe_boundary"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art169Conviction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary",
+    "theorem": "CnLaw.Semantics.Criminal.GeneralProvisions.CorporateFiduciary.art169_malpractice_prerequisite_and_total_sentencing"
+  }
+]

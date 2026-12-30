@@ -1,0 +1,19 @@
+## Does designation of a traditional Chinese medicine provider guarantee reimbursement for its preparations?
+
+Module `CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Insurance`, namespace `CnLaw.Semantics.TCM.Insurance`.
+
+Designation alone does not establish that a preparation falls within the payment scope of the basic medical insurance fund. A duty to include it also leaves payment for an individual prescription unresolved.
+
+The [Traditional Chinese Medicine Law of the People’s Republic of China](<https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html>) (cn_04_063) was adopted on 2016-12-25 and took effect on 2017-07-01 under Article 63. The [list of laws in force on 2026-08-28](<https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html>) lists the 2016 enactment. Both paragraphs use the corresponding pinned text.
+
+| Provision | Test | Theorems |
+| --- | --- | --- |
+| 49(1) | Under national rules, relevant local government departments at county level or above must include eligible traditional Chinese medicine institutions in the list of designated providers for basic medical insurance. They must include eligible Chinese medicine diagnostic and treatment services, decoction pieces, Chinese patent medicines and institutional Chinese medicine preparations in the scope of payment by the basic medical insurance fund. Eligibility alone does not establish actual inclusion. The two eligibility clauses in the extracted record apply separately. | `destination`, `inclusion_yes`, `inclusion_no` |
+| 49(1) | For one department a single unfulfilled inclusion duty suffices. Excluding omissions requires performance or exclusion of the duty for every object and scope. | `omission_yes`, `omission_no`, `designation_alone` |
+| 53(1) | Check failures outside the batch under this law too. The provision covers TCM and other relevant government departments at county level or above, with the central level included in this reading because Article 53 omits the local qualifier in Article 49. Either the same-level government or a relevant department of a higher government can order correction. Serious cases additionally entail discipline under law for directly responsible supervisors and other directly responsible persons. | `failure_yes`, `failure_no`, `basis_yes`, `basis_no`, `slices_omitted` |
+
+To reproduce `designation_alone`, take a competent county department that completed designation but did not include a preparation. Set eligibility under national rules to confirmed, excluded or unresolved. The omission follows the same three outcomes. In `slices_omitted`, add a proven failure to include eligible decoction pieces. There is now a basis for a relevant higher government department to order correction even with other records pending. Discipline of a confirmed directly responsible supervisor still depends on seriousness.
+
+The object category and department under review are given. Missing or conflicting evidence of competence, eligibility, performance, seriousness or a particular role remains unresolved. A failed necessary condition defeats its route. An independent proven omission suffices for failure. If it is unclear whether performance was due, do not infer an omission. An empty batch excludes only omissions within that batch. The model supplies no eligibility criteria, disciplinary scale, remedy deadlines or individual payment decisions.
+
+With a proven failure of another statutory duty and the department’s level unresolved, the basis for its own government to order correction remains unresolved. An authority known to fall outside both categories is excluded even in a serious case. A higher government department must actually exist and have the relevant role. Assess seriousness and direct responsibility for the same failure.

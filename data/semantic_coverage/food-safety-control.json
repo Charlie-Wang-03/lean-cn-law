@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_04_052",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.sale_status"
+  },
+  {
+    "law_id": "cn_04_052",
     "article": "63",
     "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
     "theorem": "CnLaw.Semantics.FoodSafety.Control.market_limit"
@@ -37,9 +43,27 @@
   },
   {
     "law_id": "cn_04_052",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.production_status"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.distribution_status"
+  },
+  {
+    "law_id": "cn_04_052",
     "article": "87",
     "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
     "theorem": "CnLaw.Semantics.FoodSafety.Control.sampling_requirements"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.sampling_check_status"
   },
   {
     "law_id": "cn_04_052",
@@ -91,6 +115,24 @@
   },
   {
     "law_id": "cn_04_052",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.selection_status"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.rapid_status"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.repeat_method_status"
+  },
+  {
+    "law_id": "cn_04_052",
     "article": "103",
     "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
     "theorem": "CnLaw.Semantics.FoodSafety.Control.both_destinations"
@@ -103,14 +145,38 @@
   },
   {
     "law_id": "cn_04_052",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.first_report_status"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.escalation_status"
+  },
+  {
+    "law_id": "cn_04_052",
     "article": "104",
     "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
     "theorem": "CnLaw.Semantics.FoodSafety.Control.suspected_case"
   },
   {
     "law_id": "cn_04_052",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.medical_status"
+  },
+  {
+    "law_id": "cn_04_052",
     "article": "105",
     "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
     "theorem": "CnLaw.Semantics.FoodSafety.Control.control_stages"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.Control",
+    "theorem": "CnLaw.Semantics.FoodSafety.Control.controls_status"
   }
 ]

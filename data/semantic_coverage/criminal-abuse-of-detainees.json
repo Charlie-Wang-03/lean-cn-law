@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfDetainees.art248_abuse_of_detainees_elements_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfDetainees.art248_penalty_tiers_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfDetainees.art248_basic_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfDetainees.art248_aggravated_fixed_term_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfDetaineesCrime",
+    "theorem": "CnLaw.Semantics.CriminalAbuseOfDetainees.art248_directing_detainee_abuse_iff"
+  }
+]

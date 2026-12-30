@@ -2,17 +2,17 @@
 
 [《中华人民共和国公共文化服务保障法》](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/fl/202012/t20201204_905423.html)于 2016-12-25 通过，2017-03-01 施行。[截至 2026-08-28 的现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为原通过版本。所用引文逐字核对文化和旅游部网页与固定镜像，未见异文。
 
-法律编号、模块及命名空间依次为 `cn_04_064` · `CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess` · `CnLaw.Semantics.PublicCulture.FacilityAccess`
+法律编号 `cn_04_064` · 模块 `CnLaw.Semantics.Administrative.PublicCulture.FacilityAccess`，命名空间 `CnLaw.Semantics.PublicCulture.FacilityAccess`。
 
 | 条款 | 事实与法律效果 | 证明 |
 | --- | --- | --- |
 | 15(2) | 征求意见、符合功能特点、有利发挥作用须同时满足。 | `siting_iff` |
-| 16(2) | 因特殊情况需要调整用地，面积增加也不能代替重新确定用地。 | `land_limits`, `area_cannot_replace_redesignation` |
-| 19(1) | 侵占、挪用独立命中。经营还须与公共文化服务无关，未命中不代表获准。 | `business_distinction` |
+| 16(2) | 因特殊情况需要调整用地，面积增加也不能代替重新确定用地。 | `land_limits`, `area_cannot_replace_redesignation`, `land_status` |
+| 19(1) | 侵占、挪用独立命中。经营还须与公共文化服务无关，未命中不代表获准。 | `business_distinction`、`misuse_status` |
 | 19(1–2) | 城乡建设确需拆除、改变功能或用途均触发依法重建、改建。确需拆除与擅自拆除可并存。 | `duty_iff`, `necessity_not_authorization` |
 | 19(2) | 涉及拆除时，先建或同时进行均可，仍须依法重建或改建。建筑面积增加不能抵销配置标准降低，其他指标另核。 | `sequence_cases`, `floor_limits`, `missing_floor` |
 | 28 | 设区的市级、县级地方政府须结合当地实际，依据两级标准制定、公布目录并组织实施。 | `catalogue_iff`, `catalogue_scope` |
-| 29(1) | 公益性文化单位须完善项目、丰富内容、创造免费或优惠供给条件并支持帮助公众开展活动。明列服务不封闭。 | `provision_iff` |
+| 29(1) | 公益性文化单位须完善项目、丰富内容、创造免费或优惠供给条件并支持帮助公众开展活动。明列服务不封闭。 | `provision_iff`、`provision_check_status` |
 | 61(1.1–1.2) | 开放或公示违规即可由主管部门责令限期改正。个人处分另须造成严重后果且该人负直接责任。 | `discipline_iff`, `correction_without_discipline` |
 | 62(1.2) | 应免费开放却直接或变相收费才命中本项。公益单位具备优惠供给条件不能排除此项。 | `fee_iff`, `manager_scope`, `concession_not_defence` |
 

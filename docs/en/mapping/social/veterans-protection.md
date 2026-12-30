@@ -8,7 +8,8 @@ Module `CnLaw.Semantics.Social.VeteransProtection.RetirementPay`, namespace `CnL
 | Provisions | Scenario and boundary | Public theorems |
 | --- | --- | --- |
 | Arts. 21(1), (4) and 22(1), (2) | Former officers and NCOs need both the requisite active service and placement under the monthly payment scheme. Art. 24 refers eligibility to other laws and regulations. No uniform service threshold is assumed. | `monthly_iff` |
-| Art. 22(3) | For a former NCO placed under the independent employment scheme, this lump sum requires service below the prescribed threshold. Missing service evidence leaves the result unresolved. | `nco_lump_sum` |
+| Art. 22(3) | For a former NCO placed under the independent employment scheme, this lump sum requires service below the prescribed threshold. Missing service evidence leaves the result unresolved. Service and placement alone cannot settle a claim if the relevant status is unknown. | `nco_lump_sum`, `lump_sum_status` |
+| Art. 22(3), Art. 23(2) and Art. 21(1) of the regulation | The regulation covers both groups on independent employment placement without a separate upper limit on service. | `nco_scope_difference`, `regulation_basis_status` |
 | Art. 23(1), (2) | For a former conscript under the same scheme, the NCO service test does not apply. | `conscript_lump_sum` |
 | Art. 27 | For former officers or NCOs on monthly placement, civil service recruitment and hiring as public institution staff have separate dates. Either triggers suspension from the following calendar month. Other placements do not trigger this article. | `stop_iff`, `next_month`, `no_monthly_no_stop` |
 | Art. 27 | With civil service recruitment alone, a missing or invalid recruitment date or an invalid query date leaves the timing unresolved. | `unresolved_date` |

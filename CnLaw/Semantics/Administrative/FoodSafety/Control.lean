@@ -27,6 +27,13 @@ open CnLaw CnLaw.Organization
      if seller = .established then ((farm.or onlyPacked).not, onlyPacked)
      else (.undetermined, .undetermined)⟩
 
+/-- 销售主体确认后分别判断两类免许可情形和仅售预包装食品的备案义务。 -/
+theorem sale_status (seller farm packed : FactStatus) :
+    sale.expected seller farm packed =
+      if seller ≠ .established then (.undetermined, .undetermined)
+      else (farm.not.and packed.not, packed) := by
+  cases seller <;> cases farm <;> cases packed <;> rfl
+
 theorem sale_split (farm packed : FactStatus) :
     ((sale.expected .established farm packed).1 = .negated ↔
       farm = .established ∨ packed = .established) ∧
@@ -55,6 +62,14 @@ theorem scope_matters (farm : FactStatus) :
        (stop, stop.and marketed)
      else (.undetermined, .undetermined)⟩
 
+/-- 生产者发现任一风险即须停产，召回还取决于是否已上市。 -/
+theorem production_status (producer substandard danger marketed : FactStatus) :
+    production.expected producer substandard danger marketed =
+      if producer ≠ .established then (.undetermined, .undetermined)
+      else (FactStatus.any [substandard, danger],
+            FactStatus.all [FactStatus.any [substandard, danger], marketed]) := by
+  simp [production, FactStatus.all, FactStatus.and_established, FactStatus.any, FactStatus.or_negated, ite_not]
+
 theorem market_limit (bad evidence market : FactStatus) :
     (production.expected .established bad evidence market).2 = .established ↔
     (bad = .established ∨ evidence = .established) ∧ market = .established := by
@@ -80,6 +95,16 @@ theorem market_limit (bad evidence market : FactStatus) :
      ⟨if operator = .established then discovered else .undetermined,
       if producer = .established then believes else .undetermined,
       if operator = .established then caused else .undetermined⟩⟩
+
+/-- 停营、生产者立即召回和经营者召回分别取决于各自身份与事实。 -/
+theorem distribution_status (operator producer discovered believes caused : FactStatus) :
+    distribution.expected operator producer discovered believes caused =
+      match operator, producer with
+      | .established, .established => ⟨discovered, believes, caused⟩
+      | .established, _ => ⟨discovered, .undetermined, caused⟩
+      | _, .established => ⟨.undetermined, believes, .undetermined⟩
+      | _, _ => ⟨.undetermined, .undetermined, .undetermined⟩ := by
+  cases operator <;> cases producer <;> rfl
 
 theorem discovery_without_cause (p b : FactStatus) :
     (distribution.expected .established p .established b .negated).stopBusiness = .established ∧
@@ -119,6 +144,14 @@ theorem independent_recall (bad d c : FactStatus) :
        s.bought.and (s.entrustedQualifiedLab.and
          (s.paid.and (s.chargedInspection.or s.chargedOther).not))
      else .undetermined⟩
+
+/-- 主管部门抽检须购样、委托合格机构、付费且两类费用均不得向经营者收取。 -/
+theorem sampling_check_status (authority : FactStatus) (s : Sampling) :
+    samplingCheck.expected authority s =
+      if authority ≠ .established then .undetermined
+      else FactStatus.all [s.bought, s.entrustedQualifiedLab, s.paid,
+        (FactStatus.any [s.chargedInspection, s.chargedOther]).not] := by
+  simp [samplingCheck, FactStatus.all, FactStatus.and_established, FactStatus.any, FactStatus.or_negated, ite_not]
 
 theorem sampling_requirements (s : Sampling) :
     samplingCheck.expected .established s = .established ↔
@@ -181,6 +214,13 @@ theorem missing_days (who obj a b : FactStatus) :
    fun accepting listed random same =>
      if accepting = .established then listed.and (random.and same.not) else .undetermined⟩
 
+/-- 受理主体确认后，复检机构须在册、随机选取且与初检机构不同。 -/
+theorem selection_status (accepting listed random same : FactStatus) :
+    selection.expected accepting listed random same =
+      if accepting ≠ .established then .undetermined
+      else FactStatus.all [listed, random, same.not] := by
+  simp [selection, FactStatus.all, FactStatus.and_established, ite_not]
+
 theorem separation (l r s : FactStatus) :
     (selection.expected .established l r s = .established ↔
       l = .established ∧ r = .established ∧ s = .negated) ∧
@@ -205,6 +245,20 @@ theorem separation (l r s : FactStatus) :
          if filed < received then .undetermined
          else farm.and (method.and (obj.and (.ofBool (decide (filed ≤ received + 14400)))))
      else .undetermined⟩
+
+/-- 主体不明、缺时点或时间倒置时待核，否则合并农产品、法定快检、异议和四小时期限。 -/
+theorem rapid_status (subject farm method objection : FactStatus) (times : Option (Nat × Nat)) :
+    rapid.expected subject farm method objection times =
+      match times with
+      | none => .undetermined
+      | some (start, filed) =>
+        if subject ≠ .established ∨ filed < start then .undetermined
+        else FactStatus.all [farm, method, objection,
+          .ofBool (decide (filed ≤ start + 4 * 60 * 60))] := by
+  rcases times with _ | ⟨start, filed⟩
+  · simp [rapid]
+  simp [rapid, FactStatus.all, FactStatus.and_established]
+  split <;> split <;> simp_all <;> grind
 
 theorem rapid_window (t u : Nat) :
     rapid.expected .established .established .established .established (some (t,u)) =
@@ -241,6 +295,15 @@ theorem unreliable_times (s f m o : FactStatus) :
      scopeNote := "只查方法禁令，不评价其他技术条件。"
      externalFacts := ["是否属本款复检、复检是否采用快速检测方法。"] },
    fun covered fast => if covered = .established then fast.not else .undetermined⟩
+
+/-- 确认属于该复检后，采用快检即不合规，方法不明仍待核。 -/
+theorem repeat_method_status (covered fast : FactStatus) :
+    repeatMethod.expected covered fast =
+      match covered, fast with
+      | .established, .negated => .established
+      | .established, .established => .negated
+      | _, _ => .undetermined := by
+  cases covered <;> cases fast <;> rfl
 
 theorem timely_but_prohibited (t u : Nat) (h : t ≤ u) (k : u ≤ t + 14400) :
     rapid.expected .established .established .established .established (some (t,u)) = .established ∧
@@ -281,6 +344,14 @@ example (t : Nat) :
      if ((role .incidentUnit).or (role .treatingUnit)) = .established then food.and health
      else .undetermined⟩
 
+/-- 事故或接诊身份任一成立即检查是否向两个部门均报告。 -/
+theorem first_report_status (role : Reporter → FactStatus) (food health : FactStatus) :
+    firstReport.expected role food health =
+      if role .incidentUnit = .established ∨ role .treatingUnit = .established then
+        FactStatus.all [food, health]
+      else .undetermined := by
+  simp [firstReport, FactStatus.or_eq_established_iff, FactStatus.all, FactStatus.and_established]
+
 theorem both_destinations (role : Reporter → FactStatus) (f h : FactStatus) :
     firstReport.expected role f h = .established ↔
       (role .incidentUnit = .established ∨ role .treatingUnit = .established) ∧
@@ -302,6 +373,14 @@ theorem both_destinations (role : Reporter → FactStatus) (f h : FactStatus) :
      let trigger := incident.and countyReceived
      (trigger, if trigger = .established then localGov.and higher else .undetermined)⟩
 
+/-- 事故与县级接报共同触发上报，触发后才核对两个去向。 -/
+theorem escalation_status (incident received localGov higher : FactStatus) :
+    escalation.expected incident received localGov higher =
+      (FactStatus.all [incident, received],
+       if incident = .established ∧ received = .established then localGov.and higher
+       else .undetermined) := by
+  simp [escalation, FactStatus.and_eq_established_iff, FactStatus.all, FactStatus.and_established]
+
 theorem county_sequence (g h : FactStatus) :
     escalation.expected .established .undetermined g h = (.undetermined, .undetermined) ∧
     ((escalation.expected .established .established g h).2 = .established ↔
@@ -321,6 +400,13 @@ theorem county_sequence (g h : FactStatus) :
    fun institution diagnosed suspected authority related =>
      (if institution = .established then diagnosed.or suspected else .undetermined,
       if authority = .established then related else .undetermined)⟩
+
+/-- 确诊或疑似均可触发医疗报告，卫生部门通报另看关联判断。 -/
+theorem medical_status (institution diagnosed suspected authority related : FactStatus) :
+    medical.expected institution diagnosed suspected authority related =
+      (if institution ≠ .established then .undetermined else FactStatus.any [diagnosed, suspected],
+       if authority ≠ .established then .undetermined else related) := by
+  simp [medical, FactStatus.any, FactStatus.or_negated, ite_not]
 
 theorem suspected_case (d : FactStatus) :
     medical.expected .established d .established .established .undetermined = (.established, .undetermined) ∧
@@ -348,6 +434,13 @@ example (d s r : FactStatus) :
    fun competent received possible confirmed =>
      if competent = .established then (received.and possible, received.and confirmed)
      else (.undetermined, .undetermined)⟩
+
+/-- 接报后分别按可能致险和确认污染判断封检与责令处置。 -/
+theorem controls_status (competent received possible confirmed : FactStatus) :
+    controls.expected competent received possible confirmed =
+      (if competent = .established then received.and possible else .undetermined,
+       if competent = .established then received.and confirmed else .undetermined) := by
+  cases competent <;> rfl
 
 theorem control_stages (confirmed : FactStatus) :
     controls.expected .established .established .established confirmed = (.established, confirmed) ∧

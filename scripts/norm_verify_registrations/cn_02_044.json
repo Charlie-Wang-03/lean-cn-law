@@ -1,0 +1,13 @@
+{
+  "law": "cn_02_044",
+  "edition": "2018-04-27",
+  "models": [
+    "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "CnLaw.Semantics.Constitutional.PeopleAssessors.RightsManagementAndGuarantees",
+    "CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval"
+  ],
+  "complete_text": {
+    "manifest": "corpus/national/cn_02_044/source.json",
+    "file": "articles"
+  }
+}

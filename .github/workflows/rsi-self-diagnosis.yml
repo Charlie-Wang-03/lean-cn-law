@@ -1,0 +1,147 @@
+name: RSI Self-Diagnosis & Draft Hygiene
+
+# Lightweight Agent self-evolution queue & safe hygiene loop:
+# - Checks out trusted `main` only (never PR head/merge refs).
+# - Publishes the executable `[Agent Queue]` (`queue.json` + `queue.md`) to the
+#   orphan data branch `agent-queue` (zero human `/issues` clutter, zero `main`
+#   commit noise, zero `ci.yml` trigger) every 30 minutes and on infra-only merges
+#   to `main` (pure Python ~15s, no Lean build).
+# - Every 6 hours, resolves strictly outdated `@copilot-pull-request-reviewer`
+#   threads on HEAD-approved double-green Ready PRs and enforces the 12h/24h
+#   stale-draft lifecycle (preserving branches).
+# - Every 30 minutes, reconciles native GitHub Auto-Merge fail-closed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/**'
+      - '.agents/skills/**'
+      - 'AGENTS.md'
+  schedule:
+    - cron: '10,40 * * * *'
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply GitHub mutations (false = read-only dry-run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: write
+
+concurrency:
+  group: rsi-self-diagnosis-agent-queue
+  cancel-in-progress: false
+
+jobs:
+  self-diagnosis:
+    if: github.repository == 'lean-cn-law/lean-cn-law'
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh Agent Queue snapshot and run scheduled hygiene
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_APPLY: ${{ github.event.inputs.apply }}
+        run: |
+          set -euo pipefail
+          out_dir="/tmp/agent-queue-out"
+          rm -rf "$out_dir"
+          mkdir -p "$out_dir"
+          auth_b64=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          export AGENT_QUEUE_GIT_EXTRAHEADER="AUTHORIZATION: basic $auth_b64"
+          remote_url="https://github.com/${GITHUB_REPOSITORY}.git"
+          args=(
+            --repo "$GITHUB_REPOSITORY"
+            --summary-md "$GITHUB_STEP_SUMMARY"
+            --publish-queue-dir "$out_dir"
+          )
+          if [[ "$EVENT_NAME" == "schedule" && "$EVENT_SCHEDULE" == "15 */6 * * *" ]] || [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            args+=(--resolve-outdated-bot-threads --enforce-stale-drafts)
+          fi
+          should_apply="false"
+          if [[ "$EVENT_NAME" == "schedule" || "$EVENT_NAME" == "push" || "$INPUT_APPLY" == "true" ]]; then
+            should_apply="true"
+            args+=(--apply --publish-git-remote "$remote_url")
+          else
+            prior_followups="/tmp/agent-queue-prior-followups.json"
+            rm -f "$prior_followups"
+            ls_out=$(git -c "http.https://github.com/.extraheader=$AGENT_QUEUE_GIT_EXTRAHEADER" \
+              ls-remote "$remote_url" refs/heads/agent-queue)
+            if [[ -n "$ls_out" ]]; then
+              git -c "http.https://github.com/.extraheader=$AGENT_QUEUE_GIT_EXTRAHEADER" \
+                fetch --depth=1 --quiet "$remote_url" refs/heads/agent-queue:refs/remotes/origin/agent-queue
+              if [[ -n "$(git ls-tree refs/remotes/origin/agent-queue -- followups.json)" ]]; then
+                git show refs/remotes/origin/agent-queue:followups.json > "$prior_followups"
+                args+=(--existing-followups "$prior_followups")
+              else
+                printf '{"items":[]}\n' > "$prior_followups"
+                args+=(--existing-followups "$prior_followups")
+              fi
+            else
+              printf '{"items":[]}\n' > "$prior_followups"
+              args+=(--existing-followups "$prior_followups")
+            fi
+          fi
+          python3 scripts/rsi_self_evolution.py "${args[@]}"
+
+  reconcile-auto-merge:
+    if: >-
+      github.repository == 'lean-cn-law/lean-cn-law' &&
+      github.event_name != 'push'
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted main (never PR code)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Enable native Auto-Merge on clean HEAD-approved PRs (and disable on blocked)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_APPLY: ${{ github.event.inputs.apply }}
+        run: |
+          set -euo pipefail
+          args=(
+            --repo "$GITHUB_REPOSITORY"
+            --reconcile-auto-merge
+          )
+          if [[ "$EVENT_NAME" == "schedule" || "$INPUT_APPLY" == "true" ]]; then
+            args+=(--apply)
+          fi
+          python3 scripts/rsi_self_evolution.py "${args[@]}"

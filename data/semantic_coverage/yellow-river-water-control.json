@@ -39,6 +39,12 @@
     "law_id": "cn_07_022",
     "article": "50",
     "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
+    "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.routing_status"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
     "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.tributary_iff"
   },
   {
@@ -63,6 +69,12 @@
     "law_id": "cn_07_022",
     "article": "51",
     "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
+    "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.restrictions_status"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
     "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.critical_split"
   },
   {
@@ -81,6 +93,18 @@
     "law_id": "cn_07_022",
     "article": "54",
     "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
+    "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.listCandidate_status"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
+    "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.refusal_status"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
     "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.livelihood_not_clearance"
   },
   {
@@ -94,6 +118,12 @@
     "article": "26",
     "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
     "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.bank_scope"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterControl",
+    "theorem": "CnLaw.Semantics.YellowRiver.WaterControl.shoreline_status"
   },
   {
     "law_id": "cn_07_022",

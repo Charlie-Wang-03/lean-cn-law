@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_05_058",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.single_basis"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.shared_date"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.conflict_no_priority"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.both_before"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.one_at_entry"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.missing_precision"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.checked_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.refusal_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.information_reveals_shortfall"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.relief_and_unresolved_compliance"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.application_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.processing_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.termination_before_filing"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.registration_boundary"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.no_payment"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.payment_extremes"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.payment_open"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.filing_and_payment"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.receipt_cutoff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.credited_rows"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.certificate_and_check"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.refusal_by_balance"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.claim_exact"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.incomplete_receipts"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.complete_receipts"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.undated_credit"
+  }
+]

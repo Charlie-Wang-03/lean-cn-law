@@ -15,6 +15,12 @@
     "law_id": "cn_06_003",
     "article": "20",
     "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.any_fact_status"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
     "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.no_settlement"
   },
   {

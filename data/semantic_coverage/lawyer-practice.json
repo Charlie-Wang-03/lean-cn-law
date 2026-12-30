@@ -37,6 +37,12 @@
   },
   {
     "law_id": "cn_04_027",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.refusal_status"
+  },
+  {
+    "law_id": "cn_04_027",
     "article": "11",
     "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
     "theorem": "CnLaw.Semantics.Lawyer.Practice.specialist_iff"
@@ -49,9 +55,21 @@
   },
   {
     "law_id": "cn_04_027",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.revocation_status"
+  },
+  {
+    "law_id": "cn_04_027",
     "article": "14",
     "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
     "theorem": "CnLaw.Semantics.Lawyer.Practice.distinct_restrictions"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.committee_status"
   },
   {
     "law_id": "cn_04_027",
@@ -67,9 +85,21 @@
   },
   {
     "law_id": "cn_04_027",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.requestEvidence_status"
+  },
+  {
+    "law_id": "cn_04_027",
     "article": "40",
     "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
     "theorem": "CnLaw.Semantics.Lawyer.Practice.protected_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.immunity_status"
   },
   {
     "law_id": "cn_04_027",
@@ -82,6 +112,12 @@
     "article": "41",
     "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
     "theorem": "CnLaw.Semantics.Lawyer.Practice.danger_and_stage"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.confidentiality_status"
   },
   {
     "law_id": "cn_04_027",
@@ -100,6 +136,12 @@
     "article": "51",
     "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
     "theorem": "CnLaw.Semantics.Lawyer.Practice.role_difference"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Lawyer.Practice",
+    "theorem": "CnLaw.Semantics.Lawyer.Practice.postService_status"
   },
   {
     "law_id": "cn_04_027",

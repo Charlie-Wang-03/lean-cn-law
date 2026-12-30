@@ -289,6 +289,18 @@ theorem art30_requiredOrgan_escalated_iff (triggers : List EscalationTrigger) :
     | .unauthorizedOrgan => .negated
   | .violatedPlan => compliesWithPlan.not
 
+/-- 按事由区分无权、超权和违反规划，国务院审批普通项目的超权判断保留待核。 -/
+theorem art53GroundTriggered_status (g : InvalidityGround) (o : ApprovalOrgan)
+    (ts : List EscalationTrigger) (p : FactStatus) :
+    art53GroundTriggered g o ts p =
+      match g with
+      | .noAuthority => if o = .unauthorizedOrgan then .established else .negated
+      | .exceededAuthority =>
+        if o = .stateCouncil ∧ ts = [] then .undetermined
+        else if o = .provincialGovernment ∧ ts ≠ [] then .established else .negated
+      | .violatedPlan => p.not := by
+  cases g <;> cases o <;> cases ts <;> rfl
+
 /-- 按第53条综合判断无居民海岛开发利用批准文件是否无效（`.established` 表示依法无效），
 由第53条明列三项无效事由按强 Kleene 析取组合而成。
 1. 无权批准主体作出批准 → `.established`（无权批准）；

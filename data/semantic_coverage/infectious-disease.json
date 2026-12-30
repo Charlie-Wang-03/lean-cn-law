@@ -9,13 +9,31 @@
     "law_id": "cn_04_015",
     "article": "37",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.duties_status"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.surveyor_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.surveyor_status"
   },
   {
     "law_id": "cn_04_015",
     "article": "109",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.enforcer_iff"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "109",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.enforcer_status"
   },
   {
     "law_id": "cn_04_015",
