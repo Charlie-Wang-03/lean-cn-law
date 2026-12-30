@@ -1,0 +1,8 @@
+[
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_elements_iff"},
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_huge_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_basic_fine_range_iff"},
+  {"law_id": "cn_08_001", "article": "173", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime", "theorem": "CnLaw.Semantics.CriminalAlteringCurrency.art173_huge_fine_range_iff"}
+]

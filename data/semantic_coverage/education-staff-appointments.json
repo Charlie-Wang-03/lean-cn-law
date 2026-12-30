@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.teacher_right"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.teacher_duty"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.interest_protection"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.improvement_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.pay_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.pay_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.welfare_evidence"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.systems_scope"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.development_measures"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.staff_regime"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.management_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.no_role_transfer"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_regime"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.technical_gap"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.dual_role"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.independent_records"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.support_role_alone"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Education.StaffAppointments",
+    "theorem": "CnLaw.Semantics.Administrative.Education.StaffAppointments.staff_sources"
+  }
+]

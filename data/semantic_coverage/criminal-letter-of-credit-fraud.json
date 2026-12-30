@@ -1,0 +1,9 @@
+[
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_elements_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_especially_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_basic_fine_range_iff"},
+  {"law_id": "cn_08_001", "article": "195", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime", "theorem": "CnLaw.Semantics.CriminalLetterOfCreditFraud.art195_aggravated_fine_range_iff"}
+]

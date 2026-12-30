@@ -12,6 +12,10 @@ def NormSemanticsPilot.snapshot_cn_05_019 : CnLawNormVerify.Snapshot :=
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.snapshot_cn_05_019 CnLawNational.S.Economic.S019.statute "2018-12-29"
 #guard CnLawNational.S.Economic.S019.sha256 == "02dd9bbb8de92bfb5cba06ac6e2a3aec0dbc6e7e26f4924072fa751e777d0585"
 
+-- @norm-verify-text-mapping {"key":["cn_05_019","2018-12-29",5,0,"2","一般公共预算、政府性基金预算、国有资本经营预算、社会保险基金预算应当保持完整、独立。"],"owners":["CnLaw.Semantics.Economic.Budget.Compilation"],"spans":[[0,6],[7,14],[15,23],[24,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_019","2018-12-29",5,0,"2","政府性基金预算、国有资本经营预算、社会保险基金预算应当与一般公共预算相衔接。"],"owners":["CnLaw.Semantics.Economic.Budget.Compilation"],"spans":[[0,7],[8,16],[17,25]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_019","2018-12-29",43,0,"1","中央预算由全国人民代表大会审查和批准。"],"owners":["CnLaw.Semantics.Economic.Budget.ApprovalFiling"],"spans":[[0,18]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_019","2018-12-29",43,0,"2","地方各级预算由本级人民代表大会审查和批准。"],"owners":["CnLaw.Semantics.Economic.Budget.ApprovalFiling"],"spans":[[0,20]],"unmappedClauses":[]}

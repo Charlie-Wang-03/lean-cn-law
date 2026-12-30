@@ -311,6 +311,7 @@ import CnLaw.Semantics.Administrative.Education.InternationalExchange
 import CnLaw.Semantics.Administrative.Education.SchoolAdmissions
 import CnLaw.Semantics.Administrative.Education.SchoolResources
 import CnLaw.Semantics.Administrative.Education.SchoolStatus
+import CnLaw.Semantics.Administrative.Education.StaffAppointments
 import CnLaw.Semantics.Administrative.Education.WorkAndPractice
 import CnLaw.Semantics.Administrative.EmergencyMeasures.RescueBenefits
 import CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse
@@ -1621,11 +1622,13 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfFamilyMembersCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AbuseOfPersonsUnderCareCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AircraftViolenceSafetyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AnimalPlantEpidemicCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssemblyProcessionDemonstrationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.AssistingTerrorismCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.BloodCollectionAndSupplyCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.BribeAcceptanceAndInfluence
 import CnLaw.Semantics.Criminal.GeneralProvisions.BribeOfferingAndMediation
@@ -1679,6 +1682,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseControlCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InfectiousDiseaseStrainSpreadCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultAndDefamationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.InsultingNationalSymbolsCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ListedCompanyFiduciaryDutyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.MafiaOrganizationCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.MalfeasanceInOffice
@@ -1691,6 +1695,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.NonStateStaffBriberyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObscenePublicationsCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.ObstructingTestimonyCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizeIllegalBorderCrossingCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingProstitutionCrimes
 import CnLaw.Semantics.Criminal.GeneralProvisions.PerjuryCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.PersonalInfoAndBodilyConversion
@@ -1706,6 +1711,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.PublicationDiscriminationCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RefusingEvidenceCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.ReligiousFreedomAndEthnicCustomsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RemainsDesecrationCrime
+import CnLaw.Semantics.Criminal.GeneralProvisions.ResellingCulturalRelicsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstAccountantsCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatingAgainstWitnessCrime
 import CnLaw.Semantics.Criminal.GeneralProvisions.RetaliatoryFramingCrime

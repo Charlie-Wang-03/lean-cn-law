@@ -1,0 +1,10 @@
+[
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_elements_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_para2_deemed_penalty_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_especially_serious_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_basic_fine_range_iff"},
+  {"law_id": "cn_08_001", "article": "194", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime", "theorem": "CnLaw.Semantics.CriminalBillFraud.art194_aggravated_fine_range_iff"}
+]

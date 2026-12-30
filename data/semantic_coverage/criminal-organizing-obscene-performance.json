@@ -1,0 +1,6 @@
+[
+  {"law_id": "cn_08_001", "article": "365", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime", "theorem": "CnLaw.Semantics.CriminalOrganizingObscenePerformance.art365_elements_iff"},
+  {"law_id": "cn_08_001", "article": "365", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime", "theorem": "CnLaw.Semantics.CriminalOrganizingObscenePerformance.art365_penalty_tiers_iff"},
+  {"law_id": "cn_08_001", "article": "365", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime", "theorem": "CnLaw.Semantics.CriminalOrganizingObscenePerformance.art365_basic_fixed_term_bounds_iff"},
+  {"law_id": "cn_08_001", "article": "365", "module": "CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime", "theorem": "CnLaw.Semantics.CriminalOrganizingObscenePerformance.art365_serious_fixed_term_bounds_iff"}
+]

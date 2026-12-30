@@ -35231,6 +35231,27 @@ lake env lean CnLaw/Semantics/Administrative/Degree/Supervision.lean
 
 ---
 
+## 教师及其他教育工作者的岗位制度
+
+依据[教育部公布的教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 33 至 36 条，采用 2021 年 4 月 29 日第三次修正、[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)的文本。[教师法第 2、7、8、10、16、17、24、41 条](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/tnull_1314.html)涉及适用对象、权利义务、资格、职务、聘任、考核和参照适用。[教师资格条例第 2 条](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyxzfg/202204/t20220422_620496.html)就中国公民在学校和其他教育机构中专门从事教育教学工作规定资格要求。
+
+模块和定理前缀为 `CnLaw.Semantics.Administrative.Education.StaffAppointments`。
+
+| 条文 | 法律判断 | 定理 |
+| --- | --- | --- |
+| 第33条 | 分项核对教师的法定权利、义务及忠诚于人民教育事业的要求。 | `teacher_right`、`teacher_duty` |
+| 第34条第1款 | 国家保护教师合法权益，改善工作条件和生活条件，提高社会地位。 | `interest_protection`、`improvement_scope` |
+| 第34条第2款 | 工资报酬与福利待遇应依照法律、法规办理。核实同一待遇所适用的规定及其遵循情况。 | `pay_scope`、`pay_gap`、`welfare_evidence` |
+| 第35条 | 国家实行教师资格、职务和聘任制度，不能据此推定个人已经获聘。 | `systems_scope` |
+| 第35条 | 考核、奖励、培养、培训是提高教师素质和加强队伍建设的手段。 | `development_measures` |
+| 第36条第1款 | 学校和其他教育机构的管理人员适用教育职员制度。不得从另一机构借用管理身份。 | `staff_regime`、`management_gap`、`no_role_transfer` |
+| 第36条第2款 | 教学辅助人员或其他专业技术人员适用专业技术职务聘任制度。另查本岗落实情况。 | `technical_regime`、`technical_gap` |
+| 第36条第1、2款 | 同一机构兼具管理与教辅或其他专业技术角色时，分别确认制度及执行缺口。 | `dual_role`、`independent_records` |
+| 第36、33条 | 教辅岗位本身不能证明教师身份，法定教师权利须单独核实。 | `support_role_alone` |
+| 第33、34、35、36条 | 固定各判断引用的法源、版本、条款。 | `staff_sources` |
+
+---
+
 ## 单位职工学习、终身教育与学生实习
 
 依据[教育部公布的教育法](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html)第 41、42、47、48 条，采用 2021 年 4 月 29 日第三次修正、[4 月 30 日起施行](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)的文本。各条分别核对权利、义务、鼓励及许可。
@@ -58131,6 +58152,31 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第一百七十三条：变造货币罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百七十三条：变造货币，数额较大的，处三年以下有期徒刑或者拘役，并处或者单处一万元以上十万元以下罚金；数额巨大的，处三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金区间核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime` · 命名空间 `CnLaw.Semantics.CriminalAlteringCurrency`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百七十三条（构成要件） | 变造货币 ∧ 数额较大 → 变造货币罪构成要件成立；二者之一不成立的不成立。 | `art173_elements_iff`, `art173_elements_negated_iff`, `art173_elements_edges` |
+| 第一百七十三条（两档法定刑） | 构成要件成立 ∧ 数额巨大否定 → 三年以下有期徒刑或者拘役，并处或者单处一万元以上十万元以下罚金；构成要件成立 ∧ 数额巨大 → 三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金；两档互斥。 | `art173_penalty_tiers_iff`, `art173_penalty_tiers_negated_iff`, `art173_penalty_tiers_exclusive`, `art173_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、罚金不在本模型。 | `art173_basic_fixed_term_bounds_iff`, `art173_basic_fixed_term_bounds_negated_iff`, `art173_basic_fixed_term_bounds_edges` |
+| 数额巨大档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art173_huge_fixed_term_bounds_iff`, `art173_huge_fixed_term_bounds_negated_iff`, `art173_huge_fixed_term_bounds_edges` |
+| 基本档罚金幅度 | 一万元以上十万元以下为 1_000_000 至 10_000_000 分（含本数）；“并处或者单处”的具体适用不在本模型。 | `art173_basic_fine_range_iff`, `art173_basic_fine_range_negated_iff`, `art173_basic_fine_range_edges` |
+| 数额巨大档罚金幅度 | 二万元以上二十万元以下为 2_000_000 至 20_000_000 分（含本数）；“并处”的具体适用不在本模型。 | `art173_huge_fine_range_iff`, `art173_huge_fine_range_negated_iff`, `art173_huge_fine_range_edges` |
+
+**未纳入本模块。** “变造货币”“数额较大”“数额巨大”的认定（含具体数额标准），拘役、罚金的具体适用，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第173条构成要件为“变造货币 ∧ 数额较大”；两档法定刑为“三年以下有期徒刑或者拘役，并处或者单处一万元以上十万元以下罚金”与“数额巨大 → 三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金”，两档互斥；有期徒刑月数依第45条与第99条核定（6–36、36–120）；罚金依次为一万元以上十万元以下、二万元以上二十万元以下（以整数分计）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；两档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AlteringCurrencyCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AlteringCurrencyCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24（100%），存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第173条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-altering-currency.json`](../data/semantic_coverage/criminal-altering-currency.json)。
+
+---
+
 ## 《刑法》第三百三十七条：妨害动植物防疫、检疫罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百三十七条：违反有关动植物防疫、检疫的国家规定，引起重大动植物疫情的，或者有引起重大动植物疫情危险，情节严重的，处三年以下有期徒刑或者拘役，并处或者单处罚金。单位犯前款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照前款的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -58215,6 +58261,33 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.BigamyCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/BigamyCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第258条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-bigamy.json`](../data/semantic_coverage/criminal-bigamy.json)。
+
+---
+
+## 《刑法》第一百九十四条：金融票据诈骗罪与金融凭证诈骗罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百九十四条：有下列情形之一，进行金融票据诈骗活动，数额较大的，处五年以下有期徒刑或者拘役，并处二万元以上二十万元以下罚金；数额巨大或者有其他严重情节的，处五年以上十年以下有期徒刑，并处五万元以上五十万元以下罚金；数额特别巨大或者有其他特别严重情节的，处十年以上有期徒刑或者无期徒刑，并处五万元以上五十万元以下罚金或者没收财产：（一）明知是伪造、变造的汇票、本票、支票而使用的；（二）明知是作废的汇票、本票、支票而使用的；（三）冒用他人的汇票、本票、支票的；（四）签发空头支票或者与其预留印鉴不符的支票，骗取财物的；（五）汇票、本票的出票人签发无资金保证的汇票、本票或者在出票时作虚假记载，骗取财物的。使用伪造、变造的委托收款凭证、汇款凭证、银行存单等其他银行结算凭证的，依照前款的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金区间核验的辅助法源；第二款“依照前款的规定处罚”转致第一款法定刑。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime` · 命名空间 `CnLaw.Semantics.CriminalBillFraud`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百九十四条第一款（构成要件） | 第（一）至（五）项情形之一（三值强 Kleene 析取：任一项成立即成立，五项均否定方为否定，其余为未定） ∧ 进行金融票据诈骗活动 ∧ 数额较大 → 构成要件成立；五项情形均不成立、进行金融票据诈骗活动不成立或者数额较大不成立的不成立。 | `art194_elements_iff`, `art194_elements_negated_iff`, `art194_elements_edges`, `art194_any_circumstance_established_iff`, `art194_any_circumstance_negated_iff` |
+| 第一百九十四条第二款（金融凭证诈骗转致） | 使用伪造、变造的委托收款凭证、汇款凭证、银行存单等其他银行结算凭证 → 第194条第2款转致成立，依照第194条第1款的规定处罚。 | `art194_para2_deemed_penalty_iff`, `art194_para2_deemed_penalty_negated_iff`, `art194_para2_deemed_penalty_edges` |
+| 第一百九十四条（三档法定刑） | 构成要件成立 ∧ 严重情节、特别严重情节均否定 → 基本档；构成要件成立 ∧ 严重情节成立、特别严重情节否定 → 严重档；构成要件成立 ∧ 特别严重情节成立 → 特别严重档；三档互斥。 | `art194_penalty_tiers_iff`, `art194_penalty_tiers_negated_iff`, `art194_penalty_tiers_exclusive`, `art194_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、罚金不在本模型。 | `art194_basic_fixed_term_bounds_iff`, `art194_basic_fixed_term_bounds_negated_iff`, `art194_basic_fixed_term_bounds_edges` |
+| 严重档有期徒刑幅度 | 五年以上十年以下为 60 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art194_serious_fixed_term_bounds_iff`, `art194_serious_fixed_term_bounds_negated_iff`, `art194_serious_fixed_term_bounds_edges` |
+| 特别严重档有期徒刑幅度 | 十年以上有期徒刑或者无期徒刑的有期徒刑部分为 120 至 180 个月（第45条十五年上限、第99条“以上”包括本数）；无期徒刑、罚金、没收财产不在本模型。 | `art194_especially_serious_fixed_term_bounds_iff`, `art194_especially_serious_fixed_term_bounds_negated_iff`, `art194_especially_serious_fixed_term_bounds_edges` |
+| 基本档罚金幅度 | 二万元以上二十万元以下为 2_000_000 至 20_000_000 分（含本数）。 | `art194_basic_fine_range_iff`, `art194_basic_fine_range_negated_iff`, `art194_basic_fine_range_edges` |
+| 严重档与特别严重档罚金幅度 | 五万元以上五十万元以下为 5_000_000 至 50_000_000 分（含本数）；特别严重档“没收财产”不在本模型。 | `art194_aggravated_fine_range_iff`, `art194_aggravated_fine_range_negated_iff`, `art194_aggravated_fine_range_edges` |
+
+**未纳入本模块。** “明知”“伪造、变造”“作废”“冒用他人”“空头支票”“与其预留印鉴不符”“无资金保证”“虚假记载”“其他银行结算凭证”“进行金融票据诈骗活动”“数额较大”“数额巨大或者有其他严重情节”“数额特别巨大或者有其他特别严重情节”的认定（含具体数额标准），拘役、无期徒刑、没收财产、罚金的具体适用，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第194条第1款构成要件为“第（一）至（五）项情形之一（三值强 Kleene 析取） ∧ 进行金融票据诈骗活动 ∧ 数额较大”；第2款对使用伪造、变造的委托收款凭证、汇款凭证、银行存单等其他银行结算凭证的，明定依照第1款处罚；三档法定刑按特别严重情节优先于严重情节、严重情节优先于基本档排他划分；有期徒刑月数依第45条与第99条核定（6–60、60–120、120–180）；罚金依次为二万元以上二十万元以下、五万元以上五十万元以下（后两档区间相同）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；三档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.BillFraudCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/BillFraudCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24（100%），存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第194条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-bill-fraud.json`](../data/semantic_coverage/criminal-bill-fraud.json)。
 
 ---
 
@@ -59202,6 +59275,32 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 
 ---
 
+## 《刑法》第一百九十五条：信用证诈骗罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百九十五条：有下列情形之一，进行信用证诈骗活动的，处五年以下有期徒刑或者拘役，并处二万元以上二十万元以下罚金；数额巨大或者有其他严重情节的，处五年以上十年以下有期徒刑，并处五万元以上五十万元以下罚金；数额特别巨大或者有其他特别严重情节的，处十年以上有期徒刑或者无期徒刑，并处五万元以上五十万元以下罚金或者没收财产：（一）使用伪造、变造的信用证或者附随的单据、文件的；（二）使用作废的信用证的；（三）骗取信用证的；（四）以其他方法进行信用证诈骗活动的。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数与罚金区间核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime` · 命名空间 `CnLaw.Semantics.CriminalLetterOfCreditFraud`。与同节其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百九十五条（构成要件） | 第（一）至（四）项情形之一（三值强 Kleene 析取：任一项成立即成立，四项均否定方为否定，其余为未定） ∧ 进行信用证诈骗活动 → 构成要件成立；四项情形均不成立或者进行信用证诈骗活动不成立的不成立。基本档条文明文不设“数额较大”门槛。 | `art195_elements_iff`, `art195_elements_negated_iff`, `art195_elements_edges`, `art195_any_circumstance_established_iff`, `art195_any_circumstance_negated_iff` |
+| 第一百九十五条（三档法定刑） | 构成要件成立 ∧ 严重情节、特别严重情节均否定 → 基本档；构成要件成立 ∧ 严重情节成立、特别严重情节否定 → 严重档；构成要件成立 ∧ 特别严重情节成立 → 特别严重档；三档互斥。 | `art195_penalty_tiers_iff`, `art195_penalty_tiers_negated_iff`, `art195_penalty_tiers_exclusive`, `art195_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、罚金不在本模型。 | `art195_basic_fixed_term_bounds_iff`, `art195_basic_fixed_term_bounds_negated_iff`, `art195_basic_fixed_term_bounds_edges` |
+| 严重档有期徒刑幅度 | 五年以上十年以下为 60 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art195_serious_fixed_term_bounds_iff`, `art195_serious_fixed_term_bounds_negated_iff`, `art195_serious_fixed_term_bounds_edges` |
+| 特别严重档有期徒刑幅度 | 十年以上有期徒刑或者无期徒刑的有期徒刑部分为 120 至 180 个月（第45条十五年上限、第99条“以上”包括本数）；无期徒刑、罚金、没收财产不在本模型。 | `art195_especially_serious_fixed_term_bounds_iff`, `art195_especially_serious_fixed_term_bounds_negated_iff`, `art195_especially_serious_fixed_term_bounds_edges` |
+| 基本档罚金幅度 | 二万元以上二十万元以下为 2_000_000 至 20_000_000 分（含本数）。 | `art195_basic_fine_range_iff`, `art195_basic_fine_range_negated_iff`, `art195_basic_fine_range_edges` |
+| 严重档与特别严重档罚金幅度 | 五万元以上五十万元以下为 5_000_000 至 50_000_000 分（含本数）；特别严重档“没收财产”不在本模型。 | `art195_aggravated_fine_range_iff`, `art195_aggravated_fine_range_negated_iff`, `art195_aggravated_fine_range_edges` |
+
+**未纳入本模块。** “伪造、变造”“附随的单据、文件”“作废”“骗取信用证”“其他方法”“进行信用证诈骗活动”“数额巨大或者有其他严重情节”“数额特别巨大或者有其他特别严重情节”的认定（含具体数额标准），拘役、无期徒刑、没收财产、罚金的具体适用，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第195条构成要件为“第（一）至（四）项情形之一（三值强 Kleene 析取） ∧ 进行信用证诈骗活动”，条文对基本档未规定“数额较大”要件（与同节第194条、第196条、第197条不同）；三档法定刑按特别严重情节优先于严重情节、严重情节优先于基本档排他划分；有期徒刑月数依第45条与第99条核定（6–60、60–120、120–180）；罚金依次为二万元以上二十万元以下、五万元以上五十万元以下（后两档区间相同）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；三档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.LetterOfCreditFraudCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/LetterOfCreditFraudCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24（100%），存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第195条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-letter-of-credit-fraud.json`](../data/semantic_coverage/criminal-letter-of-credit-fraud.json)。
+
+---
+
 ## 《刑法》第一百六十九条之一：背信损害上市公司利益罪
 
 [《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第一百六十九条之一第一款：上市公司的董事、监事、高级管理人员违背对公司的忠实义务，利用职务便利，操纵上市公司从事下列行为之一，致使上市公司利益遭受重大损失的，处三年以下有期徒刑或者拘役，并处或者单处罚金；致使上市公司利益遭受特别重大损失的，处三年以上七年以下有期徒刑，并处罚金：（一）无偿向其他单位或者个人提供资金、商品、服务或者其他资产的；（二）以明显不公平的条件，提供或者接受资金、商品、服务或者其他资产的；（三）向明显不具有清偿能力的单位或者个人提供资金、商品、服务或者其他资产的；（四）为明显不具有清偿能力的单位或者个人提供担保，或者无正当理由为其他单位或者个人提供担保的；（五）无正当理由放弃债权、承担债务的；（六）采用其他方式损害上市公司利益的。第二款：上市公司的控股股东或者实际控制人，指使上市公司董事、监事、高级管理人员实施前款行为的，依照前款的规定处罚。第三款：犯前款罪的上市公司的控股股东或者实际控制人是单位的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照第一款的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
@@ -59432,6 +59531,29 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.OrganizeIllegalBorderCrossingCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/OrganizeIllegalBorderCrossingCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第318条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-organize-illegal-border-crossing.json`](../data/semantic_coverage/criminal-organize-illegal-border-crossing.json)。
+
+---
+
+## 《刑法》第三百六十五条：组织淫秽表演罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百六十五条：组织进行淫秽表演的，处三年以下有期徒刑、拘役或者管制，并处罚金；情节严重的，处三年以上十年以下有期徒刑，并处罚金。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime` · 命名空间 `CnLaw.Semantics.CriminalOrganizingObscenePerformance`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百六十五条（构成要件） | 组织进行表演 ∧ 表演属于淫秽表演 → 组织淫秽表演罪构成要件成立；组织不成立或者表演不属于淫秽表演的不成立。 | `art365_elements_iff`, `art365_elements_negated_iff`, `art365_elements_edges` |
+| 第三百六十五条（两档法定刑） | 构成要件成立 ∧ 情节严重否定 → 三年以下有期徒刑、拘役或者管制，并处罚金；构成要件成立 ∧ 情节严重 → 三年以上十年以下有期徒刑，并处罚金；两档互斥。 | `art365_penalty_tiers_iff`, `art365_penalty_tiers_negated_iff`, `art365_penalty_tiers_exclusive`, `art365_penalty_tiers_edges` |
+| 基本档有期徒刑幅度 | 三年以下为 6 至 36 个月（第45条六个月下限、第99条“以下”包括本数）；拘役、管制、罚金不在本模型。 | `art365_basic_fixed_term_bounds_iff`, `art365_basic_fixed_term_bounds_negated_iff`, `art365_basic_fixed_term_bounds_edges` |
+| 情节严重档有期徒刑幅度 | 三年以上十年以下为 36 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art365_serious_fixed_term_bounds_iff`, `art365_serious_fixed_term_bounds_negated_iff`, `art365_serious_fixed_term_bounds_edges` |
+
+**未纳入本模块。** “组织”“进行淫秽表演”“淫秽表演”“情节严重”的认定，拘役、管制、罚金数额，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第365条构成要件为“组织进行表演 ∧ 表演属于淫秽表演”，两档法定刑为“三年以下有期徒刑、拘役或者管制，并处罚金”与“情节严重 → 三年以上十年以下有期徒刑，并处罚金”；有期徒刑月数依第45条与第99条核定（6–36、36–120）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；两档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.OrganizingObscenePerformanceCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/OrganizingObscenePerformanceCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第365条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-organizing-obscene-performance.json`](../data/semantic_coverage/criminal-organizing-obscene-performance.json)。
 
 ---
 
@@ -59747,6 +59869,30 @@ lake env lean CnLaw/Semantics/Criminal/AntiTelecomFraud/AccountOpening.lean
 **验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.RemainsDesecrationCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/RemainsDesecrationCrime.lean --check-downstream`（生成 23 个候选：22 有效、1 无效；拦截 22/22，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 
 **法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第302条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-remains-desecration.json`](../data/semantic_coverage/criminal-remains-desecration.json)。
+
+---
+
+## 《刑法》第三百二十六条：倒卖文物罪
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第三百二十六条第一款：以牟利为目的，倒卖国家禁止经营的文物，情节严重的，处五年以下有期徒刑或者拘役，并处罚金；情节特别严重的，处五年以上十年以下有期徒刑，并处罚金。第二款：单位犯前款罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照前款的规定处罚。第四十五条有期徒刑期限、第九十九条“以上、以下、以内，包括本数”为有期徒刑月数核验的辅助法源。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.ResellingCulturalRelicsCrime` · 命名空间 `CnLaw.Semantics.CriminalResellingCulturalRelics`。与同章其他条文不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第三百二十六条第1款（构成要件） | 以牟利为目的 ∧ 倒卖国家禁止经营的文物 ∧ 情节严重 → 倒卖文物罪构成要件成立；三要件之一不成立的不成立。 | `art326_1_elements_iff`, `art326_1_elements_negated_iff`, `art326_1_elements_edges` |
+| 第三百二十六条第1款（两档法定刑） | 构成要件成立 ∧ 情节特别严重否定 → 五年以下有期徒刑或者拘役，并处罚金；构成要件成立 ∧ 情节特别严重 → 五年以上十年以下有期徒刑，并处罚金；两档互斥。 | `art326_1_penalty_tiers_iff`, `art326_1_penalty_tiers_negated_iff`, `art326_1_penalty_tiers_exclusive`, `art326_1_penalty_tiers_edges` |
+| 第1款基本档有期徒刑幅度 | 五年以下为 6 至 60 个月（第45条六个月下限、第99条“以下”包括本数）；拘役与罚金不在本模型。 | `art326_1_basic_fixed_term_bounds_iff`, `art326_1_basic_fixed_term_bounds_negated_iff`, `art326_1_basic_fixed_term_bounds_edges` |
+| 第1款情节特别严重档有期徒刑幅度 | 五年以上十年以下为 60 至 120 个月（第99条“以上”“以下”包括本数）；罚金不在本模型。 | `art326_1_aggravated_fixed_term_bounds_iff`, `art326_1_aggravated_fixed_term_bounds_negated_iff`, `art326_1_aggravated_fixed_term_bounds_edges` |
+| 第三百二十六条第2款（单位犯罪） | 单位 ∧ 犯第1款之罪 → 对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照第1款的规定处罚。 | `art326_2_unit_crime_iff`, `art326_2_unit_crime_negated_iff`, `art326_2_unit_crime_edges` |
+
+**未纳入本模块。** “以牟利为目的”“倒卖国家禁止经营的文物”“情节严重”“情节特别严重”“单位”“直接负责的主管人员和其他直接责任人员”的认定，拘役、罚金数额，自首立功、数罪并罚与宣告刑裁量，均由外部规范或事实核定。
+
+**适用说明。** 第326条第1款构成要件为“以牟利为目的 ∧ 倒卖国家禁止经营的文物 ∧ 情节严重”，两档法定刑为“五年以下有期徒刑或者拘役，并处罚金”与“情节特别严重 → 五年以上十年以下有期徒刑，并处罚金”；第2款为“单位 ∧ 犯第1款罪 → 对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员，依照第1款的规定处罚”；有期徒刑月数依第45条与第99条核定（6–60、60–120）。所有模型均给出 `.established` 与 `.negated` 双充要刻画（#3066），二者合起来穷尽三值；两档法定刑另证互斥。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.ResellingCulturalRelicsCrime`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/ResellingCulturalRelicsCrime.lean --check-downstream`（生成 24 个候选：24 有效、0 无效；拦截 24/24，存活 0 个）。公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/national/cn_08_001/articles/第326条.md`、`第045条.md`、`第099条.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-reselling-cultural-relics.json`](../data/semantic_coverage/criminal-reselling-cultural-relics.json)。
 
 ---
 
