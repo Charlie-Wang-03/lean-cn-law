@@ -113,3 +113,23 @@ python3 scripts/bench_execution_index.py --checkout "$PWD" --base "$BASE" \
 `mutation.first_run_view` 把第一次采集与上报的行为和证明逐题关联。可选的 `--supplement` 沿用 `bench_evidence_view.py` 的格式。冲突题见 `paused`。标为 `protocol_stop` 的未跑项不计入执行数。
 
 每个可选的 `--replay FILE` 读取一份 [#2246](https://github.com/lean-cn-law/lean-cn-law/pull/2246) 的 `lean-proposal-replay/2` 报告。工具核对六题回执、冻结事件，并根据报告提供的环境和根节点摘要检查任务键。它不重建导入图，也不重跑 Lean。回放结果以报告值单列在 `holdout`，与 32 道变异题分开。索引不能授权缓存复用或代替法学复核。
+
+## 外部算好的值有没有变？
+
+如果下游只收到一个布尔值，就无法沿导入路径找到计算它的规则。[TingRubato 的实验](https://github.com/lean-cn-law/lean-cn-law/issues/2147#issuecomment-8104663264)展示了一个区别。依据换了版本，算出来的值可能仍然相同。执行索引沿用 [zaenzhang 的跨专题复核草稿](https://github.com/lean-cn-law/lean-cn-law/pull/3504)中的布尔输入格式，不依赖该分支，也不改动复核队列。
+
+```sh
+python scripts/benchmark_external_inputs.py
+python -m unittest discover -s scripts/tests -p test_external_inputs.py
+```
+
+合成对照有 1,296 组输入。Lean 按两版门槛计算，Python 接收端从本地事实独立复算 2,592 个值。先固定重跑清单，再运行选中的两道下游 Lean 判断，并与两版全量结果比较。查看 `consumer_changes`、`missed` 和 `extra`。故意在新版保留旧值时有 8 组复算不符，去掉全部来源时 1,296 组均回退。这组输入按公开描述独立构造，复现了相同的计数，未取得原作者的逐项输入。示例不解释法律规则，变化数量也不能说明节省了多少时间。
+
+### 怎样接入执行器
+
+调用 `bench_execution_index.external_plan(before, after, first, second, selected=prior)`。完整接线示例见实验脚本的 `endpoint`。
+
+- 在本地分别建立两端的 `ExternalScope`，提供任务组名、可信 TaskSpec 目录、涵盖下游程序及其环境的摘要，以及逐任务逐字段的无参复算函数。复算函数必须从独立的本地材料重建完整记录。不得按来件指定的名称调用工具。只适用于下游接收已登记布尔值、其他输入均由本地绑定的场景。
+- 两份来件传 JSON 字节。每份包含 TaskSpec 的 `receipt` 和按任务号列出输入列表的 `records`。每条输入给出原材料键 `key`、字段名 `field`、布尔值 `value`、来源 `source`（law、article、edition）及计算依据 `calculation`（producer、revision、facts、as_of）。对接题卡时使用附加外算输入之前的材料键。示例使用合成键。
+- 回执或任务名册不符时选择当前整批任务。任一字段未经核实，保留该任务。复算通过后，依据换版但值不变的任务仍列在 `watch`。只有确认布尔值改变才列入 `changed`。`selected` 还保留原有计划、回退项及任务、材料键、事实、时点或下游程序发生变化的任务。值不变也不能恢复旧意见。
+- `--details` 按先旧后新列出题目和输入记录摘要。结果留在本地。摘要只用于核对一致性，离线计划不授权复用缓存、跳过 CI 或沿用复核意见。
