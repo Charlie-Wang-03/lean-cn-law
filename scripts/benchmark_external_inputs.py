@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from functools import partial
 from itertools import product
 import subprocess
@@ -11,6 +12,7 @@ import leanlawbench_tasks as spec
 import semantic_agent_runtime as rt
 
 PROFILE = "synthetic-external-flag"
+FIXTURE_TIME = "fixture-time"
 FACTS = list(product(range(11, 17), range(3), range(3), range(3), range(2), range(2), range(2)))
 
 # No packet text is interpolated into Lean. The consumer receives only a
@@ -51,37 +53,39 @@ def task_id(i):
     return f"fixture/{i:04d}"
 
 
-def record(i, version, value):
+def record(i, version, value, as_of=FIXTURE_TIME):
     return dict(key=spec.digest(["material", FACTS[i]])[:24], field="threshold", value=value,
                 source=dict(law="fixture", article="gate", edition=f"edition-{version}"),
                 calculation=dict(producer="threshold", revision=f"r{version}",
-                                 facts=spec.digest(FACTS[i]), as_of="fixture-time"))
+                                 facts=spec.digest(FACTS[i]), as_of=as_of))
 
 
-def replay(i, version):
+def replay(i, version, as_of=FIXTURE_TIME):
     age, x, y, z, active, _, _ = FACTS[i]
     lowered = version == 2 and active and x == y == z == 2
-    return record(i, version, age >= (12 if lowered else 14))
+    return record(i, version, age >= (12 if lowered else 14), as_of)
 
 
-def endpoint(flags, version, identity):
+def endpoint(flags, version, identity, as_of=FIXTURE_TIME):
     tasks = spec.index([spec.spec(task_id(i), "compare_flags", "synthetic",
                                   dict(facts_sha256=spec.digest(facts)))
                         for i, facts in enumerate(FACTS)])
-    bindings = {task_id(i): {"threshold": partial(replay, i, version)} for i in range(len(FACTS))}
-    rows = {task_id(i): [record(i, version, pair[version - 1])] for i, pair in flags.items()}
+    bindings = {task_id(i): {"threshold": partial(replay, i, version, as_of)}
+                for i in range(len(FACTS))}
+    rows = {task_id(i): [record(i, version, pair[version - 1], as_of)] for i, pair in flags.items()}
     scope = ExternalScope(PROFILE, tasks, identity, bindings)
     return scope, rt.encode(dict(receipt=spec.receipt(PROFILE, tasks), records=rows)).encode()
 
 
-def benchmark():
+def benchmark(*, as_of=(FIXTURE_TIME, FIXTURE_TIME)):
+    old_time, new_time = as_of
     lean = subprocess.check_output(["lean", "--version"], cwd=spec.ROOT, text=True).strip()
     rt.require(lean.startswith("Lean (version " + spec.TOOLCHAIN.split(":v")[1] + ","), "toolchain")
     identity = spec.digest([lean, CONSUMER])
     ids = list(range(len(FACTS)))
     flags = execute(PRODUCER, [], ids)
-    before, first = endpoint(flags, 1, identity)
-    after, second = endpoint(flags, 2, identity)
+    before, first = endpoint(flags, 1, identity, old_time)
+    after, second = endpoint(flags, 2, identity, new_time)
     plan = external_plan(before, after, first, second)
     rt.require(plan["mode"] == "shadow" and not plan["fallback"], "unverified fixture")
 
@@ -108,10 +112,11 @@ def benchmark():
     rt.require(all(full[i] == pair for i, pair in picked.items()), "selected output diverged")
     changed = [task_id(i) for i in ids if baseline[i] != full[i]]
     missed = sorted(set(changed) - selected)
+    counts = Counter("+".join(codes) for codes in plan["selection_reasons"].values())
     return dict(profile=PROFILE, lean=lean, cases=len(ids), external_checks=2 * len(ids),
                 source_watch=len(plan["watch"]), value_changes=len(plan["changed"]),
                 stale_fallback=len(rejected["fallback"]), missing_fallback=len(unknown["fallback"]),
-                selected=len(selected), consumer_changes=changed, missed=missed,
+                selected=len(selected), selection_counts=dict(counts), consumer_changes=changed, missed=missed,
                 extra=sorted(selected - set(changed)), plan_sha256=spec.digest(plan),
                 full_sha256=spec.digest([list(baseline.values()), list(full.values())])), plan
 
@@ -119,8 +124,10 @@ def benchmark():
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--details", action="store_true", help="Include per-task execution evidence")
+    cli.add_argument("--as-of", nargs=2, metavar=("OLD", "NEW"), default=(FIXTURE_TIME, FIXTURE_TIME),
+                     help="Use two local time labels without changing the threshold or consumers")
     args = cli.parse_args()
-    result, plan = benchmark()
+    result, plan = benchmark(as_of=args.as_of)
     if args.details:
         result["plan"] = plan
     print(rt.encode(result))

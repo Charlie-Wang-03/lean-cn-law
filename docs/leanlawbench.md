@@ -125,6 +125,24 @@ python -m unittest discover -s scripts/tests -p test_external_inputs.py
 
 合成对照有 1,296 组输入。Lean 按两版门槛计算，Python 接收端从本地事实独立复算 2,592 个值。先固定重跑清单，再运行选中的两道下游 Lean 判断，并与两版全量结果比较。查看 `consumer_changes`、`missed` 和 `extra`。故意在新版保留旧值时有 8 组复算不符，去掉全部来源时 1,296 组均回退。这组输入按公开描述独立构造，复现了相同的计数，未取得原作者的逐项输入。示例不解释法律规则，变化数量也不能说明节省了多少时间。
 
+### 为什么值只变了 8 组，却选了 1,296 组？
+
+[TingRubato 用原输入复验](https://github.com/lean-cn-law/lean-cn-law/issues/2147#issuecomment-8211009567)时发现，换版时如果也改变计算时点 `as_of`，清单会变长。下游可能直接用日期做判断，所以即使布尔值不变，时点改变也会选中该任务。不要为缩短清单而改写实际日期。
+
+以下两次均换版，仅第二次改变时点。合成下游不读取日期，故两次全量重跑都只有 8 组输出变化。
+
+```sh
+python scripts/benchmark_external_inputs.py --as-of 2021-03-01 2021-03-01
+python scripts/benchmark_external_inputs.py --as-of 2021-02-28 2021-03-01
+```
+
+| 时点 | 依据待查 `source_watch` | 值变 `value_changes` | 选中 `selected` | 按原因组合计数 `selection_counts` |
+| --- | ---: | ---: | ---: | --- |
+| 相同 | 1,296 | 8 | 8 | `value` 8 组 |
+| 不同 | 1,296 | 8 | 1,296 | `as_of` 1,288 组，`as_of+value` 8 组 |
+
+加 `--details` 后，按 `plan.selection_reasons[任务号]` 查看选中原因。例如第二次的 `fixture/0000` 只有 `as_of`，`fixture/0428` 同时有 `as_of` 和 `value`。每题只计入一种组合。跨执行器比对请逐项核对任务号、原因和全量输出。新增解释字段会改变 `plan_sha256`，回执记录排序也会改变来件摘要。
+
 ### 怎样接入执行器
 
 调用 `bench_execution_index.external_plan(before, after, first, second, selected=prior)`。完整接线示例见实验脚本的 `endpoint`。
@@ -132,4 +150,5 @@ python -m unittest discover -s scripts/tests -p test_external_inputs.py
 - 在本地分别建立两端的 `ExternalScope`，提供任务组名、可信 TaskSpec 目录、涵盖下游程序及其环境的摘要，以及逐任务逐字段的无参复算函数。复算函数必须从独立的本地材料重建完整记录。不得按来件指定的名称调用工具。只适用于下游接收已登记布尔值、其他输入均由本地绑定的场景。
 - 两份来件传 JSON 字节。每份包含 TaskSpec 的 `receipt` 和按任务号列出输入列表的 `records`。每条输入给出原材料键 `key`、字段名 `field`、布尔值 `value`、来源 `source`（law、article、edition）及计算依据 `calculation`（producer、revision、facts、as_of）。对接题卡时使用附加外算输入之前的材料键。示例使用合成键。
 - 回执或任务名册不符时选择当前整批任务。任一字段未经核实，保留该任务。复算通过后，依据换版但值不变的任务仍列在 `watch`。只有确认布尔值改变才列入 `changed`。`selected` 还保留原有计划、回退项及任务、材料键、事实、时点或下游程序发生变化的任务。值不变也不能恢复旧意见。
+- `selection_reasons` 的键恰好是 `selected` 中的任务号。每题的原因跨字段去重并排序。除 `as_of` 和 `value` 外，还包括材料键 `key`、事实 `facts`、题面 `task`、下游程序或环境 `consumer`、原先已选 `prior`、单题未核实 `unverified` 和整批无法绑定 `unbound_batch`。未经复算确认的变化不会标为日期或值变化。
 - `--details` 按先旧后新列出题目和输入记录摘要。结果留在本地。摘要只用于核对一致性，离线计划不授权复用缓存、跳过 CI 或沿用复核意见。

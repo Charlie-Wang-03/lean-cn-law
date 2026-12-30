@@ -72,16 +72,26 @@ def external_plan(before: ExternalScope, after: ExternalScope, first: bytes, sec
     jobs = sorted(after.tasks)
     prior = set(selected)
     rt.require(jobs and prior.issubset(jobs), "empty catalog or unknown prior selection")
+    reasons = {job: {"prior"} for job in prior}
+
+    def selection():
+        # Derive the list and its explanations together. Never emit raw facts or dates.
+        picked = {job: sorted(reasons[job]) for job in sorted(reasons)}
+        return dict(selected=list(picked), selection_reasons=picked,
+                    omitted=sorted(set(jobs) - picked.keys()))
+
     try:
         rt.require(before.profile == after.profile and before.tasks.keys() == after.tasks.keys(),
                    "catalog drift")
         old, left = _external_batch(before, first)
         new, right = _external_batch(after, second)
     except (KeyError, AttributeError, TypeError, ValueError, RecursionError):
-        return dict(mode="full", reason="unbound_batch", selected=jobs, omitted=[],
-                    fallback=jobs, changed=[], watch=jobs, tasks=[])
+        for job in jobs:
+            reasons.setdefault(job, set()).add("unbound_batch")
+        return dict(mode="full", reason="unbound_batch", fallback=jobs,
+                    changed=[], watch=jobs, tasks=[], **selection())
 
-    details, rerun, watch, changed, fallback = [], set(prior), set(), set(), set()
+    details, watch, changed, fallback = [], set(), set(), set()
     for job in jobs:
         a, b = before.tasks[job], after.tasks[job]
         row = dict(task_id=job, task_sha256=[spec.digest(a), spec.digest(b)],
@@ -100,31 +110,34 @@ def external_plan(before: ExternalScope, after: ExternalScope, first: bytes, sec
                        reason=str(exc) if type(exc) is ValueError else "record")
             fallback.add(job)
             watch.add(job)
-            rerun.add(job)
+            reasons.setdefault(job, set()).add("unverified")
             continue
 
         changes = {}
+        triggers = set()
         for name in sorted(current):
             x, y = previous[name], current[name]
             delta = [k for k in ("key", "source", "calculation", "value") if x[k] != y[k]]
             if delta:
                 changes[name] = delta
-            if "value" in delta:
-                changed.add(job)
+            triggers.update({"key", "value"}.intersection(delta))
             # Facts and time may also be direct inputs to this consumer.
-            if ("key" in delta or "value" in delta or any(
-                    x["calculation"][k] != y["calculation"][k] for k in ("facts", "as_of"))):
-                rerun.add(job)
-        consumer_changed = (before.consumer_sha256 != after.consumer_sha256 or
-                            row["task_sha256"][0] != row["task_sha256"][1])
-        if consumer_changed:
-            rerun.add(job)
+            triggers.update(k for k in ("facts", "as_of")
+                            if x["calculation"][k] != y["calculation"][k])
+        if "value" in triggers:
+            changed.add(job)
+        if before.consumer_sha256 != after.consumer_sha256:
+            triggers.add("consumer")
+        if row["task_sha256"][0] != row["task_sha256"][1]:
+            triggers.add("task")
+        if triggers:
+            reasons.setdefault(job, set()).update(triggers)
+        consumer_changed = bool(triggers & {"consumer", "task"})
         if consumer_changed or changes:
             watch.add(job)
         row.update(state="replayed", changes=changes, consumer_changed=consumer_changed)
-    return dict(mode="shadow", batch_sha256=[left, right], selected=sorted(rerun),
-                omitted=sorted(set(jobs) - rerun), fallback=sorted(fallback),
-                changed=sorted(changed), watch=sorted(watch), tasks=details)
+    return dict(mode="shadow", batch_sha256=[left, right], fallback=sorted(fallback),
+                changed=sorted(changed), watch=sorted(watch), tasks=details, **selection())
 
 
 def verified(checkout, base, path, folder):
